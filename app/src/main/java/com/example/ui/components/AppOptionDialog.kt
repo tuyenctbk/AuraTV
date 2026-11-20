@@ -178,7 +178,7 @@ fun AppOptionDialog(
                                     .padding(horizontal = 6.dp, vertical = 2.dp)
                             ) {
                                 Text(
-                                    text = app.category,
+                                    text = localizedCategoryName(app.category),
                                     color = TvFocusGlow,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold
@@ -294,7 +294,7 @@ fun AppOptionDialog(
                 OptionItem(
                     icon = Icons.Default.Category,
                     title = stringResource(R.string.change_category),
-                    subtitle = stringResource(R.string.current_folder_label, app.category),
+                    subtitle = stringResource(R.string.current_folder_label, localizedCategoryName(app.category)),
                     onClick = {
                         onDismiss()
                         onOpenCategoryMove(app)

@@ -68,6 +68,9 @@ fun Modifier.dpadFocusEffect(
                         bmp
                     }
                     val palette = Palette.from(bitmap).maximumColorCount(16).generate()
+                    if (bitmap != srcBmp && !bitmap.isRecycled) {
+                        bitmap.recycle()
+                    }
                     val swatch = palette.vibrantSwatch ?: palette.lightVibrantSwatch ?: palette.dominantSwatch
                     if (swatch != null) {
                         extractedColor = Color(swatch.rgb)

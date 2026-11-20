@@ -204,7 +204,7 @@ private fun CategoryOptionItem(
         )
         Spacer(modifier = Modifier.width(10.dp))
         Text(
-            text = catName,
+            text = localizedCategoryName(catName),
             color = if (isFocused) Color.Black else Color.White,
             fontWeight = if (isSelected || isFocused) FontWeight.Bold else FontWeight.Normal,
             fontSize = 13.sp

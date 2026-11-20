@@ -16,6 +16,7 @@ import com.example.data.model.AppType
 import com.example.data.model.StorageInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -46,13 +47,25 @@ class LauncherRepository(
         val lastUpdateTime: Long
     )
 
+    private val refreshTrigger = MutableStateFlow(0L)
+
     val settingsFlow: Flow<UserSettingsEntity?> = settingsDao.getSettingsFlow()
 
-    val appsFlow: Flow<List<AppItem>> = appDao.getAllMetadata()
+    val appsFlow: Flow<List<AppItem>> = combine(
+        appDao.getAllMetadata(),
+        refreshTrigger
+    ) { metadataList, _ ->
+        metadataList
+    }
         .map { metadataList ->
             scanInstalledApps(metadataList.associateBy { it.packageName })
         }
         .flowOn(Dispatchers.IO)
+
+    fun refreshApps(packageName: String? = null) {
+        invalidateAppCache(packageName)
+        refreshTrigger.value = refreshTrigger.value + 1L
+    }
 
     fun invalidateAppCache(packageName: String? = null) {
         if (packageName != null) {

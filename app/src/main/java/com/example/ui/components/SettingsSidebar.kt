@@ -1,5 +1,15 @@
 package com.example.ui.components
 
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,6 +20,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -18,26 +29,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.HelpOutline
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.platform.LocalContext
-import com.example.util.MediaPickerHelper
-import kotlinx.coroutines.launch
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -49,27 +50,38 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.example.BuildConfig
 import com.example.R
 import com.example.data.db.UserSettingsEntity
 import com.example.ui.theme.TvFocusGlow
 import com.example.ui.theme.TvPrimary
 import com.example.ui.theme.TvSurfaceVariant
+import com.example.util.MediaPickerHelper
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun SettingsSidebar(
@@ -77,6 +89,7 @@ fun SettingsSidebar(
     onUpdateSettings: (UserSettingsEntity) -> Unit,
     onDismiss: () -> Unit,
     onExportBackup: () -> Unit,
+    onImportBackup: ((String) -> Unit)? = null,
     onResetAllBanners: () -> Unit,
     onToggleVaultUnlock: () -> Unit,
     onClearCache: (() -> Unit)? = null,
@@ -87,6 +100,16 @@ fun SettingsSidebar(
     var versionClickCount by remember { mutableIntStateOf(0) }
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
+    val initialFocusRequester = remember { FocusRequester() }
+    val visibleState = remember {
+        MutableTransitionState(false).apply { targetState = true }
+    }
+    LaunchedEffect(Unit) {
+        try {
+            initialFocusRequester.requestFocus()
+        } catch (_: Exception) {
+        }
+    }
     val photoPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
     ) { uri ->
@@ -104,17 +127,51 @@ fun SettingsSidebar(
             }
         }
     }
+    val backupPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null && onImportBackup != null) {
+            coroutineScope.launch {
+                val content = withContext(Dispatchers.IO) {
+                    try {
+                        context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                    } catch (_: Exception) {
+                        null
+                    }
+                }
+                if (!content.isNullOrBlank()) {
+                    onImportBackup(content)
+                }
+            }
+        }
+    }
 
-    Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            shape = RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp),
-            color = Color(0xFF0F172A),
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
             modifier = Modifier
-                .width(420.dp)
-                .fillMaxHeight()
-                .border(1.dp, TvFocusGlow.copy(alpha = 0.5f), RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp))
-                .testTag("settings_sidebar")
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.55f))
+                .clickable(onClick = onDismiss),
+            contentAlignment = Alignment.CenterEnd
         ) {
+            AnimatedVisibility(
+                visibleState = visibleState,
+                enter = if (settings.reduceMotion) fadeIn() else slideInHorizontally { it / 2 } + fadeIn(),
+                exit = fadeOut() + slideOutHorizontally { it / 2 }
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp),
+                    color = Color(0xFF0F172A),
+                    modifier = Modifier
+                        .width(440.dp)
+                        .fillMaxHeight()
+                        .clickable(enabled = false, onClick = {})
+                        .border(1.dp, TvFocusGlow.copy(alpha = 0.5f), RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp))
+                        .testTag("settings_sidebar")
+                ) {
             Column(
                 modifier = Modifier
                     .padding(24.dp)
@@ -148,6 +205,7 @@ fun SettingsSidebar(
                             .size(32.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .background(if (isCloseFocused) TvFocusGlow else TvSurfaceVariant)
+                            .focusRequester(initialFocusRequester)
                             .onFocusChanged { isCloseFocused = it.isFocused }
                             .focusable()
                             .clickable { onDismiss() },
@@ -934,6 +992,36 @@ fun SettingsSidebar(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
+                if (onImportBackup != null) {
+                    var isImportFocused by remember { mutableStateOf(false) }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (isImportFocused) TvFocusGlow else TvSurfaceVariant)
+                            .onFocusChanged { isImportFocused = it.isFocused }
+                            .focusable()
+                            .clickable {
+                                try {
+                                    backupPickerLauncher.launch(arrayOf("application/json", "text/*"))
+                                } catch (e: Exception) {
+                                    Toast.makeText(context, context.getString(R.string.picker_unavailable), Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                            .padding(vertical = 10.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = stringResource(R.string.backup_import),
+                            color = if (isImportFocused) Color.Black else Color.White,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+
                 var isResetFocused by remember { mutableStateOf(false) }
                 Box(
                     modifier = Modifier
@@ -1014,7 +1102,7 @@ fun SettingsSidebar(
                 ) {
                     Column {
                         Text(
-                            text = stringResource(R.string.about_app_title, "1.3"),
+                            text = stringResource(R.string.about_app_title, BuildConfig.VERSION_NAME),
                             color = if (isVersionFocused) Color.Black else Color.White.copy(alpha = 0.8f),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold
@@ -1025,6 +1113,8 @@ fun SettingsSidebar(
                             fontSize = 10.sp
                         )
                     }
+                }
+            }
                 }
             }
         }

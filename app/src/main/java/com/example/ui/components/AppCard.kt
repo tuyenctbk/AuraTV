@@ -41,8 +41,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -124,11 +126,10 @@ fun AppCard(
                     onLongClick = { onOptions(app) }
                 )
                 .onKeyEvent { keyEvent ->
-                    if (keyEvent.key == Key.Menu || keyEvent.key == Key.Guide) {
+                    if (keyEvent.type == KeyEventType.KeyUp &&
+                        (keyEvent.key == Key.Menu || keyEvent.key == Key.Guide)
+                    ) {
                         onOptions(app)
-                        true
-                    } else if (keyEvent.key == Key.DirectionCenter || keyEvent.key == Key.Enter || keyEvent.key == Key.NumPadEnter) {
-                        onLaunch(app)
                         true
                     } else {
                         false
@@ -267,9 +268,11 @@ private fun FallbackCardContent(app: AppItem) {
     val bitmap = remember(iconDrawable) {
         if (iconDrawable != null) {
             try {
+                val w = iconDrawable.intrinsicWidth.coerceIn(48, 128)
+                val h = iconDrawable.intrinsicHeight.coerceIn(48, 128)
                 val bmp = android.graphics.Bitmap.createBitmap(
-                    iconDrawable.intrinsicWidth.coerceAtLeast(1),
-                    iconDrawable.intrinsicHeight.coerceAtLeast(1),
+                    w,
+                    h,
                     android.graphics.Bitmap.Config.ARGB_8888
                 )
                 val canvas = android.graphics.Canvas(bmp)
@@ -356,7 +359,9 @@ private fun FallbackCardContent(app: AppItem) {
                     Image(
                         bitmap = bitmap,
                         contentDescription = app.label,
-                        modifier = Modifier.size(46.dp)
+                        modifier = Modifier
+                            .size(46.dp)
+                            .clip(RoundedCornerShape(10.dp))
                     )
                 } else {
                     Icon(

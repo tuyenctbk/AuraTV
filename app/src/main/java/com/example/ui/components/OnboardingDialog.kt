@@ -1,6 +1,13 @@
 package com.example.ui.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -69,61 +76,76 @@ fun OnboardingDialog(
                 .width(580.dp)
                 .clip(RoundedCornerShape(20.dp))
                 .background(Color(0xFF111827))
+                .border(1.dp, TvFocusGlow.copy(alpha = 0.45f), RoundedCornerShape(20.dp))
                 .padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Icon
-            Box(
-                modifier = Modifier
-                    .size(64.dp)
-                    .clip(CircleShape)
-                    .background(TvPrimary.copy(alpha = 0.2f)),
-                contentAlignment = Alignment.Center
-            ) {
-                val icon = when (step) {
-                    0 -> Icons.Default.Explore
-                    1 -> Icons.Default.Category
-                    else -> Icons.Default.TvOff
+            AnimatedContent(
+                targetState = step,
+                transitionSpec = {
+                    if (targetState > initialState) {
+                        (slideInHorizontally { it / 4 } + fadeIn()) togetherWith (slideOutHorizontally { -it / 4 } + fadeOut())
+                    } else {
+                        (slideInHorizontally { -it / 4 } + fadeIn()) togetherWith (slideOutHorizontally { it / 4 } + fadeOut())
+                    }
+                },
+                label = "onboardingStep"
+            ) { activeStep ->
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    // Icon
+                    Box(
+                        modifier = Modifier
+                            .size(64.dp)
+                            .clip(CircleShape)
+                            .background(TvPrimary.copy(alpha = 0.2f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        val icon = when (activeStep) {
+                            0 -> Icons.Default.Explore
+                            1 -> Icons.Default.Category
+                            else -> Icons.Default.TvOff
+                        }
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = null,
+                            tint = TvPrimary,
+                            modifier = Modifier.size(32.dp)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    val title = when (activeStep) {
+                        0 -> stringResource(R.string.onboarding_welcome_title)
+                        1 -> stringResource(R.string.onboarding_cats_title)
+                        else -> stringResource(R.string.onboarding_oled_title)
+                    }
+
+                    Text(
+                        text = title,
+                        color = Color.White,
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(modifier = Modifier.height(10.dp))
+
+                    val desc = when (activeStep) {
+                        0 -> stringResource(R.string.onboarding_welcome_desc)
+                        1 -> stringResource(R.string.onboarding_cats_desc)
+                        else -> stringResource(R.string.onboarding_oled_desc)
+                    }
+
+                    Text(
+                        text = desc,
+                        color = Color.White.copy(alpha = 0.7f),
+                        fontSize = 14.sp,
+                        textAlign = TextAlign.Center,
+                        lineHeight = 20.sp
+                    )
                 }
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = TvPrimary,
-                    modifier = Modifier.size(32.dp)
-                )
             }
-
-            Spacer(modifier = Modifier.height(20.dp))
-
-            val title = when (step) {
-                0 -> stringResource(R.string.onboarding_welcome_title)
-                1 -> stringResource(R.string.onboarding_cats_title)
-                else -> stringResource(R.string.onboarding_oled_title)
-            }
-
-            Text(
-                text = title,
-                color = Color.White,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            val desc = when (step) {
-                0 -> stringResource(R.string.onboarding_welcome_desc)
-                1 -> stringResource(R.string.onboarding_cats_desc)
-                else -> stringResource(R.string.onboarding_oled_desc)
-            }
-
-            Text(
-                text = desc,
-                color = Color.White.copy(alpha = 0.7f),
-                fontSize = 14.sp,
-                textAlign = TextAlign.Center,
-                lineHeight = 20.sp
-            )
 
             Spacer(modifier = Modifier.height(24.dp))
 

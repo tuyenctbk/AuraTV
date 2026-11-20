@@ -1,10 +1,14 @@
 package com.example.ui.viewmodel
 
 import android.app.Application
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.net.Uri
 import android.provider.Settings
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import android.os.Bundle
@@ -87,6 +91,17 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     // D-Pad secret sequence tracking
     private val keySequenceList = mutableListOf<String>()
 
+    private val packageChangeReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val pkgName = intent?.data?.schemeSpecificPart
+            if (!pkgName.isNullOrBlank()) {
+                repository.refreshApps(pkgName)
+            } else {
+                repository.refreshApps()
+            }
+        }
+    }
+
     init {
         if (isFirebaseAvailable) {
             try {
@@ -107,6 +122,18 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
         val db = GhostDatabase.getInstance(application)
         repository = LauncherRepository(application, db.appDao(), db.settingsDao())
+
+        try {
+            val filter = IntentFilter().apply {
+                addAction(Intent.ACTION_PACKAGE_ADDED)
+                addAction(Intent.ACTION_PACKAGE_REMOVED)
+                addAction(Intent.ACTION_PACKAGE_REPLACED)
+                addAction(Intent.ACTION_PACKAGE_CHANGED)
+                addDataScheme("package")
+            }
+            ContextCompat.registerReceiver(application, packageChangeReceiver, filter, ContextCompat.RECEIVER_EXPORTED)
+        } catch (_: Exception) {
+        }
 
         settings = repository.settingsFlow
             .combine(MutableStateFlow(Unit)) { s, _ ->
@@ -220,13 +247,14 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     fun launchApp(app: AppItem) {
         try {
-            val newCount = settings.value.appLaunchCount + 1
             viewModelScope.launch {
                 repository.recordAppLaunch(app.packageName)
-                repository.updateSettings(settings.value.copy(appLaunchCount = newCount))
-                if (newCount >= 5 && !settings.value.hasDismissedSharePrompt && !showRatePrompt.value) {
+                val latest = repository.getSettings()
+                val newCount = latest.appLaunchCount + 1
+                repository.updateSettings(latest.copy(appLaunchCount = newCount))
+                if (newCount >= 5 && !latest.hasDismissedSharePrompt && !showRatePrompt.value) {
                     showSharePrompt.value = true
-                } else if (newCount >= 10 && !settings.value.hasDismissedRatePrompt && !showSharePrompt.value) {
+                } else if (newCount >= 10 && !latest.hasDismissedRatePrompt && !showSharePrompt.value) {
                     showRatePrompt.value = true
                 }
             }
@@ -237,8 +265,13 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             })
 
             val pm = getApplication<Application>().packageManager
-            val intent = pm.getLaunchIntentForPackage(app.packageName)
-                ?: pm.getLeanbackLaunchIntentForPackage(app.packageName)
+            val intent = if (app.appType == AppType.LEANBACK) {
+                pm.getLeanbackLaunchIntentForPackage(app.packageName)
+                    ?: pm.getLaunchIntentForPackage(app.packageName)
+            } else {
+                pm.getLaunchIntentForPackage(app.packageName)
+                    ?: pm.getLeanbackLaunchIntentForPackage(app.packageName)
+            }
 
             if (intent != null) {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -456,6 +489,14 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                     Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.cache_clear_error_format, e.localizedMessage ?: ""), Toast.LENGTH_SHORT).show()
                 }
             }
+        }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        try {
+            getApplication<Application>().unregisterReceiver(packageChangeReceiver)
+        } catch (_: Exception) {
         }
     }
 }

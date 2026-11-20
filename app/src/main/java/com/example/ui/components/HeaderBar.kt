@@ -8,6 +8,7 @@ import android.os.BatteryManager
 import androidx.core.content.ContextCompat
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -50,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -82,6 +84,8 @@ fun HeaderBar(
     onOpenSettings: () -> Unit,
     onOpenHelp: (() -> Unit)? = null,
     onTriggerVoiceSearch: (() -> Unit)? = null,
+    accentColor: Color = TvPrimary,
+    reduceMotion: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     var currentTimeStr by remember { mutableStateOf("") }
@@ -136,7 +140,7 @@ fun HeaderBar(
             val now = Date()
             currentTimeStr = timeFormat.format(now)
             currentDateStr = dateFormat.format(now)
-            delay(1000)
+            delay(15_000L)
         }
     }
 
@@ -155,7 +159,7 @@ fun HeaderBar(
             Text(
                 text = "AURA",
                 style = MaterialTheme.typography.titleLarge,
-                color = TvPrimary,
+                color = accentColor,
                 fontWeight = FontWeight.ExtraBold,
                 letterSpacing = 2.sp
             )
@@ -335,11 +339,16 @@ fun HeaderBar(
 
             // Vault Lock Status Button
             var isVaultBtnFocused by remember { mutableStateOf(false) }
+            val vaultScale by animateFloatAsState(
+                targetValue = if (isVaultBtnFocused && !reduceMotion) 1.12f else 1f,
+                label = "vaultScale"
+            )
             Box(
                 modifier = Modifier
                     .size(36.dp)
+                    .scale(vaultScale)
                     .clip(CircleShape)
-                    .background(if (isVaultBtnFocused) TvFocusGlow else Color.White.copy(alpha = 0.1f))
+                    .background(if (isVaultBtnFocused) accentColor else Color.White.copy(alpha = 0.1f))
                     .onFocusChanged { isVaultBtnFocused = it.isFocused }
                     .focusable()
                     .clickable { onOpenVaultModal() },
@@ -358,11 +367,16 @@ fun HeaderBar(
             // Help Legend Button
             if (onOpenHelp != null) {
                 var isHelpFocused by remember { mutableStateOf(false) }
+                val helpScale by animateFloatAsState(
+                    targetValue = if (isHelpFocused && !reduceMotion) 1.12f else 1f,
+                    label = "helpScale"
+                )
                 Box(
                     modifier = Modifier
                         .size(36.dp)
+                        .scale(helpScale)
                         .clip(CircleShape)
-                        .background(if (isHelpFocused) TvFocusGlow else Color.White.copy(alpha = 0.1f))
+                        .background(if (isHelpFocused) accentColor else Color.White.copy(alpha = 0.1f))
                         .onFocusChanged { isHelpFocused = it.isFocused }
                         .focusable()
                         .clickable { onOpenHelp() }
@@ -382,11 +396,16 @@ fun HeaderBar(
 
             // Settings Button
             var isSettingsFocused by remember { mutableStateOf(false) }
+            val settingsScale by animateFloatAsState(
+                targetValue = if (isSettingsFocused && !reduceMotion) 1.12f else 1f,
+                label = "settingsScale"
+            )
             Box(
                 modifier = Modifier
                     .size(36.dp)
+                    .scale(settingsScale)
                     .clip(CircleShape)
-                    .background(if (isSettingsFocused) TvFocusGlow else Color.White.copy(alpha = 0.1f))
+                    .background(if (isSettingsFocused) accentColor else Color.White.copy(alpha = 0.1f))
                     .onFocusChanged { isSettingsFocused = it.isFocused }
                     .focusable()
                     .clickable { onOpenSettings() }

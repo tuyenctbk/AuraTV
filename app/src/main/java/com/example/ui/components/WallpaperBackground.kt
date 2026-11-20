@@ -17,6 +17,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.example.ui.theme.TvBackground
 
@@ -24,13 +25,13 @@ import com.example.ui.theme.TvBackground
 fun WallpaperBackground(
     wallpaperUri: String?,
     dimLevel: Float,
+    reduceMotion: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     Box(modifier = modifier.fillMaxSize().background(TvBackground)) {
         if (!wallpaperUri.isNullOrEmpty()) {
             if (wallpaperUri.startsWith("preset_")) {
-                // Procedural dark TV background presets
-                PresetBackgroundCanvas(preset = wallpaperUri)
+                PresetBackgroundCanvas(preset = wallpaperUri, reduceMotion = reduceMotion)
             } else {
                 AsyncImage(
                     model = wallpaperUri,
@@ -40,7 +41,7 @@ fun WallpaperBackground(
                 )
             }
         } else {
-            PresetBackgroundCanvas(preset = "preset_dark_cyber")
+            PresetBackgroundCanvas(preset = "preset_dark_cyber", reduceMotion = reduceMotion)
         }
 
         // Dimmer overlay
@@ -55,17 +56,22 @@ fun WallpaperBackground(
 }
 
 @Composable
-private fun PresetBackgroundCanvas(preset: String) {
-    val infiniteTransition = rememberInfiniteTransition(label = "wallpaperAurora")
-    val shiftX by infiniteTransition.animateFloat(
-        initialValue = 0.2f,
-        targetValue = 0.8f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(12000, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "shiftX"
-    )
+private fun PresetBackgroundCanvas(preset: String, reduceMotion: Boolean) {
+    val shiftX = if (reduceMotion) {
+        0.5f
+    } else {
+        val infiniteTransition = rememberInfiniteTransition(label = "wallpaperAurora")
+        val animatedShift by infiniteTransition.animateFloat(
+            initialValue = 0.2f,
+            targetValue = 0.8f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(12000, easing = LinearEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "shiftX"
+        )
+        animatedShift
+    }
 
     Canvas(modifier = Modifier.fillMaxSize()) {
         val width = size.width
@@ -76,7 +82,7 @@ private fun PresetBackgroundCanvas(preset: String) {
                 drawRect(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            Color(0xFF312E81),
+                            Color(0xFF3730A3),
                             Color(0xFF1E1B4B),
                             Color(0xFF0F172A),
                             Color(0xFF030712)
@@ -97,9 +103,20 @@ private fun PresetBackgroundCanvas(preset: String) {
                         )
                     )
                 )
+                val gridColor = Color(0xFF38BDF8).copy(alpha = 0.045f)
+                val step = 48.dp.toPx()
+                var x = 0f
+                while (x < width) {
+                    drawLine(gridColor, Offset(x, 0f), Offset(x, height), strokeWidth = 1f)
+                    x += step
+                }
+                var y = 0f
+                while (y < height) {
+                    drawLine(gridColor, Offset(0f, y), Offset(width, y), strokeWidth = 1f)
+                    y += step
+                }
             }
             else -> {
-                // Default Dark Cyber Slate with subtle ambient glow
                 drawRect(
                     brush = Brush.radialGradient(
                         colors = listOf(

@@ -70,4 +70,24 @@ class LauncherRepositoryTest {
         assertNull(apps[0].customBannerPath)
         assertNull(apps[0].bannerDrawable)
     }
+
+    @Test
+    fun `export and import config json roundtrip preserves settings`() = runBlocking {
+        val repo = LauncherRepository(context, db.appDao(), db.settingsDao())
+        val initial = repo.getSettings().copy(
+            columnsCount = 6,
+            cardRatio = "1:1",
+            showLabels = false
+        )
+        repo.updateSettings(initial)
+
+        val json = repo.exportBackupJson(emptyList(), initial)
+        repo.updateSettings(initial.copy(columnsCount = 4, cardRatio = "16:9", showLabels = true))
+        repo.importBackupJson(json)
+
+        val restored = repo.getSettings()
+        assertEquals(6, restored.columnsCount)
+        assertEquals("1:1", restored.cardRatio)
+        assertEquals(false, restored.showLabels)
+    }
 }

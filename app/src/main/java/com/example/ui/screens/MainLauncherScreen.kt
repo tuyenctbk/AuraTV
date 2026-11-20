@@ -7,9 +7,11 @@ import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -63,7 +65,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -96,6 +100,7 @@ import com.example.ui.components.HotkeyDialog
 import com.example.ui.components.SettingsSidebar
 import com.example.ui.components.TransparencyNoticeDialog
 import com.example.ui.components.WallpaperBackground
+import com.example.ui.components.localizedCategoryName
 import com.example.ui.theme.TvFocusGlow
 import com.example.ui.theme.TvPrimary
 import com.example.ui.theme.TvSurfaceVariant
@@ -155,15 +160,15 @@ fun MainLauncherScreen(
         }
     }
 
-    // Derive list of available categories
-    val categoryList = remember(allApps, settings.categoriesOrder) {
-        val baseCategories = listOf("All", "Favorites", "Games", "Media", "Tools", "TV Apps", "Sideloaded", "Streaming", "System")
-        val customFolders = settings.categoriesOrder.split(",").map { it.trim() }.filter { it.isNotEmpty() }
-        val appCategories = allApps.map { it.category }.distinct()
-        (baseCategories + customFolders + appCategories).distinct()
+    val dynamicAccentColor = remember(settings.accentColorHex) {
+        try {
+            Color(android.graphics.Color.parseColor(settings.accentColorHex))
+        } catch (_: Exception) {
+            TvFocusGlow
+        }
     }
 
-    // Category app counts
+    // Category app counts (only visible unless vault unlocked)
     val categoryCounts = remember(allApps, isVaultUnlocked) {
         val visibleApps = allApps.filter { !it.isHidden || isVaultUnlocked }
         val map = mutableMapOf<String, Int>()
@@ -175,6 +180,22 @@ fun MainLauncherScreen(
             map[app.category] = (map[app.category] ?: 0) + 1
         }
         map
+    }
+
+    // Derive list of available categories without cluttering bar with empty unused tabs
+    val categoryList = remember(allApps, settings.categoriesOrder, categoryCounts, selectedCategory) {
+        val baseCategories = listOf("All", "Favorites", "Games", "Media", "Tools", "TV Apps", "Sideloaded", "Streaming", "System")
+        val customFolders = settings.categoriesOrder.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+        val appCategories = allApps.map { it.category }.distinct()
+        (baseCategories + customFolders + appCategories)
+            .distinct()
+            .filter { cat ->
+                cat == "All" ||
+                    cat == "Favorites" ||
+                    cat == selectedCategory ||
+                    customFolders.contains(cat) ||
+                    (categoryCounts[cat] ?: 0) > 0
+            }
     }
 
     // Filter & Sort apps
@@ -250,31 +271,51 @@ fun MainLauncherScreen(
         }
     }
 
+    var isContentVisible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        isContentVisible = true
+    }
+    val introAlpha by animateFloatAsState(
+        targetValue = if (isContentVisible) 1f else 0f,
+        animationSpec = tween(durationMillis = if (settings.reduceMotion) 0 else 240),
+        label = "introAlpha"
+    )
+
     Scaffold(
         modifier = modifier
             .fillMaxSize()
+            .alpha(introAlpha)
             .onKeyEvent { keyEvent ->
                 lastActivityTime = System.currentTimeMillis()
                 if (isScreensaverActive) {
-                    isScreensaverActive = false
+                    if (keyEvent.type == KeyEventType.KeyUp) {
+                        isScreensaverActive = false
+                    }
                     return@onKeyEvent true
                 }
 
-                if (keyEvent.type == KeyEventType.KeyUp) {
-                    val nativeKeyCode = keyEvent.nativeKeyEvent.keyCode
-                    val isVoiceKey = nativeKeyCode == KeyEvent.KEYCODE_SEARCH ||
-                            nativeKeyCode == KeyEvent.KEYCODE_VOICE_ASSIST ||
-                            nativeKeyCode == KeyEvent.KEYCODE_ASSIST ||
-                            nativeKeyCode == 143 // KEYCODE_MIC
+                if (keyEvent.type != KeyEventType.KeyUp) {
+                    return@onKeyEvent false
+                }
 
-                    if (isVoiceKey) {
-                        launchVoiceSearch()
-                        return@onKeyEvent true
-                    }
+                val nativeKeyCode = keyEvent.nativeKeyEvent.keyCode
+                val isVoiceKey = nativeKeyCode == KeyEvent.KEYCODE_SEARCH ||
+                    nativeKeyCode == KeyEvent.KEYCODE_VOICE_ASSIST ||
+                    nativeKeyCode == KeyEvent.KEYCODE_ASSIST ||
+                    nativeKeyCode == 143 // KEYCODE_MIC
+
+                if (isVoiceKey) {
+                    launchVoiceSearch()
+                    return@onKeyEvent true
                 }
 
                 if (keyEvent.key == Key.Guide || keyEvent.key == Key.Help) {
                     viewModel.showHelpOverlay.value = true
+                    return@onKeyEvent true
+                }
+
+                if (keyEvent.key == Key.Menu) {
+                    viewModel.showSettings.value = true
                     return@onKeyEvent true
                 }
 
@@ -315,7 +356,8 @@ fun MainLauncherScreen(
             // Wallpaper Background
             WallpaperBackground(
                 wallpaperUri = settings.wallpaperUri,
-                dimLevel = settings.wallpaperDimLevel
+                dimLevel = settings.wallpaperDimLevel,
+                reduceMotion = settings.reduceMotion
             )
 
             // Content Overlay
@@ -333,7 +375,9 @@ fun MainLauncherScreen(
                     onOpenVaultModal = { viewModel.showVaultUnlockModal.value = true },
                     onOpenSettings = { viewModel.showSettings.value = true },
                     onOpenHelp = { viewModel.showHelpOverlay.value = true },
-                    onTriggerVoiceSearch = launchVoiceSearch
+                    onTriggerVoiceSearch = launchVoiceSearch,
+                    accentColor = dynamicAccentColor,
+                    reduceMotion = settings.reduceMotion
                 )
 
                 // Dynamic Category Filter Row
@@ -341,6 +385,8 @@ fun MainLauncherScreen(
                     categories = categoryList,
                     categoryCounts = categoryCounts,
                     selectedCategory = selectedCategory,
+                    accentColor = dynamicAccentColor,
+                    reduceMotion = settings.reduceMotion,
                     onSelectCategory = { viewModel.selectedCategory.value = it }
                 )
 
@@ -403,7 +449,9 @@ fun MainLauncherScreen(
                                             showLabels = settings.showLabels,
                                             reduceMotion = settings.reduceMotion,
                                             onLaunch = { viewModel.launchApp(it) },
-                                            onOptions = { viewModel.selectedAppForOptions.value = it }
+                                            onOptions = { viewModel.selectedAppForOptions.value = it },
+                                            accentColorHex = settings.accentColorHex,
+                                            usePaletteExtraction = settings.usePaletteExtraction
                                         )
                                     }
                                 }
@@ -418,7 +466,9 @@ fun MainLauncherScreen(
                                         showLabels = settings.showLabels,
                                         reduceMotion = settings.reduceMotion,
                                         onLaunch = { viewModel.launchApp(it) },
-                                        onOptions = { viewModel.selectedAppForOptions.value = it }
+                                        onOptions = { viewModel.selectedAppForOptions.value = it },
+                                        accentColorHex = settings.accentColorHex,
+                                        usePaletteExtraction = settings.usePaletteExtraction
                                     )
                                 }
                             }
@@ -518,6 +568,7 @@ fun MainLauncherScreen(
                     onUpdateSettings = { viewModel.updateSettings(it) },
                     onDismiss = { viewModel.showSettings.value = false },
                     onExportBackup = { viewModel.exportBackup() },
+                    onImportBackup = { jsonText -> viewModel.importBackup(jsonText) },
                     onResetAllBanners = { viewModel.resetAllBannersAndMetadata() },
                     onToggleVaultUnlock = { viewModel.isVaultUnlocked.value = !isVaultUnlocked },
                     onClearCache = { viewModel.clearImageCache() },
@@ -537,6 +588,10 @@ fun MainLauncherScreen(
                 TransparencyNoticeDialog(
                     onAccept = { viewModel.acceptTransparencyNotice() }
                 )
+            } else if (settings.hasAcceptedTransparency && !settings.isOnboardingCompleted) {
+                OnboardingDialog(
+                    onComplete = { viewModel.completeOnboarding() }
+                )
             }
 
             if (isScreensaverActive) {
@@ -545,12 +600,6 @@ fun MainLauncherScreen(
                         isScreensaverActive = false
                         lastActivityTime = System.currentTimeMillis()
                     }
-                )
-            }
-
-            if (!settings.isOnboardingCompleted) {
-                OnboardingDialog(
-                    onComplete = { viewModel.completeOnboarding() }
                 )
             }
 
@@ -580,24 +629,12 @@ fun MainLauncherScreen(
 }
 
 @Composable
-fun localizedCategoryName(catName: String): String = when (catName) {
-    "All" -> stringResource(R.string.category_all)
-    "Favorites" -> stringResource(R.string.category_favorites)
-    "Games" -> stringResource(R.string.category_games)
-    "Media" -> stringResource(R.string.category_media)
-    "Tools" -> stringResource(R.string.category_tools)
-    "TV Apps" -> stringResource(R.string.category_tv_apps)
-    "Sideloaded" -> stringResource(R.string.category_sideloaded)
-    "Streaming" -> stringResource(R.string.category_streaming)
-    "System" -> stringResource(R.string.category_system)
-    else -> catName
-}
-
-@Composable
 private fun CategoryFilterRow(
     categories: List<String>,
     categoryCounts: Map<String, Int> = emptyMap(),
     selectedCategory: String,
+    accentColor: Color = TvFocusGlow,
+    reduceMotion: Boolean = false,
     onSelectCategory: (String) -> Unit
 ) {
     LazyRow(
@@ -609,6 +646,18 @@ private fun CategoryFilterRow(
             val isSelected = catName == selectedCategory
             var isFocused by remember { mutableStateOf(false) }
             val count = categoryCounts[catName] ?: 0
+            val chipScale by animateFloatAsState(
+                targetValue = if (isFocused && !reduceMotion) 1.06f else 1f,
+                label = "chipScale"
+            )
+            val chipBg by animateColorAsState(
+                targetValue = when {
+                    isFocused -> accentColor
+                    isSelected -> accentColor.copy(alpha = 0.85f)
+                    else -> TvSurfaceVariant.copy(alpha = 0.65f)
+                },
+                label = "chipBg"
+            )
 
             val iconVector = when (catName) {
                 "All" -> Icons.Default.Apps
@@ -627,25 +676,12 @@ private fun CategoryFilterRow(
 
             Box(
                 modifier = Modifier
+                    .scale(chipScale)
                     .clip(RoundedCornerShape(20.dp))
-                    .background(
-                        when {
-                            isFocused -> TvFocusGlow
-                            isSelected -> TvPrimary
-                            else -> TvSurfaceVariant.copy(alpha = 0.6f)
-                        }
-                    )
+                    .background(chipBg)
                     .onFocusChanged { isFocused = it.isFocused }
                     .focusable()
                     .clickable { onSelectCategory(catName) }
-                    .onKeyEvent { keyEvent ->
-                        if (keyEvent.key == Key.DirectionCenter || keyEvent.key == Key.Enter || keyEvent.key == Key.NumPadEnter) {
-                            onSelectCategory(catName)
-                            true
-                        } else {
-                            false
-                        }
-                    }
                     .padding(horizontal = 14.dp, vertical = 7.dp)
                     .testTag("category_chip_$catName"),
                 contentAlignment = Alignment.Center

@@ -265,7 +265,7 @@ fun FolderManagerDialog(
                                 Spacer(modifier = Modifier.width(14.dp))
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = folderName,
+                                        text = localizedCategoryName(folderName),
                                         color = if (isFolderFocused) Color.Black else Color.White,
                                         fontSize = 14.sp,
                                         fontWeight = FontWeight.Bold

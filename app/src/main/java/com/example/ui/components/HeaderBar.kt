@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
+import androidx.core.content.ContextCompat
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -107,7 +108,11 @@ fun HeaderBar(
             }
         }
         val filter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-        val stickyIntent = context.registerReceiver(receiver, filter)
+        val stickyIntent = try {
+            ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        } catch (_: Exception) {
+            null
+        }
         if (stickyIntent != null) {
             val level = stickyIntent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
             val scale = stickyIntent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)

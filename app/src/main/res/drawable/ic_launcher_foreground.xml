@@ -5,86 +5,81 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Dynamic Orbiting Neon Accent Arcs (Spans comfortably across the safe zone) -->
+    <!-- Subtle Ambient Aura Accents strictly within 66dp safe zone -->
     <path
-        android:pathData="M23,32 C34,20 74,20 85,32 M23,76 C34,88 74,88 85,76"
-        android:strokeWidth="2.5"
+        android:pathData="M37,29 C45,24 63,24 71,29 M37,76 C45,81 63,81 71,76"
+        android:strokeWidth="2"
         android:strokeLineCap="round">
         <aapt:attr name="android:strokeColor">
             <gradient
-                android:startX="23"
-                android:startY="20"
-                android:endX="85"
-                android:endY="88"
+                android:startX="37"
+                android:startY="24"
+                android:endX="71"
+                android:endY="81"
                 android:type="linear">
-                <item android:color="#38BDF8" android:offset="0.0" />
-                <item android:color="#818CF8" android:offset="0.5" />
-                <item android:color="#D946EF" android:offset="1.0" />
+                <item android:color="#67E8F9" android:offset="0.0" />
+                <item android:color="#A5B4FC" android:offset="0.5" />
+                <item android:color="#F472B6" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- TV Frame Drop Glow Shadow -->
+    <!-- TV Frame Soft Shadow -->
     <path
-        android:pathData="M24,28 h60 a6,6 0 0,1 6,6 v36 a6,6 0 0,1 -6,6 h-60 a6,6 0 0,1 -6,-6 v-36 a6,6 0 0,1 6,-6 z"
-        android:fillColor="#334F46E5" />
+        android:pathData="M31.5,35.5 h45 a4.5,4.5 0 0,1 4.5,4.5 v21 a4.5,4.5 0 0,1 -4.5,4.5 h-45 a4.5,4.5 0 0,1 -4.5,-4.5 v-21 a4.5,4.5 0 0,1 4.5,-4.5 z"
+        android:fillColor="#40000000" />
 
-    <!-- Premium Beveled TV Outer Frame -->
+    <!-- Premium Beveled TV Outer Frame (centered inside safe zone: x=28..80, y=34..64) -->
     <path
-        android:pathData="M25,29 h58 a5,5 0 0,1 5,5 v34 a5,5 0 0,1 -5,5 h-58 a5,5 0 0,1 -5,-5 v-34 a5,5 0 0,1 5,-5 z">
+        android:pathData="M32.5,34 h43 a4.5,4.5 0 0,1 4.5,4.5 v21 a4.5,4.5 0 0,1 -4.5,4.5 h-43 a4.5,4.5 0 0,1 -4.5,-4.5 v-21 a4.5,4.5 0 0,1 4.5,-4.5 z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:startX="22"
-                android:startY="29"
-                android:endX="86"
-                android:endY="73"
+                android:startX="28"
+                android:startY="34"
+                android:endX="80"
+                android:endY="64"
                 android:type="linear">
-                <item android:color="#818CF8" android:offset="0.0" />
-                <item android:color="#4F46E5" android:offset="0.5" />
-                <item android:color="#C084FC" android:offset="1.0" />
+                <item android:color="#C7D2FE" android:offset="0.0" />
+                <item android:color="#818CF8" android:offset="0.45" />
+                <item android:color="#E879F9" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- TV Screen Glassmorphic Glossy Inner Panel -->
+    <!-- TV Inner Glossy Screen -->
     <path
-        android:pathData="M28,32 h52 a3,3 0 0,1 3,3 v28 a3,3 0 0,1 -3,3 h-52 a3,3 0 0,1 -3,-3 v-28 a3,3 0 0,1 3,-3 z"
-        android:fillColor="#0B0F19" />
+        android:pathData="M34,37 h40 a2.5,2.5 0 0,1 2.5,2.5 v19 a2.5,2.5 0 0,1 -2.5,2.5 h-40 a2.5,2.5 0 0,1 -2.5,-2.5 v-19 a2.5,2.5 0 0,1 2.5,-2.5 z"
+        android:fillColor="#0B0F1E" />
 
-    <!-- Sleek Neon Accent Reflection Line on Screen Top -->
+    <!-- Screen Top Specular Highlight -->
     <path
-        android:pathData="M29,32.5 h50"
-        android:strokeWidth="1"
-        android:strokeColor="#A5B4FC" />
+        android:pathData="M35,37.5 h38"
+        android:strokeWidth="0.9"
+        android:strokeColor="#E0E7FF" />
 
     <!-- TV Stand Neck & Base -->
     <path
-        android:pathData="M54,73 L47,82 H61 Z"
-        android:fillColor="#818CF8" />
+        android:pathData="M54,64 L49,70.5 H59 Z"
+        android:fillColor="#C7D2FE" />
     <path
-        android:pathData="M41,82 H67"
-        android:strokeWidth="2"
-        android:strokeColor="#818CF8"
-        android:strokeLineCap="round" />
-    <path
-        android:pathData="M39,84 H69"
-        android:strokeWidth="1"
-        android:strokeColor="#38BDF8"
+        android:pathData="M43,70.5 H65"
+        android:strokeWidth="2.2"
+        android:strokeColor="#E0E7FF"
         android:strokeLineCap="round" />
 
-    <!-- Center 'Aura' Neon Play Glass Triangle Symbol -->
+    <!-- Center 'Aura' Neon Play Triangle -->
     <path
-        android:pathData="M48,39 L63,48 L48,57 Z">
+        android:pathData="M49.5,42.5 L61.5,49 L49.5,55.5 Z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:startX="48"
-                android:startY="39"
-                android:endX="63"
-                android:endY="57"
+                android:startX="49.5"
+                android:startY="42.5"
+                android:endX="61.5"
+                android:endY="55.5"
                 android:type="linear">
                 <item android:color="#22D3EE" android:offset="0.0" />
-                <item android:color="#818CF8" android:offset="0.5" />
-                <item android:color="#EC4899" android:offset="1.0" />
+                <item android:color="#A5B4FC" android:offset="0.5" />
+                <item android:color="#F472B6" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>

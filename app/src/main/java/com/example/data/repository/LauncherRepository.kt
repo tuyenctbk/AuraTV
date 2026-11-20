@@ -31,10 +31,12 @@ class LauncherRepository(
     private val appDao: AppDao,
     private val settingsDao: SettingsDao
 ) {
-    private val iconCache = ConcurrentHashMap<String, Drawable?>()
-    private val bannerCache = ConcurrentHashMap<String, Drawable?>()
+    private data class CachedEntry<T>(val value: T?)
+
+    private val iconCache = ConcurrentHashMap<String, CachedEntry<Drawable>>()
+    private val bannerCache = ConcurrentHashMap<String, CachedEntry<Drawable>>()
     private val labelCache = ConcurrentHashMap<String, String>()
-    private val autoBannerPathCache = ConcurrentHashMap<String, String?>()
+    private val autoBannerPathCache = ConcurrentHashMap<String, CachedEntry<String>>()
     private val packageInfoCache = ConcurrentHashMap<String, PackageVersionInfo>()
 
     private data class PackageVersionInfo(
@@ -242,32 +244,27 @@ class LauncherRepository(
             }
             val label = meta?.customTitle?.trim()?.takeIf { it.isNotBlank() } ?: defaultLabel
 
-            val iconDrawable: Drawable? = if (iconCache.containsKey(pkgName)) {
-                iconCache[pkgName]
-            } else {
+            val iconDrawable: Drawable? = iconCache.getOrPut(pkgName) {
                 val loaded = try {
                     resolveInfo.loadIcon(pm)
                 } catch (e: Throwable) {
                     null
                 }
-                iconCache[pkgName] = loaded
-                loaded
-            }
+                CachedEntry(loaded)
+            }.value
 
-            var bannerDrawable: Drawable? = null
-            if (isLeanback) {
-                bannerDrawable = if (bannerCache.containsKey(pkgName)) {
-                    bannerCache[pkgName]
-                } else {
+            val bannerDrawable: Drawable? = if (isLeanback) {
+                bannerCache.getOrPut(pkgName) {
                     val loaded = try {
                         resolveInfo.activityInfo.loadBanner(pm)
                             ?: resolveInfo.activityInfo.applicationInfo.loadBanner(pm)
                     } catch (e: Throwable) {
                         null
                     }
-                    bannerCache[pkgName] = loaded
-                    loaded
-                }
+                    CachedEntry(loaded)
+                }.value
+            } else {
+                null
             }
 
             // Check auto folder banner: /AuraTV/Banners/pkgName.(png|jpg|jpeg|webp) or legacy /GhostLauncher/Banners/
@@ -275,19 +272,23 @@ class LauncherRepository(
             if (customBannerPath.isNullOrEmpty()) {
                 customBannerPath = autoBannerPathCache.getOrPut(pkgName) {
                     var found: String? = null
-                    val bannerFolders = listOf(autoFolderBannersAura, autoFolderBannersLegacy)
-                    val extensions = listOf("png", "jpg", "jpeg", "webp")
-                    for (folder in bannerFolders) {
-                        if (folder.exists()) {
-                            val matchedFile = extensions.map { File(folder, "$pkgName.$it") }.firstOrNull { it.exists() }
-                            if (matchedFile != null) {
-                                found = matchedFile.absolutePath
-                                break
+                    try {
+                        val bannerFolders = listOf(autoFolderBannersAura, autoFolderBannersLegacy)
+                        val extensions = listOf("png", "jpg", "jpeg", "webp")
+                        for (folder in bannerFolders) {
+                            if (folder.exists()) {
+                                val matchedFile = extensions.map { File(folder, "$pkgName.$it") }.firstOrNull { it.exists() }
+                                if (matchedFile != null) {
+                                    found = matchedFile.absolutePath
+                                    break
+                                }
                             }
                         }
+                    } catch (_: Throwable) {
+                        // Ignore storage access errors on scoped-storage devices
                     }
-                    found
-                }
+                    CachedEntry(found)
+                }.value
             }
 
             // Intelligent Auto-Categorization (Games, Media/Streaming, Tools, Work, System)
@@ -444,7 +445,7 @@ class LauncherRepository(
                     columnsCount = s.optInt("columnsCount", current.columnsCount),
                     showLabels = s.optBoolean("showLabels", current.showLabels),
                     cardRatio = s.optString("cardRatio", current.cardRatio),
-                    wallpaperUri = s.optString("wallpaperUri", current.wallpaperUri),
+                    wallpaperUri = s.optString("wallpaperUri", current.wallpaperUri ?: ""),
                     wallpaperDimLevel = s.optDouble("wallpaperDimLevel", current.wallpaperDimLevel.toDouble()).toFloat(),
                     reduceMotion = s.optBoolean("reduceMotion", current.reduceMotion),
                     showStorageWidget = s.optBoolean("showStorageWidget", current.showStorageWidget),

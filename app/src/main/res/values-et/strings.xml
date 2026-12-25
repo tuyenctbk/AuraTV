@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aura TV</string>
     <string name="search_hint">Otsi rakendusi...</string>
     <string name="category_all">Kõik rakendused</string>
     <string name="category_favorites">Lemmikud</string>
@@ -61,32 +60,23 @@
     <string name="help_settings_desc">Avab käivitusprogrammi seaded (4K taustapildi mootor, kohandatud aktsentvärvid, jõudlusvahemälu puhastaja).</string>
     <string name="help_hotkey_title">Numbriklahvid (0–9)</string>
     <string name="help_hotkey_desc">Käivitab koheselt kaardistatud kiirklahvirakendused kõikjal käivitusprogrammis.</string>
-    <string name="help_vault_title">Stealth Vault Combo</string>
     <string name="help_vault_desc">Peidetud varahoidlate avamiseks või lukustamiseks vajutage D-Padi kombinatsiooni: ÜLES, ÜLES, ALLA, VASAKULE.</string>
     <string name="help_mic_title">Mikrofoni/abilise nupp</string>
     <string name="help_mic_desc">Käivitab toetatud Android TV kaugjuhtimispultidel häälest tekstiks otsingu kuulaja.</string>
     <string name="vault_title">Stealth Vaulti avamine</string>
-    <string name="vault_desc">Sisestage kood (vaikimisi: GHOST) või vajutage avakuval D-Padi järjestust UP, UP, DOWN, LEFT.</string>
     <string name="vault_invalid_passcode">Kehtetu pääsukood</string>
     <string name="transparency_title">Rakenduste avastamise läbipaistvus</string>
-    <string name="transparency_desc">Aura TV nõuab installitud rakenduste skannimiseks luba (QUERY_ALL_PACKAGES). See on vajalik nii oma telerirakenduste kui ka külglaaditud mobiilirakenduste automaatseks tuvastamiseks ja kuvamiseks teie seadmes.
-
-Aura TV on 100% avatud lähtekoodiga, reklaamideta ja austab teie privaatsust. Isikuandmeid ega rakenduste loendit ei koguta ega edastata kunagi.</string>
     <string name="transparency_accept">Saan aru &amp; Nõustun</string>
     <string name="onboarding_welcome_title">Tere tulemast Aura TV-sse</string>
     <string name="onboarding_welcome_desc">Välkkiire minimalistlik Android TV käivitusprogramm, mis on loodud lihtsaks navigeerimiseks, põhjalikuks kohandamiseks ja puhtaks esteetikaks.</string>
     <string name="onboarding_cats_title">Nutikate rakenduste kategooriad</string>
-    <string name="onboarding_cats_desc">Korraldage oma voogesituse rakendused, mängud ja külglaaditud utiliidid kenasti kohandatud reaosa päistesse koos reaalajas rakenduste loendamisega.</string>
     <string name="onboarding_oled_title">OLED-i sissepõlemiskaitse</string>
-    <string name="onboarding_oled_desc">Kaitske oma teleriekraani konfigureeritavate tegevusetuse taimeritega, mis käivitavad automaatselt OLED-kindla ümbritseva musta ekraani.</string>
     <string name="hotkey_dialog_title">Kaardi kiirklahv: %1$s</string>
     <string name="hotkey_dialog_desc">Selle rakenduse koheseks käivitamiseks vajutage käivitusprogrammi kaugnumbriklahvi (0–9).</string>
     <string name="category_dialog_title">Dünaamiline kategooria: %1$s</string>
     <string name="category_dialog_desc">Valige olemasolev kategooria kaust või tippige uus.</string>
     <string name="create_category_hint">Loo uus kausta nimi...</string>
     <string name="banner_dialog_title">Bänneri fikseerija: %1$s</string>
-    <string name="banner_dialog_desc">Sisestage kohandatud 16:9 bänneri jaoks kohalik failitee või pildi URL.
-Näpunäide. Salvestage pildid automaatseks tuvastamiseks kausta /sdcard/AuraTV/Banners/%1$s.png.</string>
     <string name="wallpaper_gradient">Küberobsidiaani gradient</string>
     <string name="wallpaper_custom">Kohandatud kohalik / galerii taustpilt</string>
     <string name="wallpaper_solid">Minimaalne puhas OLED must</string>
@@ -97,13 +87,6 @@ Näpunäide. Salvestage pildid automaatseks tuvastamiseks kausta /sdcard/AuraTV/
     <string name="toast_hotkey_cleared">Kiirklahv kustutatud</string>
     <string name="stealth_vault_unlocked">Stealth Vault lukustamata</string>
     <string name="stealth_vault_locked">Stealth Vault lukus</string>
-    <string name="maybe_later">Võib-olla Hiljem</string>
-    <string name="share_title">Kas teile meeldib Aura TV?</string>
-    <string name="share_desc">Aidake oma sõpradel ja perel avastada puhast ja välkkiire teleri käivitamise kogemust, jagades Aura TV-d!</string>
-    <string name="share_action">Jaga Aura TV-d</string>
-    <string name="rate_title">Hinda Aura TV</string>
-    <string name="rate_desc">Kui teile meeldib Aura TV kasutamine, aitate meid Play poes palju aidata!</string>
-    <string name="rate_action">Hinda kohe</string>
     <string name="shortcut_launch">Käivitage</string>
     <string name="shortcut_options">Valikud</string>
     <string name="shortcut_hotkey">Kiirklahv</string>
@@ -116,7 +99,6 @@ Näpunäide. Salvestage pildid automaatseks tuvastamiseks kausta /sdcard/AuraTV/
     <string name="screensaver_label">OLED-ekraanisäästja passiivsuse ajalõpp</string>
     <string name="screensaver_desc">Pärast tegevusetust käivitab OLED-kindla ümbritseva musta ekraani, et vältida ekraani sissepõlemist.</string>
     <string name="preset_dark_cyber">Tume küber</string>
-    <string name="preset_neon_aurora">Aurora</string>
     <string name="preset_cyber_grid">Sügav kiltkivi</string>
     <string name="empty_title">Tühi</string>
     <string name="category_media">Meedia</string>
@@ -148,7 +130,6 @@ Näpunäide. Salvestage pildid automaatseks tuvastamiseks kausta /sdcard/AuraTV/
     <string name="current_folder_label">Praegune kaust: %1$s</string>
     <string name="current_hotkey_label">Praegune: [%1$s]</string>
     <string name="visible_on_grid">Nähtav ruudustikul</string>
-    <string name="stealth_vault_label">Stealth Vault</string>
     <string name="filter_apps_hint">Filtrirakendused...</string>
     <string name="total_hidden_summary">Kokku %1$d rakendust • %2$d peidetud</string>
     <string name="hidden_stealth_vault">Varjatud (Stealth Vault)</string>
@@ -184,7 +165,6 @@ Näpunäide. Salvestage pildid automaatseks tuvastamiseks kausta /sdcard/AuraTV/
     <string name="section_wallpaper_engine">4K Wallpaper Engine &amp; Dimmer</string>
     <string name="preset_themes">Eelseadistatud teemad</string>
     <string name="custom_wallpaper_path">Kohandatud kohaliku 4K kujutise tee / URI</string>
-    <string name="custom_wallpaper_hint">nt. /sdcard/Pictures/wallpaper.jpg või https://...</string>
     <string name="apply">Rakenda</string>
     <string name="brightness_dimmer_format">Tausta heleduse dimmer: %1$d%%</string>
     <string name="dimmer_desc">Suurem hämardamine parandab kontrasti ja rakenduse siltide loetavust võrreldes eredate 4K-taustapiltidega.</string>
@@ -224,11 +204,6 @@ Näpunäide. Salvestage pildid automaatseks tuvastamiseks kausta /sdcard/AuraTV/
     <string name="badge_mobile">MOBIIL</string>
     <string name="launch_count_format">%1$d käivitamist</string>
     <string name="voice_search_not_available">Häälotsing pole selles seadmes saadaval</string>
-    <string name="share_subject">Vaadake Aura TV-d</string>
-    <string name="share_body">Aura TV on fantastiline, minimalistlik Android TV käivitaja! Kontrollige seda.</string>
-    <string name="share_chooser_title">Jaga Aura TV</string>
-    <string name="unable_to_share">Rakendust ei saa jagada</string>
-    <string name="unable_to_open_store">Play poodi ei saa avada</string>
     <string name="unable_to_launch_format">%1$s</string>
     <string name="error_launching_format">ei saa käivitada Viga %1$s käivitamisel: %2$s</string>
     <string name="app_added_favorites">%1$s lisati lemmikute hulka</string>

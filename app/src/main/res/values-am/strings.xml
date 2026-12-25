@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aura TV</string>
     <string name="search_hint">መተግበሪያዎችን ፈልግ...</string>
     <string name="category_all">ሁሉም መተግበሪያዎች</string>
     <string name="category_favorites">ተወዳጆች</string>
@@ -61,32 +60,23 @@
     <string name="help_settings_desc">የማስጀመሪያ ቅንብሮችን ይከፍታል (4K ልጣፍ ሞተር፣ ብጁ የአነጋገር ቀለሞች፣ የአፈጻጸም መሸጎጫ ማጽጃ)።</string>
     <string name="help_hotkey_title">የቁጥር ቁልፎች (0 - 9)</string>
     <string name="help_hotkey_desc">በአስጀማሪው ላይ ከየትኛውም ቦታ ሆነው የካርታ ቁልፍ መተግበሪያዎችን ወዲያውኑ ያስጀምራል።</string>
-    <string name="help_vault_title">Stealth Vault Combo</string>
     <string name="help_vault_desc">የተደበቁ የቮልት አፕሊኬሽኖችን ለመክፈት ወይም ለመቆለፍ D-Pad combo: UP, UP, DOWN, LEFT ን ይጫኑ።</string>
     <string name="help_mic_title">ማይክ / ረዳት አዝራር</string>
     <string name="help_mic_desc">በሚደገፉ የአንድሮይድ ቲቪ የርቀት መቆጣጠሪያዎች ላይ ከድምጽ ወደ ጽሑፍ ፍለጋ አድማጭ ያነሳሳል።</string>
     <string name="vault_title">Stealth Vault ክፈት</string>
-    <string name="vault_desc">ኮድ አስገባ (ነባሪ፡ GHOST) ወይም በመነሻ ስክሪን ላይ D-Pad UP, UP, DOWN, LEFT የሚለውን ተጫን።</string>
     <string name="vault_invalid_passcode">ልክ ያልሆነ የይለፍ ኮድ</string>
     <string name="transparency_title">የመተግበሪያ ግኝት ግልጽነት</string>
-    <string name="transparency_desc">ኦውራ ቲቪ የተጫኑ መተግበሪያዎችን (QUERY_ALL_PACKAGES) ለመቃኘት ፈቃድ ይፈልጋል። ይህ ሁለቱንም ቤተኛ የቲቪ መተግበሪያዎችን እና በጎን የተጫኑ የሞባይል መተግበሪያዎችን በመሳሪያዎ ላይ ለማግኘት እና ለማሳየት አስፈላጊ ነው።
-
-ኦውራ ቲቪ 100% ክፍት ምንጭ፣ ከማስታወቂያ ነጻ ነው እና የእርስዎን ግላዊነት የሚያከብር ነው። ምንም የግል ውሂብ ወይም መተግበሪያ ዝርዝር በጭራሽ አልተሰበሰበም ወይም አይተላለፍም።</string>
     <string name="transparency_accept">ተረድቻለሁ እና እቀበላለሁ።</string>
     <string name="onboarding_welcome_title">እንኳን ወደ ኦራ ቲቪ በደህና መጡ</string>
     <string name="onboarding_welcome_desc">መብረቅ-ፈጣን ፣ዝቅተኛው የአንድሮይድ ቲቪ ማስጀመሪያ ያለልፋት አሰሳ፣ ጥልቅ ማበጀት እና ንፁህ ውበት።</string>
     <string name="onboarding_cats_title">ብልጥ መተግበሪያ ምድቦች</string>
-    <string name="onboarding_cats_desc">የእርስዎን የዥረት መተግበሪያዎች፣ ጨዋታዎች እና በጎን የተጫኑ መገልገያዎችን በቀጥታ ወደ ብጁ የረድፍ ክፍል ራስጌዎች ከቀጥታ መተግበሪያ ቆጠራዎች ጋር ያደራጁ።</string>
     <string name="onboarding_oled_title">OLED የቃጠሎ መከላከያ</string>
-    <string name="onboarding_oled_desc">OLED-አስተማማኝ ድባብ ጥቁር ስክሪን በራስ-ሰር በሚቀሰቅሱ የቲቪ ማሳያዎን በሚዋቀሩ የእንቅስቃሴ-አልባ ጊዜ ቆጣሪዎች ይጠብቁ።</string>
     <string name="hotkey_dialog_title">የካርታ ቁልፍ፡ %1$s</string>
     <string name="hotkey_dialog_desc">ይህን መተግበሪያ በቅጽበት ለመጀመር በአስጀማሪው ላይ የርቀት ቁጥር ቁልፍ (0-9) ይጫኑ።</string>
     <string name="category_dialog_title">ተለዋዋጭ ምድብ፡ %1$s</string>
     <string name="category_dialog_desc">አሁን ያለ የምድብ አቃፊ ይምረጡ ወይም አዲስ ይተይቡ።</string>
     <string name="create_category_hint">አዲስ የአቃፊ ስም ፍጠር...</string>
     <string name="banner_dialog_title">ባነር አስተካክል፡ %1$s</string>
-    <string name="banner_dialog_desc">ለብጁ 16፡9 ባነር የአካባቢ ፋይል ዱካ ወይም የምስል URL አስገባ።
-ጠቃሚ ምክር፡ ምስሎችን ወደ /sdcard/AuraTV/Banners/%1$s.png ለራስ-ማወቂያ አስቀምጥ።</string>
     <string name="wallpaper_gradient">ሳይበር Obsidian ግራዲየንት</string>
     <string name="wallpaper_custom">ብጁ የአካባቢ / ጋለሪ ልጣፍ</string>
     <string name="wallpaper_solid">አነስተኛ ንጹህ OLED ጥቁር</string>
@@ -97,13 +87,6 @@
     <string name="toast_hotkey_cleared">ሆትኪ ጸድቷል።</string>
     <string name="stealth_vault_unlocked">ስውር ቮልት ተከፍቷል።</string>
     <string name="stealth_vault_locked">ስውር ቮልት ተቆልፏል</string>
-    <string name="maybe_later">ምናልባት በኋላ</string>
-    <string name="share_title">በኦራ ቲቪ እየተዝናኑ ነው?</string>
-    <string name="share_desc">ኦውራ ቲቪን በማጋራት ጓደኛዎችዎ እና ቤተሰብዎ ንፁህ እና መብረቅ-ፈጣን የቲቪ ማስጀመሪያ ተሞክሮ እንዲያገኙ ያግዟቸው!</string>
-    <string name="share_action">ኦውራ ቲቪን አጋራ</string>
-    <string name="rate_title">ለአውራ ቲቪ ደረጃ ይስጡ</string>
-    <string name="rate_desc">ኦውራ ቲቪን መጠቀም ከወደዳችሁ፣ ትንሽ ጊዜ ወስደን በፕሌይ ስቶር ላይ ደረጃ ወስደን ብዙ ያግዘናል!</string>
-    <string name="rate_action">አሁን ደረጃ ይስጡ</string>
     <string name="shortcut_launch">አስጀምር</string>
     <string name="shortcut_options">አማራጮች</string>
     <string name="shortcut_hotkey">ሆትኪ</string>
@@ -117,7 +100,6 @@
     <string name="screensaver_desc">የማሳያ መቃጠልን ለመከላከል ከእንቅስቃሴ-አልባነት በኋላ የ OLED-አስተማማኝ ድባብ ጥቁር ስክሪን ያስነሳል።</string>
     <string name="preset_dark_cyber">ጨለማ ሳይበር</string>
     <string name="preset_neon_aurora">አውሮራ</string>
-    <string name="preset_cyber_grid">Deep Slate</string>
     <string name="empty_title">ባዶ</string>
     <string name="category_media">ሚዲያ</string>
     <string name="category_tools">መሳሪያዎች</string>
@@ -184,7 +166,6 @@
     <string name="section_wallpaper_engine">4ኬ ልጣፍ ሞተር እና ዳይመር</string>
     <string name="preset_themes">ቅድመ-ገጽታዎች</string>
     <string name="custom_wallpaper_path">ብጁ የአካባቢ 4 ኬ ምስል መንገድ / URI</string>
-    <string name="custom_wallpaper_hint">ለምሳሌ. /sdcard/Pictures/wallpaper.jpg ወይም https://...</string>
     <string name="apply">ተግብር</string>
     <string name="brightness_dimmer_format">ዳራ ብሩህነት ዳይመር፡ %1$d%%</string>
     <string name="dimmer_desc">ከፍ ያለ መደብዘዝ ንፅፅርን ያሻሽላል እና የመተግበሪያ መለያን በደማቅ 4 ኬ የግድግዳ ወረቀቶች ላይ መሰየም።</string>
@@ -224,11 +205,6 @@
     <string name="badge_mobile">ሞባይል</string>
     <string name="launch_count_format">%1$d ይጀምራል</string>
     <string name="voice_search_not_available">የድምጽ ፍለጋ በዚህ መሳሪያ ላይ አይገኝም</string>
-    <string name="share_subject">ኦራ ቲቪን ይመልከቱ</string>
-    <string name="share_body">ኦራ ቲቪ በጣም ጥሩ፣ አነስተኛ የአንድሮይድ ቲቪ አስጀማሪ ነው! ይመልከቱት።</string>
-    <string name="share_chooser_title">አዉራ ቲቪ አጋራ</string>
-    <string name="unable_to_share">መተግበሪያን ማጋራት አልተቻለም</string>
-    <string name="unable_to_open_store">ፕሌይ ስቶርን መክፈት አልተቻለም</string>
     <string name="unable_to_launch_format">%1$sን ማስጀመር አልተቻለም</string>
     <string name="error_launching_format">%1$s፡ %2$sን ማስጀመር ላይ ስህተት</string>
     <string name="app_added_favorites">%1$s ወደ ተወዳጆች ታክሏል</string>

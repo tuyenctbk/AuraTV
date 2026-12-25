@@ -1,13 +1,17 @@
 package com.example.ui.components
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,12 +28,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Category
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.TvOff
+import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -43,7 +47,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -51,35 +59,101 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.theme.TvFocusGlow
-import com.example.ui.theme.TvPrimary
 import com.example.ui.theme.TvSurfaceVariant
 
 @Composable
 fun OnboardingDialog(
+    accentColor: Color = TvFocusGlow,
     onComplete: () -> Unit
 ) {
     var step by remember { mutableIntStateOf(0) }
     val focusRequester = remember { FocusRequester() }
 
     LaunchedEffect(step) {
-        focusRequester.requestFocus()
+        try {
+            focusRequester.requestFocus()
+        } catch (_: Exception) {
+        }
     }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.85f)),
+            .background(Color.Black.copy(alpha = 0.86f))
+            .testTag("onboarding_dialog"),
         contentAlignment = Alignment.Center
     ) {
         Column(
             modifier = Modifier
-                .width(580.dp)
-                .clip(RoundedCornerShape(20.dp))
-                .background(Color(0xFF111827))
-                .border(1.dp, TvFocusGlow.copy(alpha = 0.45f), RoundedCornerShape(20.dp))
-                .padding(32.dp),
+                .width(600.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFF0E152B),
+                            Color(0xFF080C18)
+                        )
+                    )
+                )
+                .border(
+                    width = 1.dp,
+                    brush = Brush.horizontalGradient(
+                        colors = listOf(
+                            accentColor.copy(alpha = 0.65f),
+                            Color(0xFF38BDF8).copy(alpha = 0.55f)
+                        )
+                    ),
+                    shape = RoundedCornerShape(24.dp)
+                )
+                .padding(horizontal = 32.dp, vertical = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            // Top bar with step badge and Skip
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(accentColor.copy(alpha = 0.16f))
+                        .border(1.dp, accentColor.copy(alpha = 0.35f), RoundedCornerShape(8.dp))
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.onboarding_step_badge, step + 1),
+                        color = accentColor,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.sp
+                    )
+                }
+
+                var isSkipFocused by remember { mutableStateOf(false) }
+                Box(
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(if (isSkipFocused) accentColor else Color.White.copy(alpha = 0.06f))
+                        .onFocusChanged { isSkipFocused = it.isFocused }
+                        .focusable()
+                        .clickable { onComplete() }
+                        .padding(horizontal = 12.dp, vertical = 6.dp)
+                        .testTag("btn_onboarding_skip"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = stringResource(R.string.onboarding_skip),
+                        color = if (isSkipFocused) Color.Black else Color.White.copy(alpha = 0.7f),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
             AnimatedContent(
                 targetState = step,
                 transitionSpec = {
@@ -92,28 +166,42 @@ fun OnboardingDialog(
                 label = "onboardingStep"
             ) { activeStep ->
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    // Icon
-                    Box(
-                        modifier = Modifier
-                            .size(64.dp)
-                            .clip(CircleShape)
-                            .background(TvPrimary.copy(alpha = 0.2f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        val icon = when (activeStep) {
-                            0 -> Icons.Default.Explore
-                            1 -> Icons.Default.Category
-                            else -> Icons.Default.TvOff
+                    if (activeStep == 0) {
+                        Box(
+                            modifier = Modifier
+                                .size(92.dp)
+                                .clip(RoundedCornerShape(22.dp))
+                                .background(Color(0xFF0A0E19))
+                                .border(1.5.dp, accentColor.copy(alpha = 0.55f), RoundedCornerShape(22.dp)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Image(
+                                painter = painterResource(id = R.drawable.img_aura_prism_icon),
+                                contentDescription = stringResource(R.string.app_name),
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize()
+                            )
                         }
-                        Icon(
-                            imageVector = icon,
-                            contentDescription = null,
-                            tint = TvPrimary,
-                            modifier = Modifier.size(32.dp)
-                        )
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .size(76.dp)
+                                .clip(CircleShape)
+                                .background(accentColor.copy(alpha = 0.18f))
+                                .border(1.5.dp, accentColor.copy(alpha = 0.45f), CircleShape),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            val icon = if (activeStep == 1) Icons.Default.Category else Icons.Default.Shield
+                            Icon(
+                                imageVector = icon,
+                                contentDescription = null,
+                                tint = accentColor,
+                                modifier = Modifier.size(36.dp)
+                            )
+                        }
                     }
 
-                    Spacer(modifier = Modifier.height(20.dp))
+                    Spacer(modifier = Modifier.height(18.dp))
 
                     val title = when (activeStep) {
                         0 -> stringResource(R.string.onboarding_welcome_title)
@@ -124,8 +212,8 @@ fun OnboardingDialog(
                     Text(
                         text = title,
                         color = Color.White,
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontSize = 23.sp,
+                        fontWeight = FontWeight.ExtraBold,
                         textAlign = TextAlign.Center
                     )
 
@@ -133,56 +221,95 @@ fun OnboardingDialog(
 
                     val desc = when (activeStep) {
                         0 -> stringResource(R.string.onboarding_welcome_desc)
-                        1 -> stringResource(R.string.onboarding_cats_desc)
-                        else -> stringResource(R.string.onboarding_oled_desc)
+                        1 -> stringResource(R.string.onboarding_cats_v2_desc)
+                        else -> stringResource(R.string.onboarding_oled_v2_desc)
                     }
 
                     Text(
                         text = desc,
-                        color = Color.White.copy(alpha = 0.7f),
+                        color = Color.White.copy(alpha = 0.75f),
                         fontSize = 14.sp,
                         textAlign = TextAlign.Center,
-                        lineHeight = 20.sp
+                        lineHeight = 21.sp,
+                        modifier = Modifier.padding(horizontal = 8.dp)
                     )
+
+                    if (activeStep == 0) {
+                        Spacer(modifier = Modifier.height(14.dp))
+                        Row(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Color.White.copy(alpha = 0.06f))
+                                .border(1.dp, accentColor.copy(alpha = 0.25f), RoundedCornerShape(10.dp))
+                                .padding(horizontal = 12.dp, vertical = 7.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Shield,
+                                contentDescription = null,
+                                tint = accentColor,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text(
+                                text = stringResource(R.string.onboarding_local_privacy_note),
+                                color = Color.White.copy(alpha = 0.8f),
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
+                    }
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(22.dp))
 
-            // Step dots indicator
+            // Animated Step dots indicator
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 repeat(3) { i ->
+                    val dotWidth by animateDpAsState(
+                        targetValue = if (i == step) 26.dp else 8.dp,
+                        animationSpec = spring(dampingRatio = 0.7f, stiffness = 380f),
+                        label = "dotWidth"
+                    )
                     Box(
                         modifier = Modifier
-                            .size(if (i == step) 24.dp else 8.dp, 8.dp)
+                            .size(dotWidth, 8.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(if (i == step) TvPrimary else Color.White.copy(alpha = 0.2f))
+                            .background(if (i == step) accentColor else Color.White.copy(alpha = 0.2f))
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(26.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 if (step > 0) {
                     var isBackFocused by remember { mutableStateOf(false) }
                     Button(
                         onClick = { step-- },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isBackFocused) TvFocusGlow else TvSurfaceVariant
+                            containerColor = if (isBackFocused) Color.White else TvSurfaceVariant
                         ),
+                        shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
                             .onFocusChanged { isBackFocused = it.isFocused }
+                            .testTag("btn_onboarding_back")
                     ) {
-                        Text(text = stringResource(R.string.back), color = if (isBackFocused) Color.Black else Color.White, fontWeight = FontWeight.Bold)
+                        Text(
+                            text = stringResource(R.string.back),
+                            color = if (isBackFocused) Color.Black else Color.White,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
 
@@ -196,13 +323,15 @@ fun OnboardingDialog(
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = TvPrimary
+                        containerColor = if (isNextFocused) Color.White else accentColor
                     ),
+                    shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
                         .focusRequester(focusRequester)
                         .onFocusChanged { isNextFocused = it.isFocused }
+                        .testTag("btn_onboarding_next")
                 ) {
                     Text(
                         text = if (step < 2) stringResource(R.string.next) else stringResource(R.string.get_started),

@@ -57,7 +57,7 @@ fun TransparencyNoticeDialog(
             ) {
                 Icon(
                     imageVector = Icons.Default.Visibility,
-                    contentDescription = "Transparency",
+                    contentDescription = stringResource(R.string.transparency_title),
                     tint = TvPrimary,
                     modifier = Modifier.size(48.dp)
                 )

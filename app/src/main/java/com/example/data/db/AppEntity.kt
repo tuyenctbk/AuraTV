@@ -14,7 +14,9 @@ data class AppEntity(
     val displayOrder: Int = 0,
     val launchCount: Int = 0,
     val lastLaunchedTime: Long = 0L,
-    val installedTime: Long = 0L
+    val installedTime: Long = 0L,
+    val isGuestApproved: Boolean = false,
+    val shortcutUrl: String? = null
 )
 
 typealias AppMetadataEntity = AppEntity

@@ -3,7 +3,8 @@ package com.example.data.model
 enum class AppType(val displayName: String) {
     LEANBACK("TV App"),
     SIDELOADED("Sideloaded"),
-    SYSTEM("System")
+    SYSTEM("System"),
+    WEB_SHORTCUT("Web App")
 }
 
 data class StorageInfo(
@@ -12,13 +13,11 @@ data class StorageInfo(
     val usedBytes: Long,
     val usedPercentage: Float
 ) {
-    fun formatFreeGb(): String {
-        val gb = freeBytes.toDouble() / (1024 * 1024 * 1024)
-        return String.format("%.1f GB free", gb)
-    }
+    fun freeGb(): Double = freeBytes.toDouble() / (1024 * 1024 * 1024)
 
-    fun formatTotalGb(): String {
-        val gb = totalBytes.toDouble() / (1024 * 1024 * 1024)
-        return String.format("%.1f GB total", gb)
-    }
+    fun totalGb(): Double = totalBytes.toDouble() / (1024 * 1024 * 1024)
+
+    fun formatFreeGb(): String = String.format("%.1f GB free", freeGb())
+
+    fun formatTotalGb(): String = String.format("%.1f GB total", totalGb())
 }

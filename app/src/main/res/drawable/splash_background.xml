@@ -2,8 +2,8 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/splash_bg_color" />
     <item
-        android:width="144dp"
-        android:height="144dp"
-        android:drawable="@drawable/splash_icon"
+        android:width="180dp"
+        android:height="180dp"
+        android:drawable="@drawable/img_aura_prism_icon"
         android:gravity="center" />
 </layer-list>

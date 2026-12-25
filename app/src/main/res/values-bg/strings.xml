@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aura TV</string>
     <string name="search_hint">Търсене на приложения...</string>
     <string name="category_all">Всички приложения</string>
     <string name="category_favorites">Любими</string>
@@ -20,7 +19,6 @@
     <string name="show_storage_widget">Widget за съхранение</string>
     <string name="show_clock_widget">Приспособление за часовник и дата</string>
     <string name="reduce_motion">Намалете движението / анимациите</string>
-    <string name="palette_glow">Dynamic Palette Glow</string>
     <string name="accent_color">Персонализиран цвят на акцента</string>
     <string name="launch_app">Стартирайте приложението</string>
     <string name="add_to_favorites">Добавяне към любими</string>
@@ -61,32 +59,23 @@
     <string name="help_settings_desc">Отваря настройките на стартовия панел (механизъм за 4K тапети, персонализирани акцентни цветове, средство за почистване на кеша за ефективност).</string>
     <string name="help_hotkey_title">Цифрови клавиши (0 - 9)</string>
     <string name="help_hotkey_desc">Незабавно стартира приложения с картографирани бързи клавиши от всяка точка на стартовия панел.</string>
-    <string name="help_vault_title">Stealth Vault Combo</string>
     <string name="help_vault_desc">Натиснете комбинация от D-Pad: НАГОРЕ, НАГОРЕ, НАДОЛУ, НАЛЯВО, за да отключите или заключите скрити приложения за трезори.</string>
     <string name="help_mic_title">Бутон за микрофон/асистент</string>
     <string name="help_mic_desc">Задейства слушателя за търсене на глас към текст на поддържаните дистанционни устройства за Android TV.</string>
     <string name="vault_title">Отключване на Stealth Vault</string>
-    <string name="vault_desc">Въведете код (по подразбиране: GHOST) или натиснете D-Pad последователност НАГОРЕ, НАГОРЕ, НАДОЛУ, НАЛЯВО на началния екран.</string>
     <string name="vault_invalid_passcode">Невалидна парола</string>
     <string name="transparency_title">Прозрачност на откриването на приложения</string>
-    <string name="transparency_desc">Aura TV изисква разрешение за сканиране на инсталирани приложения (QUERY_ALL_PACKAGES). Това е необходимо за автоматично откриване и показване както на родните телевизионни приложения, така и на странично заредените мобилни приложения на вашето устройство.
-
-Aura TV е със 100% отворен код, без реклами и зачита вашата поверителност. Никога не се събират или предават лични данни или списък с приложения.</string>
     <string name="transparency_accept">Разбирам и приемам</string>
     <string name="onboarding_welcome_title">Добре дошли в Aura TV</string>
     <string name="onboarding_welcome_desc">Светкавично бърз, минималистичен Android TV стартер, предназначен за лесна навигация, дълбоко персонализиране и чиста естетика.</string>
     <string name="onboarding_cats_title">Интелигентни категории приложения</string>
-    <string name="onboarding_cats_desc">Организирайте спретнато вашите стрийминг приложения, игри и помощни програми, заредени отстрани, в персонализирани заглавки на секции на редове с броя на приложенията на живо.</string>
     <string name="onboarding_oled_title">OLED защита срещу изгаряне</string>
-    <string name="onboarding_oled_desc">Защитете вашия телевизионен дисплей с конфигурируеми таймери за неактивност, които автоматично задействат безопасен за OLED околен черен екран.</string>
     <string name="hotkey_dialog_title">Бърз клавиш на картата: %1$s</string>
     <string name="hotkey_dialog_desc">Натиснете дистанционен цифров клавиш (0-9) на стартовия панел, за да стартирате незабавно това приложение.</string>
     <string name="category_dialog_title">Динамична категория: %1$s</string>
     <string name="category_dialog_desc">Изберете съществуваща папка с категории или въведете нова.</string>
     <string name="create_category_hint">Създаване на ново име на папка...</string>
     <string name="banner_dialog_title">Фиксатор на банери: %1$s</string>
-    <string name="banner_dialog_desc">Въведете пътя към локалния файл или URL адреса на изображението за персонализиран банер 16:9.
-Съвет: Запазете изображения в /sdcard/AuraTV/Banners/%1$s.png за автоматично откриване.</string>
     <string name="wallpaper_gradient">Cyber Obsidian Gradient</string>
     <string name="wallpaper_custom">Персонализиран местен/галериен тапет</string>
     <string name="wallpaper_solid">Минимално чисто OLED черно</string>
@@ -97,13 +86,6 @@ Aura TV е със 100% отворен код, без реклами и зачи�
     <string name="toast_hotkey_cleared">Клавишната комбинация е изчистена</string>
     <string name="stealth_vault_unlocked">Stealth Vault е отключен</string>
     <string name="stealth_vault_locked">Stealth Vault е заключен</string>
-    <string name="maybe_later">Може би по-късно</string>
-    <string name="share_title">Харесвате ли Aura TV?</string>
-    <string name="share_desc">Помогнете на приятелите и семейството си да открият чисто, светкавично изживяване за стартиране на телевизори, като споделите Aura TV!</string>
-    <string name="share_action">Споделете Aura TV</string>
-    <string name="rate_title">Оценете Aura TV</string>
-    <string name="rate_desc">Ако обичате да използвате Aura TV, отделянето на момент, за да ни оцените в Play Store, ни помага много!</string>
-    <string name="rate_action">Оценете сега</string>
     <string name="shortcut_launch">Стартирайте</string>
     <string name="shortcut_options">Опции</string>
     <string name="shortcut_hotkey">Бърз клавиш</string>
@@ -148,7 +130,6 @@ Aura TV е със 100% отворен код, без реклами и зачи�
     <string name="current_folder_label">Текуща папка: %1$s</string>
     <string name="current_hotkey_label">Текущо: [%1$s]</string>
     <string name="visible_on_grid">Вижда се в мрежата</string>
-    <string name="stealth_vault_label">Stealth Vault</string>
     <string name="filter_apps_hint">Филтриране на приложения...</string>
     <string name="total_hidden_summary">Общо %1$d приложения • %2$d скрити</string>
     <string name="hidden_stealth_vault">Скрит (стелт трезор)</string>
@@ -184,7 +165,6 @@ Aura TV е със 100% отворен код, без реклами и зачи�
     <string name="section_wallpaper_engine">4K Wallpaper Engine &amp; Dimmer</string>
     <string name="preset_themes">Предварително зададени теми</string>
     <string name="custom_wallpaper_path">Персонализиран локален 4K път на изображението / URI</string>
-    <string name="custom_wallpaper_hint">напр. /sdcard/Pictures/wallpaper.jpg или https://...</string>
     <string name="apply">Приложи</string>
     <string name="brightness_dimmer_format">Димер за яркост на фона: %1$d%%</string>
     <string name="dimmer_desc">По-високото затъмняване подобрява контраста и четливостта на етикета на приложението спрямо ярките 4K тапети.</string>
@@ -224,11 +204,6 @@ Aura TV е със 100% отворен код, без реклами и зачи�
     <string name="badge_mobile">МОБИЛЕН</string>
     <string name="launch_count_format">%1$d стартира</string>
     <string name="voice_search_not_available">Гласовото търсене не е налично на това устройство</string>
-    <string name="share_subject">Вижте Aura TV</string>
-    <string name="share_body">Aura TV е фантастичен, минималистичен Android TV стартер! Проверете го.</string>
-    <string name="share_chooser_title">Споделете Aura TV</string>
-    <string name="unable_to_share">Приложението не може да се сподели</string>
-    <string name="unable_to_open_store">Не може да се отвори Play Store</string>
     <string name="unable_to_launch_format">Не може да се стартира %1$s</string>
     <string name="error_launching_format">Грешка при стартиране на %1$s: %2$s</string>
     <string name="app_added_favorites">Добавихте %1$s към любими</string>

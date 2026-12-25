@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aura TV</string>
     <string name="search_hint">Αναζήτηση εφαρμογών...</string>
     <string name="category_all">Όλες οι εφαρμογές</string>
     <string name="category_favorites">Αγαπημένα</string>
@@ -61,32 +60,23 @@
     <string name="help_settings_desc">Ανοίγει τις Ρυθμίσεις εκκίνησης (μηχανή ταπετσαρίας 4K, προσαρμοσμένα χρώματα έμφασης, καθαριστικό κρυφής μνήμης απόδοσης).</string>
     <string name="help_hotkey_title">Αριθμητικά κλειδιά (0 - 9)</string>
     <string name="help_hotkey_desc">Εκκινεί άμεσα αντιστοιχισμένες εφαρμογές πλήκτρων πρόσβασης από οπουδήποτε στο πρόγραμμα εκκίνησης.</string>
-    <string name="help_vault_title">Stealth Vault Combo</string>
     <string name="help_vault_desc">Πατήστε σύνθετο D-Pad: ΠΑΝΩ, ΠΑΝΩ, ΚΑΤΩ, ΑΡΙΣΤΕΡΑ για ξεκλείδωμα ή κλείδωμα κρυφών εφαρμογών θησαυροφυλάκιο.</string>
     <string name="help_mic_title">Κουμπί μικροφώνου / βοηθού</string>
     <string name="help_mic_desc">Ενεργοποιεί το πρόγραμμα ακρόασης αναζήτησης φωνής σε κείμενο σε υποστηριζόμενα τηλεχειριστήρια Android TV.</string>
     <string name="vault_title">Ξεκλείδωμα Stealth Vault</string>
-    <string name="vault_desc">Εισαγάγετε κωδικό (Προεπιλογή: GHOST) ή πατήστε τη σειρά D-Pad UP, UP, DOWN, LEFT στην αρχική οθόνη.</string>
     <string name="vault_invalid_passcode">Μη έγκυρος κωδικός πρόσβασης</string>
     <string name="transparency_title">Διαφάνεια Ανακάλυψης Εφαρμογών</string>
-    <string name="transparency_desc">Το Aura TV απαιτεί άδεια για τη σάρωση εγκατεστημένων εφαρμογών (QUERY_ALL_PACKAGES). Αυτό είναι απαραίτητο για την αυτόματη ανίχνευση και εμφάνιση τόσο εγγενών εφαρμογών τηλεόρασης όσο και πλευρικών εφαρμογών για κινητά στη συσκευή σας.
-
-Το Aura TV είναι 100% ανοιχτού κώδικα, χωρίς διαφημίσεις και σέβεται το απόρρητό σας. Δεν συλλέγονται ούτε διαβιβάζονται ποτέ προσωπικά δεδομένα ή λίστα εφαρμογών.</string>
     <string name="transparency_accept">Καταλαβαίνω &amp; Αποδέχομαι</string>
     <string name="onboarding_welcome_title">Καλώς ήρθατε στο Aura TV</string>
     <string name="onboarding_welcome_desc">Μια αστραπιαία, μινιμαλιστική εκκίνηση Android TV σχεδιασμένη για αβίαστη πλοήγηση, βαθιά προσαρμογή και καθαρή αισθητική.</string>
     <string name="onboarding_cats_title">Κατηγορίες έξυπνων εφαρμογών</string>
-    <string name="onboarding_cats_desc">Οργανώστε τις εφαρμογές συνεχούς ροής, τα παιχνίδια και τα βοηθητικά προγράμματα που φορτώνονται πλευρικά σε κεφαλίδες ενότητας προσαρμοσμένων σειρών με πλήθος ζωντανών εφαρμογών.</string>
     <string name="onboarding_oled_title">Προστασία OLED Burn-In</string>
-    <string name="onboarding_oled_desc">Προστατέψτε την οθόνη της τηλεόρασής σας με ρυθμιζόμενους χρονοδιακόπτες αδράνειας που ενεργοποιούν αυτόματα μια μαύρη οθόνη περιβάλλοντος ασφαλή για OLED.</string>
     <string name="hotkey_dialog_title">Πλήκτρο πρόσβασης χάρτη: %1$s</string>
     <string name="hotkey_dialog_desc">Πατήστε ένα απομακρυσμένο αριθμητικό πλήκτρο (0-9) στο πρόγραμμα εκκίνησης για να εκκινήσετε αμέσως αυτήν την εφαρμογή.</string>
     <string name="category_dialog_title">Δυναμική κατηγορία: %1$s</string>
     <string name="category_dialog_desc">Επιλέξτε έναν υπάρχοντα φάκελο κατηγορίας ή πληκτρολογήστε έναν νέο.</string>
     <string name="create_category_hint">Δημιουργία νέου ονόματος φακέλου...</string>
     <string name="banner_dialog_title">Διορθωτή banner: %1$s</string>
-    <string name="banner_dialog_desc">Εισαγάγετε τοπική διαδρομή αρχείου ή διεύθυνση URL εικόνας για προσαρμοσμένο banner 16:9.
-Συμβουλή: Αποθηκεύστε εικόνες στο /sdcard/AuraTV/Banners/%1$s.png για αυτόματη ανίχνευση.</string>
     <string name="wallpaper_gradient">Cyber ​​Obsidian Gradient</string>
     <string name="wallpaper_custom">Προσαρμοσμένη ταπετσαρία τοπικής / γκαλερί</string>
     <string name="wallpaper_solid">Minimal Pure OLED Black</string>
@@ -97,13 +87,6 @@
     <string name="toast_hotkey_cleared">Το πλήκτρο πρόσβασης διαγράφηκε</string>
     <string name="stealth_vault_unlocked">Stealth Vault Unlocked</string>
     <string name="stealth_vault_locked">Stealth Vault Κλειδωμένο</string>
-    <string name="maybe_later">Ίσως Αργότερα</string>
-    <string name="share_title">Απολαμβάνετε το Aura TV;</string>
-    <string name="share_desc">Βοηθήστε τους φίλους και την οικογένειά σας να ανακαλύψουν μια καθαρή, αστραπιαία εμπειρία εκκίνησης τηλεόρασης, κοινοποιώντας το Aura TV!</string>
-    <string name="share_action">Μοιραστείτε το Aura TV</string>
-    <string name="rate_title">Αξιολογήστε την τηλεόραση Aura</string>
-    <string name="rate_desc">Αν σας αρέσει να χρησιμοποιείτε το Aura TV, μας βοηθάει πολύ να αφιερώσετε λίγο χρόνο για να μας αξιολογήσετε στο Play Store!</string>
-    <string name="rate_action">Βαθμολογήστε τώρα</string>
     <string name="shortcut_launch">Εκτόξευση</string>
     <string name="shortcut_options">Επιλογές</string>
     <string name="shortcut_hotkey">Πλήκτρο συντόμευσης</string>
@@ -148,7 +131,6 @@
     <string name="current_folder_label">Τρέχων φάκελος: %1$s</string>
     <string name="current_hotkey_label">Τρέχον: [%1$s]</string>
     <string name="visible_on_grid">Ορατό στο Grid</string>
-    <string name="stealth_vault_label">Stealth Vault</string>
     <string name="filter_apps_hint">Εφαρμογές φίλτρων...</string>
     <string name="total_hidden_summary">%1$d συνολικές εφαρμογές • %2$d κρυφές</string>
     <string name="hidden_stealth_vault">Κρυφό (Stealth Vault)</string>
@@ -163,7 +145,6 @@
     <string name="toggle_apps_folder_desc">Εναλλαγή εφαρμογών για συμπερίληψη στο \"%1$s\":</string>
     <string name="section_grid_display">Διάταξη πλέγματος &amp; οθόνης</string>
     <string name="grid_columns_format">Στήλες πλέγματος: %1$d</string>
-    <string name="cols_format">%1$d Cols</string>
     <string name="aspect_ratio_16_9">16:9 Τηλεοπτικό Banner</string>
     <string name="aspect_ratio_1_1">1:1 Mobile Square</string>
     <string name="reduce_motion_desc">Μείωση κίνησης (Χαμηλή απόδοση RAM)</string>
@@ -184,7 +165,6 @@
     <string name="section_wallpaper_engine">Μηχανή &amp; Dimmer ταπετσαρίας 4K</string>
     <string name="preset_themes">Προκαθορισμένα θέματα</string>
     <string name="custom_wallpaper_path">Προσαρμοσμένη τοπική διαδρομή εικόνας 4K / URI</string>
-    <string name="custom_wallpaper_hint">π.χ. /sdcard/Pictures/wallpaper.jpg ή https://...</string>
     <string name="apply">Εφαρμογή</string>
     <string name="brightness_dimmer_format">Ρυθμιστής φωτεινότητας φόντου: %1$d%%</string>
     <string name="dimmer_desc">Η υψηλότερη φωτεινότητα βελτιώνει την αντίθεση και την αναγνωσιμότητα της ετικέτας εφαρμογών σε φωτεινές ταπετσαρίες 4K.</string>
@@ -224,11 +204,6 @@
     <string name="badge_mobile">ΚΙΝΗΤΟ</string>
     <string name="launch_count_format">%1$d εκκινήσεις</string>
     <string name="voice_search_not_available">Η φωνητική αναζήτηση δεν είναι διαθέσιμη σε αυτήν τη συσκευή</string>
-    <string name="share_subject">Δείτε το Aura TV</string>
-    <string name="share_body">Το Aura TV είναι ένας φανταστικός, μινιμαλιστικός εκκινητής Android TV! Ελέγξτε το.</string>
-    <string name="share_chooser_title">Share Aura TV</string>
-    <string name="unable_to_share">Δεν είναι δυνατή η κοινή χρήση της εφαρμογής</string>
-    <string name="unable_to_open_store">Δεν είναι δυνατό το άνοιγμα του Play Store</string>
     <string name="unable_to_launch_format">Δεν είναι δυνατή η εκκίνηση του %1$s</string>
     <string name="error_launching_format">Σφάλμα κατά την εκκίνηση %1$s: %2$s</string>
     <string name="app_added_favorites">Προστέθηκε %1$s στα Αγαπημένα</string>

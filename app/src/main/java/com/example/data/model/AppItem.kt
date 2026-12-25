@@ -19,6 +19,10 @@ data class AppItem(
     val firstInstallTime: Long = 0L,
     val lastUpdateTime: Long = 0L,
     val launchCount: Int = 0,
-    val lastLaunchedTime: Long = 0L
+    val lastLaunchedTime: Long = 0L,
+    val customTitle: String? = null,
+    val displayOrder: Int = 0,
+    val isGuestApproved: Boolean = false,
+    val shortcutUrl: String? = null
 )
 

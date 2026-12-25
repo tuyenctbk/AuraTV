@@ -26,5 +26,22 @@ data class UserSettingsEntity(
     val appLaunchCount: Int = 0,
     val hasDismissedSharePrompt: Boolean = false,
     val hasDismissedRatePrompt: Boolean = false,
-    val sortOrder: String = "ALPHABETICAL"
+    val sortOrder: String = "ALPHABETICAL",
+    val vaultPinHash: String = "",
+    val use24HourClock: Boolean = true,
+    val showSpotlightBanner: Boolean = true,
+    val screensaverStyle: String = "DIGITAL",
+    val screensaverWallpaperTint: Boolean = false,
+    val showNetworkWidget: Boolean = true,
+    val showAppBadges: Boolean = true,
+    val showQuickLaunchRow: Boolean = true,
+    val pinnedSpotlightPackage: String = "",
+    val startupAppPackage: String = "",
+    val isGuestModeEnabled: Boolean = false,
+    val focusClickSoundEnabled: Boolean = false,
+    val nightDimEnabled: Boolean = false,
+    val nightDimStartHour: Int = 22,
+    val nightDimEndHour: Int = 6,
+    val layoutMode: String = "GRID",
+    val overscanMarginDp: Int = 0
 )

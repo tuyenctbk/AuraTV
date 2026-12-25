@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aura TV</string>
     <string name="search_hint">Cerca aplicacions...</string>
     <string name="category_all">Totes les aplicacions</string>
     <string name="category_favorites">Preferits</string>
@@ -66,27 +65,19 @@
     <string name="help_mic_title">Botó Mic/Assistent</string>
     <string name="help_mic_desc">Activa l\'oient de cerca de veu a text als comandaments a distància d\'Android TV compatibles.</string>
     <string name="vault_title">Desbloqueig de la volta furtiva</string>
-    <string name="vault_desc">Introduïu el codi (per defecte: GHOST) o premeu la seqüència del D-Pad UP, UP, DOWN, LEFT a la pantalla d\'inici.</string>
     <string name="vault_invalid_passcode">Codi d\'accés no vàlid</string>
     <string name="transparency_title">Transparència de descobriment d\'aplicacions</string>
-    <string name="transparency_desc">Aura TV requereix permís per escanejar aplicacions instal·lades (QUERY_ALL_PACKAGES). Això és necessari per detectar i mostrar automàticament tant les aplicacions de televisió natives com les aplicacions mòbils de càrrega lateral al dispositiu.
-
-Aura TV és 100%de codi obert, sense anuncis i respecta la vostra privadesa. Mai es recull ni es transmet cap dada personal ni llista d\'aplicacions.</string>
     <string name="transparency_accept">Entenc i accepto</string>
     <string name="onboarding_welcome_title">Benvingut a Aura TV</string>
     <string name="onboarding_welcome_desc">Un llançador d\'Android TV minimalista i ràpid, dissenyat per a una navegació sense esforç, una personalització profunda i una estètica neta.</string>
     <string name="onboarding_cats_title">Categories d\'aplicacions intel·ligents</string>
-    <string name="onboarding_cats_desc">Organitzeu ordenadament les vostres aplicacions de reproducció en temps real, jocs i utilitats de càrrega lateral en capçaleres de seccions de files personalitzades amb recomptes d\'aplicacions en directe.</string>
     <string name="onboarding_oled_title">Protecció contra la cremada OLED</string>
-    <string name="onboarding_oled_desc">Protegiu la pantalla del vostre televisor amb temporitzadors d\'inactivitat configurables que activen automàticament una pantalla negra ambiental segura per a OLED.</string>
     <string name="hotkey_dialog_title">Tecla d\'accés directe del mapa: %1$s</string>
     <string name="hotkey_dialog_desc">Premeu una tecla numèrica remota (0-9) al llançador per iniciar instantàniament aquesta aplicació.</string>
     <string name="category_dialog_title">Categoria dinàmica: %1$s</string>
     <string name="category_dialog_desc">Seleccioneu una carpeta de categories existent o escriviu-ne una de nova.</string>
     <string name="create_category_hint">Crea un nom de carpeta nou...</string>
     <string name="banner_dialog_title">Fixador de bàners: %1$s</string>
-    <string name="banner_dialog_desc">Introduïu el camí del fitxer local o l\'URL de la imatge per al bàner personalitzat 16:9.
-Consell: deseu les imatges a /sdcard/AuraTV/Banners/%1$s.png per a la detecció automàtica.</string>
     <string name="wallpaper_gradient">Gradient d\'obsidiana cibernètica</string>
     <string name="wallpaper_custom">Fons de pantalla personalitzat local / galeria</string>
     <string name="wallpaper_solid">Negre OLED pur mínim</string>
@@ -97,13 +88,6 @@ Consell: deseu les imatges a /sdcard/AuraTV/Banners/%1$s.png per a la detecció 
     <string name="toast_hotkey_cleared">Tecla ràpida esborrada</string>
     <string name="stealth_vault_unlocked">Volta furtiva desbloquejada</string>
     <string name="stealth_vault_locked">Volta furtiva bloquejada</string>
-    <string name="maybe_later">Potser més tard</string>
-    <string name="share_title">Gaudeix d\'Aura TV?</string>
-    <string name="share_desc">Ajuda als teus amics i familiars a descobrir una experiència de llançament de TV neta i ràpida com a llamp compartint Aura TV!</string>
-    <string name="share_action">Comparteix Aura TV</string>
-    <string name="rate_title">Valoreu Aura TV</string>
-    <string name="rate_desc">Si us agrada utilitzar Aura TV, dedicar-vos un moment a puntuar-nos a Play Store ens ajuda molt!</string>
-    <string name="rate_action">Valoreu ara</string>
     <string name="shortcut_launch">Llançament</string>
     <string name="shortcut_options">Opcions</string>
     <string name="shortcut_hotkey">Tecla ràpida</string>
@@ -116,7 +100,6 @@ Consell: deseu les imatges a /sdcard/AuraTV/Banners/%1$s.png per a la detecció 
     <string name="screensaver_label">Temps d\'espera d\'inactivitat de l\'estalvi de pantalla OLED</string>
     <string name="screensaver_desc">Activa una pantalla negra ambiental segura per a OLED després d\'inactivitat per evitar que la pantalla es cremin.</string>
     <string name="preset_dark_cyber">Dark Cyber</string>
-    <string name="preset_neon_aurora">Aurora</string>
     <string name="preset_cyber_grid">Pissarra profunda</string>
     <string name="empty_title">Buit</string>
     <string name="category_media">Mitjans de comunicació</string>
@@ -171,7 +154,6 @@ Consell: deseu les imatges a /sdcard/AuraTV/Banners/%1$s.png per a la detecció 
     <string name="show_clock_desc">Mostra el rellotge digital</string>
     <string name="app_sort_order">Ordre d\'ordenació de la graella d\'aplicacions</string>
     <string name="sort_alphabetical_short">A-Z</string>
-    <string name="sort_recent_short">Recent</string>
     <string name="sort_frequent_short">Freqüent</string>
     <string name="sort_newest_short">El més nou</string>
     <string name="app_folder_org">Organització d\'aplicacions i carpetes</string>
@@ -184,7 +166,6 @@ Consell: deseu les imatges a /sdcard/AuraTV/Banners/%1$s.png per a la detecció 
     <string name="section_wallpaper_engine">Motor de fons de pantalla 4K i dimmer</string>
     <string name="preset_themes">Temes predefinits</string>
     <string name="custom_wallpaper_path">Camí / URI de la imatge local personalitzada de 4K</string>
-    <string name="custom_wallpaper_hint">p. ex. /sdcard/Pictures/wallpaper.jpg o https://...</string>
     <string name="apply">Aplicar</string>
     <string name="brightness_dimmer_format">Atenuador de brillantor de fons: %1$d%%</string>
     <string name="dimmer_desc">L\'atenuació més alta millora el contrast i la llegibilitat de les etiquetes de l\'aplicació sobre fons de pantalla 4K brillants.</string>
@@ -224,11 +205,6 @@ Consell: deseu les imatges a /sdcard/AuraTV/Banners/%1$s.png per a la detecció 
     <string name="badge_mobile">MÒBIL</string>
     <string name="launch_count_format">%1$d llança</string>
     <string name="voice_search_not_available">La cerca per veu no està disponible en aquest dispositiu</string>
-    <string name="share_subject">Fes una ullada a Aura TV</string>
-    <string name="share_body">Aura TV és un llançador d\'Android TV fantàstic i minimalista! Comproveu-ho.</string>
-    <string name="share_chooser_title">Comparteix Aura TV</string>
-    <string name="unable_to_share">No es pot compartir l\'aplicació</string>
-    <string name="unable_to_open_store">No es pot obrir Play Store</string>
     <string name="unable_to_launch_format">No es pot iniciar %1$s</string>
     <string name="error_launching_format">Error en iniciar %1$s: %2$s</string>
     <string name="app_added_favorites">S\'ha afegit %1$s a Preferits</string>

@@ -1,863 +1,859 @@
 "Language Code","Language","Title","Short Description","Full Description"
-"en-US","English (United States)","Aura TV: Smart TV Launcher","Clean, fast, and customizable launcher for Android TV and Google TV.","Transform your Android TV experience with Aura TV, a clean, lightning-fast, and fully customizable TV launcher. Designed specifically for smart TVs, TV boxes, and streaming devices, Aura TV puts you in complete control of your home screen.
+"en-US","English (United States)","Aura TV Launcher - Ad-Free","Fast, clean, ad-free Android TV & Google TV launcher with smart folders.","Upgrade your home screen with Aura TV Launcher — a fast, sleek, and 100% ad-free launcher built for Android TV, Google TV, and streaming boxes.
 
-✨ KEY FEATURES
+KEY FEATURES
 
 • Smart App Organization
-Categorize your apps into dynamic folders such as Streaming, TV Apps, Games, Work, and Sideloaded. Keep your home screen tidy and intuitive.
+Organize TV and mobile apps into tidy folders including Streaming, TV Apps, Games, Work, and Sideloaded. Reorder or rename apps anytime.
 
-• Sideloaded App Support
-Easily access and launch all sideloaded mobile apps alongside native Android TV applications without needing extra tools.
+• Custom Web & URL Shortcuts
+Add your favorite streaming websites, media dashboards, or local web tools directly into your main app grid and categories.
 
-• OLED Burn-In Protection
-Built-in ambient screensaver with configurable inactivity timers protects your OLED and AMOLED TV displays against screen burn-in.
+• Kid-Safe Guest Mode
+Turn on Guest Mode to show only approved apps while locking Launcher Settings and Stealth Vault behind your PIN or D-Pad combo.
 
-• Custom Banners & Icons (Banner Fixer)
-Replace low-resolution or missing TV banners with custom 16:9 high-resolution images or URLs to keep your grid looking crisp and beautiful.
+• Startup Auto-Launch
+Optionally open your preferred app automatically on startup after a cancellable 5-second countdown.
 
-• Remote Number Hotkeys (0–9)
-Assign your favorite apps to remote number keys (0-9) to launch them instantly from anywhere on the home screen.
+• TV Remote Search & Hotkeys (0–9)
+Find any app or shortcut fast with an on-screen remote keyboard and quick filters, or assign apps to number keys (0–9) for one-press launch.
 
-• App Visibility & Stealth Vault
-Hide system apps you rarely use or protect private applications with a stealth unlock passcode.
+• Sideloaded Apps & Custom 16:9 Banners
+Launch sideloaded apps right alongside native TV apps and replace missing artwork with crisp 16:9 images or URLs.
 
-• Personalized Themes & Wallpapers
-Choose from elegant Obsidian gradients, minimal pure OLED black themes, or your own custom wallpapers, complete with dynamic glow palettes.
+• OLED Protection, Sleep Timer & Night Dim
+Protect OLED displays with ambient pixel-shift screensavers, scheduled Night Dimming, and a Sleep Timer countdown pill.
 
-• Remote-First D-Pad Navigation
-Smooth, responsive, and natural navigation tailored specifically for D-Pad remote controls.
+• Usage Insights, Deep Stop & Backups
+View local app launch stats, free memory by stopping background apps, manage storage, and export or restore portable JSON backups.
 
-• Fast App Management
-Deep-stop background memory-consuming apps, view detailed app storage usage, sort apps alphabetically or by recent usage, and backup/restore your configuration.
+• Stealth Vault & Obsidian Themes
+Hide system clutter or lock private apps in Stealth Vault with a SHA-256 PIN or D-Pad sequence, styled with Obsidian Glass or pure OLED Black themes.
 
-🔒 PRIVACY & PERMISSIONS
-Aura TV values your privacy. App scanning (QUERY_ALL_PACKAGES) is strictly used locally to detect installed TV and sideloaded apps. No personal data, telemetry, or app usage lists are ever collected, stored, or transmitted.
+PRIVACY & AD-FREE COMMITMENT
+Aura TV contains zero ads and zero donation prompts. Installed-app scanning works strictly on-device so you can organize and launch your apps privately."
+"en-GB","English (United Kingdom)","Aura TV Launcher - Ad-Free","Fast, clean, ad-free Android TV & Google TV launcher with smart folders.","Upgrade your home screen with Aura TV Launcher — a fast, sleek, and 100% ad-free launcher built for Android TV, Google TV, and streaming boxes.
 
-Upgrade your TV home screen today with Aura TV!"
-"en-GB","English (United Kingdom)","Aura TV: Smart TV Launcher","Clean, fast, and customizable launcher for Android TV and Google TV.","Transform your Android TV experience with Aura TV, a clean, lightning-fast, and fully customizable TV launcher. Designed specifically for smart TVs, TV boxes, and streaming devices, Aura TV puts you in complete control of your home screen.
-
-✨ KEY FEATURES
+KEY FEATURES
 
 • Smart App Organisation
-Categorise your apps into dynamic folders such as Streaming, TV Apps, Games, Work, and Sideloaded. Keep your home screen tidy and intuitive.
+Organise TV and mobile apps into tidy folders including Streaming, TV Apps, Games, Work, and Sideloaded. Reorder or rename apps anytime.
 
-• Sideloaded App Support
-Easily access and launch all sideloaded mobile apps alongside native Android TV applications without needing extra tools.
+• Custom Web & URL Shortcuts
+Add your favourite streaming websites, media dashboards, or local web tools directly into your main app grid and categories.
 
-• OLED Burn-In Protection
-Built-in ambient screensaver with configurable inactivity timers protects your OLED and AMOLED TV displays against screen burn-in.
+• Kid-Safe Guest Mode
+Turn on Guest Mode to show only approved apps while locking Launcher Settings and Stealth Vault behind your PIN or D-Pad combo.
 
-• Custom Banners & Icons (Banner Fixer)
-Replace low-resolution or missing TV banners with custom 16:9 high-resolution images or URLs to keep your grid looking crisp and beautiful.
+• Startup Auto-Launch
+Optionally open your preferred app automatically on startup after a cancellable 5-second countdown.
 
-• Remote Number Hotkeys (0–9)
-Assign your favourite apps to remote number keys (0-9) to launch them instantly from anywhere on the home screen.
+• TV Remote Search & Hotkeys (0–9)
+Find any app or shortcut fast with an on-screen remote keyboard and quick filters, or assign apps to number keys (0–9) for one-press launch.
 
-• App Visibility & Stealth Vault
-Hide system apps you rarely use or protect private applications with a stealth unlock passcode.
+• Sideloaded Apps & Custom 16:9 Banners
+Launch sideloaded apps right alongside native TV apps and replace missing artwork with crisp 16:9 images or URLs.
 
-• Personalised Themes & Wallpapers
-Choose from elegant Obsidian gradients, minimal pure OLED black themes, or your own custom wallpapers, complete with dynamic glow palettes.
+• OLED Protection, Sleep Timer & Night Dim
+Protect OLED displays with ambient pixel-shift screensavers, scheduled Night Dimming, and a Sleep Timer countdown pill.
 
-• Remote-First D-Pad Navigation
-Smooth, responsive, and natural navigation tailored specifically for D-Pad remote controls.
+• Usage Insights, Deep Stop & Backups
+View local app launch stats, free memory by stopping background apps, manage storage, and export or restore portable JSON backups.
 
-• Fast App Management
-Deep-stop background memory-consuming apps, view detailed app storage usage, sort apps alphabetically or by recent usage, and backup/restore your configuration.
+• Stealth Vault & Obsidian Themes
+Hide system clutter or lock private apps in Stealth Vault with a SHA-256 PIN or D-Pad sequence, styled with Obsidian Glass or pure OLED Black themes.
 
-🔒 PRIVACY & PERMISSIONS
-Aura TV values your privacy. App scanning (QUERY_ALL_PACKAGES) is strictly used locally to detect installed TV and sideloaded apps. No personal data, telemetry, or app usage lists are ever collected, stored, or transmitted.
+PRIVACY & AD-FREE COMMITMENT
+Aura TV contains zero ads and zero donation prompts. Installed-app scanning works strictly on-device so you can organise and launch your apps privately."
+"es-ES","Spanish (Spain)","Aura TV: Launcher Sin Anuncios","Lanzador rápido, limpio y sin anuncios para Android TV y Google TV.","Renueva tu televisor con Aura TV Launcher, un lanzador rápido, elegante y 100 % sin anuncios para Android TV, Google TV y TV Boxes.
 
-Upgrade your TV home screen today with Aura TV!"
-"es-ES","Spanish (Spain)","Aura TV: Launcher para TV","Lanzador rápido, limpio y personalizable para Android TV y Google TV.","Transforma tu Android TV con Aura TV, un lanzador limpio, ultrarrápido y totalmente personalizable diseñado para televisores inteligentes y TV boxes.
-
-✨ CARACTERÍSTICAS PRINCIPALES
-
-• Organización Inteligente de Aplicaciones
-Organiza tus apps en carpetas dinámicas: Streaming, Juegos, Utilidades y Aplicaciones Sideload. Mantén tu pantalla de inicio ordenada y accesible.
-
-• Soporte para Apps Sideload
-Accede y abre fácilmente aplicaciones móviles instaladas externamente junto a las apps nativas de Android TV.
-
-• Protección contra Quemado OLED
-Salvapantallas ambiental con temporizador de inactividad configurable para proteger pantallas OLED y AMOLED contra retención de imagen.
-
-• Reparador de Banners (Banner Fixer)
-Personaliza banners en formato 16:9 con imágenes locales o URLs en alta definición para un aspecto visual impecable.
-
-• Accesos Rápidos con Teclado Numérico (0-9)
-Asigna tus aplicaciones favoritas a los números del mando a distancia para abrirlas al instante.
-
-• Visibilidad y Baúl Oculto (Stealth Vault)
-Oculta aplicaciones del sistema que no uses o protege apps privadas mediante código de desbloqueo.
-
-• Temas y Fondos Personalizados
-Disfruta de elegantes degradados, temas en negro puro para pantallas OLED o tus propios fondos de pantalla.
-
-• Navegación Fluida con Mando D-Pad
-Diseño optimizado para mandos a distancia con control D-Pad suave y receptivo.
-
-• Gestión Eficiente de Aplicaciones
-Detén procesos en segundo plano para liberar memoria, consulta el almacenamiento y realiza copias de seguridad de tu configuración.
-
-🔒 PRIVACIDAD Y TRANSPARENCIA
-Aura TV respeta tu privacidad. El permiso de escaneo de paquetes se utiliza exclusivamente de forma local para listar tus aplicaciones. No se recopilan ni transmiten datos personales."
-"es-419","Spanish (Latin America)","Aura TV: Launcher para TV","Lanzador rápido, limpio y personalizable para Android TV y Google TV.","Transforma la experiencia en tu Android TV con Aura TV, un lanzador rápido, limpio y personalizable diseñado para Smart TVs y dispositivos de streaming.
-
-✨ CARACTERÍSTICAS PRINCIPALES
+CARACTERÍSTICAS PRINCIPALES
 
 • Organización Inteligente por Carpetas
-Agrupa tus aplicaciones en categorías: Streaming, Juegos, TV y Apps Sideload. Mantén tu pantalla principal organizada.
+Agrupa tus apps en Streaming, TV, Juegos, Trabajo y Sideload. Renombra y ordena tu cuadrícula a tu gusto.
 
-• Soporte para Apps Sideload (Móviles)
-Accede y ejecuta fácilmente todas tus aplicaciones sideload sin necesidad de herramientas adicionales.
+• Atajos Web y URL Personalizados
+Añade tus webs de streaming o paneles locales favoritos directamente en la cuadrícula principal.
 
-• Protección Antiquemado para Pantallas OLED
-Salvapantallas ambiental con apagado gradual para proteger pantallas OLED de marcas permanentes.
+• Modo Invitado Seguro para Niños
+Muestra solo aplicaciones aprobadas y bloquea los Ajustes y el Baúl con tu PIN o secuencia D-Pad.
 
-• Personalización de Banners en Alta Resolución
-Asigna banners personalizados en 16:9 mediante archivos locales o URLs para mantener una cuadrícula impecable.
+• Inicio Automático al Arrancar
+Abre tu aplicación favorita al encender el dispositivo tras una cuenta atrás cancelable de 5 segundos.
 
-• Accesos Directos con Teclas Numéricas (0-9)
-Abre tus aplicaciones preferidas al instante asignándolas a los números de tu control remoto.
+• Búsqueda con Mando y Teclas Rápidas (0–9)
+Encuentra cualquier app con el teclado en pantalla y filtros rápidos, o abre tus favoritas con las teclas numéricas del mando.
 
-• Ocultar Apps y Baúl Secreto
-Oculta apps preinstaladas o protege contenido privado con código de seguridad.
+• Apps Sideload y Banners 16:9
+Lanza apps móviles externas junto a las nativas y sustituye iconos pequeños por banners HD 16:9.
 
-• Temas Oscuros y Fondos Personalizables
-Elige temas negro puro OLED, degradados modernos o tus propias imágenes de fondo.
+• Protección OLED, Temporizador y Modo Noche
+Cuida tu pantalla OLED con desplazamiento de píxeles, atenuación nocturna programada y temporizador de apagado.
 
-• Control Intuitivo con D-Pad
-Navegación fluida y natural diseñada específicamente para controles remotos de televisión.
+• Estadísticas, Deep Stop y Copias JSON
+Consulta el uso local de tus apps, detén procesos en segundo plano y exporta o restaura tu diseño en JSON.
 
-• Herramientas de Mantenimiento
-Cierra apps en segundo plano para optimizar memoria y respalda tu configuración en formato JSON.
+• Baúl Secreto y Temas Oscuros
+Oculta apps del sistema o protégelas con PIN SHA-256 o combo D-Pad bajo temas Obsidian o negro puro OLED.
 
-🔒 PRIVACIDAD
-Aura TV no recopila datos personales. El escaneo de apps funciona 100% de manera local en tu dispositivo."
-"pt-BR","Portuguese (Brazil)","Aura TV: Launcher para TV","Launcher rápido, limpo e personalizável para Android TV e Google TV.","Transforme a sua experiência na Smart TV com o Aura TV, um launcher leve, rápido e altamente personalizável para Android TV e TV Boxes.
+PRIVACIDAD Y CERO ANUNCIOS
+Sin publicidad ni avisos de donación. La detección de apps funciona localmente en tu dispositivo."
+"es-419","Spanish (Latin America)","Aura TV: Launcher Sin Anuncios","Launcher rápido, limpio y sin anuncios para Android TV y Google TV.","Mejora tu pantalla de inicio con Aura TV Launcher, un launcher rápido, elegante y 100 % sin anuncios para Android TV, Google TV y TV Boxes.
 
-✨ PRINCIPAIS RECURSOS
+CARACTERÍSTICAS PRINCIPALES
 
-• Organização Inteligente de Aplicativos
-Separe seus apps em categorias dinâmicas como Streaming, Jogos, TV e Sideload. Deixe sua tela inicial limpa e intuitiva.
+• Organización Inteligente por Carpetas
+Agrupa tus aplicaciones en Streaming, TV, Juegos, Trabajo y Sideload. Personaliza nombres y orden fácilmente.
 
-• Suporte Completo a Apps Sideload
-Inicie facilmente aplicativos móveis instalados por fora junto aos aplicativos nativos da sua TV.
+• Accesos Directos Web y URL
+Integra sitios de streaming o herramientas web directamente dentro de tu cuadrícula principal y carpetas.
 
-• Proteção Contra Burn-In em Telas OLED
-Protetor de tela com descanso visual e temporizador para preservar a vida útil da sua TV OLED/AMOLED.
+• Modo Invitado para Niños
+Muestra únicamente apps aprobadas mientras proteges los Ajustes y la Bóveda con PIN o combinación D-Pad.
 
-• Corretor de Banners (Banner Fixer)
-Substitua banners de baixa resolução por imagens 16:9 em alta definição locais ou via link web.
+• Autoarranque al Encender
+Abre tu app favorita automáticamente al iniciar Aura TV con una cuenta regresiva cancelable de 5 segundos.
 
-• Teclas de Atalho no Controle (0 a 9)
-Vincule seus apps favoritos aos números do controle remoto para abertura instantânea.
+• Búsqueda por Control y Teclas (0–9)
+Busca al instante con el teclado en pantalla para control remoto o asigna apps a los números 0–9.
 
-• Gerenciador de Visibilidade e Cofre Secreto
-Oculte aplicativos indesejados ou proteja apps confidenciais com código de acesso.
+• Soporte Sideload y Banners 16:9
+Ejecuta apps sideload junto a las de TV y reemplaza portadas de baja resolución con banners 16:9 nítidos.
 
-• Temas e Papéis de Parede Elegantes
-Escolha entre temas minimalistas em preto puro OLED, gradientes modernos ou papéis de parede personalizados.
+• Protección OLED, Temporizador y Brillo Nocturno
+Evita retenciones en pantallas OLED con protector ambiental, atenuación nocturna y temporizador visual.
 
-• Navegação Otimizada para D-Pad
-Controle fluido e responsivo feito sob medida para controles remotos de televisão.
+• Estadísticas, Cierre Rápido y Respaldos
+Revisa estadísticas locales de uso, libera memoria RAM y guarda o restaura respaldos portátiles en JSON.
 
-• Gerenciamento Ágil de Memória
-Encerre processos em segundo plano para liberar memória RAM e faça backup de todas as configurações.
+• Bóveda Secreta y Temas Obsidian
+Oculta apps del sistema o bloquéalas con PIN SHA-256 bajo temas Obsidian Glass o negro puro OLED.
 
-🔒 PRIVACIDADE GARANTIDA
-O Aura TV opera de forma 100% local. O acesso à lista de apps é usado apenas para exibi-los na tela. Nenhum dado pessoal é coletado ou transmitido."
-"pt-PT","Portuguese (Portugal)","Aura TV: Launcher para TV","Iniciador limpo, rápido e personalizável para Android TV e Google TV.","Transforme a sua Android TV com o Aura TV, um iniciador moderno, rápido e personalizável para Smart TVs e boxes de streaming.
+PRIVACIDAD Y CERO PUBLICIDAD
+Sin anuncios ni solicitudes de donación. El listado de apps instaladas se procesa únicamente de forma local."
+"pt-BR","Portuguese (Brazil)","Aura TV: Launcher Sem Anúncios","Launcher rápido, limpo e sem anúncios para Android TV e Google TV.","Renove sua TV com o Aura TV Launcher, um launcher rápido, elegante e 100% sem anúncios feito para Android TV, Google TV e TV Boxes.
 
-✨ CARACTERÍSTICAS PRINCIPAIS
+PRINCIPAIS RECURSOS
 
-• Organização Inteligente de Aplicações
-Categorize as suas aplicações em pastas dinâmicas como Streaming, Jogos e Utilitários. Mantenha o ecrã inicial arrumado.
+• Organização Inteligente em Pastas
+Separe seus apps em Streaming, Apps de TV, Jogos, Trabalho e Sideload, com opção de renomear e reordenar.
 
-• Suporte para Aplicações Sideload
-Aceda e inicie facilmente aplicações móveis instaladas externamente sem complicações.
+• Atalhos Web e URL Personalizados
+Adicione sites de streaming ou painéis web favoritos diretamente na grade principal e nas categorias.
 
-• Proteção de Ecrãs OLED (Anti Burn-In)
-Proteção de ecrã ambiente com temporizador para evitar a retenção de imagem em ecrãs OLED.
+• Modo Convidado Seguro para Crianças
+Exiba apenas apps aprovados e proteja Ajustes e Cofre com seu PIN ou sequência no D-Pad.
 
-• Banners Personalizados em Alta Definição
-Substitua ícones em baixa resolução por banners 16:9 personalizados através de ficheiro local ou URL.
+• Inicialização Automática
+Abra seu app favorito automaticamente ao iniciar, com contagem regressiva de 5 segundos cancelável.
 
-• Atalhos Numéricos no Comando (0-9)
-Atribua as suas aplicações favoritas aos botões numéricos do comando para acesso imediato.
+• Busca por Controle e Atalhos (0–9)
+Pesquise rápido com teclado na tela e filtros ou abra apps favoritos com um toque nas teclas 0 a 9.
 
-• Gestão de Visibilidade e Cofre
-Oculte aplicações de sistema não utilizadas ou proteja conteúdo privado com código PIN.
+• Apps Sideload e Banners 16:9
+Inicie apps móveis instalados externamente junto aos nativos e use banners 16:9 em alta definição.
 
-• Temas Elegantes e Preto Puro OLED
-Desfrute de temas minimalistas otimizados para consumo reduzido e visual moderno.
+• Proteção OLED, Timer e Modo Noturno
+Preserve telas OLED com protetor anti-burn-in, redução de brilho noturna programada e timer visual.
 
-• Navegação Fluida com D-Pad
-Interface concebida especificamente para uma navegação natural através do comando à distância.
+• Estatísticas, Deep Stop e Backup JSON
+Acompanhe o uso local dos apps, libere memória RAM e exporte ou restaure backups portáteis em JSON.
 
-• Otimização e Cópia de Segurança
-Pare aplicações em segundo plano para libertar memória e guarde a sua configuração em formato JSON.
+• Cofre Secreto e Temas Obsidian
+Oculte apps do sistema ou bloqueie apps privados com PIN SHA-256 em temas Obsidian ou preto puro OLED.
 
-🔒 PRIVACIDADE
-O Aura TV respeita a sua privacidade. Todas as verificações de aplicações são feitas localmente no seu dispositivo."
-"fr-FR","French (France)","Aura TV : Lanceur Android TV","Lanceur épuré, rapide et personnalisable pour Android TV et Google TV.","Sublimez votre expérience télévisuelle avec Aura TV, un lanceur d'applications rapide, épuré et hautement personnalisable pour Android TV et box TV.
+PRIVACIDADE E ZERO ANÚNCIOS
+Sem anúncios e sem pedidos de doação. Toda a leitura de aplicativos ocorre localmente no dispositivo."
+"pt-PT","Portuguese (Portugal)","Aura TV: Launcher Sem Anúncios","Launcher rápido, limpo e sem anúncios para Android TV e Google TV.","Melhore o ecrã inicial da sua TV com o Aura TV Launcher — rápido, moderno e 100% sem anúncios para Android TV, Google TV e boxes de streaming.
 
-✨ FONCTIONNALITÉS PRINCIPALES
+CARACTERÍSTICAS PRINCIPAIS
 
-• Organisation Intelligente des Applications
-Classez vos applications dans des dossiers dynamiques : Streaming, Jeux, Utilitaires et Applications Sideload.
+• Organização Inteligente em Pastas
+Agrupe aplicações em Streaming, TV, Jogos, Trabalho e Sideload. Renomeie e reordene facilmente.
 
-• Prise en Charge des Applications Sideload
-Lancez facilement toutes vos applications mobiles installées en externe directement depuis l'écran d'accueil.
+• Atalhos Web e URL Personalizados
+Integre sites de streaming ou ferramentas web diretamente na grelha principal de aplicações.
 
-• Protection Anti-Brûlure d'Écran OLED
-Écran de veille d'ambiance avec minuterie d'inactivité pour préserver vos téléviseurs OLED et AMOLED.
+• Modo Convidado para Crianças
+Mostre apenas aplicações aprovadas e bloqueie as Definições e o Cofre com PIN ou combinação D-Pad.
 
-• Bannières Personnalisées HD (Banner Fixer)
-Remplacez les bannières manquantes ou floues par des visuels 16:9 haute résolution via fichier ou URL.
+• Arranque Automático da App Favorita
+Inicie automaticamente a sua aplicação principal com contagem decrescente cancelável de 5 segundos.
 
-• Raccourcis Numériques sur la Télécommande (0-9)
-Associez vos applications préférées aux touches 0 à 9 pour un lancement instantané.
+• Pesquisa por Comando e Teclas (0–9)
+Encontre aplicações rapidamente com teclado no ecrã e filtros ou associe atalhos às teclas 0–9.
 
-• Gestion de Visibilité & Coffre Sécurisé
-Masquez les applications système inutilisées ou verrouillez des applications privées avec un code d'accès.
+• Suporte Sideload e Banners 16:9
+Abra aplicações sideload junto às nativas e personalize capas em 16:9 com imagens locais ou URLs.
 
-• Thèmes Épurés et Mode Noir OLED
-Sélectionnez des thèmes sombres raffinés, un noir pur OLED économe ou vos propres fonds d'écran.
+• Proteção OLED, Temporizador e Modo Noite
+Proteja ecrãs OLED com protetor ambiental, escurecimento noturno agendado e temporizador de suspensão.
 
-• Navigation Fluide au D-Pad
-Interface pensée pour un contrôle rapide, intuitif et naturel avec la télécommande TV.
+• Estatísticas, Deep Stop e Cópias JSON
+Consulte estatísticas locais, liberte memória ao parar apps em segundo plano e guarde cópias em JSON.
 
-• Outils d'Optimisation
-Fermez les processus en arrière-plan pour libérer de la mémoire vive et sauvegardez votre configuration.
+• Cofre Oculto e Temas Escuros
+Oculte apps de sistema ou proteja apps privadas com PIN SHA-256 e temas Obsidian ou preto puro OLED.
 
-🔒 RESPECT DE LA VIE PRIVÉE
-Aura TV fonctionne 100 % localement. Aucune donnée personnelle ni liste d'applications n'est collectée ou partagée."
-"de-DE","German (Germany)","Aura TV: Smart TV Launcher","Schneller, übersichtlicher Launcher für Android TV und Google TV.","Erleben Sie Ihr Android TV neu mit Aura TV – einem blitzschnellen, aufgeräumten und anpassbaren TV-Launcher für Smart TVs und Streaming-Geräte.
+PRIVACIDADE SEM ANÚNCIOS
+Zero anúncios e zero pedidos de donativo. A deteção de aplicações instaladas decorre apenas localmente."
+"fr-FR","French (France)","Aura TV : Lanceur Sans Pub","Lanceur rapide, épuré et sans pub pour Android TV et Google TV.","Transformez votre écran d'accueil avec Aura TV Launcher — un lanceur fluide, élégant et 100 % sans publicité pour Android TV, Google TV et box TV.
 
-✨ HAUPTFUNKTIONEN
+FONCTIONNALITÉS CLÉS
 
-• Intelligente App-Organisation
-Sortieren Sie Ihre Apps in dynamische Ordner wie Streaming, Spiele, TV-Apps und Sideload-Anwendungen.
+• Organisation Intelligente en Dossiers
+Classez vos applications dans Streaming, TV, Jeux, Travail et Sideload, et renommez ou réordonnez la grille.
 
-• Volle Unterstützung für Sideload-Apps
-Finden und starten Sie externe mobile Apps nahtlos neben Ihren offiziellen Android TV-Apps.
+• Raccourcis Web et URL Personnalisés
+Ajoutez vos sites de streaming ou tableaux de bord web directement dans la grille principale et vos catégories.
 
-• OLED-Einbrennschutz
-Integrierter Bildschirmschoner mit einstellbarem Ruhezustand-Timer schützt OLED- und AMOLED-Displays vor dem Einbrennen.
+• Mode Invité Sécurisé pour Enfants
+Affichez uniquement les applications approuvées et verrouillez Paramètres et Coffre par code PIN ou séquence D-Pad.
 
-• Eigene 16:9 Banners (Banner Fixer)
-Ersetzen Sie unscharfe oder fehlende Vorschaubilder durch hochauflösende Banner per Datei oder URL.
+• Lancement Automatique au Démarrage
+Ouvrez votre application favorite dès l'allumage après un compte à rebours annulable de 5 secondes.
 
-• Ziffern-Schnellwahltasten (0-9)
-Belegen Sie die Zifferntasten Ihrer Fernbedienung mit Ihren Lieblings-Apps für sofortigen Start.
+• Recherche Télécommande & Raccourcis (0–9)
+Trouvez vite chaque app grâce au clavier virtuel et aux filtres, ou lancez vos favorites via les touches 0 à 9.
 
-• App-Verwaltung & Stealth-Tresor
-Blenden Sie ungenutzte System-Apps aus oder sichern Sie private Anwendungen mit einem Entsperrcode.
+• Support Sideload & Bannières 16:9
+Lancez vos apps mobiles sideload aux côtés des apps TV et remplacez les vignettes par des bannières 16:9 HD.
 
-• Individuelle Themes & OLED-Schwarz
-Wählen Sie zwischen obsidianfarbenen Verläufen, echtem OLED-Schwarz oder eigenen Hintergrundbildern.
+• Protection OLED, Minuterie & Mode Nuit
+Préservez votre dalle OLED avec décalage de pixels, baisse de luminosité nocturne et minuterie de veille.
 
-• Optimierte D-Pad-Steuerung
-Flüssige und präzise Navigation, perfekt abgestimmt auf TV-Fernbedienungen.
+• Statistiques, Deep Stop & Sauvegarde JSON
+Suivez l'usage local, fermez les tâches en arrière-plan et exportez ou restaurez votre configuration en JSON.
 
-• Speicher- & Leistungsübersicht
-Stoppen Sie speicherintensive Hintergrundprozesse und sichern Sie Ihre Konfiguration im JSON-Format.
+• Coffre Discret & Thèmes Obsidian
+Masquez les apps système ou protégez vos apps privées par code PIN SHA-256 avec thèmes Obsidian ou noir pur OLED.
 
-🔒 DATENSCHUTZ
-Aura TV respektiert Ihre Privatsphäre. Die Erkennung installierter Apps erfolgt ausschließlich lokal. Es werden keinerlei persönliche Daten übertragen."
-"it-IT","Italian (Italy)","Aura TV: Launcher per TV","Launcher rapido, pulito e personalizzabile per Android TV e Google TV.","Trasforma la tua esperienza su Android TV con Aura TV, un launcher leggero, reattivo e personalizzabile per smart TV e TV box.
+VIE PRIVÉE & ZÉRO PUBLICITÉ
+Sans publicité ni demande de don. L'analyse des applications installées reste strictement locale sur votre appareil."
+"de-DE","German (Germany)","Aura TV: Launcher Werbefrei","Schneller, klarer und werbefreier Launcher für Android TV & Google TV.","Holen Sie mehr aus Ihrem Fernseher mit Aura TV Launcher – dem schnellen, aufgeräumten und 100 % werbefreien Launcher für Android TV und Google TV.
 
-✨ CARATTERISTICHE PRINCIPALI
+HAUPTFUNKTIONEN
 
-• Organizzazione Intelligente delle App
-Raggruppa le applicazioni in cartelle dinamiche come Streaming, Giochi, TV e App Sideload.
+• Intelligente Ordner-Organisation
+Sortieren Sie Apps automatisch oder manuell in Streaming, TV-Apps, Spiele, Arbeit und Sideload.
 
-• Supporto per App Sideload
-Accedi e avvia con facilità tutte le applicazioni mobile installate esternamente.
+• Eigene Web- & URL-Verknüpfungen
+Fügen Sie Web-Apps, Streaming-Links oder lokale Dashboards direkt in Ihr App-Raster ein.
 
-• Protezione Anti-Burn-in per Schermi OLED
-Salvaschermo ambientale con timer di inattività configurabile per preservare i pannelli OLED e AMOLED.
+• Kindersicherer Gastmodus
+Zeigen Sie im Gastmodus nur freigegebene Apps und sperren Sie Einstellungen und Tresor per PIN oder D-Pad-Kombi.
 
-• Personalizzazione Banner 16:9 (Banner Fixer)
-Sostituisci i banner a bassa risoluzione con immagini ad alta definizione tramite percorso locale o URL.
+• Autostart beim Öffnen
+Startet auf Wunsch Ihre Lieblings-App automatisch nach einem abbrechbaren 5-Sekunden-Countdown.
 
-• Tasti Rapidi sul Telecomando (0-9)
-Assegna le tue app preferite ai numeri del telecomando per avviarle istantaneamente.
+• TV-Suche & Ziffern-Hotkeys (0–9)
+Suchen Sie per Bildschirmtastatur und Schnellfilter oder starten Sie Apps direkt über die Zifferntasten 0–9.
 
-• Gestione Visibilità & Cassaforte Nascosta
-Nascondi le app di sistema non necessarie o proteggi le tue applicazioni private con un codice di sicurezza.
+• Sideload-Support & 16:9-Banner
+Starten Sie Sideload-Apps nahtlos neben TV-Apps und ersetzen Sie fehlende Kacheln durch scharfe 16:9-Banner.
 
-• Temi Eleganti e Nero Puro OLED
-Scegli sfondi neri assoluti per OLED, sfumature moderne o immagini personalizzate.
+• OLED-Schutz, Sleep-Timer & Nacht-Dimmer
+Schützt OLED-Panels mit Pixel-Shift-Bildschirmschoner, zeitgesteuerter Nachtabdunklung und Sleep-Timer.
 
-• Navigazione Naturale con D-Pad
-Interfaccia ottimizzata specificamente per telecomandi TV con controllo a croce direzionale.
+• Nutzungsstatistik, Deep Stop & JSON-Backup
+Lokale Start-Statistiken einsehen, Hintergrund-Apps beenden und das gesamte Layout als JSON sichern.
 
-• Gestione delle Prestazioni
-Arresta app in background per liberare RAM e salva una copia di backup delle impostazioni.
+• Stealth Vault & Obsidian-Designs
+Blenden Sie System-Apps aus oder sichern Sie private Apps per SHA-256-PIN im dunklen Obsidian- oder OLED-Design.
 
-🔒 PRIVACY
-Aura TV rispetta la tua privacy. La scansione delle app avviene esclusivamente in locale sul dispositivo."
-"ru-RU","Russian (Russia)","Aura TV: Лаунчер для ТВ","Быстрый, чистый и настраиваемый лаунчер для Android TV и Google TV.","Aura TV — это быстрый, минималистичный и гибко настраиваемый лаунчер, созданный специально для Android TV, ТВ-приставок и медиаплееров.
+DATENSCHUTZ & WERBEFREI
+Ohne Werbung und ohne Spendenaufrufe. Die Erkennung installierter Apps erfolgt ausschließlich lokal auf dem Gerät."
+"it-IT","Italian (Italy)","Aura TV: Launcher Senza Pub","Launcher veloce, pulito e senza pubblicità per Android TV e Google TV.","Rinnova la tua TV con Aura TV Launcher: veloce, elegante e 100% senza pubblicità, progettato per Android TV, Google TV e TV Box.
 
-✨ ОСНОВНЫЕ ВОЗМОЖНОСТИ
+FUNZIONI PRINCIPALI
 
-• Умная организация приложений
-Группируйте приложения по динамическим папкам: Стриминг, Игры, Системные и Sideload-приложения.
+• Organizzazione Intelligente in Cartelle
+Raggruppa le app in Streaming, App TV, Giochi, Lavoro e Sideload. Rinomina e riordina la griglia in un attimo.
 
-• Поддержка Sideload-приложений
-Легко запускайте любые сторонние мобильные приложения прямо с главного экрана рядом с ТВ-приложениями.
+• Scorciatoie Web e URL Personalizzate
+Aggiungi siti di streaming o pannelli web direttamente nella griglia principale e nelle categorie.
 
-• Защита OLED-экранов от выгорания
-Встроенная заставка с настраиваемым таймером неактивности защищает экраны OLED и AMOLED от остаточных изображений.
+• Modalità Ospite Sicura per Bambini
+Mostra solo le app approvate e proteggi Impostazioni e Vault con PIN o combinazione D-Pad.
 
-• Настройка баннеров (Banner Fixer)
-Заменяйте низкокачественные или отсутствующие иконки баннерами 16:9 высокого разрешения из локальных файлов или по ссылке.
+• Avvio Automatico Iniziale
+Apri la tua app preferita all'avvio dopo un conto alla rovescia annullabile di 5 secondi.
 
-• Горячие клавиши на пульте (0–9)
-Назначайте запуск любимых приложений на цифровые кнопки пульта для мгновенного доступа.
+• Ricerca da Telecomando e Tasti (0–9)
+Trova qualsiasi app con tastiera a schermo e filtri rapidi, oppure associa le tue preferite ai tasti 0–9.
 
-• Управление видимостью и Сейф
-Скрывайте ненужные системные приложения или защищайте личные программы паролем.
+• Supporto Sideload e Banner 16:9
+Avvia app mobile sideload accanto alle app TV e personalizza le locandine in alta definizione 16:9.
 
-• Темы оформления и True Black OLED
-Выбирайте глубокий черный цвет для экономии энергии и защиты глаз, современные градиенты или собственные обои.
+• Protezione OLED, Sleep Timer e Notte
+Protegge gli schermi OLED con pixel shift, attenuazione notturna programmata e timer di spegnimento.
 
-• Идеальное управление с D-Pad
-Плавная и отзывчивая навигация, оптимизированная под стандартные пульты дистанционного управления.
+• Statistiche, Deep Stop e Backup JSON
+Controlla le statistiche locali, chiudi le app in background ed esporta o ripristina i backup in JSON.
 
-• Управление памятью и бэкап
-Останавливайте фоновые процессы для освобождения оперативной памяти и сохраняйте резервную копию настроек.
+• Stealth Vault e Temi Obsidian
+Nascondi app di sistema o proteggi app private con PIN SHA-256 su temi Obsidian o nero puro OLED.
 
-🔒 КОНФИДЕНЦИАЛЬНОСТЬ
-Aura TV работает полностью локально. Никакие персональные данные или списки приложений не собираются и не передаются."
-"ja-JP","Japanese (Japan)","Aura TV: テレビ用ランチャー","Android TVとGoogle TV向けの高速でシンプルなホームランチャー。","Aura TVは、スマートTVやストリーミング端末向けに設計された、高速でミニマル、高度にカスタマイズ可能なAndroid TV用ランチャーです。
+PRIVACY E ZERO PUBBLICITÀ
+Nessuna pubblicità e nessuna richiesta di donazione. L'elenco delle app resta esclusivamente locale sul dispositivo."
+"ru-RU","Russian (Russia)","Aura TV: Лаунчер без рекламы","Быстрый, чистый лаунчер без рекламы для Android TV и Google TV.","Обновите главный экран телевизора с Aura TV Launcher — быстрым, стильным лаунчером полностью без рекламы для Android TV, Google TV и ТВ-приставок.
 
-✨ 主な機能
+ОСНОВНЫЕ ВОЗМОЖНОСТИ
 
-• スマートなアプリ分類
-動画配信、ゲーム、TVアプリ、サイドロードアプリなど、カテゴリ別にフォルダ分けしてホーム画面をすっきり整理。
+• Умные папки приложений
+Группируйте ТВ и мобильные приложения в категории: Стриминг, ТВ, Игры, Работа и Sideload.
 
-• サイドロードアプリ対応
-Android TV非対応のモバイルアプリも自動検出し、ホーム画面から直接簡単に起動できます。
+• Пользовательские веб-ярлыки (URL)
+Добавляйте ссылки на сайты и локальные веб-сервисы прямо в общую сетку приложений.
 
-• OLED焼き付き防止機能
-無操作時に起動する環境スクリーンセーバーにより、有機EL（OLED）テレビの画面焼き付きを防止。
+• Детский гостевой режим
+Показывайте только одобренные приложения и блокируйте Настройки и Сейф по PIN-коду или комбинации D-Pad.
 
-• カスタムバナー設定 (Banner Fixer)
-画質の粗いバナーや未設定のアイコンを、高解像度の16:9画像やURLに簡単に変更可能。
+• Автозапуск при открытии
+Автоматический запуск любимого приложения после отменяемого 5-секундного отсчёта.
 
-• リモコン数字キーショートカット (0〜9)
-リモコンの数字ボタンにお気に入りアプリを割り当て、いつでもワンプッシュで即座に起動。
+• Удобный поиск и горячие клавиши (0–9)
+Экранная клавиатура для пульта, быстрые фильтры и мгновенный запуск по кнопкам 0–9.
 
-• 非表示設定＆ステルス保管庫
-不要なシステムアプリを非表示にしたり、プライベートなアプリをパスコードで保護。
+• Поддержка Sideload и баннеры 16:9
+Запускайте sideload-приложения наравне с ТВ-программами и меняйте обложки на чёткие баннеры 16:9.
 
-• こだわりのテーマ＆壁紙
-OLED向けの完全な漆黒テーマ、モダンなグラデーション、お好みのカスタム壁紙を設定可能。
+• Защита OLED, таймер сна и ночной экран
+Защита от выгорания со сдвигом пикселей, ночное затемнение по расписанию и таймер сна.
 
-• リモコン（十字キー）最適化
-D-Padリモコンに最適化された、軽快でスムーズな操作感を実現。
+• Статистика, Deep Stop и JSON-бэкапы
+Локальная статистика запусков, остановка фоновых процессов и переносимое резервное копирование в JSON.
 
-• バックグラウンド管理＆バックアップ
-メモリを消費するアプリの停止や、設定内容のJSON形式バックアップ・復元に対応。
+• Скрытый сейф и темы Obsidian
+Скрывайте системные программы или защищайте личные приложения SHA-256 PIN-кодом в стиле Obsidian или OLED Black.
 
-🔒 プライバシー保護
-Aura TVはお客様のプライバシーを最優先します。アプリのスキャンは端末ローカルでのみ実行され、個人情報やアプリ利用履歴を収集・送信することはありません。"
-"ko-KR","Korean (South Korea)","Aura TV: 스마트 TV 런처","Android TV 및 Google TV를 위한 빠르고 깔끔한 맞춤형 런처.","Aura TV는 스마트 TV, 셋톱박스 및 스트리밍 기기를 위해 개발된 가볍고 빠른 맞춤형 Android TV 홈 런처입니다.
+КОНФИДЕНЦИАЛЬНОСТЬ БЕЗ РЕКЛАМЫ
+Никакой рекламы и просьб о донатах. Список установленных приложений обрабатывается строго локально."
+"ja-JP","Japanese (Japan)","Aura TV ランチャー・広告なし","広告なし・高速・高機能なAndroid TV / Google TV向けホームランチャー。","Android TVやGoogle TVのホーム画面を快適にする、高速・洗練・完全広告なしのテレビ専用ランチャー「Aura TV Launcher」。
 
-✨ 주요 기능
+主な機能
 
-• 스마트 앱 폴더 정리
-스트리밍, 게임, TV 앱, 사이드로로드 앱 등 원하는 카테고리로 폴더를 분류하여 홈 화면을 깔끔하게 정리하세요.
+• スマートフォルダ整理
+動画配信、TVアプリ、ゲーム、仕事、サイドロードなどのフォルダに自動・手動で整理。名前の変更や並べ替えも自由。
 
-• 사이드로로드(Sideload) 앱 완벽 지원
-모바일 전용 앱도 별도 도구 없이 홈 화면에서 바로 감지하고 손쉽게 실행할 수 있습니다.
+• Web / URLショートカット
+お気に入りのWebサイトやローカルメディア画面を、アプリ一覧やカテゴリに直接ピン留めできます。
 
-• OLED 번인 방지 화면보호기
-설정된 유휴 시간에 맞춰 실행되는 앰비언트 화면보호기로 OLED 및 AMOLED TV 디스플레이 번인을 예방합니다.
+• キッズ対応ゲストモード
+許可したアプリのみを表示し、設定やシークレット保管庫をPINまたはリモコン操作でロックできます。
 
-• 맞춤형 16:9 배너 설정 (Banner Fixer)
-저화질 배너나 누락된 이미지를 고해상도 이미지 또는 웹 URL로 손쉽게 교체할 수 있습니다.
+• 起動時オートランチ
+起動時に5秒のキャンセル可能なカウントダウン後、お気に入りアプリを自動起動します。
 
-• 리모컨 숫자 핫키 (0~9)
-자주 사용하는 앱을 리모컨 숫자 버튼에 등록하여 언제 어디서나 즉시 실행하세요.
+• リモコン検索＆数字ホットキー (0〜9)
+テレビリモコン用の画面キーボードとクイック絞り込みに対応。数字キー(0〜9)にアプリを割り当てて即起動。
 
-• 앱 숨기기 및 스텔스 보관함
-자주 쓰지 않는 기본 앱을 숨기거나 비밀번호로 안전하게 잠글 수 있습니다.
+• サイドロード対応＆16:9カスタムバナー
+モバイルアプリもTVアプリと同じ画面から起動でき、高解像度16:9バナー画像やURLを設定可能。
 
-• OLED 퓨어 블랙 테마 및 배경화면
-OLED 디스플레이에 최적화된 리얼 블랙, 세련된 그라데이션 및 사용자 지정 배경화면을 지원합니다.
+• OLED焼き付き防止・スリープタイマー・夜間減光
+ピクセルシフト対応スクリーンセーバー、夜間ディマー予定、スリープタイマーを搭載。
 
-• 리모컨 D-Pad 최적화 내비게이션
-TV 리모컨 방향키 조작에 최적화된 부드럽고 빠른 화면 전환을 제공합니다.
+• 利用統計・バックグラウンド停止・JSONバックアップ
+端末内の起動統計、メモリ解放、ストレージ確認、ポータブルJSONバックアップ＆復元に対応。
 
-• 메모리 최적화 및 설정 백업
-백그라운드 앱 강제 종료로 RAM을 확보하고, 설정을 JSON 파일로 백업 및 복원하세요.
+• ステルス保管庫＆ダークテーマ
+不要なシステムアプリを非表示にし、SHA-256 PINでロック。Obsidianや純黒OLEDテーマを選択可能。
 
-🔒 개인정보 보호
-Aura TV는 사용자의 개인정보를 수집하지 않습니다. 앱 목록 조회는 오직 기기 내부에서 홈 화면 표시 목적으로만 안전하게 사용됩니다."
-"zh-CN","Chinese (Simplified)","Aura TV: 智能电视桌面","专为 Android TV 与 Google TV 打造的简洁流畅桌面启动器。","Aura TV 是一款专为智能电视、电视盒子与投影仪量身打造的高效、轻量且深度可定制的 Android TV 桌面启动器。
+プライバシーと広告ゼロの約束
+広告や寄付の案内は一切ありません。インストール済みアプリの取得は端末内のみで処理されます。"
+"ko-KR","Korean (South Korea)","Aura TV 런처 - 광고 없음","광고 없이 빠르고 깔끔한 Android TV·Google TV 스마트 런처.","Android TV 및 Google TV 셋톱박스를 위한 빠르고 세련된 100% 광고 없는 홈 화면, Aura TV 런처를 만나보세요.
 
-✨ 核心功能
+주요 기능
 
-• 智能应用分类管理
-支持创建流媒体、游戏、系统应用及侧载应用等动态文件夹，让电视主屏井井有条。
+• 스마트 폴더 정리
+스트리밍, TV 앱, 게임, 업무, 사이드로드 등 폴더별로 깔끔하게 정리하고 이름과 순서를 자유롭게 변경하세요.
 
-• 完美支持侧载（Sideload）应用
-自动识别手机版横竖屏应用，无需第三方工具即可在主屏一键打开所有侧载软件。
+• 웹 및 URL 바로가기
+자주 방문하는 웹 스트리밍이나 미디어 대시보드 URL을 홈 그리드와 카테고리에 바로 추가할 수 있습니다.
 
-• OLED 防烧屏保护
-内置休眠环境屏保，支持自定义无操作等待时长，有效保护 OLED / AMOLED 电视屏幕。
+• 어린이 보호 게스트 모드
+허용된 앱만 표시하고 설정과 보안 보관함은 PIN 또는 리모컨 D-Pad 조합으로 잠급니다.
 
-• 自定义 16:9 高清海报横幅 (Banner Fixer)
-支持使用本地图片或网络链接替换低清、模糊的应用图标，让桌面排版精致清晰。
+• 시작 시 자동 실행
+앱 시작 후 취소 가능한 5초 카운트다운 뒤 원하는 앱을 자동으로 실행합니다.
 
-• 遥控器数字快捷键 (0-9)
-可将常用应用绑定至遥控器数字键，主屏任意界面按键秒速直达。
+• 리모컨 검색 및 숫자 단축키 (0–9)
+TV 리모컨용 온스크린 키보드와 빠른 필터로 검색하고 숫자 키(0–9)로 앱을 즉시 실행하세요.
 
-• 应用隐藏与隐私保险箱
-一键隐藏不常用的系统自带应用，支持设置密码保护私密应用。
+• 사이드로드 앱 및 16:9 맞춤 배너
+외부 설치 모바일 앱도 함께 실행하고 16:9 고화질 이미지 또는 URL로 배너를 교체할 수 있습니다.
 
-• OLED 纯黑主题与个性化壁纸
-提供专为 OLED 优化的纯黑主题、炫彩渐变背景，并支持自由导入个人高清壁纸。
+• OLED 번인 방지, 취침 타이머 및 야간 밝기 조절
+픽셀 시프트 화면 보호기, 야간 자동 어둡게 설정, 취침 타이머 배지를 제공합니다.
 
-• 专为遥控器十字方向键优化
-针对 TV 遥控器深度调优，焦点移动顺滑灵敏，交互自然无延迟。
+• 사용 통계, 백그라운드 정리 및 JSON 백업
+기기 내 실행 통계를 확인하고 백그라운드 앱을 종료하며 JSON 백업으로 설정을 복원하세요.
 
-• 内存释放与配置备份
-支持快捷停止后台耗电进程，并可通过 JSON 文件轻松备份与还原所有桌面布局设置。
+• 보안 보관함 및 Obsidian 테마
+시스템 앱을 숨기거나 SHA-256 PIN으로 비공개 앱을 잠그고 Obsidian 및 순수 OLED 블랙 테마를 적용하세요.
 
-🔒 隐私承诺
-Aura TV 尊重用户隐私。应用扫描权限仅在设备本地用于展示应用列表，绝不会收集或上传任何个人数据。"
-"zh-TW","Chinese (Traditional)","Aura TV: 智慧電視桌面","專為 Android TV 與 Google TV 打造的極簡流暢桌面啟動器。","Aura TV 是一款專為智慧電視、電視盒及投影設備量身打造的極速、極簡且具備高度自訂彈性的 Android TV 桌面啟動器。
+개인정보 보호 및 무광고 원칙
+광고 및 후원 유도 팝업이 전혀 없으며, 설치된 앱 목록은 기기 내부에서만 안전하게 처리됩니다."
+"zh-CN","Chinese (Simplified)","Aura TV 桌面 - 无广告","纯净无广告、极速流畅的 Android TV 与 Google TV 智能桌面。","使用 Aura TV 桌面焕新您的电视主屏幕——专为 Android TV、Google TV 与电视盒子打造的极速、简约、100% 无广告桌面启动器。
 
-✨ 主要特色
+核心功能
 
-• 智慧應用分類管理
-支援建立串流影音、遊戲、TV 應用及側載應用等動態資料夾，讓首頁整潔有序。
+• 智能文件夹分类
+将电视与手机应用归类到流媒体、TV 应用、游戏、办公和侧载应用文件夹，支持自定义排序与重命名。
 
-• 完整支援側載（Sideload）應用
-自動偵測手機版應用程式，無需額外工具即可直接在電視首頁開啟所有側載 App。
+• 自定义网页与 URL 快捷方式
+把常用视频网站或本地网页控制台直接添加到主桌面网格与分类中。
 
-• OLED 防烙印保護螢幕保護程式
-內建待機環境螢幕保護程式，可自訂閒置時間，貼心保護 OLED / AMOLED 螢幕避免烙印。
+• 儿童安全访客模式
+仅显示已批准的应用，并通过 PIN 码或遥控器方向键组合锁定设置与隐私保险箱。
 
-• 自訂 16:9 高畫質橫幅海報 (Banner Fixer)
-支援以本機圖片或網路網址替換模糊的圖示，打造視覺極致美觀的電視牆。
+• 开机自动启动
+开启后可在 5 秒可取消倒计时结束后自动打开您最常用的应用。
 
-• 遙控器數字快捷鍵 (0-9)
-可將常用 App 綁定至遙控器數字鍵（0 至 9），一鍵秒速啟動最愛應用。
+• 遥控器搜索与数字快捷键 (0–9)
+内置大屏虚拟键盘与快速筛选，还可将常用应用绑定至遥控器 0–9 数字键一键启动。
 
-• 應用隱藏與隱私保險箱
-輕鬆隱藏鮮少使用的系統內建 App，並支援設定密碼保護個人私密應用。
+• 侧载应用支持与 16:9 自定义横幅
+与原生电视应用同屏启动侧载应用，并支持用本地图片或 URL 替换 16:9 高清横幅。
 
-• OLED 純黑主題與自訂桌布
-提供針對 OLED 面板最佳化的純黑極簡風格、流光漸層主題，並支援匯入自訂桌布。
+• OLED 防烧屏、睡眠定时与夜间调光
+提供像素偏移护屏、定时夜间调暗以及直观的睡眠倒计时胶囊。
 
-• 遙控器方向鍵極致流暢操控
-專為電視遙控器十字方向鍵深度優化，焦點切換順暢靈敏，反應迅速。
+• 使用统计、后台清理与 JSON 备份
+本地查看启动统计、一键结束后台占用进程，并随时导出或还原 JSON 配置备份。
 
-• 記憶體釋放與設定備份
-支援快速停止背景佔用資源的應用，並提供 JSON 格式設定備份與還原功能。
+• 隐私保险箱与深邃主题
+隐藏多余系统应用或使用 SHA-256 PIN 锁定私密应用，搭配曜石玻璃与纯黑 OLED 主题。
 
-🔒 隱私保障
-Aura TV 重視您的隱私。應用程式掃描僅於本機執行以利顯示清單，絕不收集或上傳任何個人資訊。"
-"vi-VN","Vietnamese (Vietnam)","Aura TV: Launcher cho TV","Trình khởi chạy mượt mà, gọn nhẹ cho Android TV và Google TV.","Nâng tầm trải nghiệm TV của bạn với Aura TV – launcher mượt mà, tối giản và tùy biến chuyên sâu dành cho Smart TV, Android Box và Google TV.
+隐私与无广告承诺
+完全无广告、无捐赠弹窗。应用扫描仅在本地设备运行，绝不上传个人数据。"
+"zh-TW","Chinese (Traditional)","Aura TV 桌面 - 無廣告","純淨無廣告、極速流暢的 Android TV 與 Google TV 智慧桌面。","使用 Aura TV 桌面升級您的電視主畫面——專為 Android TV、Google TV 與電視盒打造的極速、簡潔、100% 無廣告啟動器。
 
-✨ TÍNH NĂNG NỔI BẬT
+核心功能
 
-• Phân loại ứng dụng thông minh
-Sắp xếp ứng dụng theo thư mục động: Truyền hình, Xem phim, Trò chơi, Công việc và Ứng dụng ngoài (Sideloaded).
+• 智慧資料夾分類
+將電視與側載應用程式整理至串流影音、TV 應用、遊戲、工作等資料夾，支援重新命名與排序。
 
-• Hỗ trợ toàn diện ứng dụng Sideload
-Dễ dàng tìm và mở mọi ứng dụng di động cài đặt ngoài mà không cần cài thêm công cụ phụ trợ.
+• 自訂網頁與 URL 捷徑
+把常用串流網頁或區域網路控制台直接加入主畫面格線與分類中。
 
-• Chống lưu ảnh (Burn-in) cho màn hình OLED
-Trình bảo vệ màn hình hiển thị nền tối tự động kích hoạt sau khoảng thời gian chờ, bảo vệ tấm nền OLED tối ưu.
+• 兒童安全訪客模式
+僅顯示核准的應用程式，並以 PIN 碼或遙控器方向鍵組合鎖定設定與隱私保險箱。
 
-• Tùy chỉnh Banner 16:9 sắc nét (Banner Fixer)
-Thay thế các icon bị mờ hoặc thiếu hình ảnh bằng banner độ phân giải cao từ bộ nhớ hoặc đường dẫn URL.
+• 啟動自動開啟
+開啟後於可取消的 5 秒倒數後自動啟動指定應用程式。
 
-• Gán phím số điều khiển nhanh (0–9)
-Cài đặt ứng dụng yêu thích vào các phím số từ 0 đến 9 trên remote để mở ngay lập tức chỉ với 1 bấm.
+• 遙控器搜尋與數字快捷鍵 (0–9)
+提供大螢幕虛擬鍵盤與快速篩選，並支援設定遙控器 0–9 數字鍵一鍵開啟應用。
 
-• Quản lý hiển thị & Két bảo mật (Stealth Vault)
-Ẩn bớt các ứng dụng hệ thống không dùng đến hoặc khóa ứng dụng riêng tư bằng mật khẩu.
+• 側載支援與 16:9 自訂橫幅
+與原生 TV 應用一同顯示並啟動側載程式，亦可自訂高畫質 16:9 本地圖片或網址橫幅。
 
-• Giao diện Đen thuần OLED & Hình nền tùy chọn
-Hỗ trợ chủ đề Pure Black tiết kiệm điện cho màn OLED, hiệu ứng Gradient hiện đại và hình nền tự chọn.
+• OLED 防烙印、睡眠定時與夜間調光
+內建像素偏移螢幕保護、排程夜間降亮與睡眠定時倒數提示。
 
-• Điều hướng D-Pad mượt mà
-Giao diện được thiết kế tối ưu tuyệt đối cho remote điều khiển từ xa, phản hồi nhanh và chuẩn xác.
+• 使用統計、背景清理與 JSON 備份
+於本機檢視啟動次數統計、停止背景耗電應用，並匯出或還原 JSON 設定備份。
 
-• Quản lý bộ nhớ & Sao lưu cấu hình
-Đóng ứng dụng chạy ngầm giải phóng RAM và sao lưu/khôi phục cài đặt dễ dàng qua tệp JSON.
+• 隱私保險箱與深色主題
+隱藏系統雜項或透過 SHA-256 PIN 鎖定私密應用，支援黑曜玻璃與純黑 OLED 主題。
 
-🔒 BẢO MẬT & QUYỀN RIÊNG TƯ
-Aura TV tuyệt đối tôn trọng quyền riêng tư của bạn. Quyền quét ứng dụng chỉ hoạt động cục bộ trên thiết bị để hiển thị danh sách app. Không có bất kỳ dữ liệu cá nhân nào bị thu thập."
-"id-ID","Indonesian (Indonesia)","Aura TV: Launcher Smart TV","Launcher bersih, cepat, dan fleksibel untuk Android TV & Google TV.","Ubah tampilan Android TV Anda dengan Aura TV, launcher ringan, cepat, dan dapat dipersonalisasi sepenuhnya untuk Smart TV dan TV Box.
+隱私與無廣告承諾
+零廣告、零贊助提示。已安裝應用掃描僅於本機運作，全面守護您的隱私。"
+"vi-VN","Vietnamese (Vietnam)","Aura TV Launcher - Không Ads","Trình khởi chạy Android TV & Google TV nhanh, gọn, hoàn toàn không quảng cáo.","Làm mới màn hình TV với Aura TV Launcher — trình khởi chạy siêu nhanh, tinh gọn và 100% không quảng cáo cho Android TV, Google TV và TV Box.
 
-✨ FITUR UTAMA
+TÍNH NĂNG NỔI BẬT
 
-• Pengelompokan Aplikasi Pintar
-Atur aplikasi Anda ke dalam folder dinamis seperti Streaming, Game, TV, dan Aplikasi Sideload.
+• Sắp xếp thư mục thông minh
+Phân loại ứng dụng vào các nhóm Truyền hình, Giải trí, Trò chơi, Công việc và Sideload; dễ dàng đổi tên và sắp xếp thứ tự.
 
-• Dukungan Penuh Aplikasi Sideload
-Buka semua aplikasi mobile hasil sideload dengan mudah berdampingan dengan aplikasi TV resmi.
+• Lối tắt Web & URL tùy chỉnh
+Thêm trang web xem phim hoặc bảng điều khiển nội bộ trực tiếp vào lưới ứng dụng và danh mục.
 
-• Perlindungan Burn-In Layar OLED
-Screensaver otomatis dengan timer inaktivitas untuk melindungi layar OLED dari risiko burn-in.
+• Chế độ Khách an toàn cho trẻ em
+Chỉ hiển thị các ứng dụng được phép, đồng thời khóa Cài đặt và Kho bảo mật bằng mã PIN hoặc tổ hợp D-Pad.
 
-• Kustomisasi Banner HD (Banner Fixer)
-Ganti ikon resolusi rendah dengan banner 16:9 beresolusi tinggi menggunakan file lokal atau tautan URL.
+• Tự động mở ứng dụng khi khởi động
+Mở ngay ứng dụng yêu thích sau bộ đếm ngược 5 giây có thể hủy bất cứ lúc nào.
 
-• Tombol Pintas Remote (0-9)
-Tetapkan aplikasi favorit ke tombol angka pada remote untuk membukanya secara instan.
+• Tìm kiếm bằng điều khiển & Phím tắt (0–9)
+Tìm ứng dụng nhanh với bàn phím điều khiển trên màn hình, bộ lọc nhanh và phím số 0–9 trên remote.
 
-• Sembunyikan Aplikasi & Vault Rahasia
-Sembunyikan aplikasi bawaan yang tidak terpakai atau amankan aplikasi pribadi dengan kode sandi.
+• Hỗ trợ app Sideload & Banner 16:9
+Mở ứng dụng di động cài ngoài cùng app TV và thay thế ảnh mờ bằng banner HD 16:9 hoặc URL.
 
-• Tema Hitam OLED & Wallpaper Kustom
-Pilih tema hitam murni hemat daya untuk panel OLED, gradien modern, atau wallpaper favorit Anda.
+• Bảo vệ màn hình OLED, Hẹn giờ ngủ & Giảm sáng đêm
+Trình bảo vệ dịch chuyển điểm ảnh, lịch giảm sáng ban đêm và bộ đếm giờ ngủ gọn nhẹ.
 
-• Navigasi Remote D-Pad yang Responsif
-Dirancang khusus agar nyaman dan responsif saat dikendalikan dengan tombol arah remote TV.
+• Thống kê sử dụng, Dừng app nền & Sao lưu JSON
+Xem thống kê mở app cục bộ, giải phóng RAM, kiểm tra bộ nhớ và xuất/khôi phục bản sao lưu JSON.
 
-• Pengoptimalan Memori & Cadangan Pengaturan
-Hentikan aplikasi latar belakang untuk menghemat RAM dan cadangkan pengaturan ke format JSON.
+• Kho bảo mật & Giao diện Obsidian
+Ẩn ứng dụng hệ thống ít dùng hoặc khóa bằng PIN SHA-256 trên nền Obsidian Glass hay Đen OLED thuần túy.
 
-🔒 PRIVASI TERJAGA
-Aura TV menghormati privasi Anda. Pemindaian aplikasi hanya dilakukan secara lokal di perangkat Anda. Tidak ada data pribadi yang dikumpulkan."
-"hi-IN","Hindi (India)","Aura TV: स्मार्ट टीवी लॉन्चर","Android TV और Google TV के लिए तेज़, साफ़ और कस्टमाइज़ेबल लॉन्चर।","Aura TV के साथ अपने स्मार्ट टीवी को दें एक नया रूप! यह Android TV और टीवी बॉक्स के लिए एक बेहद तेज़, साफ़ और आसान टीवी लॉन्चर है।
+CAM KẾT RIÊNG TƯ & KHÔNG QUẢNG CÁO
+Không quảng cáo, không lời nhắc quyên góp. Việc quét ứng dụng cài đặt chỉ xử lý hoàn toàn trên thiết bị."
+"id-ID","Indonesian (Indonesia)","Aura TV Launcher - Tanpa Iklan","Peluncur Android TV & Google TV yang cepat, rapi, dan bebas iklan.","Perbarui tampilan TV Anda dengan Aura TV Launcher — peluncur cepat, modern, dan 100% tanpa iklan untuk Android TV, Google TV, dan TV Box.
 
-✨ मुख्य विशेषताएं
+FITUR UNGGULAN
 
-• स्मार्ट ऐप फोल्डर
-अपने ऐप्स को स्ट्रीमिंग, गेम्स, टीवी और साइडलोडेड कैटेगरी में व्यवस्थित करें।
+• Pengaturan Folder Cerdas
+Kelompokkan aplikasi ke folder Streaming, Aplikasi TV, Game, Kerja, dan Sideload serta atur ulang namanya.
 
-• साइडलोडेड (Sideloaded) ऐप्स सपोर्ट
-बाहर से इंस्टॉल किए गए मोबाइल ऐप्स को सीधे होम स्क्रीन से आसानी से खोजें और चलाएं।
+• Pintasan Web & URL Kustom
+Tambahkan situs streaming favorit atau dasbor web lokal langsung ke grid utama dan kategori.
 
-• OLED डिस्प्ले बर्न-इन सुरक्षा
-इनबिल्ट स्क्रीनसेवर आपके OLED और AMOLED टीवी स्क्रीन को बर्न-इन से सुरक्षित रखता है।
+• Mode Tamu Ramah Anak
+Tampilkan hanya aplikasi yang disetujui dan kunci Pengaturan serta Brankas dengan PIN atau kombinasi D-Pad.
 
-• कस्टम 16:9 बैनर (Banner Fixer)
-धुंधले या छूटे हुए ऐप आइकन्स को हाई-रेजोल्यूशन बैनर या इमेज लिंक से आसानी से बदलें।
+• Buka Otomatis Saat Mulai
+Buka aplikasi favorit secara otomatis setelah hitungan mundur 5 detik yang dapat dibatalkan.
 
-• रिमोट नंबर हॉटकीज़ (0–9)
-अपने पसंदीदा ऐप्स को रिमोट के 0-9 नंबर बटन पर सेट करें और एक क्लिक में शुरू करें।
+• Pencarian Remote & Tombol Pintas (0–9)
+Cari aplikasi dengan keyboard remote di layar dan filter cepat, atau pasang ke tombol angka 0–9.
 
-• ऐप्स छिपाएं और सीक्रेट वॉल्ट
-गैर-ज़रूरी सिस्टम ऐप्स को छिपाएं या निजी ऐप्स को पासकोड से सुरक्षित रखें।
+• Dukungan Sideload & Banner 16:9
+Jalankan aplikasi sideload bersama aplikasi TV bawaan dan ganti gambar buram dengan banner 16:9 tajam.
 
-• OLED ब्लैक थीम और वॉलपेपर्स
-OLED स्क्रीनों के लिए प्योर ब्लैक थीम, आधुनिक ग्रेडिएंट्स और कस्टम वॉलपेपर्स लगाएं।
+• Perlindungan OLED, Pengatur Waktu Tidur & Redup Malam
+Lindungi panel OLED dengan pergeseran piksel, jadwal peredupan malam, dan timer tidur.
 
-• टीवी रिमोट D-Pad के अनुकूल
-रिमोट कंट्रोल के साथ आसान और बेहद तेज़ नेविगेशन।
+• Statistik Pemakaian, Deep Stop & Cadangan JSON
+Pantau statistik lokal, hentikan aplikasi latar belakang, dan ekspor atau pulihkan cadangan JSON.
 
-• मेमोरी मैनेजमेंट और बैकअप
-बैकग्राउंड ऐप्स को बंद करके रैम खाली करें और सेटिंग्स का JSON बैकअप लें।
+• Brankas Tersembunyi & Tema Obsidian
+Sembunyikan aplikasi sistem atau kunci dengan PIN SHA-256 dalam tema Obsidian Glass atau Hitam OLED murni.
 
-🔒 गोपनीयता
-Aura TV आपकी निजता का पूरा सम्मान करता है। ऐप्स की जांच केवल आपके टीवी पर स्थानीय रूप से होती है। कोई डेटा एकत्र नहीं किया जाता है।"
-"th-TH","Thai (Thailand)","Aura TV: ลอนเชอร์สำหรับทีวี","ลอนเชอร์ที่รวดเร็ว เรียบง่าย สำหรับ Android TV และ Google TV","ยกระดับประสบการณ์การใช้งาน Android TV ของคุณด้วย Aura TV ลอนเชอร์ที่ทำงานได้รวดเร็ว เรียบหรู และปรับแต่งได้อย่างอิสระสำหรับสมาร์ททีวีและกล่องทีวี
+PRIVASI & BEBAS IKLAN
+Tanpa iklan dan tanpa ajakan donasi. Pemindaian aplikasi terpasang diproses sepenuhnya secara lokal."
+"hi-IN","Hindi (India)","Aura TV लॉन्चर - बिना विज्ञापन","Android TV और Google TV के लिए तेज़, साफ़ और बिना विज्ञापन वाला स्मार्ट लॉन्चर।","Aura TV Launcher के साथ अपनी टीवी होम स्क्रीन को बेहतर बनाएं — Android TV, Google TV और टीवी बॉक्स के लिए तेज़, सुंदर और 100% विज्ञापन-मुक्त लॉन्चर।
 
-✨ ฟังก์ชันเด่น
+मुख्य विशेषताएं
 
-• จัดระเบียบแอปอย่างชาญฉลาด
-จัดกลุ่มแอปพลิเคชันลงในโฟลเดอร์ เช่น สตรีมมิง, เกม, แอปทีวี และแอป Sideload เพื่อให้หน้าจอหลักสะอาดตา
+• स्मार्ट फ़ोल्डर व्यवस्था
+स्ट्रीमिंग, टीवी ऐप्स, गेम्स, काम और साइडलोड फ़ोल्डरों में ऐप्स व्यवस्थित करें और क्रम व नाम बदलें।
 
-• รองรับแอป Sideload ครบครัน
-เปิดใช้งานแอปมือถือที่ติดตั้งเพิ่มเติมได้อย่างสะดวกบนหน้าจอหลักโดยไม่ต้องใช้โปรแกรมเสริม
+• कस्टम वेब और URL शॉर्टकट
+अपनी पसंदीदा वेब स्ट्रीमिंग साइट्स या स्थानीय डैशबोर्ड सीधे मुख्य ऐप ग्रिड में जोड़ें।
 
-• ป้องกันอาการจอเบิร์นสำหรับจอ OLED
-สกรีนเซฟเวอร์พักหน้าจออัตโนมัติ ช่วยปกป้องหน้าจอ OLED และ AMOLED จากปัญหาภาพค้างติดหน้าจอ
+• बच्चों के लिए सुरक्षित गेस्ट मोड
+केवल स्वीकृत ऐप्स दिखाएं और सेटिंग्स व वॉल्ट को PIN या D-Pad कॉम्बो से लॉक रखें।
 
-• ปรับแต่งแบนเนอร์ความละเอียดสูง (Banner Fixer)
-เปลี่ยนภาพแบนเนอร์ที่ไม่ชัดให้เป็นภาพ 16:9 คุณภาพสูงจากไฟล์ในเครื่องหรือลิงก์รูปภาพ
+• स्टार्टअप ऑटो-लॉन्च
+शुरू होते ही 5-सेकंड के रद्द करने योग्य काउंटडाउन के बाद अपना पसंदीदा ऐप अपने आप खोलें।
 
-• ปุ่มลัดตัวเลขบนรีโมต (0-9)
-ตั้งค่าแอปโปรดให้เปิดทันทีเพียงกดปุ่มตัวเลข 0 ถึง 9 บนรีโมตคอนโทรล
+• टीवी रिमोट सर्च और शॉर्टकट (0–9)
+ऑन-स्क्रीन रिमोट कीबोर्ड व त्वरित फ़िल्टर से खोजें, या 0–9 नंबर कुंजियों पर ऐप असाइन करें।
 
-• ซ่อนแอปและห้องนิรภัยส่วนตัว (Stealth Vault)
-ซ่อนแอปของระบบที่ไม่ได้ใช้งาน หรือล็อกแอปสำคัญด้วยรหัสผ่านส่วนตัว
+• साइडलोड ऐप्स और 16:9 बैनर
+टीवी ऐप्स के साथ साइडलोडेड मोबाइल ऐप्स चलाएं और स्पष्ट 16:9 बैनर या URL सेट करें।
 
-• ธีมสีดำสนิทสำหรับจอ OLED และภาพพื้นหลัง
-เลือกธีมสีดำ Pure Black เพื่อการประหยัดพลังงาน หรือเปลี่ยนภาพพื้นหลังได้ตามต้องการ
+• OLED सुरक्षा, स्लीप टाइमर और नाइट डिम
+पिक्सेल-शिफ्ट स्क्रीनसेवर, शेड्यूल नाइट डिमिंग और स्लीप टाइमर से OLED स्क्रीन की रक्षा करें।
 
-• ควบคุมง่ายด้วยปุ่มทิศทาง D-Pad
-ออกแบบมาโดยเฉพาะสำหรับการเลื่อนสั่งการด้วยรีโมตทีวี ตอบสนองได้อย่างลื่นไหล
+• उपयोग आंकड़े, डीप स्टॉप और JSON बैकअप
+स्थानीय उपयोग आंकड़े देखें, बैकग्राउंड ऐप्स बंद करें और JSON बैकअप निर्यात या पुनर्स्थापित करें।
 
-• จัดการหน่วยความจำและสำรองข้อมูล
-ปิดแอปเบื้องหลังเพื่อคืนพื้นที่ RAM และสำรองการตั้งค่าเก็บไว้ในรูปแบบ JSON ได้ง่ายดาย
+• स्टेल्थ वॉल्ट और डार्क थीम
+सिस्टम ऐप्स छिपाएं या SHA-256 PIN से लॉक करें, Obsidian Glass या शुद्ध OLED ब्लैक थीम के साथ।
 
-🔒 ความเป็นส่วนตัว
-Aura TV ทำงานบนอุปกรณ์ของคุณโดยตรง ไม่มีการเก็บรวบรวมหรือส่งต่อข้อมูลส่วนบุคคลใดๆ"
-"tr-TR","Turkish (Turkey)","Aura TV: TV Başlatıcı","Android TV ve Google TV için hızlı, sade ve özelleştirilebilir başlatıcı.","Android TV deneyiminizi Aura TV ile yenileyin! Smart TV'ler ve TV kutuları için özel olarak tasarlanmış hızlı, sade ve tamamen özelleştirilebilir başlatıcı.
+गोपनीयता और विज्ञापन-मुक्त वादा
+कोई विज्ञापन नहीं और कोई दान संदेश नहीं। इंस्टॉल किए गए ऐप्स की सूची केवल आपके डिवाइस पर स्थानीय रूप से रहती है।"
+"th-TH","Thai (Thailand)","Aura TV ลอนเชอร์ - ไร้โฆษณา","ลอนเชอร์สำหรับ Android TV และ Google TV ที่เร็ว สะอาด และไม่มีโฆษณา 100%","ยกระดับหน้าจอหลักทีวีของคุณด้วย Aura TV Launcher — ลอนเชอร์ที่รวดเร็ว เรียบหรู และไม่มีโฆษณา 100% สำหรับ Android TV, Google TV และกล่องทีวี
 
-✨ ÖNE ÇIKAN ÖZELLİKLER
+คุณสมบัติเด่น
 
-• Akıllı Uygulama Düzenleme
-Uygulamalarınızı Yayın, Oyunlar, TV ve Sideload gibi dinamik klasörlerde toplayarak ana ekranınızı düzenli tutun.
+• จัดระเบียบโฟลเดอร์อัจฉริยะ
+จัดกลุ่มแอปเป็นหมวดสตรีมมิ่ง แอปทีวี เกม งาน และ Sideload พร้อมเปลี่ยนชื่อและเรียงลำดับได้
 
-• Sideload Uygulama Desteği
-Harici olarak yüklenen tüm mobil uygulamaları doğrudan ana ekrandan kolayca başlatın.
+• ทางลัดเว็บและ URL แบบกำหนดเอง
+เพิ่มเว็บไซต์สตรีมมิ่งหรือหน้าเว็บที่ใช้บ่อยไว้ในตารางแอปหลักได้ทันที
 
-• OLED Yanma Koruması (Anti Burn-In)
-Ayarlanabilir hareketsizlik zamanlayıcılı ortam ekran koruyucusu ile OLED ekranınızı koruyun.
+• โหมดผู้เยี่ยมชมปลอดภัยสำหรับเด็ก
+แสดงเฉพาะแอปที่อนุญาต และล็อกการตั้งค่ากับห้องนิรภัยด้วย PIN หรือปุ่ม D-Pad
 
-• Özel 16:9 Banner Düzenleyici (Banner Fixer)
-Düşük çözünürlüklü uygulama simgelerini yerel dosya veya internet bağlantısıyla yüksek kaliteli banner'larla değiştirin.
+• เปิดแอปอัตโนมัติเมื่อเริ่มต้น
+เปิดแอปโปรดอัตโนมัติหลังนับถอยหลัง 5 วินาทีซึ่งยกเลิกได้
 
-• Kumanda Sayı Kısayolları (0-9)
-Favori uygulamalarınızı kumandanızın 0-9 sayı tuşlarına atayarak tek tuşla anında açın.
+• ค้นหาด้วยรีโมทและปุ่มลัด (0–9)
+ค้นหาไวด้วยคีย์บอร์ดรีโมทบนหน้าจอและตัวกรอง หรือกำหนดแอปให้ปุ่มตัวเลข 0–9
 
-• Uygulama Gizleme ve Gizli Kasa
-Kullanmadığınız sistem uygulamalarını gizleyin veya özel uygulamalarınızı şifreyle kilitleyin.
+• รองรับแอป Sideload และแบนเนอร์ 16:9
+เปิดแอป Sideload คู่กับแอปทีวีและเปลี่ยนแบนเนอร์เป็นภาพ 16:9 คมชัดหรือ URL ได้
 
-• OLED Saf Siyah Temalar ve Duvar Kağıtları
-OLED ekranlara özel saf siyah temalar, modern renk geçişleri veya kendi duvar kağıtlarınızı kullanın.
+• ปกป้องจอ OLED, ตั้งเวลาปิด และหรี่แสงกลางคืน
+ถนอมจอ OLED ด้วยการเลื่อนพิกเซล ตั้งเวลาลดแสงกลางคืน และตัวนับถอยหลังเวลาพักเครื่อง
 
-• D-Pad Kumanda ile Akıcı Gezinme
-TV kumandalarıyla kusursuz uyum sağlayan hızlı ve doğal yön tuşu kontrolü.
+• สถิติการใช้งาน, หยุดแอปเบื้องหลัง และสำรอง JSON
+ดูสถิติการใช้งานในเครื่อง ปิดแอปเบื้องหลังเพื่อคืนแรม และสำรองหรือกู้คืนไฟล์ JSON
 
-• Bellek Yönetimi ve Yedekleme
-Arka plan uygulamalarını kapatıp belleği temizleyin ve ayarlarınızı JSON olarak yedekleyin.
+• ห้องนิรภัยซ่อนแอปและธีม Obsidian
+ซ่อนแอประบบหรือล็อกด้วย PIN SHA-256 พร้อมธีม Obsidian Glass และดำสนิท OLED
 
-🔒 GİZLİLİK
-Aura TV gizliliğinize saygı duyar. Uygulama taraması tamamen yerel olarak yapılır. Kişisel verileriniz asla toplanmaz veya paylaşılmaz."
-"pl-PL","Polish (Poland)","Aura TV: Launcher na TV","Szybki, przejrzysty i konfigurowalny launcher na Android TV i Google TV.","Odkryj nowy wymiar wygody z Aura TV – szybkim, minimalistycznym i w pełni konfigurowalnym launcherem dla Android TV oraz przystawek Smart TV.
+ความเป็นส่วนตัวและไร้โฆษณา
+ไม่มีโฆษณาและไม่มีข้อความขอรับบริจาค การสแกนแอปทำงานเฉพาะภายในเครื่องของคุณเท่านั้น"
+"tr-TR","Turkish (Turkey)","Aura TV Başlatıcı - Reklamsız","Android TV ve Google TV için hızlı, sade ve tamamen reklamsız başlatıcı.","TV ana ekranınızı Aura TV Launcher ile yenileyin — Android TV, Google TV ve TV kutuları için hızlı, şık ve %100 reklamsız başlatıcı.
 
-✨ GŁÓWNE FUNKCJE
+ÖNE ÇIKAN ÖZELLİKLER
 
-• Inteligentna Organizacja Aplikacji
-Grupuj aplikacje w dynamicznych folderach: Streaming, Gry, Narzędzia oraz Aplikacje Sideload.
+• Akıllı Klasör Düzeni
+Uygulamaları Yayın, TV Uygulamaları, Oyunlar, İş ve Sideload klasörlerinde düzenleyin; adları ve sırayı özelleştirin.
 
-• Pełna Obsługa Aplikacji Sideload
-Z łatwością uruchamiaj aplikacje mobilne zainstalowane z plików APK bezpośrednio z ekranu głównego.
+• Özel Web ve URL Kısayolları
+Sevdiğiniz yayın sitelerini veya yerel web panellerini doğrudan ana uygulama ızgarasına ekleyin.
 
-• Ochrona Ekranów OLED Przed Wypaleniem
-Wygaszacz ekranu z regulowanym czasem bezczynności chroni matryce OLED i AMOLED przed utrwaleniem obrazu.
+• Çocuklar İçin Güvenli Misafir Modu
+Yalnızca onaylı uygulamaları gösterin; Ayarlar ve Kasayı PIN veya D-Pad kombinasyonuyla kilitleyin.
 
-• Własne Banery 16:9 (Banner Fixer)
-Zastąp niewyraźne miniatury wysokiej jakości grafikami z pamięci urządzenia lub adresów URL.
+• Açılışta Otomatik Başlatma
+İsteğe bağlı olarak 5 saniyelik iptal edilebilir geri sayımla favori uygulamanızı otomatik açın.
 
-• Skróty Klawiszy Numerycznych (0–9)
-Przypisz ulubione aplikacje do przycisków numerycznych pilota, aby uruchamiać je natychmiast.
+• Kumanda Araması ve Kısayol Tuşları (0–9)
+Ekran klavyesi ve hızlı filtrelerle arama yapın veya 0–9 rakam tuşlarına uygulama atayın.
 
-• Ukrywanie Aplikacji i Sejf (Stealth Vault)
-Ukryj niepotrzebne aplikacje systemowe lub zabezpiecz prywatne programy kodem PIN.
+• Sideload Desteği ve 16:9 Afişler
+Harici mobil uygulamaları TV uygulamalarıyla yan yana açın ve net 16:9 görseller veya URL'ler atayın.
 
-• Motywy OLED True Black i Własne Tapety
-Wybieraj spośród głębokiej czerni dla ekranów OLED, nowoczesnych gradientów lub własnych tapet.
+• OLED Koruma, Uyku Zamanlayıcısı ve Gece Modu
+Piksel kaydırmalı ekran koruyucu, zamanlı gece karartma ve uyku sayacı ile OLED panelleri koruyun.
 
-• Płynna Nawigacja Pilotem (D-Pad)
-Interfejs zoptymalizowany pod kątem precyzyjnej i szybkiej obsługi pilotem telewizyjnym.
+• Kullanım İstatistikleri, Deep Stop ve JSON Yedekleme
+Yerel istatistikleri görün, arka plan uygulamalarını kapatın ve JSON yedeği dışa aktarıp geri yükleyin.
 
-• Zarządzanie Pamięcią i Kopia Zapasowa
-Zamykaj aplikacje w tle, aby zwolнить pamięć RAM, oraz twórz kopie zapasowe ustawień w pliku JSON.
+• Gizli Kasa ve Obsidian Temaları
+Sistem kalabalığını gizleyin veya özel uygulamaları SHA-256 PIN ile kilitleyin.
 
-🔒 PRYWATNOŚĆ
-Aura TV szanuje Twoją prywatność. Wykrywanie aplikacji odbywa się wyłącznie lokalnie na urządzeniu. Żadne dane nie są gromadzone."
-"nl-NL","Dutch (Netherlands)","Aura TV: Smart TV Launcher","Snelle, overzichtelijke launcher voor Android TV en Google TV.","Verbeter uw kijkervaring met Aura TV – een snelle, minimalistische en aanpasbare launcher voor Android TV en mediaspelers.
+GİZLİLİK VE REKLAMSIZ YAPI
+Reklam ve bağış istemi içermez. Yüklü uygulama taraması yalnızca cihazınızda yerel olarak çalışır."
+"pl-PL","Polish (Poland)","Aura TV Launcher - Bez Reklam","Szybki, przejrzysty launcher bez reklam dla Android TV i Google TV.","Odśwież ekran główny telewizora dzięki Aura TV Launcher — szybkiemu i w 100% wolnemu od reklam launcherowi dla Android TV oraz Google TV.
 
-✨ BELANGRIJKSTE FUNCTIES
+NAJWAŻNIEJSZE FUNKCJE
 
-• Slimme App-Mappen
-Organiseer uw apps in overzichtelijke categorieën zoals Streaming, Games, TV en Sideloaded apps.
+• Inteligentne foldery aplikacji
+Porządkuj aplikacje w kategoriach Streaming, Aplikacje TV, Gry, Praca i Sideload. Zmieniaj nazwy i kolejność.
 
-• Ondersteuning voor Sideloaded Apps
-Start eenvoudig mobiele apps die buiten de officiële TV-winkel zijn geïnstalleerd direct vanaf het startscherm.
+• Własne skróty Web i URL
+Dodawaj ulubione strony wideo lub panele sieciowe bezpośrednio do głównej siatki aplikacji.
 
-• OLED Inbrandbeveiliging
-Ingebouwde screensaver met instelbare timer beschermt uw OLED- en AMOLED-scherm tegen inbranden.
+• Bezpieczny Tryb Gościa dla dzieci
+Wyświetlaj tylko zatwierdzone aplikacje oraz blokuj Ustawienia i Sejf kodem PIN lub kombinacją D-Pad.
 
-• Aangepaste 16:9 Banners (Banner Fixer)
-Vervang onscherpe pictogrammen door scherpe HD-banners via lokale bestanden of afbeeldingslinks.
+• Automatyczne uruchamianie na starcie
+Otwieraj ulubioną aplikację automatycznie po 5-sekundowym odliczaniu z możliwością anulowania.
 
-• Sneltoetsen op de Afstandsbediening (0-9)
-Wijs favoriete apps toe aan de cijfertoetsen op uw afstandsbediening voor directe toegang.
+• Wyszukiwarka na pilota i skróty (0–9)
+Szukaj wygodnie klawiaturą ekranową i filtrami lub przypisz aplikacje do cyfr 0–9 na pilocie.
 
-• Apps Verbergen & Beveiligde Kluis
-Verberg ongebruikte systeem-apps of beveilig privétoepassingen met een toegangscode.
+• Obsługa Sideload i banery 16:9
+Uruchamiaj aplikacje spoza TV Store oraz zastępuj ikony wyraźnymi banerami 16:9 z pliku lub URL.
 
-• Stijlvolle Thema's & Puur Zwart voor OLED
-Kies uit energiezuinige zwarte thema's, moderne kleurverlopen of uw eigen achtergrondafbeeldingen.
+• Ochrona OLED, Wyłącznik i Tryb Nocny
+Chroń ekrany OLED przesunięciem pikseli, harmonogramem przyciemniania nocnego i licznikiem snu.
 
-• Geoptimaliseerd voor D-Pad Afstandsbediening
-Vloeiende en responsieve navigatie, speciaal afgestemd op de afstandsbediening van uw TV.
+• Statystyki, Deep Stop i kopia JSON
+Przeglądaj lokalne statystyki użycia, zamykaj aplikacje w tle i zapisuj kopie zapasowe JSON.
 
-• Geheugenbeheer & Back-up
-Sluit achtergrondprocessen om geheugen vrij te maken en maak eenvoudig een back-up van uw instellingen in JSON-formaat.
+• Ukryty Sejf i motywy Obsidian
+Ukrywaj zbędne aplikacje systemowe lub zabezpieczaj je kodem PIN SHA-256 w stylu Obsidian lub czystej czerni OLED.
 
-🔒 PRIVACY
-Aura TV respecteert uw privacy. Het scannen van apps gebeurt volledig lokaal. Er worden geen privégegevens verzameld of gedeeld."
-"ar","Arabic","Aura TV: واجهة التلفزيون","مشغل تطبيقات سريع، بسيط وقابل للتخصيص لأجهزة Android TV و Google TV.","ارتقِ بتجربة التلفزيون الذكي مع Aura TV، مشغل التطبيقات السريع والأنيق المصمم خصيصاً لأجهزة Android TV والتلفزيونات الذكية وأجهزة البث.
+PRYWATNOŚĆ BEZ REKLAM
+Zero reklam i zero próśb o dotacje. Skanowanie aplikacji działa wyłącznie lokalnie na Twoim urządzeniu."
+"nl-NL","Dutch (Netherlands)","Aura TV: Launcher Reclamevrij","Snelle, strakke en reclamevrije launcher voor Android TV en Google TV.","Vernieuw je tv-startscherm met Aura TV Launcher — een snelle, stijlvolle en 100% reclamevrije launcher voor Android TV, Google TV en mediaspelers.
 
-✨ المميزات الرئيسية
+BELANGRIJKSTE FUNCTIES
 
-• تنظيم ذكي للتطبيقات
-صنّف تطبيقاتك في مجلدات ديناميكية مثل: البث، الألعاب، أدوات التلفزيون والتطبيقات المحملة جانبياً.
+• Slimme Mappenindeling
+Orden apps overzichtelijk in Streaming, TV-apps, Games, Werk en Sideload, en hernoem of sorteer naar wens.
 
-• دعم كامل للتطبيقات المحملة جانبياً (Sideload)
-افتح جميع تطبيقات الهواتف المحملة جانبياً بسهولة من الشاشة الرئيسية دون الحاجة لأدوات إضافية.
+• Eigen Web- & URL-snelkoppelingen
+Plaats favoriete streamingwebsites of lokale webtools direct in je hoofdgrid en categorieën.
 
-• حماية شاشات OLED من الاحتراق
-شاشة توقف مدمجة مع مؤقت خمول مخصص لحماية شاشات OLED و AMOLED من احتراق البكسلات.
+• Kindveilige Gastmodus
+Toon alleen goedgekeurde apps en vergrendel Instellingen en Kluis met je pincode of D-pad-combinatie.
 
-• تخصيص الملصقات والخلفيات بدقة عالية (Banner Fixer)
-استبدل الأيقونات غير الواضحة بملصقات عالية الدقة بنسبة 16:9 من الذاكرة أو عبر الروابط.
+• Automatisch Starten bij Openen
+Open je favoriete app automatisch na een annuleerbare aftelling van 5 seconden.
 
-• مفاتيح أرقام سريعة على جهاز التحكم (0-9)
-عيّن تطبيقاتك المفضلة على أزرار الأرقام من 0 إلى 9 للوصول الفوري إليها بضغطة زر واحدة.
+• Zoeken met Afstandsbediening & Sneltoetsen (0–9)
+Zoek razendsnel met het schermtoetsenbord en filters of wijs apps toe aan cijfertoetsen 0–9.
 
-• إخفاء التطبيقات والخزنة السرية (Stealth Vault)
-أخفِ تطبيقات النظام غير المستخدمة أو قم بحماية تطبيقاتك الخاصة برمز سري.
+• Sideload-ondersteuning & 16:9 Banners
+Start sideload-apps naast gewone tv-apps en vervang ontbrekende hoezen door scherpe 16:9-banners.
 
-• سمات أنيقة وخلفيات مخصصة
-اختر من بين سمات الأسود النقي لشاشات OLED، والتدرجات اللونية الحديثة، أو استخدم خلفياتك المفضلة.
+• OLED-bescherming, Slaaptimer & Nachtdimming
+Bescherm OLED-schermen met pixelshift, geplande nachtdimming en een handige slaaptimer.
 
-• تنقل سلس عبر أزرار الاتجاهات (D-Pad)
-تجربة تصفح سريعة ومريحة مخصصة كلياً للتحكم عبر ريموت التلفزيون.
+• Gebruiksstatistieken, Deep Stop & JSON-back-up
+Bekijk lokale statistieken, sluit achtergrond-apps af en maak of herstel draagbare JSON-back-ups.
 
-• إدارة الذاكرة والنسخ الاحتياطي
-أغلق التطبيقات في الخلفية لتسريع الجهاز واحفظ إعداداتك بسهولة في ملف JSON.
+• Stealth Kluis & Obsidian-thema's
+Verberg systeemapps of beveilig privé-apps met een SHA-256-pincode in Obsidian of puur OLED-zwart.
 
-🔒 الخصوصية والأمان
-يحترم Aura TV خصوصيتك بالكامل. يتم فحص التطبيقات محلياً على جهازك فقط لعرضها، ولا يتم جمع أو إرسال أي بيانات شخصية على الإطلاق."
-"uk","Ukrainian (Ukraine)","Aura TV: Лаунчер для ТВ","Швидкий, зручний та налаштовуваний лаунчер для Android TV та Google TV.","Оновіть інтерфейс вашого Android TV за допомогою Aura TV — швидкого, простого та функціонального лаунчера для смарт-телевізорів і ТВ-приставок.
+PRIVACY & GEEN RECLAME
+Geen advertenties en geen donatiemeldingen. App-detectie gebeurt volledig lokaal op je apparaat."
+"ar","Arabic","مشغل Aura TV - بدون إعلانات","مشغل سريع ونظيف وخالٍ من الإعلانات لأجهزة Android TV وGoogle TV.","ارتقِ بشاشة التلفاز الرئيسية مع Aura TV Launcher — مشغل سريع وأنيق وخالٍ من الإعلانات بنسبة 100% لأجهزة Android TV وGoogle TV.
 
-✨ ОСНОВНІ ОСОБЛИВОСТІ
+المزايا الرئيسية
 
-• Розумне впорядкування додатків
-Створюйте зручні динамічні папки: Стрімінг, Ігри, ТВ-програми та Сideload-додатки.
+• تنظيم ذكي بالمجلدات
+رتب تطبيقاتك في مجلدات البث، تطبيقات التلفاز، الألعاب، العمل، والتطبيقات الجانبية مع إمكانية إعادة التسمية والترتيب.
 
-• Повна підтримка Sideload-додатків
-З легкістю знаходьте та запускайте сторонні мобільні додатки прямо з головного екрана.
+• اختصارات الويب والروابط المخصصة
+أضف مواقع البث المفضلة أو لوحات الويب المحلية مباشرة داخل شبكة التطبيقات الرئيسية.
 
-• Захист OLED-екранів від вигорання
-Фонова заставка з таймером неактивності надійно захищає OLED та AMOLED панелі від вигорання пікселів.
+• وضع الضيف الآمن للأطفال
+اعرض التطبيقات المعتمدة فقط وأغلق الإعدادات والخزنة برمز PIN أو تسلسل أزرار D-Pad.
 
-• Власні 16:9 банери (Banner Fixer)
-Замінюйте неякісні іконки на чіткі HD-банери з локальної пам'яті або за посиланням.
+• التشغيل التلقائي عند البدء
+افتح تطبيقك المفضل تلقائياً عند التشغيل بعد عد تنازلي لمدة 5 ثوانٍ قابل للإلغاء.
 
-• Швидкі клавіші на пульті (0–9)
-Призначайте улюблені програми на цифрові кнопки пульта для миттєвого запуску.
+• بحث بالريموت واختصارات الأرقام (0–9)
+ابحث بسرعة باستخدام لوحة مفاتيح الريموت والفلاتر، أو اربط التطبيقات بأزرار الأرقام 0–9.
 
-• Приховування додатків та Сейф
-Приховуйте зайві системні програми або захищайте приватні додатки паролем.
+• دعم التطبيقات الجانبية ولافتات 16:9
+شغّل التطبيقات المثبتة خارجياً بجانب تطبيقات التلفاز واستبدل الصور غير الواضحة بلافتات 16:9 عالية الدقة.
 
-• Теми оформлення та True Black OLED
-Вибирайте глибокий чорний колір для економії енергії, сучасні градієнти або власні шпалери.
+• حماية شاشات OLED ومؤقت النوم والتعتيم الليلي
+احمِ شاشات OLED بتحريك البكسل، التعتيم الليلي المجدول، ومؤقت النوم المرئي.
 
-• Зручна навігація пультом D-Pad
-Плавне та чуйне керування, спеціально адаптоване під пульти дистанційного керування.
+• إحصائيات الاستخدام وإيقاف الخلفية والنسخ الاحتياطي JSON
+تابع الإحصائيات محلياً، حرّر الذاكرة بإيقاف تطبيقات الخلفية، وصدّر أو استعد نسخ JSON الاحتياطية.
 
-• Керування пам'яттю та резервне копіювання
-Закривайте фонові процеси для звільнення оперативної пам'яті та зберігайте налаштування у JSON.
+• الخزنة المخفية وسمات Obsidian
+أخفِ تطبيقات النظام أو احمِ التطبيقات الخاصة برمز PIN بتشفير SHA-256 مع سمات Obsidian أو OLED الأسود النقي.
 
-🔒 КОНФІДЕНЦІЙНІСТЬ
-Aura TV піклується про вашу безпеку. Доступ до списку додатків використовується виключно локально."
-"sv-SE","Swedish (Sweden)","Aura TV: Smart TV Launcher","Snabb, ren och anpassningsbar startskärm för Android TV och Google TV.","Uppgradera din Android TV med Aura TV – en blixtsnabb, minimalistisk och anpassningsbar startskärm för smart-TV och streaming-enheter.
+الخصوصية والالتزام بعدم وجود إعلانات
+لا توجد إعلانات ولا مطالبات بالتبرع. فحص التطبيقات المثبتة يتم محلياً بالكامل على جهازك."
+"uk","Ukrainian (Ukraine)","Aura TV: Лаунчер без реклами","Швидкий, охайний лаунчер без реклами для Android TV та Google TV.","Оновіть головний екран телевізора з Aura TV Launcher — швидким, витонченим лаунчером повністю без реклами для Android TV, Google TV та ТВ-приставок.
 
-✨ HUVUDFUNKTIONER
+ОСНОВНІ МОЖЛИВОСТІ
 
-• Smart Apporganisering
-Sortera dina appar i dynamiska mappar som Streaming, Spel, TV och Sideloadade appar för en städad hemskärm.
+• Розумні папки додатків
+Групуйте ТВ та мобільні програми в категорії: Стрімінг, ТВ, Ігри, Робота та Sideload.
 
-• Stöd för Sideloadade Appar
-Hitta och starta enkelt alla externt installerade mobilappar direkt från din hemskärm.
+• Власні веб-ярлики (URL)
+Додавайте улюблені вебсайти чи локальні вебінтерфейси безпосередньо до сітки програм.
 
-• Inbränningsskydd för OLED
-Automatisk skärmsläckare med anpassningsbar timer skyddar OLED- och AMOLED-skärmar mot inbränning.
+• Безпечний гостьовий режим для дітей
+Показуйте лише схвалені додатки та блокуйте Налаштування і Сейф PIN-кодом або комбінацією D-Pad.
 
-• Anpassade 16:9-Banderoller (Banner Fixer)
-Ersätt lågupplösta eller saknade ikoner med skarpa HD-bilder via lokal lagring eller bildlänk.
+• Автозапуск при відкритті
+Автоматично відкривайте улюблений додаток після скасовного 5-секундного відліку.
 
-• Snabbtangenter på Fjärrkontrollen (0–9)
-Koppla dina favoritappar till sifferknapparna på fjärrkontrollen för omedelbar start.
+• Пошук із пульта та гарячі клавіші (0–9)
+Шукайте за допомогою екранної клавіатури й фільтрів або призначайте додатки на цифри 0–9.
 
-• Dölj Appar & Hemligt Valv
-Dölj oanvända systemappar eller skydda privata appar med en upplåsningskod.
+• Підтримка Sideload і банери 16:9
+Запускайте сторонні мобільні додатки поруч із ТВ-додатками та замінюйте обкладинки на чіткі банери 16:9.
 
-• OLED Pure Black-teman & Bakgrunder
-Välj mellan energisnåla helsvarta teman, moderna färgövergångar eller egna bakgrundsbilder.
+• Захист OLED, таймер сну й нічний режим
+Захист OLED зі зміщенням пікселів, нічне затемнення за розкладом і таймер сну.
 
-• Skräddarsydd för D-Pad Fjärrkontroll
-Smidig och naturlig navigering optimerad för TV-fjärrkontroller med styrkors.
+• Статистика, Deep Stop і резервні копії JSON
+Переглядайте локальну статистику, зупиняйте фонові процеси та зберігайте резервні копії в JSON.
 
-• Minneshantering & Säkerhetskopiering
-Stäng bakgrundsappar för att frigöra minne och säkerhetskopiera inställningar via JSON.
+• Прихований сейф і теми Obsidian
+Приховуйте системні додатки або захищайте приватні SHA-256 PIN-кодом у темах Obsidian чи чистого OLED.
 
-🔒 INTEGRITET
-Aura TV respekterar din integritet. Appskanning sker 100 % lokalt på din enhet. Ingen personlig data samlas in."
-"fil","Filipino","Aura TV: Smart TV Launcher","Mabilis, malinis, at customisable na launcher para sa Android TV.","Gawing mas maganda ang iyong panonood gamit ang Aura TV – isang mabilis, simple, at napapasadyang launcher para sa Android TV at TV box.
+ПРИВАТНІСТЬ БЕЗ РЕКЛАМИ
+Жодної реклами чи запитів на пожертви. Список встановлених додатків обробляється виключно локально."
+"sv-SE","Swedish (Sweden)","Aura TV Launcher - Reklamfri","Snabb, stilren och helt reklamfri launcher för Android TV och Google TV.","Förnya din TV-startskärm med Aura TV Launcher — en snabb, stilren och 100 % reklamfri launcher för Android TV, Google TV och streamingboxar.
 
-✨ MGA PANGUNAHING TAMPOK
+HUVUDFUNKTIONER
 
-• Maayos na Pag-aayos ng Apps
-Igrupo ang iyong mga application sa mga folder gaya ng Streaming, Games, TV Apps, at Sideloaded apps.
+• Smart Mapporganisation
+Samla appar i mappar som Streaming, TV-appar, Spel, Arbete och Sideload och anpassa namn eller ordning.
 
-• Suporta sa Sideloaded Apps
-Madaling buksan ang mga mobile app na na-install mula sa labas nang direkta sa iyong home screen.
+• Egna Webb- & URL-genvägar
+Lägg till strömningswebbplatser eller lokala webbverktyg direkt i huvudrutnätet och kategorier.
 
-• Proteksyon sa OLED Burn-In
-May screensaver na may timer upang maprotektahan ang iyong OLED at AMOLED TV screen.
+• Barnsäkert Gästläge
+Visa endast godkända appar och lås Inställningar och Valvet med PIN-kod eller D-pad-kombination.
 
-• Custom 16:9 Banners (Banner Fixer)
-Palitan ang malalabong icon ng matataas na kalidad na banner gamit ang local file o web link.
+• Autostart vid Öppning
+Starta din favoritapp automatiskt efter en avbrytbar 5-sekunders nedräkning.
 
-• Number Hotkeys sa Remote (0-9)
-I-assign ang iyong paboritong apps sa mga number button ng remote para sa mabilisang pagbubukas.
+• Fjärrsök & Siffergenvägar (0–9)
+Sök snabbt med skärmtangentbord och filter eller koppla appar till sifferknapparna 0–9.
 
-• Itago ang Apps at Stealth Vault
-Itago ang mga hindi ginagamit na system app o protektahan ang pribadong apps gamit ang passcode.
+• Sideload-stöd & 16:9-banners
+Öppna sideloadade appar sida vid sida med TV-appar och ersätt ikoner med skarpa 16:9-banners.
 
-• OLED Black Themes at Wallpaper
-Pumili ng purong itim na tema para sa OLED, modernong gradients, o sarili mong larawan.
+• OLED-skydd, Sovtimer & Nattdimning
+Skydda OLED-skärmar med pixelshift, schemalagd nattdimning och sovtimer.
 
-• Swabeng Pag-navigate gamit ang D-Pad Remote
-Idinisenyo para sa maayos at mabilis na paggamit ng TV remote control.
+• Användningsstatistik, Deep Stop & JSON-backup
+Se lokal statistik, stoppa bakgrundsappar och exportera eller återställ portabla JSON-säkerhetskopior.
 
-• Pamamahala ng Memory at Backup
-Isara ang background apps para pabilisin ang TV at mag-backup ng settings sa JSON format.
+• Stealth Vault & Obsidian-teman
+Dölj systemappar eller lås privata appar med SHA-256-PIN i Obsidian eller ren OLED-svart design.
 
-🔒 PRIVACY
-Iginagalang ng Aura TV ang iyong privacy. Lokal lamang na sinusuri ang mga app sa iyong device at walang personal na data na kinokolekta."
-"ms","Malay (Malaysia)","Aura TV: Pelancar Smart TV","Pelancar pantas, kemas dan boleh disesuaikan untuk Android TV.","Tingkatkan pengalaman Android TV anda dengan Aura TV – pelancar TV yang pantas, ringkas dan boleh disesuaikan untuk Smart TV dan kotak penstriman.
+INTEGRITET UTAN REKLAM
+Ingen reklam och inga donationsuppmaningar. App-skanning sker helt lokalt på din enhet."
+"fil","Filipino","Aura TV Launcher - Walang Ads","Mabilis, malinis, at walang ads na launcher para sa Android TV at Google TV.","I-upgrade ang home screen ng TV mo gamit ang Aura TV Launcher — mabilis, maayos, at 100% walang ads para sa Android TV, Google TV, at TV box.
 
-✨ CIRI-CIRI UTAMA
+MGA PANGUNAHING FEATURE
 
-• Pengurusan Aplikasi Pintar
-Susun aplikasi anda ke dalam folder dinamik seperti Penstriman, Permainan, TV dan Aplikasi Sideload.
+• Matalinong Pag-aayos ng Folder
+Ayusin ang mga app sa Streaming, TV Apps, Games, Work, at Sideload, at i-customize ang pangalan at ayos.
 
-• Sokongan Penuh Aplikasi Sideload
-Buka aplikasi mudah alih yang dipasang dari luar terus dari skrin utama dengan mudah.
+• Custom na Web at URL Shortcuts
+Magdagdag ng paboritong streaming website o web tool direkta sa pangunahing app grid at kategorya.
 
-• Perlindungan Burn-In Skrin OLED
-Penyelamat skrin automatik dengan pemasa untuk melindungi paparan TV OLED daripada kesan burn-in.
+• Kid-Safe Guest Mode
+Ipakita lamang ang mga aprubadong app habang naka-lock ang Settings at Vault gamit ang PIN o D-Pad combo.
 
-• Pembaikan Sepanduk Kustom 16:9 (Banner Fixer)
-Gantikan ikon resolusi rendah dengan sepanduk HD melalui fail tempatan atau pautan URL.
+• Auto-Launch Pagbukas
+Awtomatikong buksan ang paboritong app pagbukas pagkatapos ng makakanselang 5-segundong countdown.
 
-• Kekunci Pintas Nombor Alat Kawalan (0-9)
-Tetapkan aplikasi kegemaran anda pada butang nombor alat kawalan jauh untuk akses pantas.
+• TV Remote Search at Hotkeys (0–9)
+Maghanap gamit ang on-screen remote keyboard at filter, o itakda ang mga app sa number keys 0–9.
 
-• Sembunyi Aplikasi & Bilik Kebal Rahsia
-Sembunyikan aplikasi sistem yang tidak digunakan atau kunci aplikasi peribadi dengan kod laluan.
+• Sideload Support at 16:9 Banners
+Buksan ang sideloaded mobile apps kasama ng TV apps at maglagay ng malinaw na 16:9 banner o URL.
 
-• Tema Hitam Tulen OLED & Kertas Dinding
-Pilihan tema hitam OLED yang menjimatkan kuasa, kecerunan moden atau kertas dinding kustom anda sendiri.
+• Proteksyon sa OLED, Sleep Timer at Night Dim
+Protektahan ang OLED display gamit ang pixel-shift screensaver, naka-iskedyul na Night Dim, at Sleep Timer.
 
-• Navigasi Lancar Kawalan D-Pad
-Direka khas untuk kawalan jauh TV dengan pergerakan fokus yang pantas dan lancar.
+• Usage Insights, Deep Stop at JSON Backup
+Tingnan ang lokal na stats, isara ang background apps, at mag-export o mag-restore ng JSON backup.
 
-• Pengurusan Memori & Sandaran
-Hentikan aplikasi latar belakang untuk membebaskan RAM dan sandarkan tetapan ke fail JSON.
+• Stealth Vault at Obsidian Themes
+Itago ang mga system app o i-lock ang pribadong app gamit ang SHA-256 PIN sa Obsidian o purong OLED Black theme.
 
-🔒 PRIVASI TERJAMIN
-Aura TV menghormati privasi anda. Pengimbasan aplikasi hanya berlaku secara setempat pada peranti anda tanpa pengumpulan data peribadi."
+PRIVACY AT WALANG ADS
+Walang patalastas at walang hiling na donasyon. Nanatiling lokal lamang sa device ang pag-scan ng mga app."
+"ms","Malay (Malaysia)","Aura TV Pelancar - Tanpa Iklan","Pelancar Android TV & Google TV yang pantas, kemas dan bebas iklan sepenuhnya.","Naik taraf skrin utama TV anda dengan Aura TV Launcher — pelancar pantas, kemas dan 100% tanpa iklan untuk Android TV, Google TV dan kotak TV.
+
+CIRI-CIRI UTAMA
+
+• Susunan Folder Pintar
+Susun aplikasi ke dalam folder Penstriman, Aplikasi TV, Permainan, Kerja dan Sideload serta ubah nama atau susunan.
+
+• Pintasan Web & URL Tersuai
+Tambah laman penstriman kegemaran atau papan pemuka web terus ke grid utama dan kategori anda.
+
+• Mod Tetamu Selamat Kanak-Kanak
+Papar hanya aplikasi diluluskan sambil mengunci Tetapan dan Peti Rahsia dengan PIN atau kombo D-Pad.
+
+• Lancar Automatik Semasa Mula
+Buka aplikasi kegemaran secara automatik selepas kiraan detik 5 saat yang boleh dibatalkan.
+
+• Carian Alat Kawalan & Kekunci Pintas (0–9)
+Cari aplikasi pantas dengan papan kekunci skrin dan penapis, atau tetapkan kekunci nombor 0–9.
+
+• Sokongan Sideload & Sepanduk 16:9
+Buka aplikasi sideload bersama aplikasi TV asli dan ganti gambar kabur dengan sepanduk 16:9 HD.
+
+• Perlindungan OLED, Pemasa Tidur & Malap Malam
+Lindungi skrin OLED dengan anjakan piksel, jadual malap malam serta pemasa tidur visual.
+
+• Statistik Penggunaan, Deep Stop & Sandaran JSON
+Semak statistik tempatan, hentikan aplikasi latar belakang dan eksport atau pulih sandaran JSON.
+
+• Peti Rahsia & Tema Obsidian
+Sembunyikan aplikasi sistem atau kunci dengan PIN SHA-256 dalam tema Obsidian Glass atau Hitam OLED tulen.
+
+PRIVASI & BEBAS IKLAN
+Tiada iklan dan tiada gesaan derma. Pengimbasan aplikasi terpasang beroperasi secara tempatan pada peranti anda."

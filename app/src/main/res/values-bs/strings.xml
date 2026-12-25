@@ -1,26 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aura TV</string>
     <string name="search_hint">Traži aplikacije...</string>
     <string name="category_all">Sve aplikacije</string>
     <string name="category_favorites">Favoriti</string>
     <string name="category_tv_apps">TV aplikacije</string>
-    <string name="category_sideloaded">Sideloaded</string>
     <string name="category_games">Igre</string>
-    <string name="category_streaming">Streaming</string>
     <string name="category_work">Posao</string>
     <string name="category_system">Sistem</string>
     <string name="settings_title">Postavke pokretača</string>
-    <string name="grid_columns">Grid Columns</string>
     <string name="show_app_labels">Prikaži oznake aplikacija</string>
     <string name="card_aspect_ratio">Kartica Aspect Ratio</string>
     <string name="wallpaper_theme">Pozadina i Tema</string>
-    <string name="dim_level">Wallpaper Dim</string>
     <string name="oled_protection">OLED zaštita od izgaranja</string>
-    <string name="show_storage_widget">Storage Widget</string>
     <string name="show_clock_widget">Sat i datum Widget</string>
     <string name="reduce_motion">Reduce Motion / Animations</string>
-    <string name="palette_glow">Dynamic Palette Glow</string>
     <string name="accent_color">Prilagođena akcentna boja</string>
     <string name="launch_app">Pokrenite aplikaciju</string>
     <string name="add_to_favorites">Dodaj u favorite</string>
@@ -43,12 +36,9 @@
     <string name="next">Sledeći</string>
     <string name="get_started">Započnite</string>
     <string name="clear">Jasno</string>
-    <string name="reset">Reset Banner</string>
-    <string name="clear_hotkey">Clear Hotkey</string>
     <string name="backup_export">Konfiguracija sigurnosne kopije (JSON)</string>
     <string name="backup_import">Vrati konfiguraciju (JSON)</string>
     <string name="clear_cache">Obrišite keš pokretača</string>
-    <string name="storage_used">Storage Used</string>
     <string name="free_space">Besplatno</string>
     <string name="voice_search_prompt">Razgovarajte s aplikacijama za pretraživanje...</string>
     <string name="no_apps_found">Nije pronađena nijedna aplikacija</string>
@@ -61,32 +51,23 @@
     <string name="help_settings_desc">Otvara postavke pokretača (4K pozadinu, prilagođene boje naglaska, čistač predmemorije performansi).</string>
     <string name="help_hotkey_title">Brojčane tipke (0 - 9)</string>
     <string name="help_hotkey_desc">Trenutačno pokreće mapirane aplikacije hotkey-a s bilo kojeg mjesta na pokretaču.</string>
-    <string name="help_vault_title">Stealth Vault Combo</string>
     <string name="help_vault_desc">Pritisnite D-Pad kombinaciju: GORE, GORE, DOLJE, LIJEVO da otključate ili zaključate skrivene aplikacije trezora.</string>
     <string name="help_mic_title">Dugme za mikrofon / pomoćnik</string>
     <string name="help_mic_desc">Pokreće slušač pretraživanja glasa u tekst na podržanim daljinskim upravljačima za Android TV.</string>
     <string name="vault_title">Stealth Vault Otključavanje</string>
-    <string name="vault_desc">Unesite kod (podrazumevano: GHOST) ili pritisnite D-Pad sekvencu GORE, GORE, DOLJE, LIJEVO na početnom ekranu.</string>
     <string name="vault_invalid_passcode">Nevažeća lozinka</string>
     <string name="transparency_title">Transparentnost otkrivanja aplikacija</string>
-    <string name="transparency_desc">Aura TV zahtijeva dozvolu za skeniranje instaliranih aplikacija (QUERY_ALL_PACKAGES). Ovo je neophodno za automatsko otkrivanje i prikazivanje i izvornih TV aplikacija i bočno učitanih mobilnih aplikacija na vašem uređaju.
-
-Aura TV je 100% otvorenog koda, bez oglasa i poštuje vašu privatnost. Nikada se ne prikupljaju niti prenose lični podaci ili lista aplikacija.</string>
     <string name="transparency_accept">Razumijem &amp; Prihvatam</string>
     <string name="onboarding_welcome_title">Dobrodošli na Aura TV</string>
     <string name="onboarding_welcome_desc">Munjevito, minimalistički Android TV pokretač dizajniran za navigaciju bez napora, duboko prilagođavanje i čistu estetiku.</string>
     <string name="onboarding_cats_title">Kategorije pametnih aplikacija</string>
-    <string name="onboarding_cats_desc">Organizirajte svoje aplikacije za striming, igre i uslužne programe sa strane uredno u prilagođena zaglavlja sekcija redova s brojem aplikacija uživo.</string>
     <string name="onboarding_oled_title">OLED zaštita od izgaranja</string>
-    <string name="onboarding_oled_desc">Zaštitite svoj TV ekran sa podesivim tajmerima neaktivnosti koji automatski pokreću OLED siguran ambijentalni crni ekran.</string>
     <string name="hotkey_dialog_title">Prečica mape: %1$s</string>
     <string name="hotkey_dialog_desc">Pritisnite daljinski numerički taster (0-9) na pokretaču da trenutno pokrenete ovu aplikaciju.</string>
     <string name="category_dialog_title">Dinamička kategorija: %1$s</string>
     <string name="category_dialog_desc">Odaberite postojeću fasciklu kategorije ili upišite novu.</string>
     <string name="create_category_hint">Kreirajte novi naziv foldera...</string>
     <string name="banner_dialog_title">Popravljač banera: %1$s</string>
-    <string name="banner_dialog_desc">Unesite lokalnu putanju datoteke ili URL slike za prilagođeni baner 16:9.
-Savjet: Sačuvajte slike u /sdcard/AuraTV/Banners/%1$s.png radi automatskog otkrivanja.</string>
     <string name="wallpaper_gradient">Cyber Obsidian Gradijent</string>
     <string name="wallpaper_custom">Prilagođena lokalna / galerijska pozadina</string>
     <string name="wallpaper_solid">Minimalna čista OLED crna</string>
@@ -97,16 +78,8 @@ Savjet: Sačuvajte slike u /sdcard/AuraTV/Banners/%1$s.png radi automatskog otkr
     <string name="toast_hotkey_cleared">Prečica je obrisana</string>
     <string name="stealth_vault_unlocked">Stealth Vault otključan</string>
     <string name="stealth_vault_locked">Stealth Vault zaključan</string>
-    <string name="maybe_later">Možda kasnije</string>
-    <string name="share_title">Uživate li u Aura TV-u?</string>
-    <string name="share_desc">Pomozite svojim prijateljima i porodici da otkriju čisto, munjevito iskustvo TV pokretača tako što ćete podijeliti Aura TV!</string>
-    <string name="share_action">Podijelite Aura TV</string>
-    <string name="rate_title">Ocijenite Aura TV</string>
-    <string name="rate_desc">Ako uživate u korištenju Aura TV-a, odvojite trenutak da nas ocijenite na Play Store-u puno će nam pomoći!</string>
-    <string name="rate_action">Rate Now</string>
     <string name="shortcut_launch">Pokreni</string>
     <string name="shortcut_options">Opcije</string>
-    <string name="shortcut_hotkey">Hotkey</string>
     <string name="shortcut_voice">Glas</string>
     <string name="empty_matching">Nije pronađena nijedna aplikacija koja odgovara \\"%1$s\\"</string>
     <string name="empty_category">Nema aplikacija u \\"%1$s\\"</string>
@@ -116,8 +89,6 @@ Savjet: Sačuvajte slike u /sdcard/AuraTV/Banners/%1$s.png radi automatskog otkr
     <string name="screensaver_label">Vremensko ograničenje neaktivnosti OLED screensavera</string>
     <string name="screensaver_desc">Pokreće OLED siguran ambijentalni crni ekran nakon neaktivnosti kako bi se spriječilo izgaranje ekrana.</string>
     <string name="preset_dark_cyber">Dark Cyber</string>
-    <string name="preset_neon_aurora">Aurora</string>
-    <string name="preset_cyber_grid">Deep Slate</string>
     <string name="empty_title">Prazno</string>
     <string name="category_media">Mediji</string>
     <string name="category_tools">Alati</string>
@@ -148,7 +119,6 @@ Savjet: Sačuvajte slike u /sdcard/AuraTV/Banners/%1$s.png radi automatskog otkr
     <string name="current_folder_label">Trenutni folder: %1$s</string>
     <string name="current_hotkey_label">Trenutno: [%1$s]</string>
     <string name="visible_on_grid">Vidljivo na mreži</string>
-    <string name="stealth_vault_label">Stealth Vault</string>
     <string name="filter_apps_hint">Filter aplikacije...</string>
     <string name="total_hidden_summary">Ukupno %1$d aplikacija • %2$d skrivenih</string>
     <string name="hidden_stealth_vault">Skriveno (Stealth Vault)</string>
@@ -163,7 +133,6 @@ Savjet: Sačuvajte slike u /sdcard/AuraTV/Banners/%1$s.png radi automatskog otkr
     <string name="toggle_apps_folder_desc">Uključite aplikacije za uključivanje u \"%1$s\":</string>
     <string name="section_grid_display">Grid &amp; Display Layout</string>
     <string name="grid_columns_format">Kolone mreže: %1$d</string>
-    <string name="cols_format">%1$d Cols</string>
     <string name="aspect_ratio_16_9">16:9 TV Baner</string>
     <string name="aspect_ratio_1_1">1:1 Mobile Square</string>
     <string name="reduce_motion_desc">Reduce Motion (Low-RAM Performance)</string>
@@ -184,7 +153,6 @@ Savjet: Sačuvajte slike u /sdcard/AuraTV/Banners/%1$s.png radi automatskog otkr
     <string name="section_wallpaper_engine">4K Wallpaper Engine &amp; Dimmer</string>
     <string name="preset_themes">Prethodno postavljene teme</string>
     <string name="custom_wallpaper_path">Prilagođena lokalna 4K putanja slike / URI</string>
-    <string name="custom_wallpaper_hint">npr. /sdcard/Pictures/wallpaper.jpg ili https://...</string>
     <string name="apply">Primijeni</string>
     <string name="brightness_dimmer_format">Zatamnjivanje svjetline pozadine: %1$d%%</string>
     <string name="dimmer_desc">Veće zatamnjivanje poboljšava kontrast i čitljivost oznaka aplikacija u odnosu na svijetle 4K pozadine.</string>
@@ -195,11 +163,7 @@ Savjet: Sačuvajte slike u /sdcard/AuraTV/Banners/%1$s.png radi automatskog otkr
     <string name="accent_fallback_desc">Koristi se kao rezervni kada nedostaje paleta ikona</string>
     <string name="accent_primary_desc">Koristi se kao sjajna boja okvira primarnog fokusa za sve kartice aplikacije</string>
     <string name="color_lavender">Lavanda</string>
-    <string name="color_cyan">Cyan</string>
-    <string name="color_emerald">Emerald</string>
     <string name="color_gold">Zlato</string>
-    <string name="color_crimson">Crimson</string>
-    <string name="color_pink">Pink</string>
     <string name="color_purple">Ljubičasta</string>
     <string name="section_custom_folders">Prilagođene fascikle i kategorije</string>
     <string name="show_category_headers_title">Prikaži zaglavlja odjeljka kategorije u mreži</string>
@@ -224,11 +188,6 @@ Savjet: Sačuvajte slike u /sdcard/AuraTV/Banners/%1$s.png radi automatskog otkr
     <string name="badge_mobile">MOBILNI</string>
     <string name="launch_count_format">%1$d pokreće</string>
     <string name="voice_search_not_available">Glasovna pretraga nije dostupna na ovom uređaju</string>
-    <string name="share_subject">Pogledajte Aura TV</string>
-    <string name="share_body">Aura TV je fantastičan, minimalistički Android TV pokretač! Pogledaj to.</string>
-    <string name="share_chooser_title">Podijeli Aura TV</string>
-    <string name="unable_to_share">Nije moguće podijeliti aplikaciju</string>
-    <string name="unable_to_open_store">Nije moguće otvoriti Play prodavnicu</string>
     <string name="unable_to_launch_format">Nije moguće pokrenuti %1$s</string>
     <string name="error_launching_format">Greška pri pokretanju %1$s: %2$s</string>
     <string name="app_added_favorites">Dodano %1$s u favorite</string>

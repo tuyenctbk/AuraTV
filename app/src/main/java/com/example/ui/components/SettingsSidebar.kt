@@ -30,15 +30,27 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.AspectRatio
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Bedtime
+import androidx.compose.material.icons.filled.Bluetooth
+import androidx.compose.material.icons.filled.Brightness6
+import androidx.compose.material.icons.filled.ChildCare
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.HelpOutline
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.SwapHoriz
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -49,6 +61,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -68,6 +81,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -75,6 +89,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.BuildConfig
 import com.example.R
 import com.example.data.db.UserSettingsEntity
+import com.example.data.repository.LauncherRepository
 import com.example.ui.theme.TvFocusGlow
 import com.example.ui.theme.TvPrimary
 import com.example.ui.theme.TvSurfaceVariant
@@ -95,12 +110,40 @@ fun SettingsSidebar(
     onClearCache: (() -> Unit)? = null,
     onOpenHelp: (() -> Unit)? = null,
     onOpenAppVisibilityManager: (() -> Unit)? = null,
-    onOpenFolderManager: (() -> Unit)? = null
+    onOpenFolderManager: (() -> Unit)? = null,
+    onOpenVaultSettings: (() -> Unit)? = null,
+    onPreviewScreensaver: (() -> Unit)? = null,
+    onOpenUsageInsights: (() -> Unit)? = null,
+    onOpenDisplaySettings: (() -> Unit)? = null,
+    onOpenSoundSettings: (() -> Unit)? = null,
+    onOpenBluetoothSettings: (() -> Unit)? = null,
+    onOpenSystemSettings: (() -> Unit)? = null,
+    startupAppLabel: String? = null,
+    onOpenStartupAppPicker: (() -> Unit)? = null,
+    onOpenGuestModeManager: (() -> Unit)? = null,
+    onGenerateBackupJson: (suspend () -> String)? = null,
+    onParseBackupPreview: ((String) -> LauncherRepository.BackupPreviewSummary)? = null,
+    sleepTimerRemainingSeconds: Int? = null,
+    onSetSleepTimer: ((Int) -> Unit)? = null,
+    onOpenAddWebShortcut: (() -> Unit)? = null,
+    isReorderMode: Boolean = false,
+    onToggleReorderMode: (() -> Unit)? = null,
+    onOpenOverscanCalibrator: (() -> Unit)? = null
 ) {
     var versionClickCount by remember { mutableIntStateOf(0) }
+    var showResetConfirmDialog by remember { mutableStateOf(false) }
+    var pendingRestoreJson by remember { mutableStateOf<String?>(null) }
+    var pendingRestoreSummary by remember { mutableStateOf<LauncherRepository.BackupPreviewSummary?>(null) }
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
     val initialFocusRequester = remember { FocusRequester() }
+    val accentColor = remember(settings.accentColorHex) {
+        try {
+            Color(android.graphics.Color.parseColor(settings.accentColorHex))
+        } catch (_: Exception) {
+            TvFocusGlow
+        }
+    }
     val visibleState = remember {
         MutableTransitionState(false).apply { targetState = true }
     }
@@ -140,7 +183,48 @@ fun SettingsSidebar(
                     }
                 }
                 if (!content.isNullOrBlank()) {
-                    onImportBackup(content)
+                    if (onParseBackupPreview != null) {
+                        try {
+                            val summary = onParseBackupPreview(content)
+                            pendingRestoreSummary = summary
+                            pendingRestoreJson = content
+                        } catch (_: Exception) {
+                            Toast.makeText(context, context.getString(R.string.backup_invalid_file), Toast.LENGTH_SHORT).show()
+                        }
+                    } else {
+                        onImportBackup(content)
+                    }
+                }
+            }
+        }
+    }
+
+    val saveBackupAsLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null && onGenerateBackupJson != null) {
+            coroutineScope.launch {
+                val json = try {
+                    onGenerateBackupJson()
+                } catch (_: Exception) {
+                    null
+                }
+                if (json != null) {
+                    val saved = withContext(Dispatchers.IO) {
+                        try {
+                            context.contentResolver.openOutputStream(uri)?.use { out ->
+                                out.write(json.toByteArray(Charsets.UTF_8))
+                            }
+                            true
+                        } catch (_: Exception) {
+                            false
+                        }
+                    }
+                    if (saved) {
+                        Toast.makeText(context, context.getString(R.string.backup_saved_portable_toast), Toast.LENGTH_SHORT).show()
+                    } else {
+                        onExportBackup()
+                    }
                 }
             }
         }
@@ -169,7 +253,7 @@ fun SettingsSidebar(
                         .width(440.dp)
                         .fillMaxHeight()
                         .clickable(enabled = false, onClick = {})
-                        .border(1.dp, TvFocusGlow.copy(alpha = 0.5f), RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp))
+                        .border(1.dp, accentColor.copy(alpha = 0.5f), RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp))
                         .testTag("settings_sidebar")
                 ) {
             Column(
@@ -187,7 +271,7 @@ fun SettingsSidebar(
                         Icon(
                             imageVector = Icons.Default.Settings,
                             contentDescription = stringResource(R.string.settings_title),
-                            tint = TvPrimary,
+                            tint = accentColor,
                             modifier = Modifier.size(24.dp)
                         )
                         Spacer(modifier = Modifier.width(10.dp))
@@ -204,7 +288,7 @@ fun SettingsSidebar(
                         modifier = Modifier
                             .size(32.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .background(if (isCloseFocused) TvFocusGlow else TvSurfaceVariant)
+                            .background(if (isCloseFocused) accentColor else TvSurfaceVariant)
                             .focusRequester(initialFocusRequester)
                             .onFocusChanged { isCloseFocused = it.isFocused }
                             .focusable()
@@ -223,7 +307,7 @@ fun SettingsSidebar(
                 Spacer(modifier = Modifier.height(20.dp))
 
                 // Section 1: UI Layout
-                SettingsSectionHeader(icon = Icons.Default.Tv, title = stringResource(R.string.section_grid_display))
+                SettingsSectionHeader(icon = Icons.Default.Tv, title = stringResource(R.string.section_grid_display), accentColor = accentColor)
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -249,7 +333,7 @@ fun SettingsSidebar(
                                 .weight(1f)
                                 .height(38.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isBtnFocused) TvFocusGlow else (if (isSelected) TvPrimary else TvSurfaceVariant))
+                                .background(if (isBtnFocused) Color.White else (if (isSelected) accentColor else TvSurfaceVariant))
                             .onFocusChanged { isBtnFocused = it.isFocused }
                             .focusable()
                             .clickable {
@@ -291,7 +375,7 @@ fun SettingsSidebar(
                                 .weight(1f)
                                 .height(38.dp)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isBtnFocused) TvFocusGlow else (if (isSelected) TvPrimary else TvSurfaceVariant))
+                                .background(if (isBtnFocused) Color.White else (if (isSelected) accentColor else TvSurfaceVariant))
                             .onFocusChanged { isBtnFocused = it.isFocused }
                             .focusable()
                             .clickable {
@@ -309,31 +393,209 @@ fun SettingsSidebar(
                     }
                 }
 
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Home Layout Mode (Grid vs Horizontal Category Rows)
+                Text(
+                    text = stringResource(R.string.layout_mode_label),
+                    color = Color.White,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf(
+                        "GRID" to stringResource(R.string.layout_mode_grid),
+                        "ROWS" to stringResource(R.string.layout_mode_rows)
+                    ).forEach { (modeKey, modeLabel) ->
+                        val isSelected = settings.layoutMode == modeKey
+                        var isModeFocused by remember { mutableStateOf(false) }
+
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(40.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(if (isModeFocused) Color.White else (if (isSelected) accentColor else TvSurfaceVariant))
+                                .onFocusChanged { isModeFocused = it.isFocused }
+                                .focusable()
+                                .clickable {
+                                    onUpdateSettings(settings.copy(layoutMode = modeKey))
+                                }
+                                .testTag("layout_mode_$modeKey"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = modeLabel,
+                                color = if (isModeFocused || isSelected) Color.Black else Color.White,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 12.sp
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                // Overscan Screen Margin Calibration Slider
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.overscan_settings_format, settings.overscanMarginDp),
+                            color = Color.White,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = stringResource(R.string.overscan_settings_desc),
+                            color = Color.White.copy(alpha = 0.5f),
+                            fontSize = 10.sp
+                        )
+                    }
+                    if (onOpenOverscanCalibrator != null) {
+                        var isCalBtnFocused by remember { mutableStateOf(false) }
+                        Row(
+                            modifier = Modifier
+                                .minimumInteractiveComponentSize()
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(if (isCalBtnFocused) Color.White else accentColor.copy(alpha = 0.18f))
+                                .border(
+                                    1.dp,
+                                    if (isCalBtnFocused) Color.White else accentColor.copy(alpha = 0.5f),
+                                    RoundedCornerShape(8.dp)
+                                )
+                                .onFocusChanged { isCalBtnFocused = it.isFocused }
+                                .focusable()
+                                .clickable { onOpenOverscanCalibrator() }
+                                .padding(horizontal = 10.dp, vertical = 6.dp)
+                                .testTag("btn_open_overscan_calibrator"),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.AspectRatio,
+                                contentDescription = stringResource(R.string.overscan_calibrate_btn),
+                                tint = if (isCalBtnFocused) Color.Black else accentColor,
+                                modifier = Modifier.size(14.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = stringResource(R.string.overscan_calibrate_btn),
+                                color = if (isCalBtnFocused) Color.Black else accentColor,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+                Slider(
+                    value = settings.overscanMarginDp.toFloat(),
+                    onValueChange = {
+                        val snapped = (kotlin.math.round(it / 4f).toInt() * 4).coerceIn(0, 48)
+                        onUpdateSettings(settings.copy(overscanMarginDp = snapped))
+                    },
+                    valueRange = 0f..48f,
+                    steps = 11,
+                    colors = SliderDefaults.colors(
+                        thumbColor = accentColor,
+                        activeTrackColor = accentColor,
+                        inactiveTrackColor = TvSurfaceVariant
+                    ),
+                    modifier = Modifier.testTag("slider_overscan_settings")
+                )
+
                 Spacer(modifier = Modifier.height(8.dp))
 
                 // Toggles
                 SettingsToggleRow(
                     title = stringResource(R.string.show_app_labels),
                     checked = settings.showLabels,
+                    accentColor = accentColor,
                     onCheckedChange = { onUpdateSettings(settings.copy(showLabels = it)) }
                 )
 
                 SettingsToggleRow(
                     title = stringResource(R.string.reduce_motion_desc),
                     checked = settings.reduceMotion,
+                    accentColor = accentColor,
                     onCheckedChange = { onUpdateSettings(settings.copy(reduceMotion = it)) }
                 )
 
                 SettingsToggleRow(
                     title = stringResource(R.string.show_storage_desc),
                     checked = settings.showStorageWidget,
+                    accentColor = accentColor,
                     onCheckedChange = { onUpdateSettings(settings.copy(showStorageWidget = it)) }
                 )
 
                 SettingsToggleRow(
                     title = stringResource(R.string.show_clock_desc),
                     checked = settings.showClockWidget,
+                    accentColor = accentColor,
                     onCheckedChange = { onUpdateSettings(settings.copy(showClockWidget = it)) }
+                )
+
+                SettingsToggleRow(
+                    title = stringResource(R.string.show_network_title),
+                    subtitle = stringResource(R.string.show_network_desc),
+                    checked = settings.showNetworkWidget,
+                    accentColor = accentColor,
+                    onCheckedChange = { onUpdateSettings(settings.copy(showNetworkWidget = it)) }
+                )
+
+                SettingsToggleRow(
+                    title = stringResource(R.string.clock_24h_title),
+                    subtitle = stringResource(R.string.clock_24h_desc),
+                    checked = settings.use24HourClock,
+                    accentColor = accentColor,
+                    onCheckedChange = { onUpdateSettings(settings.copy(use24HourClock = it)) }
+                )
+
+                SettingsToggleRow(
+                    title = stringResource(R.string.show_spotlight_title),
+                    subtitle = stringResource(R.string.show_spotlight_desc),
+                    checked = settings.showSpotlightBanner,
+                    accentColor = accentColor,
+                    onCheckedChange = { onUpdateSettings(settings.copy(showSpotlightBanner = it)) }
+                )
+
+                SettingsToggleRow(
+                    title = stringResource(R.string.show_quick_launch_title),
+                    subtitle = stringResource(R.string.show_quick_launch_desc),
+                    checked = settings.showQuickLaunchRow,
+                    accentColor = accentColor,
+                    onCheckedChange = { onUpdateSettings(settings.copy(showQuickLaunchRow = it)) }
+                )
+
+                SettingsToggleRow(
+                    title = stringResource(R.string.show_app_badges_title),
+                    subtitle = stringResource(R.string.show_app_badges_desc),
+                    checked = settings.showAppBadges,
+                    accentColor = accentColor,
+                    onCheckedChange = { onUpdateSettings(settings.copy(showAppBadges = it)) }
+                )
+
+                SettingsToggleRow(
+                    title = stringResource(R.string.auto_hide_sideloaded_title),
+                    subtitle = stringResource(R.string.auto_hide_sideloaded_desc),
+                    checked = settings.autoHideSideloaded,
+                    accentColor = accentColor,
+                    onCheckedChange = { onUpdateSettings(settings.copy(autoHideSideloaded = it)) }
+                )
+
+                SettingsToggleRow(
+                    title = stringResource(R.string.focus_click_sound_title),
+                    subtitle = stringResource(R.string.focus_click_sound_desc),
+                    checked = settings.focusClickSoundEnabled,
+                    accentColor = accentColor,
+                    onCheckedChange = { onUpdateSettings(settings.copy(focusClickSoundEnabled = it)) }
                 )
 
                 Spacer(modifier = Modifier.height(10.dp))
@@ -346,48 +608,113 @@ fun SettingsSidebar(
                     fontWeight = FontWeight.SemiBold
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
+                val sortRows = listOf(
                     listOf(
                         "ALPHABETICAL" to stringResource(R.string.sort_alphabetical_short),
-                        "RECENTLY_USED" to stringResource(R.string.sort_recent_short),
+                        "CUSTOM" to stringResource(R.string.sort_custom_short),
+                        "RECENTLY_USED" to stringResource(R.string.sort_recent_short)
+                    ),
+                    listOf(
                         "FREQUENTLY_USED" to stringResource(R.string.sort_frequent_short),
                         "INSTALL_DATE" to stringResource(R.string.sort_newest_short)
-                    ).forEach { (sortKey, sortLabel) ->
-                        val isSelected = settings.sortOrder == sortKey
-                        var isSortFocused by remember { mutableStateOf(false) }
-
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(36.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(if (isSortFocused) TvFocusGlow else (if (isSelected) TvPrimary else TvSurfaceVariant))
-                            .onFocusChanged { isSortFocused = it.isFocused }
-                            .focusable()
-                            .clickable {
-                                onUpdateSettings(settings.copy(sortOrder = sortKey))
-                            },
-                            contentAlignment = Alignment.Center
+                    )
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    sortRows.forEach { rowItems ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
+                            rowItems.forEach { (sortKey, sortLabel) ->
+                                val isSelected = settings.sortOrder == sortKey
+                                var isSortFocused by remember { mutableStateOf(false) }
+
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(36.dp)
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(if (isSortFocused) Color.White else (if (isSelected) accentColor else TvSurfaceVariant))
+                                        .onFocusChanged { isSortFocused = it.isFocused }
+                                        .focusable()
+                                        .clickable {
+                                            onUpdateSettings(settings.copy(sortOrder = sortKey))
+                                        }
+                                        .testTag("sort_option_$sortKey"),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        text = sortLabel,
+                                        color = if (isSortFocused || isSelected) Color.Black else Color.White,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 11.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (onToggleReorderMode != null) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    var isReorderBtnFocused by remember { mutableStateOf(false) }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .minimumInteractiveComponentSize()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(
+                                when {
+                                    isReorderBtnFocused -> accentColor
+                                    isReorderMode -> accentColor.copy(alpha = 0.22f)
+                                    else -> TvSurfaceVariant.copy(alpha = 0.6f)
+                                }
+                            )
+                            .border(
+                                1.dp,
+                                if (isReorderBtnFocused || isReorderMode) accentColor else Color.Transparent,
+                                RoundedCornerShape(10.dp)
+                            )
+                            .onFocusChanged { isReorderBtnFocused = it.isFocused }
+                            .focusable()
+                            .clickable { onToggleReorderMode() }
+                            .padding(horizontal = 12.dp, vertical = 10.dp)
+                            .testTag("btn_sidebar_reorder_mode"),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SwapHoriz,
+                            contentDescription = stringResource(R.string.reorder_mode_start_option),
+                            tint = if (isReorderBtnFocused) Color.Black else accentColor,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = sortLabel,
-                                color = if (isSortFocused || isSelected) Color.Black else Color.White,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 11.sp
+                                text = stringResource(R.string.reorder_mode_start_option),
+                                color = if (isReorderBtnFocused) Color.Black else Color.White,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = stringResource(R.string.reorder_mode_start_desc),
+                                color = if (isReorderBtnFocused) Color.Black.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.5f),
+                                fontSize = 10.sp
                             )
                         }
+                        Text(
+                            text = if (isReorderMode) stringResource(R.string.quick_tile_on) else stringResource(R.string.quick_tile_off),
+                            color = if (isReorderBtnFocused) Color.Black else accentColor,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
 
                 Spacer(modifier = Modifier.height(10.dp))
 
                 // App Visibility & Folder Shortcuts
-                if (onOpenAppVisibilityManager != null || onOpenFolderManager != null) {
+                if (onOpenAppVisibilityManager != null || onOpenFolderManager != null || onOpenGuestModeManager != null || onOpenAddWebShortcut != null) {
                     Text(
                         text = stringResource(R.string.app_folder_org),
                         color = Color.White,
@@ -396,14 +723,55 @@ fun SettingsSidebar(
                     )
                     Spacer(modifier = Modifier.height(6.dp))
 
+                    if (onOpenAddWebShortcut != null) {
+                        var isWebBtnFocused by remember { mutableStateOf(false) }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .minimumInteractiveComponentSize()
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (isWebBtnFocused) accentColor else TvSurfaceVariant.copy(alpha = 0.6f))
+                                .border(1.dp, if (isWebBtnFocused) accentColor else Color.Transparent, RoundedCornerShape(10.dp))
+                                .onFocusChanged { isWebBtnFocused = it.isFocused }
+                                .focusable()
+                                .clickable { onOpenAddWebShortcut() }
+                                .padding(horizontal = 12.dp, vertical = 10.dp)
+                                .testTag("btn_add_web_shortcut")
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Default.Language,
+                                    contentDescription = null,
+                                    tint = if (isWebBtnFocused) Color.Black else accentColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.web_shortcut_add_title),
+                                        color = if (isWebBtnFocused) Color.Black else Color.White,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.web_shortcut_settings_desc),
+                                        color = if (isWebBtnFocused) Color.Black.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.5f),
+                                        fontSize = 10.sp
+                                    )
+                                }
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(6.dp))
+                    }
+
                     if (onOpenAppVisibilityManager != null) {
                         var isVisBtnFocused by remember { mutableStateOf(false) }
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(if (isVisBtnFocused) TvFocusGlow else TvSurfaceVariant.copy(alpha = 0.6f))
-                                .border(1.dp, if (isVisBtnFocused) TvFocusGlow else Color.Transparent, RoundedCornerShape(10.dp))
+                                .background(if (isVisBtnFocused) accentColor else TvSurfaceVariant.copy(alpha = 0.6f))
+                                .border(1.dp, if (isVisBtnFocused) accentColor else Color.Transparent, RoundedCornerShape(10.dp))
                                 .onFocusChanged { isVisBtnFocused = it.isFocused }
                                 .focusable()
                                 .clickable { onOpenAppVisibilityManager() }
@@ -413,7 +781,7 @@ fun SettingsSidebar(
                                 Icon(
                                     imageVector = Icons.Default.Tv,
                                     contentDescription = null,
-                                    tint = if (isVisBtnFocused) Color.Black else TvPrimary,
+                                    tint = if (isVisBtnFocused) Color.Black else accentColor,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
@@ -441,8 +809,8 @@ fun SettingsSidebar(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(if (isFldBtnFocused) TvFocusGlow else TvSurfaceVariant.copy(alpha = 0.6f))
-                                .border(1.dp, if (isFldBtnFocused) TvFocusGlow else Color.Transparent, RoundedCornerShape(10.dp))
+                                .background(if (isFldBtnFocused) accentColor else TvSurfaceVariant.copy(alpha = 0.6f))
+                                .border(1.dp, if (isFldBtnFocused) accentColor else Color.Transparent, RoundedCornerShape(10.dp))
                                 .onFocusChanged { isFldBtnFocused = it.isFocused }
                                 .focusable()
                                 .clickable { onOpenFolderManager() }
@@ -452,7 +820,7 @@ fun SettingsSidebar(
                                 Icon(
                                     imageVector = Icons.Default.Folder,
                                     contentDescription = null,
-                                    tint = if (isFldBtnFocused) Color.Black else TvPrimary,
+                                    tint = if (isFldBtnFocused) Color.Black else accentColor,
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(modifier = Modifier.width(10.dp))
@@ -467,6 +835,242 @@ fun SettingsSidebar(
                                         text = stringResource(R.string.organize_folders_desc),
                                         color = if (isFldBtnFocused) Color.Black.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.5f),
                                         fontSize = 10.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (onOpenVaultSettings != null) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        var isVaultCfgFocused by remember { mutableStateOf(false) }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (isVaultCfgFocused) accentColor else TvSurfaceVariant.copy(alpha = 0.6f))
+                                .border(1.dp, if (isVaultCfgFocused) accentColor else Color.Transparent, RoundedCornerShape(10.dp))
+                                .onFocusChanged { isVaultCfgFocused = it.isFocused }
+                                .focusable()
+                                .clickable { onOpenVaultSettings() }
+                                .padding(horizontal = 12.dp, vertical = 10.dp)
+                                .testTag("btn_vault_security_settings")
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Default.Shield,
+                                    contentDescription = null,
+                                    tint = if (isVaultCfgFocused) Color.Black else accentColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.vault_security_title),
+                                        color = if (isVaultCfgFocused) Color.Black else Color.White,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.vault_security_desc),
+                                        color = if (isVaultCfgFocused) Color.Black.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.5f),
+                                        fontSize = 10.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (onOpenUsageInsights != null) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        var isInsightsFocused by remember { mutableStateOf(false) }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (isInsightsFocused) accentColor else TvSurfaceVariant.copy(alpha = 0.6f))
+                                .border(1.dp, if (isInsightsFocused) accentColor else Color.Transparent, RoundedCornerShape(10.dp))
+                                .onFocusChanged { isInsightsFocused = it.isFocused }
+                                .focusable()
+                                .clickable { onOpenUsageInsights() }
+                                .padding(horizontal = 12.dp, vertical = 12.dp)
+                                .testTag("btn_usage_insights")
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Default.BarChart,
+                                    contentDescription = null,
+                                    tint = if (isInsightsFocused) Color.Black else accentColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.usage_insights_title),
+                                        color = if (isInsightsFocused) Color.Black else Color.White,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.usage_insights_desc),
+                                        color = if (isInsightsFocused) Color.Black.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.5f),
+                                        fontSize = 10.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (onOpenStartupAppPicker != null) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        var isStartupFocused by remember { mutableStateOf(false) }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (isStartupFocused) accentColor else TvSurfaceVariant.copy(alpha = 0.6f))
+                                .border(1.dp, if (isStartupFocused) accentColor else Color.Transparent, RoundedCornerShape(10.dp))
+                                .onFocusChanged { isStartupFocused = it.isFocused }
+                                .focusable()
+                                .clickable { onOpenStartupAppPicker() }
+                                .padding(horizontal = 12.dp, vertical = 12.dp)
+                                .testTag("btn_startup_app_picker")
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Default.RocketLaunch,
+                                    contentDescription = null,
+                                    tint = if (isStartupFocused) Color.Black else accentColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.startup_app_title),
+                                        color = if (isStartupFocused) Color.Black else Color.White,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = if (!startupAppLabel.isNullOrBlank()) {
+                                            stringResource(R.string.startup_app_active_format, startupAppLabel)
+                                        } else {
+                                            stringResource(R.string.startup_app_off)
+                                        },
+                                        color = if (isStartupFocused) Color.Black.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.5f),
+                                        fontSize = 10.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (onOpenGuestModeManager != null) {
+                        Spacer(modifier = Modifier.height(6.dp))
+                        var isGuestFocused by remember { mutableStateOf(false) }
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .minimumInteractiveComponentSize()
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (isGuestFocused) accentColor else TvSurfaceVariant.copy(alpha = 0.6f))
+                                .border(1.dp, if (isGuestFocused) accentColor else Color.Transparent, RoundedCornerShape(10.dp))
+                                .onFocusChanged { isGuestFocused = it.isFocused }
+                                .focusable()
+                                .clickable { onOpenGuestModeManager() }
+                                .padding(horizontal = 12.dp, vertical = 12.dp)
+                                .testTag("btn_guest_mode_manager")
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    imageVector = Icons.Default.ChildCare,
+                                    contentDescription = null,
+                                    tint = if (isGuestFocused) Color.Black else accentColor,
+                                    modifier = Modifier.size(18.dp)
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Column {
+                                    Text(
+                                        text = stringResource(R.string.guest_mode_title),
+                                        color = if (isGuestFocused) Color.Black else Color.White,
+                                        fontSize = 12.sp,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.guest_mode_desc),
+                                        color = if (isGuestFocused) Color.Black.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.5f),
+                                        fontSize = 10.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (onOpenDisplaySettings != null || onOpenSoundSettings != null || onOpenBluetoothSettings != null || onOpenSystemSettings != null) {
+                    Spacer(modifier = Modifier.height(14.dp))
+                    SettingsSectionHeader(
+                        icon = Icons.Default.Tune,
+                        title = stringResource(R.string.system_quick_actions_title),
+                        accentColor = accentColor
+                    )
+                    Text(
+                        text = stringResource(R.string.system_quick_actions_desc),
+                        color = Color.White.copy(alpha = 0.5f),
+                        fontSize = 10.sp
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    val quickActions = listOfNotNull(
+                        onOpenDisplaySettings?.let { Triple(Icons.Default.Brightness6, stringResource(R.string.quick_action_display), "btn_quick_display" to it) },
+                        onOpenSoundSettings?.let { Triple(Icons.AutoMirrored.Filled.VolumeUp, stringResource(R.string.quick_action_sound), "btn_quick_sound" to it) },
+                        onOpenBluetoothSettings?.let { Triple(Icons.Default.Bluetooth, stringResource(R.string.quick_action_bluetooth), "btn_quick_bluetooth" to it) },
+                        onOpenSystemSettings?.let { Triple(Icons.Default.Settings, stringResource(R.string.quick_action_all_settings), "btn_quick_system" to it) }
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        quickActions.forEach { (icon, label, tagAndAction) ->
+                            val (tag, action) = tagAndAction
+                            var isTileFocused by remember { mutableStateOf(false) }
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(58.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(if (isTileFocused) accentColor else TvSurfaceVariant.copy(alpha = 0.72f))
+                                    .border(
+                                        width = 1.dp,
+                                        color = if (isTileFocused) Color.White else Color.White.copy(alpha = 0.08f),
+                                        shape = RoundedCornerShape(10.dp)
+                                    )
+                                    .onFocusChanged { isTileFocused = it.isFocused }
+                                    .focusable()
+                                    .clickable { action() }
+                                    .padding(horizontal = 4.dp, vertical = 6.dp)
+                                    .testTag(tag),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    Icon(
+                                        imageVector = icon,
+                                        contentDescription = label,
+                                        tint = if (isTileFocused) Color.Black else accentColor,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = label,
+                                        color = if (isTileFocused) Color.Black else Color.White,
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 }
                             }
@@ -510,7 +1114,7 @@ fun SettingsSidebar(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isSelected) TvPrimary else (if (isOptFocused) TvFocusGlow else TvSurfaceVariant))
+                                .background(if (isSelected) accentColor else (if (isOptFocused) Color.White else TvSurfaceVariant))
                             .onFocusChanged { isOptFocused = it.isFocused }
                             .focusable()
                             .clickable {
@@ -529,13 +1133,216 @@ fun SettingsSidebar(
                     }
                 }
 
+                Spacer(modifier = Modifier.height(10.dp))
+
+                Text(
+                    text = stringResource(R.string.screensaver_style_label),
+                    color = Color.White,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                val styleOptions = listOf(
+                    "DIGITAL" to stringResource(R.string.screensaver_style_digital),
+                    "MINIMAL" to stringResource(R.string.screensaver_style_minimal),
+                    "AMBIENT_RING" to stringResource(R.string.screensaver_style_ambient)
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    styleOptions.forEach { (styleKey, styleLabel) ->
+                        val isSelected = settings.screensaverStyle == styleKey
+                        var isStyleFocused by remember { mutableStateOf(false) }
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(36.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(if (isStyleFocused) Color.White else (if (isSelected) accentColor else TvSurfaceVariant))
+                                .onFocusChanged { isStyleFocused = it.isFocused }
+                                .focusable()
+                                .clickable {
+                                    onUpdateSettings(settings.copy(screensaverStyle = styleKey))
+                                }
+                                .testTag("screensaver_style_$styleKey"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = styleLabel,
+                                color = if (isSelected || isStyleFocused) Color.Black else Color.White,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                SettingsToggleRow(
+                    title = stringResource(R.string.screensaver_wallpaper_tint_title),
+                    subtitle = stringResource(R.string.screensaver_wallpaper_tint_desc),
+                    checked = settings.screensaverWallpaperTint,
+                    accentColor = accentColor,
+                    onCheckedChange = { onUpdateSettings(settings.copy(screensaverWallpaperTint = it)) }
+                )
+
+                if (onPreviewScreensaver != null) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    var isPreviewFocused by remember { mutableStateOf(false) }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(42.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (isPreviewFocused) accentColor else accentColor.copy(alpha = 0.16f))
+                            .border(1.dp, accentColor.copy(alpha = if (isPreviewFocused) 1f else 0.45f), RoundedCornerShape(10.dp))
+                            .onFocusChanged { isPreviewFocused = it.isFocused }
+                            .focusable()
+                            .clickable { onPreviewScreensaver() }
+                            .testTag("btn_preview_screensaver"),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = stringResource(R.string.screensaver_preview_btn),
+                            color = if (isPreviewFocused) Color.Black else accentColor,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // Sleep Timer & Night Dim Schedule
+                SettingsSectionHeader(
+                    icon = Icons.Default.Bedtime,
+                    title = stringResource(R.string.sleep_timer_section),
+                    accentColor = accentColor
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                if (onSetSleepTimer != null) {
+                    Text(
+                        text = stringResource(R.string.sleep_timer_label),
+                        color = Color.White,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    val sleepOptions = listOf(0, 15, 30, 60, 90)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        sleepOptions.forEach { mins ->
+                            val isActive = if (mins == 0) {
+                                sleepTimerRemainingSeconds == null || sleepTimerRemainingSeconds <= 0
+                            } else {
+                                false
+                            }
+                            var isSleepOptFocused by remember { mutableStateOf(false) }
+                            val label = if (mins == 0) {
+                                stringResource(R.string.sleep_timer_off)
+                            } else {
+                                stringResource(R.string.sleep_timer_mins_format, mins)
+                            }
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .minimumInteractiveComponentSize()
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (isSleepOptFocused) Color.White else (if (isActive) accentColor else TvSurfaceVariant))
+                                    .onFocusChanged { isSleepOptFocused = it.isFocused }
+                                    .focusable()
+                                    .clickable { onSetSleepTimer(mins) }
+                                    .padding(vertical = 8.dp)
+                                    .testTag("sleep_timer_opt_$mins"),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = label,
+                                    color = if (isActive || isSleepOptFocused) Color.Black else Color.White,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
+                }
+
+                SettingsToggleRow(
+                    title = stringResource(R.string.night_dim_title),
+                    subtitle = stringResource(R.string.night_dim_desc),
+                    checked = settings.nightDimEnabled,
+                    accentColor = accentColor,
+                    onCheckedChange = { onUpdateSettings(settings.copy(nightDimEnabled = it)) }
+                )
+
+                if (settings.nightDimEnabled) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Text(
+                        text = stringResource(R.string.night_dim_schedule_label),
+                        color = Color.White.copy(alpha = 0.85f),
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    val schedules = listOf(
+                        Triple(20, 5, "20:00-05:00"),
+                        Triple(21, 6, "21:00-06:00"),
+                        Triple(22, 6, "22:00-06:00"),
+                        Triple(23, 7, "23:00-07:00")
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        schedules.forEach { (startHr, endHr, label) ->
+                            val isSelected = settings.nightDimStartHour == startHr && settings.nightDimEndHour == endHr
+                            var isSchedFocused by remember { mutableStateOf(false) }
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .minimumInteractiveComponentSize()
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (isSchedFocused) Color.White else (if (isSelected) accentColor else TvSurfaceVariant))
+                                    .onFocusChanged { isSchedFocused = it.isFocused }
+                                    .focusable()
+                                    .clickable {
+                                        onUpdateSettings(
+                                            settings.copy(
+                                                nightDimStartHour = startHr,
+                                                nightDimEndHour = endHr
+                                            )
+                                        )
+                                    }
+                                    .padding(vertical = 8.dp)
+                                    .testTag("night_dim_schedule_${startHr}_${endHr}"),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = label,
+                                    color = if (isSelected || isSchedFocused) Color.Black else Color.White,
+                                    fontSize = 9.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                    }
+                }
+
                 HorizontalDivider(
                     modifier = Modifier.padding(vertical = 16.dp),
                     color = Color.White.copy(alpha = 0.1f)
                 )
 
                 // Section 2: Wallpaper Engine
-                SettingsSectionHeader(icon = Icons.Default.Palette, title = stringResource(R.string.section_wallpaper_engine))
+                SettingsSectionHeader(icon = Icons.Default.Palette, title = stringResource(R.string.section_wallpaper_engine), accentColor = accentColor)
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -545,39 +1352,49 @@ fun SettingsSidebar(
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold
                 )
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
+                val presetRows = listOf(
                     listOf(
                         "preset_dark_cyber" to stringResource(R.string.preset_dark_cyber),
                         "preset_neon_aurora" to stringResource(R.string.preset_neon_aurora),
                         "preset_cyber_grid" to stringResource(R.string.preset_cyber_grid)
-                    ).forEach { (presetKey, presetLabel) ->
-                        val isSelected = settings.wallpaperUri == presetKey
-                        var isBtnFocused by remember { mutableStateOf(false) }
+                    ),
+                    listOf(
+                        "preset_pure_oled" to stringResource(R.string.preset_pure_oled),
+                        "preset_ember_noir" to stringResource(R.string.preset_ember_noir),
+                        "preset_emerald_void" to stringResource(R.string.preset_emerald_void)
+                    )
+                )
+                presetRows.forEach { presetRow ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 3.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        presetRow.forEach { (presetKey, presetLabel) ->
+                            val isSelected = settings.wallpaperUri == presetKey
+                            var isBtnFocused by remember { mutableStateOf(false) }
 
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(36.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(if (isBtnFocused) TvFocusGlow else (if (isSelected) TvPrimary else TvSurfaceVariant))
-                                .onFocusChanged { isBtnFocused = it.isFocused }
-                                .focusable()
-                                .clickable {
-                                    onUpdateSettings(settings.copy(wallpaperUri = presetKey))
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = presetLabel,
-                                color = if (isBtnFocused || isSelected) Color.Black else Color.White,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 11.sp
-                            )
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(36.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (isBtnFocused) Color.White else (if (isSelected) accentColor else TvSurfaceVariant))
+                                    .onFocusChanged { isBtnFocused = it.isFocused }
+                                    .focusable()
+                                    .clickable {
+                                        onUpdateSettings(settings.copy(wallpaperUri = presetKey))
+                                    },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = presetLabel,
+                                    color = if (isBtnFocused || isSelected) Color.Black else Color.White,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 10.sp
+                                )
+                            }
                         }
                     }
                 }
@@ -590,7 +1407,7 @@ fun SettingsSidebar(
                         .fillMaxWidth()
                         .height(38.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(if (isPickerFocused) TvFocusGlow else TvPrimary)
+                        .background(if (isPickerFocused) Color.White else accentColor)
                         .border(1.dp, if (isPickerFocused) Color.White else Color.Transparent, RoundedCornerShape(8.dp))
                         .onFocusChanged { isPickerFocused = it.isFocused }
                         .focusable()
@@ -656,7 +1473,7 @@ fun SettingsSidebar(
                         onValueChange = { customWallpaperInput = it },
                         singleLine = true,
                         textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 12.sp),
-                        cursorBrush = androidx.compose.ui.graphics.SolidColor(TvFocusGlow),
+                        cursorBrush = androidx.compose.ui.graphics.SolidColor(accentColor),
                         modifier = Modifier
                             .weight(1f)
                             .onFocusChanged { isWpInputFocused = it.isFocused }
@@ -678,7 +1495,7 @@ fun SettingsSidebar(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(if (isApplyFocused) TvFocusGlow else TvPrimary)
+                                .background(if (isApplyFocused) Color.White else accentColor)
                                 .onFocusChanged { isApplyFocused = it.isFocused }
                                 .focusable()
                                 .clickable {
@@ -716,8 +1533,8 @@ fun SettingsSidebar(
                     onValueChange = { onUpdateSettings(settings.copy(wallpaperDimLevel = it)) },
                     valueRange = 0f..0.9f,
                     colors = SliderDefaults.colors(
-                        thumbColor = TvFocusGlow,
-                        activeTrackColor = TvPrimary,
+                        thumbColor = accentColor,
+                        activeTrackColor = accentColor,
                         inactiveTrackColor = TvSurfaceVariant
                     )
                 )
@@ -728,7 +1545,7 @@ fun SettingsSidebar(
                 )
 
                 // Section 3: Accent Color & Focus Glow System
-                SettingsSectionHeader(icon = Icons.Default.ColorLens, title = stringResource(R.string.section_accent_glow))
+                SettingsSectionHeader(icon = Icons.Default.ColorLens, title = stringResource(R.string.section_accent_glow), accentColor = accentColor)
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -736,6 +1553,7 @@ fun SettingsSidebar(
                     title = stringResource(R.string.extract_accent_title),
                     subtitle = stringResource(R.string.extract_accent_desc),
                     checked = settings.usePaletteExtraction,
+                    accentColor = accentColor,
                     onCheckedChange = { onUpdateSettings(settings.copy(usePaletteExtraction = it)) }
                 )
 
@@ -809,7 +1627,7 @@ fun SettingsSidebar(
                 )
 
                 // Section 4: Custom Folders & Categories
-                SettingsSectionHeader(icon = Icons.Default.Folder, title = stringResource(R.string.section_custom_folders))
+                SettingsSectionHeader(icon = Icons.Default.Folder, title = stringResource(R.string.section_custom_folders), accentColor = accentColor)
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -817,6 +1635,7 @@ fun SettingsSidebar(
                     title = stringResource(R.string.show_category_headers_title),
                     subtitle = stringResource(R.string.show_category_headers_desc),
                     checked = settings.showCategoryHeaders,
+                    accentColor = accentColor,
                     onCheckedChange = { onUpdateSettings(settings.copy(showCategoryHeaders = it)) }
                 )
 
@@ -848,7 +1667,7 @@ fun SettingsSidebar(
                         onValueChange = { newFolderName = it },
                         singleLine = true,
                         textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 12.sp),
-                        cursorBrush = androidx.compose.ui.graphics.SolidColor(TvFocusGlow),
+                        cursorBrush = androidx.compose.ui.graphics.SolidColor(accentColor),
                         modifier = Modifier
                             .weight(1f)
                             .onFocusChanged { isFolderInputFocused = it.isFocused }
@@ -870,7 +1689,7 @@ fun SettingsSidebar(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(if (isAddFolderFocused) TvFocusGlow else TvPrimary)
+                                .background(if (isAddFolderFocused) Color.White else accentColor)
                                 .onFocusChanged { isAddFolderFocused = it.isFocused }
                                 .focusable()
                                 .clickable {
@@ -912,7 +1731,7 @@ fun SettingsSidebar(
                 )
 
                 // Section 5: Storage Cleanup Utility
-                SettingsSectionHeader(icon = Icons.Default.CleaningServices, title = stringResource(R.string.section_storage_cleanup))
+                SettingsSectionHeader(icon = Icons.Default.CleaningServices, title = stringResource(R.string.section_storage_cleanup), accentColor = accentColor)
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -936,7 +1755,7 @@ fun SettingsSidebar(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(if (isClearCacheFocused) TvFocusGlow else TvSurfaceVariant)
+                        .background(if (isClearCacheFocused) accentColor else TvSurfaceVariant)
                         .onFocusChanged { isClearCacheFocused = it.isFocused }
                         .focusable()
                         .clickable { onClearCache?.invoke() }
@@ -947,7 +1766,7 @@ fun SettingsSidebar(
                         Icon(
                             imageVector = Icons.Default.CleaningServices,
                             contentDescription = stringResource(R.string.clear_cache),
-                            tint = if (isClearCacheFocused) Color.Black else TvPrimary,
+                            tint = if (isClearCacheFocused) Color.Black else accentColor,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -966,20 +1785,53 @@ fun SettingsSidebar(
                 )
 
                 // Section 6: Backup & Help
-                SettingsSectionHeader(icon = Icons.Default.Save, title = stringResource(R.string.section_backup_help))
+                SettingsSectionHeader(icon = Icons.Default.Save, title = stringResource(R.string.section_backup_help), accentColor = accentColor)
 
                 Spacer(modifier = Modifier.height(8.dp))
+
+                if (onGenerateBackupJson != null) {
+                    var isSaveAsFocused by remember { mutableStateOf(false) }
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (isSaveAsFocused) accentColor else accentColor.copy(alpha = 0.18f))
+                            .border(1.dp, accentColor.copy(alpha = if (isSaveAsFocused) 1f else 0.45f), RoundedCornerShape(10.dp))
+                            .onFocusChanged { isSaveAsFocused = it.isFocused }
+                            .focusable()
+                            .clickable {
+                                try {
+                                    saveBackupAsLauncher.launch("auratv_backup.json")
+                                } catch (_: Exception) {
+                                    onExportBackup()
+                                }
+                            }
+                            .padding(vertical = 12.dp)
+                            .testTag("btn_save_backup_as"),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = stringResource(R.string.backup_save_as_btn),
+                            color = if (isSaveAsFocused) Color.Black else accentColor,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 12.sp
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
 
                 var isExportFocused by remember { mutableStateOf(false) }
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(if (isExportFocused) TvFocusGlow else TvSurfaceVariant)
+                        .background(if (isExportFocused) accentColor else TvSurfaceVariant)
                         .onFocusChanged { isExportFocused = it.isFocused }
                         .focusable()
                         .clickable { onExportBackup() }
-                        .padding(vertical = 10.dp),
+                        .padding(vertical = 12.dp)
+                        .testTag("btn_export_backup"),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -998,7 +1850,7 @@ fun SettingsSidebar(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (isImportFocused) TvFocusGlow else TvSurfaceVariant)
+                            .background(if (isImportFocused) accentColor else TvSurfaceVariant)
                             .onFocusChanged { isImportFocused = it.isFocused }
                             .focusable()
                             .clickable {
@@ -1027,16 +1879,18 @@ fun SettingsSidebar(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(if (isResetFocused) TvFocusGlow else TvSurfaceVariant)
+                        .background(if (isResetFocused) Color(0xFFEF4444) else Color(0xFFEF4444).copy(alpha = 0.14f))
+                        .border(1.dp, Color(0xFFEF4444).copy(alpha = if (isResetFocused) 1f else 0.35f), RoundedCornerShape(10.dp))
                         .onFocusChanged { isResetFocused = it.isFocused }
                         .focusable()
-                        .clickable { onResetAllBanners() }
-                        .padding(vertical = 10.dp),
+                        .clickable { showResetConfirmDialog = true }
+                        .padding(vertical = 10.dp)
+                        .testTag("btn_reset_all_metadata"),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = stringResource(R.string.reset_all_banners_btn),
-                        color = if (isResetFocused) Color.Black else MaterialTheme.colorScheme.error,
+                        color = if (isResetFocused) Color.Black else Color(0xFFF87171),
                         fontWeight = FontWeight.Bold,
                         fontSize = 12.sp
                     )
@@ -1049,7 +1903,7 @@ fun SettingsSidebar(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(if (isHelpBtnFocused) TvFocusGlow else TvSurfaceVariant)
+                        .background(if (isHelpBtnFocused) accentColor else TvSurfaceVariant)
                         .onFocusChanged { isHelpBtnFocused = it.isFocused }
                         .focusable()
                         .clickable { onOpenHelp?.invoke() }
@@ -1060,7 +1914,7 @@ fun SettingsSidebar(
                         Icon(
                             imageVector = Icons.Default.HelpOutline,
                             contentDescription = stringResource(R.string.remote_guide),
-                            tint = if (isHelpBtnFocused) Color.Black else TvPrimary,
+                            tint = if (isHelpBtnFocused) Color.Black else accentColor,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -1079,7 +1933,7 @@ fun SettingsSidebar(
                 )
 
                 // Section 7: About Aura TV
-                SettingsSectionHeader(icon = Icons.Default.Shield, title = stringResource(R.string.section_about))
+                SettingsSectionHeader(icon = Icons.Default.Shield, title = stringResource(R.string.section_about), accentColor = accentColor)
 
                 Spacer(modifier = Modifier.height(6.dp))
 
@@ -1088,7 +1942,7 @@ fun SettingsSidebar(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(8.dp))
-                        .background(if (isVersionFocused) TvFocusGlow else Color.Transparent)
+                        .background(if (isVersionFocused) accentColor else Color.Transparent)
                         .onFocusChanged { isVersionFocused = it.isFocused }
                         .focusable()
                         .clickable {
@@ -1119,21 +1973,249 @@ fun SettingsSidebar(
             }
         }
     }
+
+    if (showResetConfirmDialog) {
+        Dialog(onDismissRequest = { showResetConfirmDialog = false }) {
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = Color(0xFF0B1120),
+                modifier = Modifier
+                    .width(440.dp)
+                    .border(1.dp, Color(0xFFEF4444).copy(alpha = 0.55f), RoundedCornerShape(20.dp))
+                    .testTag("reset_confirm_dialog")
+            ) {
+                Column(modifier = Modifier.padding(24.dp)) {
+                    Text(
+                        text = stringResource(R.string.reset_confirm_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        text = stringResource(R.string.reset_confirm_desc),
+                        color = Color.White.copy(alpha = 0.72f),
+                        fontSize = 13.sp,
+                        lineHeight = 19.sp
+                    )
+                    Spacer(modifier = Modifier.height(20.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        var isCancelFocused by remember { mutableStateOf(false) }
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(42.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (isCancelFocused) accentColor else TvSurfaceVariant)
+                                .onFocusChanged { isCancelFocused = it.isFocused }
+                                .focusable()
+                                .clickable { showResetConfirmDialog = false }
+                                .testTag("btn_reset_cancel"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(R.string.cancel),
+                                color = if (isCancelFocused) Color.Black else Color.White,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+
+                        var isConfirmFocused by remember { mutableStateOf(false) }
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (isConfirmFocused) Color(0xFFEF4444) else Color(0xFFEF4444).copy(alpha = 0.85f))
+                                .border(
+                                    width = if (isConfirmFocused) 2.dp else 0.dp,
+                                    color = if (isConfirmFocused) Color.White else Color.Transparent,
+                                    shape = RoundedCornerShape(10.dp)
+                                )
+                                .onFocusChanged { isConfirmFocused = it.isFocused }
+                                .focusable()
+                                .clickable {
+                                    showResetConfirmDialog = false
+                                    onResetAllBanners()
+                                }
+                                .testTag("btn_reset_confirm"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(R.string.reset_confirm_action),
+                                color = Color.White,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    val restoreSummary = pendingRestoreSummary
+    val restoreJson = pendingRestoreJson
+    if (restoreSummary != null && restoreJson != null) {
+        Dialog(onDismissRequest = {
+            pendingRestoreSummary = null
+            pendingRestoreJson = null
+        }) {
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = Color(0xFF0B1120),
+                modifier = Modifier
+                    .width(460.dp)
+                    .border(1.dp, accentColor.copy(alpha = 0.55f), RoundedCornerShape(20.dp))
+                    .testTag("restore_preview_dialog")
+            ) {
+                Column(modifier = Modifier.padding(24.dp)) {
+                    Text(
+                        text = stringResource(R.string.restore_preview_title),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = stringResource(R.string.restore_preview_desc),
+                        color = Color.White.copy(alpha = 0.7f),
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp
+                    )
+                    Spacer(modifier = Modifier.height(14.dp))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(TvSurfaceVariant.copy(alpha = 0.5f))
+                            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(12.dp))
+                            .padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Text(
+                            text = stringResource(
+                                R.string.restore_preview_layout,
+                                restoreSummary.columnsCount,
+                                restoreSummary.cardRatio,
+                                restoreSummary.sortOrder
+                            ),
+                            color = Color.White,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = if (restoreSummary.hasCustomVaultPin) {
+                                stringResource(R.string.restore_preview_vault_custom)
+                            } else {
+                                stringResource(R.string.restore_preview_vault_default)
+                            },
+                            color = Color.White.copy(alpha = 0.8f),
+                            fontSize = 12.sp
+                        )
+                        Text(
+                            text = stringResource(
+                                R.string.restore_preview_apps_summary,
+                                restoreSummary.appsCount,
+                                restoreSummary.hiddenCount,
+                                restoreSummary.hotkeysCount
+                            ),
+                            color = accentColor,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Text(
+                            text = stringResource(
+                                R.string.restore_preview_custom_summary,
+                                restoreSummary.customBannersCount,
+                                restoreSummary.customTitlesCount
+                            ),
+                            color = Color.White.copy(alpha = 0.7f),
+                            fontSize = 11.sp
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(18.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        var isCancelRestoreFocused by remember { mutableStateOf(false) }
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (isCancelRestoreFocused) Color.White else TvSurfaceVariant)
+                                .onFocusChanged { isCancelRestoreFocused = it.isFocused }
+                                .focusable()
+                                .clickable {
+                                    pendingRestoreSummary = null
+                                    pendingRestoreJson = null
+                                }
+                                .testTag("btn_cancel_restore_backup"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(R.string.cancel),
+                                color = if (isCancelRestoreFocused) Color.Black else Color.White,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+
+                        var isConfirmRestoreFocused by remember { mutableStateOf(false) }
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(48.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (isConfirmRestoreFocused) Color.White else accentColor)
+                                .onFocusChanged { isConfirmRestoreFocused = it.isFocused }
+                                .focusable()
+                                .clickable {
+                                    val jsonToApply = restoreJson
+                                    pendingRestoreSummary = null
+                                    pendingRestoreJson = null
+                                    onImportBackup?.invoke(jsonToApply)
+                                }
+                                .testTag("btn_confirm_restore_backup"),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(R.string.restore_confirm_btn),
+                                color = Color.Black,
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
-private fun SettingsSectionHeader(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String) {
+private fun SettingsSectionHeader(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    accentColor: Color = TvFocusGlow
+) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
             imageVector = icon,
             contentDescription = title,
-            tint = TvFocusGlow,
+            tint = accentColor,
             modifier = Modifier.size(18.dp)
         )
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = title,
-            color = TvFocusGlow,
+            color = accentColor,
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold
         )
@@ -1145,6 +2227,7 @@ private fun SettingsToggleRow(
     title: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    accentColor: Color = TvFocusGlow,
     subtitle: String? = null
 ) {
     var isFocused by remember { mutableStateOf(false) }
@@ -1183,7 +2266,7 @@ private fun SettingsToggleRow(
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.Black,
-                checkedTrackColor = TvFocusGlow,
+                checkedTrackColor = accentColor,
                 uncheckedThumbColor = Color.White,
                 uncheckedTrackColor = TvSurfaceVariant
             )

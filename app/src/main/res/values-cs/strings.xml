@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aura TV</string>
     <string name="search_hint">Hledat aplikace...</string>
     <string name="category_all">Všechny aplikace</string>
     <string name="category_favorites">Oblíbené</string>
@@ -66,27 +65,19 @@
     <string name="help_mic_title">Tlačítko mikrofonu / asistenta</string>
     <string name="help_mic_desc">Na podporovaných dálkových ovladačích Android TV spustí posluchače hlasového vyhledávání.</string>
     <string name="vault_title">Odemknutí tajného trezoru</string>
-    <string name="vault_desc">Zadejte kód (výchozí: GHOST) nebo stiskněte D-Pad sekvenci NAHORU, NAHORU, DOLŮ, VLEVO na domovské obrazovce.</string>
     <string name="vault_invalid_passcode">Neplatný přístupový kód</string>
     <string name="transparency_title">Transparentnost vyhledávání aplikací</string>
-    <string name="transparency_desc">Aura TV vyžaduje oprávnění ke skenování nainstalovaných aplikací (QUERY_ALL_PACKAGES). To je nezbytné k automatické detekci a zobrazení jak nativních televizních aplikací, tak i mobilních aplikací stažených z počítače na vašem zařízení.
-
-Aura TV je 100% open source, bez reklam a respektuje vaše soukromí. Nikdy nejsou shromažďovány ani přenášeny žádné osobní údaje ani seznam aplikací.</string>
     <string name="transparency_accept">Rozumím a přijímám</string>
     <string name="onboarding_welcome_title">Vítejte v Aura TV</string>
     <string name="onboarding_welcome_desc">Bleskově rychlý, minimalistický spouštěč Android TV navržený pro snadnou navigaci, hluboké přizpůsobení a čistou estetiku.</string>
     <string name="onboarding_cats_title">Kategorie chytrých aplikací</string>
-    <string name="onboarding_cats_desc">Uspořádejte své streamovací aplikace, hry a pomocné nástroje úhledně do vlastních záhlaví sekcí řádků s živými počty aplikací.</string>
     <string name="onboarding_oled_title">Ochrana proti vypálení OLED</string>
-    <string name="onboarding_oled_desc">Chraňte svůj TV displej pomocí konfigurovatelných časovačů nečinnosti, které automaticky spouštějí OLED bezpečnou okolní černou obrazovku.</string>
     <string name="hotkey_dialog_title">Klávesová zkratka mapy: %1$s</string>
     <string name="hotkey_dialog_desc">Stisknutím dálkového číselného tlačítka (0-9) na spouštěči tuto aplikaci okamžitě spustíte.</string>
     <string name="category_dialog_title">Dynamická kategorie: %1$s</string>
     <string name="category_dialog_desc">Vyberte existující složku kategorie nebo zadejte novou.</string>
     <string name="create_category_hint">Vytvořit nový název složky...</string>
     <string name="banner_dialog_title">Fixátor bannerů: %1$s</string>
-    <string name="banner_dialog_desc">Zadejte místní cestu k souboru nebo adresu URL obrázku pro vlastní banner 16:9.
-Tip: Uložte obrázky do /sdcard/AuraTV/Banners/%1$s.png pro automatickou detekci.</string>
     <string name="wallpaper_gradient">Kybernetický obsidiánový gradient</string>
     <string name="wallpaper_custom">Vlastní místní / galerie tapety</string>
     <string name="wallpaper_solid">Minimální čistá OLED černá</string>
@@ -97,13 +88,6 @@ Tip: Uložte obrázky do /sdcard/AuraTV/Banners/%1$s.png pro automatickou detekc
     <string name="toast_hotkey_cleared">Klávesová zkratka vymazána</string>
     <string name="stealth_vault_unlocked">Stealth Vault odemčen</string>
     <string name="stealth_vault_locked">Stealth Vault uzamčen</string>
-    <string name="maybe_later">Možná později</string>
-    <string name="share_title">Líbí se vám Aura TV?</string>
-    <string name="share_desc">Pomozte svým přátelům a rodině objevit čistý, bleskově rychlý zážitek ze spouštění TV sdílením Aura TV!</string>
-    <string name="share_action">Sdílejte Aura TV</string>
-    <string name="rate_title">Ohodnoťte Aura TV</string>
-    <string name="rate_desc">Pokud rádi používáte Aura TV, hodně nám pomůže, když nás ohodnotíte v Obchodě Play!</string>
-    <string name="rate_action">Ohodnotit</string>
     <string name="shortcut_launch">Spustit</string>
     <string name="shortcut_options">Možnosti</string>
     <string name="shortcut_hotkey">Klávesová zkratka</string>
@@ -116,8 +100,6 @@ Tip: Uložte obrázky do /sdcard/AuraTV/Banners/%1$s.png pro automatickou detekc
     <string name="screensaver_label">Časový limit nečinnosti spořiče obrazovky OLED</string>
     <string name="screensaver_desc">Po nečinnosti spustí OLED bezpečnou okolní černou obrazovku, aby se zabránilo vypálení displeje.</string>
     <string name="preset_dark_cyber">Dark Cyber</string>
-    <string name="preset_neon_aurora">Aurora</string>
-    <string name="preset_cyber_grid">Deep Slate</string>
     <string name="empty_title">Prázdné</string>
     <string name="category_media">Média</string>
     <string name="category_tools">Nástroje</string>
@@ -148,7 +130,6 @@ Tip: Uložte obrázky do /sdcard/AuraTV/Banners/%1$s.png pro automatickou detekc
     <string name="current_folder_label">Aktuální složka: %1$s</string>
     <string name="current_hotkey_label">Aktuální: [%1$s]</string>
     <string name="visible_on_grid">Viditelné na mřížce</string>
-    <string name="stealth_vault_label">Stealth Vault</string>
     <string name="filter_apps_hint">Filtrovat aplikace...</string>
     <string name="total_hidden_summary">Celkem %1$d aplikací • %2$d skrytých</string>
     <string name="hidden_stealth_vault">Hidden (Stealth Vault)</string>
@@ -184,7 +165,6 @@ Tip: Uložte obrázky do /sdcard/AuraTV/Banners/%1$s.png pro automatickou detekc
     <string name="section_wallpaper_engine">4K Wallpaper Engine &amp; Dimmer</string>
     <string name="preset_themes">Přednastavená témata</string>
     <string name="custom_wallpaper_path">Vlastní cesta místního obrazu 4K / URI</string>
-    <string name="custom_wallpaper_hint">např. /sdcard/Pictures/wallpaper.jpg nebo https://...</string>
     <string name="apply">Použít</string>
     <string name="brightness_dimmer_format">Ztlumení jasu pozadí: %1$d%%</string>
     <string name="dimmer_desc">Vyšší stmívání zlepšuje kontrast a čitelnost štítků aplikací oproti světlým 4K tapetám.</string>
@@ -198,7 +178,6 @@ Tip: Uložte obrázky do /sdcard/AuraTV/Banners/%1$s.png pro automatickou detekc
     <string name="color_cyan">Azurová</string>
     <string name="color_emerald">Smaragd</string>
     <string name="color_gold">Zlato</string>
-    <string name="color_crimson">Crimson</string>
     <string name="color_pink">Růžová</string>
     <string name="color_purple">Fialová</string>
     <string name="section_custom_folders">Vlastní složky a kategorie</string>
@@ -224,11 +203,6 @@ Tip: Uložte obrázky do /sdcard/AuraTV/Banners/%1$s.png pro automatickou detekc
     <string name="badge_mobile">MOBIL</string>
     <string name="launch_count_format">%1$d spuštění</string>
     <string name="voice_search_not_available">Hlasové vyhledávání není na tomto zařízení dostupné</string>
-    <string name="share_subject">Podívejte se na Aura TV</string>
-    <string name="share_body">Aura TV je fantastický, minimalistický spouštěč Android TV! Podívejte se na to.</string>
-    <string name="share_chooser_title">Sdílet Aura TV</string>
-    <string name="unable_to_share">Nelze sdílet aplikaci</string>
-    <string name="unable_to_open_store">Nelze otevřít Obchod Play</string>
     <string name="unable_to_launch_format">Nelze spustit %1$s</string>
     <string name="error_launching_format">Chyba při spouštění %1$s: %2$s</string>
     <string name="app_added_favorites">Přidáno %1$s k oblíbeným</string>

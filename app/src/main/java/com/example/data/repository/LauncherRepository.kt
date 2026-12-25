@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
+import android.net.Uri
 import android.os.Environment
 import android.os.StatFs
 import com.example.data.db.AppDao
@@ -25,6 +26,7 @@ import java.io.File
 
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
 class LauncherRepository(
@@ -110,6 +112,21 @@ class LauncherRepository(
         }
     }
 
+    suspend fun setAppsHiddenBatch(packageNames: List<String>, hidden: Boolean) {
+        withContext(Dispatchers.IO) {
+            packageNames.forEach { pkg ->
+                val existing = appDao.getMetadata(pkg)
+                if (existing != null) {
+                    appDao.setHidden(pkg, hidden)
+                } else {
+                    appDao.insertOrUpdate(
+                        AppMetadataEntity(packageName = pkg, isHidden = hidden)
+                    )
+                }
+            }
+        }
+    }
+
     suspend fun setAppCustomBanner(packageName: String, bannerPath: String?) {
         withContext(Dispatchers.IO) {
             val existing = appDao.getMetadata(packageName)
@@ -133,6 +150,60 @@ class LauncherRepository(
                     AppMetadataEntity(packageName = packageName, category = category)
                 )
             }
+        }
+    }
+
+    suspend fun setAppCustomTitle(packageName: String, customTitle: String?) {
+        withContext(Dispatchers.IO) {
+            val cleaned = customTitle?.trim()?.takeIf { it.isNotEmpty() }
+            val existing = appDao.getMetadata(packageName)
+            if (existing != null) {
+                appDao.setCustomTitle(packageName, cleaned)
+            } else {
+                appDao.insertOrUpdate(
+                    AppMetadataEntity(packageName = packageName, customTitle = cleaned)
+                )
+            }
+        }
+    }
+
+    suspend fun renameCategory(oldCategory: String, newCategory: String) {
+        withContext(Dispatchers.IO) {
+            val trimmedNew = newCategory.trim()
+            if (trimmedNew.isEmpty() || oldCategory == trimmedNew) return@withContext
+            appDao.renameCategory(oldCategory, trimmedNew)
+            val current = getSettings()
+            val updatedOrder = current.categoriesOrder
+                .split(",")
+                .map { it.trim() }
+                .filter { it.isNotEmpty() }
+                .map { if (it == oldCategory) trimmedNew else it }
+                .distinct()
+                .joinToString(",")
+            if (updatedOrder != current.categoriesOrder) {
+                settingsDao.insertOrUpdate(current.copy(categoriesOrder = updatedOrder))
+            }
+        }
+    }
+
+    suspend fun deleteFolder(folderName: String, appsInFolder: List<AppItem>) {
+        withContext(Dispatchers.IO) {
+            appsInFolder.forEach { app ->
+                val fallbackCategory = when (app.appType) {
+                    AppType.LEANBACK -> "TV Apps"
+                    AppType.SIDELOADED -> "Sideloaded"
+                    AppType.SYSTEM -> "System"
+                    AppType.WEB_SHORTCUT -> "Streaming"
+                }
+                setAppCategory(app.packageName, fallbackCategory)
+            }
+            val current = getSettings()
+            val updatedOrder = current.categoriesOrder
+                .split(",")
+                .map { it.trim() }
+                .filter { it.isNotEmpty() && it != folderName }
+                .joinToString(",")
+            settingsDao.insertOrUpdate(current.copy(categoriesOrder = updatedOrder))
         }
     }
 
@@ -167,6 +238,119 @@ class LauncherRepository(
                     )
                 )
             }
+        }
+    }
+
+    suspend fun saveAppDisplayOrders(orderedPackages: List<String>) {
+        withContext(Dispatchers.IO) {
+            orderedPackages.forEachIndexed { index, pkg ->
+                val existing = appDao.getMetadata(pkg)
+                if (existing != null) {
+                    appDao.setDisplayOrder(pkg, index)
+                } else {
+                    appDao.insertOrUpdate(
+                        AppMetadataEntity(
+                            packageName = pkg,
+                            displayOrder = index
+                        )
+                    )
+                }
+            }
+        }
+    }
+
+    suspend fun resetAllLaunchStats() {
+        withContext(Dispatchers.IO) {
+            appDao.resetAllLaunchStats()
+        }
+    }
+
+    suspend fun setAppGuestApproved(packageName: String, approved: Boolean) {
+        withContext(Dispatchers.IO) {
+            val existing = appDao.getMetadata(packageName)
+            if (existing != null) {
+                appDao.setGuestApproved(packageName, approved)
+            } else {
+                appDao.insertOrUpdate(
+                    AppMetadataEntity(packageName = packageName, isGuestApproved = approved)
+                )
+            }
+        }
+    }
+
+    suspend fun setAppsGuestApprovedBatch(packageNames: List<String>, approved: Boolean) {
+        withContext(Dispatchers.IO) {
+            packageNames.forEach { pkg ->
+                val existing = appDao.getMetadata(pkg)
+                if (existing != null) {
+                    appDao.setGuestApproved(pkg, approved)
+                } else {
+                    appDao.insertOrUpdate(
+                        AppMetadataEntity(packageName = pkg, isGuestApproved = approved)
+                    )
+                }
+            }
+        }
+    }
+
+    fun normalizeShortcutUrl(rawUrl: String): String {
+        val trimmed = rawUrl.trim()
+        if (trimmed.isEmpty()) return ""
+        if (trimmed.contains("://")) return trimmed
+        val isLocal = trimmed.startsWith("localhost", ignoreCase = true) ||
+            trimmed.startsWith("192.168.") ||
+            trimmed.startsWith("10.") ||
+            trimmed.startsWith("172.")
+        return if (isLocal) "http://$trimmed" else "https://$trimmed"
+    }
+
+    fun inferShortcutLabel(url: String): String {
+        return try {
+            val host = Uri.parse(url).host?.removePrefix("www.")
+            if (!host.isNullOrBlank()) host else url.take(28)
+        } catch (_: Exception) {
+            url.take(28)
+        }
+    }
+
+    suspend fun upsertWebShortcut(
+        existingPackageName: String? = null,
+        title: String,
+        rawUrl: String,
+        category: String = "Streaming"
+    ): String = withContext(Dispatchers.IO) {
+        val normalizedUrl = normalizeShortcutUrl(rawUrl)
+        require(normalizedUrl.isNotBlank()) { "Shortcut URL cannot be blank" }
+        val cleanTitle = title.trim().ifBlank { inferShortcutLabel(normalizedUrl) }
+        val cleanCategory = category.trim().ifBlank { "Streaming" }
+        val pkgName = existingPackageName?.takeIf { it.isNotBlank() }
+            ?: "web_shortcut_${UUID.randomUUID().toString().replace("-", "").take(10)}"
+        val existing = appDao.getMetadata(pkgName)
+        val now = System.currentTimeMillis()
+        appDao.insertOrUpdate(
+            AppMetadataEntity(
+                packageName = pkgName,
+                customBannerPath = existing?.customBannerPath,
+                customTitle = cleanTitle,
+                category = cleanCategory,
+                isHidden = existing?.isHidden ?: false,
+                fastLaunchKey = existing?.fastLaunchKey,
+                displayOrder = existing?.displayOrder ?: 0,
+                launchCount = existing?.launchCount ?: 0,
+                lastLaunchedTime = existing?.lastLaunchedTime ?: 0L,
+                installedTime = existing?.installedTime?.takeIf { it > 0L } ?: now,
+                isGuestApproved = existing?.isGuestApproved ?: false,
+                shortcutUrl = normalizedUrl
+            )
+        )
+        invalidateAppCache(pkgName)
+        pkgName
+    }
+
+    suspend fun deleteWebShortcut(packageName: String) {
+        withContext(Dispatchers.IO) {
+            appDao.delete(packageName)
+            invalidateAppCache(packageName)
         }
     }
 
@@ -395,10 +579,47 @@ class LauncherRepository(
                     firstInstallTime = pkgInfo.firstInstallTime,
                     lastUpdateTime = pkgInfo.lastUpdateTime,
                     launchCount = meta?.launchCount ?: 0,
-                    lastLaunchedTime = meta?.lastLaunchedTime ?: 0L
+                    lastLaunchedTime = meta?.lastLaunchedTime ?: 0L,
+                    customTitle = meta?.customTitle?.trim()?.takeIf { it.isNotBlank() },
+                    displayOrder = meta?.displayOrder ?: 0,
+                    isGuestApproved = meta?.isGuestApproved ?: false,
+                    shortcutUrl = null
                 )
             )
         }
+
+        // Include custom Web & URL shortcuts stored in metadataMap
+        metadataMap.values
+            .filter { !it.shortcutUrl.isNullOrBlank() && !processedPackages.contains(it.packageName) }
+            .forEach { meta ->
+                val url = meta.shortcutUrl!!.trim()
+                val title = meta.customTitle?.trim()?.takeIf { it.isNotBlank() } ?: inferShortcutLabel(url)
+                items.add(
+                    AppItem(
+                        packageName = meta.packageName,
+                        activityName = "",
+                        label = title,
+                        iconDrawable = null,
+                        bannerDrawable = null,
+                        customBannerPath = meta.customBannerPath,
+                        appType = AppType.WEB_SHORTCUT,
+                        category = meta.category?.takeIf { it.isNotBlank() } ?: "Streaming",
+                        isHidden = meta.isHidden,
+                        fastLaunchKey = meta.fastLaunchKey,
+                        isSystem = false,
+                        versionName = "URL",
+                        versionCode = 1L,
+                        firstInstallTime = meta.installedTime,
+                        lastUpdateTime = meta.installedTime,
+                        launchCount = meta.launchCount,
+                        lastLaunchedTime = meta.lastLaunchedTime,
+                        customTitle = meta.customTitle?.trim()?.takeIf { it.isNotBlank() },
+                        displayOrder = meta.displayOrder,
+                        isGuestApproved = meta.isGuestApproved,
+                        shortcutUrl = url
+                    )
+                )
+            }
 
         items.sortedWith(
             compareBy<AppItem> { if (it.category == "Favorites") 0 else 1 }
@@ -415,11 +636,35 @@ class LauncherRepository(
                 put("showLabels", settings.showLabels)
                 put("cardRatio", settings.cardRatio)
                 put("wallpaperUri", settings.wallpaperUri ?: "")
-                put("wallpaperDimLevel", settings.wallpaperDimLevel)
+                put("wallpaperDimLevel", settings.wallpaperDimLevel.toDouble())
                 put("reduceMotion", settings.reduceMotion)
                 put("showStorageWidget", settings.showStorageWidget)
                 put("showClockWidget", settings.showClockWidget)
                 put("categoriesOrder", settings.categoriesOrder)
+                put("accentColorHex", settings.accentColorHex)
+                put("usePaletteExtraction", settings.usePaletteExtraction)
+                put("showCategoryHeaders", settings.showCategoryHeaders)
+                put("screensaverTimeoutMinutes", settings.screensaverTimeoutMinutes)
+                put("sortOrder", settings.sortOrder)
+                put("vaultSequence", settings.vaultSequence)
+                put("autoHideSideloaded", settings.autoHideSideloaded)
+                put("vaultPinHash", settings.vaultPinHash)
+                put("use24HourClock", settings.use24HourClock)
+                put("showSpotlightBanner", settings.showSpotlightBanner)
+                put("screensaverStyle", settings.screensaverStyle)
+                put("screensaverWallpaperTint", settings.screensaverWallpaperTint)
+                put("showNetworkWidget", settings.showNetworkWidget)
+                put("showAppBadges", settings.showAppBadges)
+                put("showQuickLaunchRow", settings.showQuickLaunchRow)
+                put("pinnedSpotlightPackage", settings.pinnedSpotlightPackage)
+                put("startupAppPackage", settings.startupAppPackage)
+                put("isGuestModeEnabled", settings.isGuestModeEnabled)
+                put("focusClickSoundEnabled", settings.focusClickSoundEnabled)
+                put("nightDimEnabled", settings.nightDimEnabled)
+                put("nightDimStartHour", settings.nightDimStartHour)
+                put("nightDimEndHour", settings.nightDimEndHour)
+                put("layoutMode", settings.layoutMode)
+                put("overscanMarginDp", settings.overscanMarginDp)
             }
             root.put("settings", settingsObj)
 
@@ -432,6 +677,11 @@ class LauncherRepository(
                     put("category", m.category ?: "")
                     put("isHidden", m.isHidden)
                     put("fastLaunchKey", m.fastLaunchKey ?: -1)
+                    put("displayOrder", m.displayOrder)
+                    put("launchCount", m.launchCount)
+                    put("lastLaunchedTime", m.lastLaunchedTime)
+                    put("isGuestApproved", m.isGuestApproved)
+                    put("shortcutUrl", m.shortcutUrl ?: "")
                 }
                 metaArray.put(item)
             }
@@ -458,12 +708,36 @@ class LauncherRepository(
                     columnsCount = s.optInt("columnsCount", current.columnsCount),
                     showLabels = s.optBoolean("showLabels", current.showLabels),
                     cardRatio = s.optString("cardRatio", current.cardRatio),
-                    wallpaperUri = s.optString("wallpaperUri", current.wallpaperUri ?: ""),
+                    wallpaperUri = s.optString("wallpaperUri", current.wallpaperUri ?: "").ifBlank { null },
                     wallpaperDimLevel = s.optDouble("wallpaperDimLevel", current.wallpaperDimLevel.toDouble()).toFloat(),
                     reduceMotion = s.optBoolean("reduceMotion", current.reduceMotion),
                     showStorageWidget = s.optBoolean("showStorageWidget", current.showStorageWidget),
                     showClockWidget = s.optBoolean("showClockWidget", current.showClockWidget),
-                    categoriesOrder = s.optString("categoriesOrder", current.categoriesOrder)
+                    categoriesOrder = s.optString("categoriesOrder", current.categoriesOrder),
+                    accentColorHex = s.optString("accentColorHex", current.accentColorHex),
+                    usePaletteExtraction = s.optBoolean("usePaletteExtraction", current.usePaletteExtraction),
+                    showCategoryHeaders = s.optBoolean("showCategoryHeaders", current.showCategoryHeaders),
+                    screensaverTimeoutMinutes = s.optInt("screensaverTimeoutMinutes", current.screensaverTimeoutMinutes),
+                    sortOrder = s.optString("sortOrder", current.sortOrder),
+                    vaultSequence = s.optString("vaultSequence", current.vaultSequence),
+                    autoHideSideloaded = s.optBoolean("autoHideSideloaded", current.autoHideSideloaded),
+                    vaultPinHash = s.optString("vaultPinHash", current.vaultPinHash),
+                    use24HourClock = s.optBoolean("use24HourClock", current.use24HourClock),
+                    showSpotlightBanner = s.optBoolean("showSpotlightBanner", current.showSpotlightBanner),
+                    screensaverStyle = s.optString("screensaverStyle", current.screensaverStyle),
+                    screensaverWallpaperTint = s.optBoolean("screensaverWallpaperTint", current.screensaverWallpaperTint),
+                    showNetworkWidget = s.optBoolean("showNetworkWidget", current.showNetworkWidget),
+                    showAppBadges = s.optBoolean("showAppBadges", current.showAppBadges),
+                    showQuickLaunchRow = s.optBoolean("showQuickLaunchRow", current.showQuickLaunchRow),
+                    pinnedSpotlightPackage = s.optString("pinnedSpotlightPackage", current.pinnedSpotlightPackage),
+                    startupAppPackage = s.optString("startupAppPackage", current.startupAppPackage),
+                    isGuestModeEnabled = s.optBoolean("isGuestModeEnabled", current.isGuestModeEnabled),
+                    focusClickSoundEnabled = s.optBoolean("focusClickSoundEnabled", current.focusClickSoundEnabled),
+                    nightDimEnabled = s.optBoolean("nightDimEnabled", current.nightDimEnabled),
+                    nightDimStartHour = s.optInt("nightDimStartHour", current.nightDimStartHour),
+                    nightDimEndHour = s.optInt("nightDimEndHour", current.nightDimEndHour),
+                    layoutMode = s.optString("layoutMode", current.layoutMode).takeIf { it == "GRID" || it == "ROWS" } ?: current.layoutMode,
+                    overscanMarginDp = s.optInt("overscanMarginDp", current.overscanMarginDp).coerceIn(0, 48)
                 )
                 settingsDao.insertOrUpdate(updated)
             }
@@ -474,11 +748,17 @@ class LauncherRepository(
                     val obj = arr.getJSONObject(i)
                     val pkg = obj.optString("packageName")
                     if (pkg.isNotEmpty()) {
+                        val existing = appDao.getMetadata(pkg)
                         val banner = obj.optString("customBannerPath").takeIf { it.isNotEmpty() }
                         val title = obj.optString("customTitle").takeIf { it.isNotEmpty() }
                         val cat = obj.optString("category").takeIf { it.isNotEmpty() }
                         val isHidden = obj.optBoolean("isHidden", false)
                         val key = obj.optInt("fastLaunchKey", -1).takeIf { it >= 0 }
+                        val displayOrder = obj.optInt("displayOrder", existing?.displayOrder ?: 0)
+                        val launchCount = obj.optInt("launchCount", existing?.launchCount ?: 0)
+                        val lastLaunched = obj.optLong("lastLaunchedTime", existing?.lastLaunchedTime ?: 0L)
+                        val isGuestApproved = obj.optBoolean("isGuestApproved", existing?.isGuestApproved ?: false)
+                        val shortcutUrl = obj.optString("shortcutUrl").takeIf { it.isNotEmpty() }
 
                         appDao.insertOrUpdate(
                             AppMetadataEntity(
@@ -487,7 +767,13 @@ class LauncherRepository(
                                 customTitle = title,
                                 category = cat,
                                 isHidden = isHidden,
-                                fastLaunchKey = key
+                                fastLaunchKey = key,
+                                displayOrder = displayOrder,
+                                launchCount = launchCount,
+                                lastLaunchedTime = lastLaunched,
+                                installedTime = existing?.installedTime ?: 0L,
+                                isGuestApproved = isGuestApproved,
+                                shortcutUrl = shortcutUrl
                             )
                         )
                     }
@@ -495,5 +781,60 @@ class LauncherRepository(
             }
             invalidateAppCache()
         }
+    }
+
+    data class BackupPreviewSummary(
+        val hasSettings: Boolean,
+        val columnsCount: Int,
+        val cardRatio: String,
+        val sortOrder: String,
+        val hasCustomVaultPin: Boolean,
+        val startupAppPackage: String,
+        val appsCount: Int,
+        val hiddenCount: Int,
+        val hotkeysCount: Int,
+        val customBannersCount: Int,
+        val customTitlesCount: Int
+    )
+
+    fun parseBackupPreview(jsonString: String): BackupPreviewSummary {
+        val root = JSONObject(jsonString)
+        val hasSettings = root.has("settings")
+        val hasApps = root.has("apps")
+        if (!hasSettings && !hasApps) {
+            throw IllegalArgumentException("Invalid Aura TV backup file")
+        }
+        val s = if (hasSettings) root.optJSONObject("settings") else null
+        val arr = if (hasApps) root.optJSONArray("apps") else null
+
+        var hiddenCount = 0
+        var hotkeysCount = 0
+        var customBannersCount = 0
+        var customTitlesCount = 0
+        val appsCount = arr?.length() ?: 0
+
+        if (arr != null) {
+            for (i in 0 until arr.length()) {
+                val obj = arr.optJSONObject(i) ?: continue
+                if (obj.optBoolean("isHidden", false)) hiddenCount++
+                if (obj.optInt("fastLaunchKey", -1) >= 0) hotkeysCount++
+                if (obj.optString("customBannerPath", "").isNotBlank()) customBannersCount++
+                if (obj.optString("customTitle", "").isNotBlank()) customTitlesCount++
+            }
+        }
+
+        return BackupPreviewSummary(
+            hasSettings = hasSettings,
+            columnsCount = s?.optInt("columnsCount", 5) ?: 5,
+            cardRatio = s?.optString("cardRatio", "16:9") ?: "16:9",
+            sortOrder = s?.optString("sortOrder", "ALPHABETICAL") ?: "ALPHABETICAL",
+            hasCustomVaultPin = s?.optString("vaultPinHash", "")?.isNotBlank() == true,
+            startupAppPackage = s?.optString("startupAppPackage", "") ?: "",
+            appsCount = appsCount,
+            hiddenCount = hiddenCount,
+            hotkeysCount = hotkeysCount,
+            customBannersCount = customBannersCount,
+            customTitlesCount = customTitlesCount
+        )
     }
 }

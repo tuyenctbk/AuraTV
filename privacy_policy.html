@@ -6,44 +6,60 @@
     <title>Privacy Policy - Aura TV Launcher</title>
     <style>
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: #1e1b4b;
+            --bg-color: #070b16;
+            --card-bg: rgba(15, 23, 42, 0.78);
             --accent-color: #818cf8;
             --accent-glow: #22d3ee;
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
-            --border-color: #312e81;
+            --border-color: rgba(56, 189, 248, 0.22);
         }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
+            background: radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.14), transparent 45%),
+                        radial-gradient(circle at 80% 90%, rgba(129, 140, 248, 0.16), transparent 45%),
+                        var(--bg-color);
             color: var(--text-primary);
-            line-height: 1.6;
+            line-height: 1.65;
             margin: 0;
             padding: 40px 20px;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto;
-            background-color: rgba(30, 27, 75, 0.4);
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 40px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 42px;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(16px);
         }
 
         .header {
             text-align: center;
             border-bottom: 1px solid var(--border-color);
-            padding-bottom: 30px;
+            padding-bottom: 28px;
             margin-bottom: 30px;
         }
 
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-glow);
+            background: rgba(34, 211, 238, 0.12);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            margin-bottom: 12px;
+        }
+
         .header h1 {
-            font-size: 2.5rem;
+            font-size: 2.4rem;
             margin: 0;
             background: linear-gradient(135deg, var(--accent-glow), var(--accent-color));
             -webkit-background-clip: text;
@@ -54,21 +70,21 @@
 
         .last-updated {
             color: var(--text-secondary);
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             margin-top: 10px;
         }
 
         h2 {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             color: var(--accent-color);
-            margin-top: 35px;
-            border-bottom: 1px solid rgba(129, 140, 248, 0.15);
+            margin-top: 32px;
+            border-bottom: 1px solid rgba(129, 140, 248, 0.18);
             padding-bottom: 8px;
         }
 
         p, li {
             color: var(--text-secondary);
-            font-size: 1.05rem;
+            font-size: 1.02rem;
         }
 
         ul {
@@ -80,7 +96,7 @@
         }
 
         .footer {
-            margin-top: 50px;
+            margin-top: 46px;
             border-top: 1px solid var(--border-color);
             padding-top: 20px;
             text-align: center;
@@ -95,13 +111,13 @@
 
         @media (max-width: 600px) {
             body {
-                padding: 20px 10px;
+                padding: 18px 10px;
             }
             .container {
-                padding: 20px;
+                padding: 22px;
             }
             .header h1 {
-                font-size: 2rem;
+                font-size: 1.9rem;
             }
         }
     </style>
@@ -110,61 +126,58 @@
 
 <div class="container">
     <div class="header">
+        <div class="badge">Ad-Free &bull; Local-First</div>
         <h1>Aura TV Launcher</h1>
-        <p class="last-updated">Privacy Policy • Last Updated: August 12, 2026</p>
+        <p class="last-updated">Privacy Policy &bull; Last Updated: December 25, 2026</p>
     </div>
 
     <section>
-        <h2>1. Introduction</h2>
-        <p>Welcome to <span class="highlight">Aura TV Launcher</span> ("we," "our," or "us"). We are committed to protecting your privacy and ensuring you have a secure, efficient, and customizable experience on your smart TV and Android-based streaming devices. This Privacy Policy details how we handle information in our application.</p>
+        <h2>1. Overview &amp; Ad-Free Commitment</h2>
+        <p><span class="highlight">Aura TV Launcher</span> is a fast, distraction-free home screen built for Android TV and Google TV devices. Aura TV is strictly <strong>ad-free</strong>: it contains no third-party advertising SDKs, no sponsored home rows, and no donation or tip prompts.</p>
     </section>
 
     <section>
-        <h2>2. Data We Process Locally</h2>
-        <p>Aura TV Launcher operates primarily as a <strong>local-first</strong> user interface. Your settings, organization folders, categories, background wallpaper configurations, and custom hotkeys are stored locally on your device via an encrypted secure database (SQLite / Room).</p>
-        <p>We process the following information strictly on your hardware:</p>
+        <h2>2. Local-First Data Storage</h2>
+        <p>Aura TV Launcher operates as an offline-capable, <strong>local-first</strong> application. Your layout and personalization records are stored exclusively on your device in a local SQLite / Room database:</p>
         <ul>
-            <li><span class="highlight">Installed Application List</span>: To display your applications on the launch grid and group them into categories. This list never leaves your device.</li>
-            <li><span class="highlight">User Preferences</span>: Column counts, aspect ratios, background theme choices, screen timeout states, and custom categories.</li>
-            <li><span class="highlight">Secure Vault Details</span>: Hidden application configurations are strictly safeguarded using local passwords without cloud sync.</li>
+            <li><span class="highlight">Installed App Metadata</span>: Installed TV and sideloaded mobile apps are scanned on-device so you can launch, rename, sort, and group them into folders. Your app inventory is never uploaded or sold.</li>
+            <li><span class="highlight">Personalization &amp; Shortcuts</span>: Custom 16:9 banners, wallpapers, folder assignments, number hotkeys (0&ndash;9), user-created Web &amp; URL shortcuts, Guest Mode approved apps, Startup Auto-Launch selection, and Sleep Timer / Night Dim schedules remain locally on your hardware.</li>
+            <li><span class="highlight">Stealth Vault Security</span>: Hidden app lists, custom D-Pad unlock sequences, and custom Vault PINs are stored locally only, with PINs protected via SHA-256 hashing.</li>
+            <li><span class="highlight">Local Usage Counters</span>: Launch counts and recent-use timestamps used by Usage Insights stay strictly on your device and can be cleared anytime.</li>
+            <li><span class="highlight">Portable Backups</span>: When you choose Export or Restore Backup, JSON files are saved to or read from the local location you select on your device.</li>
         </ul>
     </section>
 
     <section>
-        <h2>3. Third-Party Services & Cloud Telemetry</h2>
-        <p>To improve stability, diagnose system performance, and analyze navigation usability, Aura TV Launcher may integrate optional analytics tools if configured on your device framework:</p>
+        <h2>3. Permissions Explained</h2>
+        <p>Aura TV Launcher requests only the permissions required for its core launcher features:</p>
         <ul>
-            <li><strong>Firebase Analytics & Crashlytics:</strong> Used to monitor application load times, button-clicks, and record code stacktraces during unexpected crashes. These elements are transmitted securely to Google servers and do not contain personally identifiable information (PII).</li>
-            <li><strong>Firebase Remote Config:</strong> Periodically requests configuration parameters (e.g., dynamic banner definitions or feature availability) to improve remote TV setups.</li>
+            <li><span class="highlight">QUERY_ALL_PACKAGES</span>: Required on Android 11+ to discover and launch both native Android TV apps and sideloaded apps installed on your device.</li>
+            <li><span class="highlight">INTERNET &amp; ACCESS_NETWORK_STATE</span>: Used to display Wi-Fi or Ethernet status in the header badge, fetch user-provided banner or wallpaper URLs, open user-created Web &amp; URL shortcuts in your browser, and support optional crash/stability diagnostics when configured.</li>
         </ul>
     </section>
 
     <section>
-        <h2>4. User Permissions</h2>
-        <p>To function seamlessly as a system-wide launcher, Aura TV Launcher may request specific system permissions:</p>
+        <h2>4. Optional Crash &amp; Stability Telemetry</h2>
+        <p>When Firebase services are configured in a release build, Aura TV may use <strong>Firebase Analytics &amp; Crashlytics</strong> to receive anonymous crash stacktraces and basic stability signals, and <strong>Firebase Remote Config</strong> for non-personal feature flags. No personally identifiable information (PII), installed app lists, Stealth Vault PINs, or custom shortcuts are ever included.</p>
+    </section>
+
+    <section>
+        <h2>5. Your Control &amp; Data Deletion</h2>
         <ul>
-            <li><span class="highlight">Query All Packages</span>: Necessary to read the list of installed applications so you can launch them directly.</li>
-            <li><span class="highlight">Internet Access</span>: Required only for downloading dynamic Remote Config structures, telemetry reports, and updating streaming category icons.</li>
+            <li><strong>In-App Reset:</strong> Clear Usage Insights stats, clear the cached image store, or wipe all custom banners, names, folders, and hotkeys at any time from Launcher Settings.</li>
+            <li><strong>Complete Removal:</strong> Uninstalling Aura TV immediately deletes the local Room database, preferences, and cached artwork from your device.</li>
         </ul>
     </section>
 
     <section>
-        <h2>5. Your Controls & Data Deletion</h2>
-        <p>Because we respect user autonomy, you can fully control your data lifecycle at any time:</p>
-        <ul>
-            <li><strong>Reset Settings:</strong> You can completely wipe the Room database, resetting all launcher categories and restoring defaults in the Settings Sidebar.</li>
-            <li><strong>Application Uninstallation:</strong> Uninstalling the launcher will completely delete all local cache, categories, configuration details, and wallpaper selections from your Android OS memory space.</li>
-        </ul>
-    </section>
-
-    <section>
-        <h2>6. Contact Us</h2>
-        <p>If you have any questions or feedback regarding our privacy standards or application behavior, please contact us directly at:</p>
-        <p class="highlight" style="font-size: 1.1rem; text-align: center; margin-top: 20px;">tuyenctbk@gmail.com</p>
+        <h2>6. Contact</h2>
+        <p>If you have questions about this Privacy Policy or Aura TV Launcher, please contact us at:</p>
+        <p class="highlight" style="font-size: 1.1rem; text-align: center; margin-top: 18px;">tuyenctbk@gmail.com</p>
     </section>
 
     <div class="footer">
-        <p>&copy; 2026 Aura TV. Built for privacy-centric television entertainment.</p>
+        <p>&copy; 2026 Aura TV Launcher. Built for private, ad-free TV experiences.</p>
     </div>
 </div>
 

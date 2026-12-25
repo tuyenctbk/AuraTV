@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -19,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.HelpOutline
 import androidx.compose.material.icons.filled.Mic
@@ -27,6 +29,7 @@ import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -42,30 +45,47 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.core.graphics.drawable.toBitmap
 import com.example.R
+import com.example.data.model.AppItem
 import com.example.ui.theme.TvFocusGlow
-import com.example.ui.theme.TvPrimary
 import com.example.ui.theme.TvSurfaceVariant
+import com.example.util.VaultSecurity
 
 @Composable
 fun HelpOverlayDialog(
+    allApps: List<AppItem> = emptyList(),
+    currentVaultSequence: String = "UP,UP,DOWN,LEFT",
+    isVaultUnlocked: Boolean = false,
+    accentColor: Color = TvFocusGlow,
     onDismiss: () -> Unit
 ) {
+    val mappedHotkeys = remember(allApps, isVaultUnlocked) {
+        allApps
+            .filter { it.fastLaunchKey != null && (!it.isHidden || isVaultUnlocked) }
+            .sortedBy { it.fastLaunchKey }
+    }
+    val formattedCombo = remember(currentVaultSequence) {
+        VaultSecurity.formatSequenceArrows(currentVaultSequence)
+    }
+
     Dialog(onDismissRequest = onDismiss) {
         Surface(
-            shape = RoundedCornerShape(20.dp),
-            color = Color(0xFF0F172A),
+            shape = RoundedCornerShape(22.dp),
+            color = Color(0xFF0B1120),
             modifier = Modifier
-                .width(540.dp)
+                .width(560.dp)
                 .padding(16.dp)
-                .border(1.dp, TvFocusGlow.copy(alpha = 0.5f), RoundedCornerShape(20.dp))
+                .border(1.dp, accentColor.copy(alpha = 0.55f), RoundedCornerShape(22.dp))
                 .testTag("help_overlay_dialog")
         ) {
             Column(
@@ -83,7 +103,7 @@ fun HelpOverlayDialog(
                         Icon(
                             imageVector = Icons.Default.HelpOutline,
                             contentDescription = stringResource(R.string.remote_guide),
-                            tint = TvPrimary,
+                            tint = accentColor,
                             modifier = Modifier.size(26.dp)
                         )
                         Spacer(modifier = Modifier.width(10.dp))
@@ -105,9 +125,9 @@ fun HelpOverlayDialog(
                     var isCloseFocused by remember { mutableStateOf(false) }
                     Box(
                         modifier = Modifier
-                            .size(32.dp)
+                            .size(38.dp)
                             .clip(CircleShape)
-                            .background(if (isCloseFocused) TvFocusGlow else TvSurfaceVariant)
+                            .background(if (isCloseFocused) accentColor else TvSurfaceVariant)
                             .onFocusChanged { isCloseFocused = it.isFocused }
                             .focusable()
                             .clickable { onDismiss() },
@@ -122,60 +142,116 @@ fun HelpOverlayDialog(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
                 HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(12.dp))
 
                 // Shortcuts Legend Items
                 HelpShortcutRow(
                     icon = Icons.Default.Navigation,
                     title = stringResource(R.string.help_dpad_title),
-                    description = stringResource(R.string.help_dpad_desc)
+                    description = stringResource(R.string.help_dpad_desc),
+                    accentColor = accentColor
                 )
 
                 HelpShortcutRow(
                     icon = Icons.Default.TouchApp,
                     title = stringResource(R.string.help_long_press_title),
-                    description = stringResource(R.string.help_long_press_desc)
+                    description = stringResource(R.string.help_long_press_v2_desc),
+                    accentColor = accentColor
+                )
+
+                HelpShortcutRow(
+                    icon = Icons.Default.Tune,
+                    title = stringResource(R.string.help_header_shortcuts_title),
+                    description = stringResource(R.string.help_header_shortcuts_desc),
+                    accentColor = accentColor
                 )
 
                 HelpShortcutRow(
                     icon = Icons.Default.Settings,
                     title = stringResource(R.string.help_settings_title),
-                    description = stringResource(R.string.help_settings_desc)
+                    description = stringResource(R.string.help_settings_desc),
+                    accentColor = accentColor
                 )
 
                 HelpShortcutRow(
                     icon = Icons.Default.Mic,
                     title = stringResource(R.string.help_mic_title),
-                    description = stringResource(R.string.help_mic_desc)
+                    description = stringResource(R.string.help_mic_desc),
+                    accentColor = accentColor
                 )
 
                 HelpShortcutRow(
                     icon = Icons.Default.Numbers,
                     title = stringResource(R.string.help_hotkey_title),
-                    description = stringResource(R.string.help_hotkey_desc)
+                    description = stringResource(R.string.help_hotkey_desc),
+                    accentColor = accentColor
                 )
 
                 HelpShortcutRow(
                     icon = Icons.Default.Security,
                     title = stringResource(R.string.help_vault_title),
-                    description = stringResource(R.string.help_vault_desc)
+                    description = stringResource(R.string.help_vault_dynamic_desc, formattedCombo),
+                    accentColor = accentColor
                 )
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(12.dp))
+                HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
+                Spacer(modifier = Modifier.height(12.dp))
+
+                // Live Mapped 0-9 Hotkeys Section
+                Text(
+                    text = stringResource(R.string.help_mapped_hotkeys_title),
+                    color = accentColor,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.6.sp
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+
+                if (mappedHotkeys.isEmpty()) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(TvSurfaceVariant.copy(alpha = 0.4f))
+                            .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(12.dp))
+                            .padding(12.dp)
+                            .testTag("help_mapped_hotkeys_empty")
+                    ) {
+                        Text(
+                            text = stringResource(R.string.help_mapped_hotkeys_empty),
+                            color = Color.White.copy(alpha = 0.6f),
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp
+                        )
+                    }
+                } else {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.testTag("help_mapped_hotkeys_list")
+                    ) {
+                        mappedHotkeys.forEach { app ->
+                            MappedHotkeyRow(app = app, accentColor = accentColor)
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(18.dp))
 
                 // Action Got It Button
                 var isGotItFocused by remember { mutableStateOf(false) }
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(44.dp)
+                        .height(46.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (isGotItFocused) TvFocusGlow else TvPrimary)
+                        .background(if (isGotItFocused) Color.White else accentColor)
                         .onFocusChanged { isGotItFocused = it.isFocused }
                         .focusable()
-                        .clickable { onDismiss() },
+                        .clickable { onDismiss() }
+                        .testTag("btn_help_got_it"),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -191,28 +267,105 @@ fun HelpOverlayDialog(
 }
 
 @Composable
-private fun HelpShortcutRow(
-    icon: ImageVector,
-    title: String,
-    description: String
+private fun MappedHotkeyRow(
+    app: AppItem,
+    accentColor: Color
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp),
+            .clip(RoundedCornerShape(10.dp))
+            .background(TvSurfaceVariant.copy(alpha = 0.45f))
+            .border(1.dp, accentColor.copy(alpha = 0.25f), RoundedCornerShape(10.dp))
+            .padding(horizontal = 10.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .clip(RoundedCornerShape(7.dp))
+                .background(accentColor),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = app.fastLaunchKey?.toString() ?: "",
+                color = Color.Black,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.ExtraBold
+            )
+        }
+
+        Spacer(modifier = Modifier.width(10.dp))
+
+        val bmp = remember(app.iconDrawable) {
+            try {
+                app.iconDrawable?.toBitmap(48, 48)?.asImageBitmap()
+            } catch (_: Exception) {
+                null
+            }
+        }
+        if (bmp != null) {
+            Image(
+                bitmap = bmp,
+                contentDescription = app.label,
+                modifier = Modifier
+                    .size(26.dp)
+                    .clip(RoundedCornerShape(6.dp))
+            )
+        } else {
+            Icon(
+                imageVector = Icons.Default.Apps,
+                contentDescription = null,
+                tint = accentColor,
+                modifier = Modifier.size(22.dp)
+            )
+        }
+
+        Spacer(modifier = Modifier.width(10.dp))
+
+        Text(
+            text = app.label,
+            color = Color.White,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+
+        Text(
+            text = localizedCategoryName(app.category),
+            color = Color.White.copy(alpha = 0.55f),
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Medium
+        )
+    }
+}
+
+@Composable
+private fun HelpShortcutRow(
+    icon: ImageVector,
+    title: String,
+    description: String,
+    accentColor: Color = TvFocusGlow
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 7.dp),
         verticalAlignment = Alignment.Top
     ) {
         Box(
             modifier = Modifier
                 .size(36.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(TvPrimary.copy(alpha = 0.15f)),
+                .background(accentColor.copy(alpha = 0.15f)),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = TvFocusGlow,
+                tint = accentColor,
                 modifier = Modifier.size(20.dp)
             )
         }

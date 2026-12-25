@@ -1,301 +1,145 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aura TV</string>
-    <string name="search_hint">-
-Ieškoti programų...</string>
-    <string name="category_all">-
-Visos programos</string>
-    <string name="category_favorites">-
-Mėgstamiausi</string>
-    <string name="category_tv_apps">-
-TV programos</string>
-    <string name="category_sideloaded">-
-Pakrauta iš šono</string>
-    <string name="category_games">-
-Žaidimai</string>
-    <string name="category_streaming">-
-Srautinis perdavimas</string>
-    <string name="category_work">-
-Darbas</string>
-    <string name="category_system">-
-Sistema</string>
-    <string name="settings_title">-
-Paleidimo priemonės nustatymai</string>
-    <string name="grid_columns">-
-Tinklelio stulpeliai</string>
-    <string name="show_app_labels">-
-Rodyti programų etiketes</string>
-    <string name="card_aspect_ratio">-
-Kortelės kraštinių santykis</string>
-    <string name="wallpaper_theme">-
-Ekrano užsklanda ir tema</string>
-    <string name="dim_level">-
-Tapetai Dim</string>
-    <string name="oled_protection">-
-OLED apsauga nuo įsidegimo</string>
-    <string name="show_storage_widget">-
-Saugojimo valdiklis</string>
-    <string name="show_clock_widget">-
-Laikrodžio ir datos valdiklis</string>
-    <string name="reduce_motion">-
-Sumažinti judesį / animacijas</string>
-    <string name="palette_glow">-
-Dinaminis paletės švytėjimas</string>
-    <string name="accent_color">-
-Pasirinktinė akcento spalva</string>
-    <string name="launch_app">-
-Paleiskite programą</string>
-    <string name="add_to_favorites">-
-Pridėti prie mėgstamiausių</string>
-    <string name="remove_from_favorites">-
-Pašalinti iš parankinių</string>
+    <string name="search_hint">-\nIeškoti programų...</string>
+    <string name="category_all">-\nVisos programos</string>
+    <string name="category_favorites">-\nMėgstamiausi</string>
+    <string name="category_tv_apps">-\nTV programos</string>
+    <string name="category_sideloaded">-\nPakrauta iš šono</string>
+    <string name="category_games">-\nŽaidimai</string>
+    <string name="category_streaming">-\nSrautinis perdavimas</string>
+    <string name="category_work">-\nDarbas</string>
+    <string name="category_system">-\nSistema</string>
+    <string name="settings_title">-\nPaleidimo priemonės nustatymai</string>
+    <string name="grid_columns">-\nTinklelio stulpeliai</string>
+    <string name="show_app_labels">-\nRodyti programų etiketes</string>
+    <string name="card_aspect_ratio">-\nKortelės kraštinių santykis</string>
+    <string name="wallpaper_theme">-\nEkrano užsklanda ir tema</string>
+    <string name="dim_level">-\nTapetai Dim</string>
+    <string name="oled_protection">-\nOLED apsauga nuo įsidegimo</string>
+    <string name="show_storage_widget">-\nSaugojimo valdiklis</string>
+    <string name="show_clock_widget">-\nLaikrodžio ir datos valdiklis</string>
+    <string name="reduce_motion">-\nSumažinti judesį / animacijas</string>
+    <string name="palette_glow">-\nDinaminis paletės švytėjimas</string>
+    <string name="accent_color">-\nPasirinktinė akcento spalva</string>
+    <string name="launch_app">-\nPaleiskite programą</string>
+    <string name="add_to_favorites">-\nPridėti prie mėgstamiausių</string>
+    <string name="remove_from_favorites">-\nPašalinti iš parankinių</string>
     <string name="deep_stop">Priverstinis sustabdymas (gilus sustojimas)</string>
-    <string name="deep_stop_desc">-
-Atidarykite sistemos programos informaciją, kad sustabdytumėte foninės atminties naudojimą</string>
-    <string name="banner_fixer">-
-Reklamjuosčių fiksatorius</string>
-    <string name="banner_fixer_desc">-
-Priskirkite didelės raiškos tinkintą reklamjuostės kelią arba vaizdo URL</string>
-    <string name="map_hotkey">-
-Žemėlapio nuotolinio valdymo spartusis klavišas (0-9)</string>
-    <string name="map_hotkey_desc">-
-Priskirkite greitosios paleidimo priemonės nuotolinio numerio klavišą</string>
-    <string name="change_category">-
-Keisti kategoriją / dinaminį aplanką</string>
-    <string name="hide_app">-
-Slėpti programą („Stealth Vault“)</string>
-    <string name="unhide_app">-
-Rodyti programą</string>
-    <string name="cancel">-
-Atšaukti</string>
-    <string name="save">-
-Išsaugoti</string>
-    <string name="unlock">-
-Atrakinti</string>
-    <string name="got_it">-
-Supratau, uždaryti vadovą</string>
-    <string name="close">-
-Uždaryti</string>
-    <string name="back">-
-Atgal</string>
-    <string name="next">-
-Kitas</string>
-    <string name="get_started">-
-Pradėkite</string>
-    <string name="clear">-
-Aišku</string>
-    <string name="reset">-
-Iš naujo nustatyti reklamjuostę</string>
-    <string name="clear_hotkey">-
-Išvalyti spartųjį klavišą</string>
-    <string name="backup_export">-
-Atsarginė konfigūracija (JSON)</string>
-    <string name="backup_import">-
-Atkurti konfigūraciją (JSON)</string>
-    <string name="clear_cache">-
-Išvalykite paleidimo priemonės talpyklą</string>
-    <string name="storage_used">-
-Naudota saugykla</string>
-    <string name="free_space">-
-Nemokama</string>
+    <string name="deep_stop_desc">-\nAtidarykite sistemos programos informaciją, kad sustabdytumėte foninės atminties naudojimą</string>
+    <string name="banner_fixer">-\nReklamjuosčių fiksatorius</string>
+    <string name="banner_fixer_desc">-\nPriskirkite didelės raiškos tinkintą reklamjuostės kelią arba vaizdo URL</string>
+    <string name="map_hotkey">-\nŽemėlapio nuotolinio valdymo spartusis klavišas (0-9)</string>
+    <string name="map_hotkey_desc">-\nPriskirkite greitosios paleidimo priemonės nuotolinio numerio klavišą</string>
+    <string name="change_category">-\nKeisti kategoriją / dinaminį aplanką</string>
+    <string name="hide_app">-\nSlėpti programą („Stealth Vault“)</string>
+    <string name="unhide_app">-\nRodyti programą</string>
+    <string name="cancel">-\nAtšaukti</string>
+    <string name="save">-\nIšsaugoti</string>
+    <string name="unlock">-\nAtrakinti</string>
+    <string name="got_it">-\nSupratau, uždaryti vadovą</string>
+    <string name="close">-\nUždaryti</string>
+    <string name="back">-\nAtgal</string>
+    <string name="next">-\nKitas</string>
+    <string name="get_started">-\nPradėkite</string>
+    <string name="clear">-\nAišku</string>
+    <string name="reset">-\nIš naujo nustatyti reklamjuostę</string>
+    <string name="clear_hotkey">-\nIšvalyti spartųjį klavišą</string>
+    <string name="backup_export">-\nAtsarginė konfigūracija (JSON)</string>
+    <string name="backup_import">-\nAtkurti konfigūraciją (JSON)</string>
+    <string name="clear_cache">-\nIšvalykite paleidimo priemonės talpyklą</string>
+    <string name="storage_used">-\nNaudota saugykla</string>
+    <string name="free_space">-\nNemokama</string>
     <string name="voice_search_prompt">Kalbėkite su paieškos programomis...</string>
-    <string name="no_apps_found">-
-Programų nerasta</string>
-    <string name="remote_guide">-
-TV nuotolinio valdymo pulto vadovas</string>
-    <string name="help_dpad_title">-
-D-pad rodyklės (aukštyn / žemyn / kairėn / dešinėn)</string>
-    <string name="help_dpad_desc">-
-Naršykite programų piktogramų tinklelį, viršutinę antraštės juostą, paieškos juostą ir tinkintų kategorijų aplankus.</string>
-    <string name="help_long_press_title">-
-Ilgai paspauskite OK / Pasirinkite</string>
-    <string name="help_long_press_desc">-
-Atidaromas programos kontekstinis meniu, kad suaktyvintumėte giluminį sustabdymą, nustatytumėte pasirinktinius sparčiuosius klavišus arba redaguotų pasirinktines reklamjuostes.</string>
-    <string name="help_settings_title">-
-Meniu mygtukas / nustatymų piktograma</string>
-    <string name="help_settings_desc">-
-Atidaromi paleidimo priemonės nustatymai (4K fono paveikslėlis, tinkintos akcento spalvos, našumo talpyklos valiklis).</string>
-    <string name="help_hotkey_title">-
-Skaičių klavišai (0–9)</string>
-    <string name="help_hotkey_desc">-
-Iš bet kurios paleidimo priemonės vietos akimirksniu paleidžiamos susietos sparčiųjų klavišų programos.</string>
-    <string name="help_vault_title">-
-„Stealth Vault“ derinys</string>
-    <string name="help_vault_desc">-
-Norėdami atrakinti arba užrakinti paslėptas saugyklos programas, paspauskite D-Pad kombinaciją: AUKŠTYN, AUKŠTYN, ŽEMYN, KAIRĖN.</string>
-    <string name="help_mic_title">-
-Mikrofono / asistento mygtukas</string>
-    <string name="help_mic_desc">-
-Suaktyvina paieškos balsu į tekstą klausytoją palaikomuose „Android TV“ nuotolinio valdymo pultuose.</string>
-    <string name="vault_title">-
-Stealth Vault atrakinimas</string>
-    <string name="vault_desc">-
-Įveskite kodą (numatytasis: GHOST) arba pagrindiniame ekrane paspauskite D-Pad seka UP, UP, DOWN, LEFT.</string>
-    <string name="vault_invalid_passcode">-
-Neteisingas slaptažodis</string>
-    <string name="transparency_title">-
-Programos atradimo skaidrumas</string>
-    <string name="transparency_desc">-
-„Aura TV“ reikalingas leidimas nuskaityti įdiegtas programas (QUERY_ALL_PACKAGES). Tai būtina norint automatiškai aptikti ir rodyti tiek vietines TV programas, tiek į šoną įkeltas programas mobiliesiems įrenginyje.
-
-Aura TV yra 100 % atvirojo kodo, be skelbimų ir gerbia jūsų privatumą. Niekada nerenkami ir nepersiunčiami jokie asmens duomenys ar programų sąrašas.</string>
-    <string name="transparency_accept">-
-Suprantu ir Priimu</string>
-    <string name="onboarding_welcome_title">-
-Sveiki atvykę į Aura TV</string>
-    <string name="onboarding_welcome_desc">-
-Žaibiška, minimalistinė „Android TV“ paleidimo priemonė, sukurta lengvam naršymui, išsamiam tinkinimui ir švariai estetikai.</string>
-    <string name="onboarding_cats_title">-
-Išmaniųjų programų kategorijos</string>
-    <string name="onboarding_cats_desc">-
-Tvarkingai sutvarkykite srautinio perdavimo programas, žaidimus ir įkeltas programas į tinkintas eilučių skilčių antraštes su tiesioginiu programų skaičiumi.</string>
+    <string name="no_apps_found">-\nProgramų nerasta</string>
+    <string name="remote_guide">-\nTV nuotolinio valdymo pulto vadovas</string>
+    <string name="help_dpad_title">-\nD-pad rodyklės (aukštyn / žemyn / kairėn / dešinėn)</string>
+    <string name="help_dpad_desc">-\nNaršykite programų piktogramų tinklelį, viršutinę antraštės juostą, paieškos juostą ir tinkintų kategorijų aplankus.</string>
+    <string name="help_long_press_title">-\nIlgai paspauskite OK / Pasirinkite</string>
+    <string name="help_long_press_desc">-\nAtidaromas programos kontekstinis meniu, kad suaktyvintumėte giluminį sustabdymą, nustatytumėte pasirinktinius sparčiuosius klavišus arba redaguotų pasirinktines reklamjuostes.</string>
+    <string name="help_settings_title">-\nMeniu mygtukas / nustatymų piktograma</string>
+    <string name="help_settings_desc">-\nAtidaromi paleidimo priemonės nustatymai (4K fono paveikslėlis, tinkintos akcento spalvos, našumo talpyklos valiklis).</string>
+    <string name="help_hotkey_title">-\nSkaičių klavišai (0–9)</string>
+    <string name="help_hotkey_desc">-\nIš bet kurios paleidimo priemonės vietos akimirksniu paleidžiamos susietos sparčiųjų klavišų programos.</string>
+    <string name="help_vault_title">-\n„Stealth Vault“ derinys</string>
+    <string name="help_vault_desc">-\nNorėdami atrakinti arba užrakinti paslėptas saugyklos programas, paspauskite D-Pad kombinaciją: AUKŠTYN, AUKŠTYN, ŽEMYN, KAIRĖN.</string>
+    <string name="help_mic_title">-\nMikrofono / asistento mygtukas</string>
+    <string name="help_mic_desc">-\nSuaktyvina paieškos balsu į tekstą klausytoją palaikomuose „Android TV“ nuotolinio valdymo pultuose.</string>
+    <string name="vault_title">-\nStealth Vault atrakinimas</string>
+    <string name="vault_invalid_passcode">-\nNeteisingas slaptažodis</string>
+    <string name="transparency_title">-\nProgramos atradimo skaidrumas</string>
+    <string name="transparency_accept">-\nSuprantu ir Priimu</string>
+    <string name="onboarding_welcome_title">-\nSveiki atvykę į Aura TV</string>
+    <string name="onboarding_welcome_desc">-\nŽaibiška, minimalistinė „Android TV“ paleidimo priemonė, sukurta lengvam naršymui, išsamiam tinkinimui ir švariai estetikai.</string>
+    <string name="onboarding_cats_title">-\nIšmaniųjų programų kategorijos</string>
     <string name="onboarding_oled_title">OLED apsauga nuo įsidegimo</string>
-    <string name="onboarding_oled_desc">-
-Apsaugokite savo televizoriaus ekraną su konfigūruojamais neveiklumo laikmačiais, kurie automatiškai įjungia OLED saugų aplinkos juodą ekraną.</string>
-    <string name="hotkey_dialog_title">-
-Žemėlapio spartusis klavišas: %1$s</string>
-    <string name="hotkey_dialog_desc">-
-Paleidimo priemonėje paspauskite nuotolinį skaičių klavišą (0–9), kad iš karto paleistumėte šią programą.</string>
-    <string name="category_dialog_title">-
-Dinaminė kategorija: %1$s</string>
-    <string name="category_dialog_desc">-
-Pasirinkite esamą kategorijos aplanką arba įveskite naują.</string>
-    <string name="create_category_hint">-
-Sukurti naują aplanko pavadinimą...</string>
-    <string name="banner_dialog_title">-
-Reklamjuosčių fiksatorius: %1$s</string>
-    <string name="banner_dialog_desc">-
-Įveskite vietinio failo kelią arba vaizdo URL, skirtą pasirinktinei 16:9 reklamjuostei.
-Patarimas: išsaugokite vaizdus į /sdcard/AuraTV/Banners/%1$s.png, kad būtų galima automatiškai aptikti.</string>
-    <string name="wallpaper_gradient">-
-Kibernetinis obsidiano gradientas</string>
-    <string name="wallpaper_custom">-
-Pasirinktinis vietinis / galerijos fonas</string>
-    <string name="wallpaper_solid">-
-Minimalus grynas OLED juodas</string>
-    <string name="toast_backup_saved">-
-Atsarginė JSON kopija nukopijuota į mainų sritį ir išsaugota</string>
-    <string name="toast_backup_restored">-
-Atsarginė kopija sėkmingai atkurta</string>
-    <string name="toast_cache_cleared">-
-Paleidimo priemonės vaizdo talpykla sėkmingai išvalyta</string>
-    <string name="toast_hotkey_set">-
-Spartusis klavišas susietas su [%1$d]</string>
-    <string name="toast_hotkey_cleared">-
-Spartusis klavišas išvalytas</string>
-    <string name="stealth_vault_unlocked">-
-Stealth Vault atrakintas</string>
-    <string name="stealth_vault_locked">-
-„Stealth Vault“ užrakinta</string>
-    <string name="maybe_later">-
-Gal vėliau</string>
-    <string name="share_title">-
-Mėgaukitės „Aura TV“?</string>
-    <string name="share_desc">-
-Padėkite savo draugams ir šeimos nariams atrasti švarią, žaibišką TV paleidimo patirtį, dalindamiesi Aura TV!</string>
-    <string name="share_action">-
-Dalinkitės Aura TV</string>
-    <string name="rate_title">-
-Įvertinkite Aura TV</string>
-    <string name="rate_desc">-
-Jei jums patinka naudotis „Aura TV“, skirkite šiek tiek laiko ir įvertinkite mus „Play“ parduotuvėje, tai mums labai padės!</string>
-    <string name="rate_action">Įvertink dabar</string>
-    <string name="shortcut_launch">-
-Paleisti</string>
-    <string name="shortcut_options">-
-Parinktys</string>
-    <string name="shortcut_hotkey">-
-Spartusis klavišas</string>
-    <string name="shortcut_voice">-
-Balsas</string>
-    <string name="empty_matching">-
-Nerasta programų, atitinkančių \\"%1$s\\"</string>
-    <string name="empty_category">-
-Nėra programų \\"%1$s\\"</string>
-    <string name="empty_tip_vault">-
-Patarimas: kai kurios programos gali būti paslėptos Stealth Vault.</string>
-    <string name="empty_tip_category">-
-Pabandykite pasirinkti kitos kategorijos aplanką arba išvalyti paiešką.</string>
-    <string name="screensaver_resume_hint">-
-OLED Ambient Saver – paspauskite bet kurį mygtuką, kad tęstumėte</string>
-    <string name="screensaver_label">-
-OLED ekrano užsklandos neveiklumo laikas</string>
-    <string name="screensaver_desc">-
-Po neveiklumo suaktyvina OLED saugų aplinkos juodą ekraną, kad būtų išvengta ekrano perdegimo.</string>
-    <string name="preset_dark_cyber">-
-Tamsus kibernetinis</string>
-    <string name="preset_neon_aurora">-
-Aurora</string>
-    <string name="preset_cyber_grid">-
-Gilus skalūnas</string>
-    <string name="empty_title">Empty</string>
-    <string name="category_media">Media</string>
-    <string name="category_tools">Tools</string>
+    <string name="hotkey_dialog_title">-\nŽemėlapio spartusis klavišas: %1$s</string>
+    <string name="hotkey_dialog_desc">-\nPaleidimo priemonėje paspauskite nuotolinį skaičių klavišą (0–9), kad iš karto paleistumėte šią programą.</string>
+    <string name="category_dialog_title">-\nDinaminė kategorija: %1$s</string>
+    <string name="category_dialog_desc">-\nPasirinkite esamą kategorijos aplanką arba įveskite naują.</string>
+    <string name="create_category_hint">-\nSukurti naują aplanko pavadinimą...</string>
+    <string name="banner_dialog_title">-\nReklamjuosčių fiksatorius: %1$s</string>
+    <string name="wallpaper_gradient">-\nKibernetinis obsidiano gradientas</string>
+    <string name="wallpaper_custom">-\nPasirinktinis vietinis / galerijos fonas</string>
+    <string name="wallpaper_solid">-\nMinimalus grynas OLED juodas</string>
+    <string name="toast_backup_saved">-\nAtsarginė JSON kopija nukopijuota į mainų sritį ir išsaugota</string>
+    <string name="toast_backup_restored">-\nAtsarginė kopija sėkmingai atkurta</string>
+    <string name="toast_cache_cleared">-\nPaleidimo priemonės vaizdo talpykla sėkmingai išvalyta</string>
+    <string name="toast_hotkey_set">-\nSpartusis klavišas susietas su [%1$d]</string>
+    <string name="toast_hotkey_cleared">-\nSpartusis klavišas išvalytas</string>
+    <string name="stealth_vault_unlocked">-\nStealth Vault atrakintas</string>
+    <string name="stealth_vault_locked">-\n„Stealth Vault“ užrakinta</string>
+    <string name="shortcut_launch">-\nPaleisti</string>
+    <string name="shortcut_options">-\nParinktys</string>
+    <string name="shortcut_hotkey">-\nSpartusis klavišas</string>
+    <string name="shortcut_voice">-\nBalsas</string>
+    <string name="empty_matching">-\nNerasta programų, atitinkančių \\"%1$s\\"</string>
+    <string name="empty_category">-\nNėra programų \\"%1$s\\"</string>
+    <string name="empty_tip_vault">-\nPatarimas: kai kurios programos gali būti paslėptos Stealth Vault.</string>
+    <string name="empty_tip_category">-\nPabandykite pasirinkti kitos kategorijos aplanką arba išvalyti paiešką.</string>
+    <string name="screensaver_resume_hint">-\nOLED Ambient Saver – paspauskite bet kurį mygtuką, kad tęstumėte</string>
+    <string name="screensaver_label">-\nOLED ekrano užsklandos neveiklumo laikas</string>
+    <string name="screensaver_desc">-\nPo neveiklumo suaktyvina OLED saugų aplinkos juodą ekraną, kad būtų išvengta ekrano perdegimo.</string>
+    <string name="preset_dark_cyber">-\nTamsus kibernetinis</string>
+    <string name="preset_neon_aurora">-\nAurora</string>
+    <string name="preset_cyber_grid">-\nGilus skalūnas</string>
     <string name="system_app_settings">System App Settings</string>
-    <string name="uninstall_app">Uninstall App</string>
-    <string name="uninstall_confirm_title">Uninstall %1$s?</string>
-    <string name="uninstall_system_app_warning">System app cannot be uninstalled. Opening App Info.</string>
-    <string name="app_info_details">App Details</string>
-    <string name="version_code">Version</string>
     <string name="launch_count">Usage</string>
-    <string name="install_date">Installed</string>
-    <string name="last_used">Last Used</string>
     <string name="app_visibility_manager">App Visibility Manager</string>
     <string name="app_visibility_desc">Toggle which applications appear on your home screen grid</string>
     <string name="folder_manager">Folder &amp; Category Manager</string>
-    <string name="sort_order">Sort Order</string>
     <string name="sort_alphabetical">Alphabetical (A-Z)</string>
     <string name="sort_recently_used">Most Recently Used</string>
     <string name="sort_frequently_used">Most Frequently Used</string>
     <string name="sort_install_date">Installation Date</string>
     <string name="app_install_preinstalled">Pre-installed / Unknown</string>
-    <string name="app_last_launch_never">Never</string>
-    <string name="actions_header">ACTIONS</string>
-    <string name="open_app_desc">Open %1$s</string>
     <string name="uninstall_desc">Uninstall from device</string>
-    <string name="favorited">Favorited</string>
     <string name="standard_priority">Standard priority</string>
     <string name="current_folder_label">Current folder: %1$s</string>
     <string name="current_hotkey_label">Current: [%1$s]</string>
     <string name="visible_on_grid">Visible on Grid</string>
-    <string name="stealth_vault_label">Stealth Vault</string>
     <string name="filter_apps_hint">Filter applications...</string>
     <string name="total_hidden_summary">%1$d total apps • %2$d hidden</string>
     <string name="hidden_stealth_vault">Hidden (Stealth Vault)</string>
     <string name="folder_manager_desc">Select a folder or create a new one to organize apps</string>
-    <string name="folder_title_label">Folder: %1$s</string>
     <string name="user_defined_folders">USER-DEFINED FOLDERS</string>
-    <string name="new_folder">New Folder</string>
     <string name="enter_folder_name">Enter new folder name...</string>
-    <string name="create">Create</string>
     <string name="apps_count_inside">%1$d applications inside</string>
-    <string name="manage_apps_label">Manage Apps →</string>
     <string name="toggle_apps_folder_desc">Toggle apps to include in \"%1$s\":</string>
     <string name="section_grid_display">Grid &amp; Display Layout</string>
-    <string name="grid_columns_format">Grid Columns: %1$d</string>
-    <string name="cols_format">%1$d Cols</string>
-    <string name="aspect_ratio_16_9">16:9 TV Banner</string>
     <string name="aspect_ratio_1_1">1:1 Mobile Square</string>
     <string name="reduce_motion_desc">Reduce Motion (Low-RAM Performance)</string>
     <string name="show_storage_desc">Show Free Storage Bar</string>
     <string name="show_clock_desc">Show Digital Clock</string>
     <string name="app_sort_order">App Grid Sort Order</string>
     <string name="sort_alphabetical_short">A-Z</string>
-    <string name="sort_recent_short">Recent</string>
-    <string name="sort_frequent_short">Frequent</string>
-    <string name="sort_newest_short">Newest</string>
     <string name="app_folder_org">App &amp; Folder Organization</string>
     <string name="manage_app_visibility">Manage App Visibility (Hide/Show)</string>
     <string name="toggle_apps_home">Toggle which apps appear on your home screen</string>
     <string name="organize_folders">Organize User Folders</string>
     <string name="organize_folders_desc">Create folders and move icons for a clean home screen</string>
-    <string name="screensaver_off">Off</string>
     <string name="screensaver_min">%1$d Min</string>
     <string name="section_wallpaper_engine">4K Wallpaper Engine &amp; Dimmer</string>
-    <string name="preset_themes">Preset Themes</string>
     <string name="custom_wallpaper_path">Custom Local 4K Image Path / URI</string>
-    <string name="custom_wallpaper_hint">e.g. /sdcard/Pictures/wallpaper.jpg or https://...</string>
-    <string name="apply">Apply</string>
     <string name="brightness_dimmer_format">Background Brightness Dimmer: %1$d%%</string>
     <string name="dimmer_desc">Higher dimming improves contrast &amp; app label legibility over bright 4K wallpapers.</string>
     <string name="section_accent_glow">Accent Color &amp; Glow Effect</string>
@@ -304,13 +148,6 @@ Gilus skalūnas</string>
     <string name="global_accent_theme">Global Accent Theme Swatch</string>
     <string name="accent_fallback_desc">Used as fallback when icon palette is missing</string>
     <string name="accent_primary_desc">Used as primary focus border glow color for all app cards</string>
-    <string name="color_lavender">Lavender</string>
-    <string name="color_cyan">Cyan</string>
-    <string name="color_emerald">Emerald</string>
-    <string name="color_gold">Gold</string>
-    <string name="color_crimson">Crimson</string>
-    <string name="color_pink">Pink</string>
-    <string name="color_purple">Purple</string>
     <string name="section_custom_folders">Custom Folders &amp; Categories</string>
     <string name="show_category_headers_title">Show Category Section Headers in Grid</string>
     <string name="show_category_headers_desc">Displays text section headers above app groups (e.g. \'Streaming\', \'Games\') in the app grid.</string>
@@ -331,24 +168,11 @@ Gilus skalūnas</string>
     <string name="about_app_desc">High-performance launcher and sideload manager for Android TV. Lightweight &amp; Ad-free.</string>
     <string name="enter_passcode_hint">Enter passcode...</string>
     <string name="aura_shortcuts">Aura TV Shortcuts</string>
-    <string name="badge_mobile">MOBILE</string>
-    <string name="launch_count_format">%1$d launches</string>
     <string name="voice_search_not_available">Voice Search not available on this device</string>
-    <string name="share_subject">Check out Aura TV</string>
-    <string name="share_body">Aura TV is a fantastic, minimalist Android TV launcher! Check it out.</string>
-    <string name="share_chooser_title">Share Aura TV</string>
-    <string name="unable_to_share">Unable to share app</string>
-    <string name="unable_to_open_store">Unable to open Play Store</string>
     <string name="unable_to_launch_format">Unable to launch %1$s</string>
     <string name="error_launching_format">Error launching %1$s: %2$s</string>
-    <string name="app_added_favorites">Added %1$s to Favorites</string>
-    <string name="app_removed_favorites">Removed %1$s from Favorites</string>
-    <string name="app_hidden_format">Hidden %1$s</string>
     <string name="app_unhidden_format">Unhidden %1$s</string>
-    <string name="banner_updated_format">Banner updated for %1$s</string>
-    <string name="moved_category_format">Moved %1$s to %2$s</string>
     <string name="hotkey_mapped_format">Mapped Hotkey %1$d to %2$s</string>
-    <string name="hotkey_cleared_format">Hotkey cleared for %1$s</string>
     <string name="vault_unlocked_toast">Stealth Vault Unlocked!</string>
     <string name="vault_locked_toast">Stealth Vault Locked!</string>
     <string name="vault_incorrect_code">Incorrect Vault Code</string>
@@ -359,6 +183,4 @@ Gilus skalūnas</string>
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
-    <string name="storage_free_format">%.1f GB free</string>
-    <string name="storage_total_format">%.1f GB total</string>
 </resources>

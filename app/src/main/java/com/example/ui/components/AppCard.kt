@@ -1,16 +1,22 @@
 package com.example.ui.components
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,10 +24,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -75,11 +86,19 @@ fun AppCard(
     onOptions: (AppItem) -> Unit,
     modifier: Modifier = Modifier,
     accentColorHex: String = "#D0BCFF",
-    usePaletteExtraction: Boolean = true
+    usePaletteExtraction: Boolean = true,
+    showBadges: Boolean = true,
+    isReorderMode: Boolean = false,
+    canMoveLeft: Boolean = false,
+    canMoveRight: Boolean = false,
+    onMoveLeft: (() -> Unit)? = null,
+    onMoveRight: (() -> Unit)? = null,
+    onExitReorderMode: (() -> Unit)? = null,
+    onFocused: ((AppItem) -> Unit)? = null
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val aspectRatioValue = if (cardRatio == "16:9") 16f / 9f else 1f
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(14.dp)
     val context = LocalContext.current
 
     val parsedGlowColor = remember(accentColorHex) {
@@ -94,7 +113,7 @@ fun AppCard(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
             .zIndex(if (isFocused) 10f else 1f)
-            .padding(6.dp)
+            .padding(7.dp)
             .testTag("app_card_${app.packageName}")
     ) {
         Box(
@@ -119,13 +138,36 @@ fun AppCard(
                         )
                     )
                 )
-                .onFocusChanged { isFocused = it.isFocused }
+                .onFocusChanged {
+                    isFocused = it.isFocused
+                    if (it.isFocused) {
+                        onFocused?.invoke(app)
+                    }
+                }
                 .focusable()
-                .combinedClickable(
-                    onClick = { onLaunch(app) },
-                    onLongClick = { onOptions(app) }
-                )
                 .onKeyEvent { keyEvent ->
+                    if (isReorderMode && isFocused) {
+                        when (keyEvent.key) {
+                            Key.DirectionLeft -> {
+                                if (keyEvent.type == KeyEventType.KeyDown && canMoveLeft) {
+                                    onMoveLeft?.invoke()
+                                }
+                                return@onKeyEvent true
+                            }
+                            Key.DirectionRight -> {
+                                if (keyEvent.type == KeyEventType.KeyDown && canMoveRight) {
+                                    onMoveRight?.invoke()
+                                }
+                                return@onKeyEvent true
+                            }
+                            Key.DirectionCenter, Key.Enter, Key.NumPadEnter -> {
+                                if (keyEvent.type == KeyEventType.KeyUp) {
+                                    onExitReorderMode?.invoke()
+                                }
+                                return@onKeyEvent true
+                            }
+                        }
+                    }
                     if (keyEvent.type == KeyEventType.KeyUp &&
                         (keyEvent.key == Key.Menu || keyEvent.key == Key.Guide)
                     ) {
@@ -135,6 +177,16 @@ fun AppCard(
                         false
                     }
                 }
+                .combinedClickable(
+                    onClick = {
+                        if (isReorderMode) {
+                            onExitReorderMode?.invoke()
+                        } else {
+                            onLaunch(app)
+                        }
+                    },
+                    onLongClick = { onOptions(app) }
+                )
         ) {
             val customBanner = app.customBannerPath
             val bannerDrawable = app.bannerDrawable
@@ -150,7 +202,7 @@ fun AppCard(
                         contentDescription = app.label,
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop,
-                        error = { FallbackCardContent(app) }
+                        error = { FallbackCardContent(app, parsedGlowColor) }
                     )
                 }
                 // Native TV Banner loaded via Coil / Drawable
@@ -163,70 +215,145 @@ fun AppCard(
                         contentDescription = app.label,
                         modifier = Modifier.fillMaxSize(),
                         contentScale = ContentScale.Crop,
-                        error = { FallbackCardContent(app) }
+                        error = { FallbackCardContent(app, parsedGlowColor) }
                     )
                 }
                 // Missing native banner -> Fallback with app icon centered on blurred gradient background
                 else -> {
-                    FallbackCardContent(app)
+                    FallbackCardContent(app, parsedGlowColor)
                 }
             }
 
-            // Top Left Badges
-            Box(
+            if (showBadges && !isReorderMode) {
+                // Top Left Badges
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(6.dp)
+                ) {
+                    if (app.category == "Favorites") {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(Color(0xFFF59E0B))
+                                .padding(horizontal = 4.dp, vertical = 2.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Star,
+                                contentDescription = stringResource(R.string.category_favorites),
+                                tint = Color.Black,
+                                modifier = Modifier.size(12.dp)
+                            )
+                        }
+                    }
+                }
+
+                // Top Right Hotkey / Sideload Badge
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(6.dp)
+                ) {
+                    if (app.fastLaunchKey != null) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(parsedGlowColor)
+                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                        ) {
+                            Text(
+                                text = "[${app.fastLaunchKey}]",
+                                color = Color.Black,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    } else if (app.appType == AppType.SIDELOADED) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(TvSideloadBadge.copy(alpha = 0.9f))
+                                .padding(horizontal = 5.dp, vertical = 2.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.badge_mobile),
+                                color = Color.Black,
+                                fontSize = 8.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    } else if (app.appType == AppType.WEB_SHORTCUT) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(Color(0xFF38BDF8).copy(alpha = 0.92f))
+                                .padding(horizontal = 5.dp, vertical = 2.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.badge_web),
+                                color = Color.Black,
+                                fontSize = 8.sp,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                    }
+                }
+            }
+
+            if (isFocused && !reduceMotion) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            Brush.linearGradient(
+                                colors = listOf(
+                                    Color.White.copy(alpha = 0.14f),
+                                    Color.Transparent,
+                                    Color.Transparent
+                                )
+                            )
+                        )
+                )
+            }
+
+            androidx.compose.animation.AnimatedVisibility(
+                visible = isReorderMode,
+                enter = fadeIn(),
+                exit = fadeOut(),
                 modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(6.dp)
+                    .align(Alignment.TopCenter)
+                    .padding(top = 6.dp)
             ) {
-                if (app.category == "Favorites") {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(Color(0xFFF59E0B))
-                            .padding(horizontal = 4.dp, vertical = 2.dp)
-                    ) {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(if (isFocused) parsedGlowColor else Color(0xFF0A1020).copy(alpha = 0.9f))
+                        .border(1.dp, parsedGlowColor.copy(alpha = 0.85f), RoundedCornerShape(999.dp))
+                        .padding(horizontal = 7.dp, vertical = 3.dp)
+                        .testTag("reorder_badge_${app.packageName}"),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    if (canMoveLeft) {
                         Icon(
-                            imageVector = Icons.Default.Star,
-                            contentDescription = "Favorite",
-                            tint = Color.Black,
+                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft,
+                            contentDescription = stringResource(R.string.move_left),
+                            tint = if (isFocused) Color.Black else Color.White,
                             modifier = Modifier.size(12.dp)
                         )
                     }
-                }
-            }
-
-            // Top Right Hotkey / Sideload Badge
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(6.dp)
-            ) {
-                if (app.fastLaunchKey != null) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(TvFocusGlow)
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            text = "[${app.fastLaunchKey}]",
-                            color = Color.Black,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                } else if (app.appType == AppType.SIDELOADED) {
-                    Box(
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(6.dp))
-                            .background(TvSideloadBadge.copy(alpha = 0.9f))
-                            .padding(horizontal = 5.dp, vertical = 2.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.badge_mobile),
-                            color = Color.Black,
-                            fontSize = 8.sp,
-                            fontWeight = FontWeight.Bold
+                    Icon(
+                        imageVector = Icons.Default.SwapHoriz,
+                        contentDescription = stringResource(R.string.quick_panel_reorder),
+                        tint = if (isFocused) Color.Black else parsedGlowColor,
+                        modifier = Modifier.size(13.dp)
+                    )
+                    if (canMoveRight) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = stringResource(R.string.move_right),
+                            tint = if (isFocused) Color.Black else Color.White,
+                            modifier = Modifier.size(12.dp)
                         )
                     }
                 }
@@ -263,7 +390,10 @@ fun AppCard(
 }
 
 @Composable
-private fun FallbackCardContent(app: AppItem) {
+private fun FallbackCardContent(
+    app: AppItem,
+    accentColor: Color = TvFocusGlow
+) {
     val iconDrawable = app.iconDrawable
     val bitmap = remember(iconDrawable) {
         if (iconDrawable != null) {
@@ -317,22 +447,22 @@ private fun FallbackCardContent(app: AppItem) {
             }
 
             // Outer corner cybernetic brackets
-            val accentColor = Color(0xFF818CF8).copy(alpha = 0.35f)
+            val cornerAccent = accentColor.copy(alpha = 0.4f)
             val len = 10.dp.toPx()
             val offset = 6.dp.toPx()
 
             // Top-left
-            drawLine(accentColor, Offset(offset, offset), Offset(offset + len, offset), strokeWidth = 1.5f)
-            drawLine(accentColor, Offset(offset, offset), Offset(offset, offset + len), strokeWidth = 1.5f)
+            drawLine(cornerAccent, Offset(offset, offset), Offset(offset + len, offset), strokeWidth = 1.5f)
+            drawLine(cornerAccent, Offset(offset, offset), Offset(offset, offset + len), strokeWidth = 1.5f)
             // Top-right
-            drawLine(accentColor, Offset(w - offset, offset), Offset(w - offset - len, offset), strokeWidth = 1.5f)
-            drawLine(accentColor, Offset(w - offset, offset), Offset(w - offset, offset + len), strokeWidth = 1.5f)
+            drawLine(cornerAccent, Offset(w - offset, offset), Offset(w - offset - len, offset), strokeWidth = 1.5f)
+            drawLine(cornerAccent, Offset(w - offset, offset), Offset(w - offset, offset + len), strokeWidth = 1.5f)
             // Bottom-left
-            drawLine(accentColor, Offset(offset, h - offset), Offset(offset + len, h - offset), strokeWidth = 1.5f)
-            drawLine(accentColor, Offset(offset, h - offset), Offset(offset, h - offset - len), strokeWidth = 1.5f)
+            drawLine(cornerAccent, Offset(offset, h - offset), Offset(offset + len, h - offset), strokeWidth = 1.5f)
+            drawLine(cornerAccent, Offset(offset, h - offset), Offset(offset, h - offset - len), strokeWidth = 1.5f)
             // Bottom-right
-            drawLine(accentColor, Offset(w - offset, h - offset), Offset(w - offset - len, h - offset), strokeWidth = 1.5f)
-            drawLine(accentColor, Offset(w - offset, h - offset), Offset(w - offset, h - offset - len), strokeWidth = 1.5f)
+            drawLine(cornerAccent, Offset(w - offset, h - offset), Offset(w - offset - len, h - offset), strokeWidth = 1.5f)
+            drawLine(cornerAccent, Offset(w - offset, h - offset), Offset(w - offset, h - offset - len), strokeWidth = 1.5f)
         }
 
         Column(
@@ -365,9 +495,13 @@ private fun FallbackCardContent(app: AppItem) {
                     )
                 } else {
                     Icon(
-                        imageVector = if (app.appType == AppType.LEANBACK) Icons.Default.Tv else Icons.Default.Android,
+                        imageVector = when (app.appType) {
+                            AppType.LEANBACK -> Icons.Default.Tv
+                            AppType.WEB_SHORTCUT -> Icons.Default.Language
+                            else -> Icons.Default.Android
+                        },
                         contentDescription = app.label,
-                        tint = TvFocusGlow,
+                        tint = accentColor,
                         modifier = Modifier.size(40.dp)
                     )
                 }

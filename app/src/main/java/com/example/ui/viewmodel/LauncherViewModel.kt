@@ -26,6 +26,8 @@ import com.example.data.model.AppType
 import com.example.data.model.StorageInfo
 import com.example.data.repository.LauncherRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -56,10 +58,24 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     val showHotkeyDialogForApp = MutableStateFlow<AppItem?>(null)
     val showCategoryDialogForApp = MutableStateFlow<AppItem?>(null)
     val showTransparencyNotice = MutableStateFlow(false)
-    val showSharePrompt = MutableStateFlow(false)
-    val showRatePrompt = MutableStateFlow(false)
     val showAppVisibilityManager = MutableStateFlow(false)
     val showFolderManager = MutableStateFlow(false)
+    val showRenameDialogForApp = MutableStateFlow<AppItem?>(null)
+    val showVaultSettings = MutableStateFlow(false)
+    val showUsageInsights = MutableStateFlow(false)
+    val showTvSearchDialog = MutableStateFlow(false)
+    val showStartupAppPicker = MutableStateFlow(false)
+    val hasHandledStartupAutoLaunch = MutableStateFlow(false)
+    val showGuestModeManager = MutableStateFlow(false)
+    val showGuestExitDialog = MutableStateFlow(false)
+    val showWebShortcutDialog = MutableStateFlow(false)
+    val editingWebShortcut = MutableStateFlow<AppItem?>(null)
+    val sleepTimerRemainingSeconds = MutableStateFlow<Int?>(null)
+    val sleepTimerScreensaverRequested = MutableStateFlow(false)
+    val showQuickPanel = MutableStateFlow(false)
+    val isReorderMode = MutableStateFlow(false)
+    val showOverscanCalibrator = MutableStateFlow(false)
+    private var sleepTimerJob: Job? = null
 
     private val isFirebaseAvailable: Boolean by lazy {
         try {
@@ -99,6 +115,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             } else {
                 repository.refreshApps()
             }
+            refreshStorage()
         }
     }
 
@@ -158,67 +175,13 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     fun completeOnboarding() {
         viewModelScope.launch {
-            val s = settings.value.copy(isOnboardingCompleted = true)
+            val s = settings.value.copy(
+                isOnboardingCompleted = true,
+                hasAcceptedTransparency = true
+            )
             repository.updateSettings(s)
+            showTransparencyNotice.value = false
             safeLogEvent("onboarding_completed", null)
-        }
-    }
-
-    fun dismissSharePrompt() {
-        viewModelScope.launch {
-            val s = settings.value.copy(hasDismissedSharePrompt = true)
-            repository.updateSettings(s)
-            showSharePrompt.value = false
-        }
-    }
-
-    fun shareApp() {
-        dismissSharePrompt()
-        try {
-            val app = getApplication<Application>()
-            val intent = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, app.getString(R.string.share_subject))
-                putExtra(Intent.EXTRA_TEXT, app.getString(R.string.share_body))
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            val chooser = Intent.createChooser(intent, app.getString(R.string.share_chooser_title)).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            app.startActivity(chooser)
-            safeLogEvent("app_shared", null)
-        } catch (e: Exception) {
-            Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.unable_to_share), Toast.LENGTH_SHORT).show()
-        }
-    }
-
-    fun dismissRatePrompt() {
-        viewModelScope.launch {
-            val s = settings.value.copy(hasDismissedRatePrompt = true)
-            repository.updateSettings(s)
-            showRatePrompt.value = false
-        }
-    }
-
-    fun rateApp() {
-        dismissRatePrompt()
-        try {
-            val pkg = getApplication<Application>().packageName
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg")).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            getApplication<Application>().startActivity(intent)
-            safeLogEvent("app_rated", null)
-        } catch (e: Exception) {
-            try {
-                val pkg = getApplication<Application>().packageName
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=$pkg")).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-                getApplication<Application>().startActivity(intent)
-            } catch (ex: Exception) {
-                Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.unable_to_open_store), Toast.LENGTH_SHORT).show()
-            }
         }
     }
 
@@ -228,10 +191,22 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun refreshInstalledApps(showToast: Boolean = false) {
+        repository.refreshApps()
+        refreshStorage()
+        if (showToast) {
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.quick_panel_refreshed_toast),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
     private fun checkTransparencyNotice() {
         viewModelScope.launch {
             val s = repository.getSettings()
-            if (!s.hasAcceptedTransparency) {
+            if (!s.hasAcceptedTransparency && s.isOnboardingCompleted) {
                 showTransparencyNotice.value = true
             }
         }
@@ -252,17 +227,30 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                 val latest = repository.getSettings()
                 val newCount = latest.appLaunchCount + 1
                 repository.updateSettings(latest.copy(appLaunchCount = newCount))
-                if (newCount >= 5 && !latest.hasDismissedSharePrompt && !showRatePrompt.value) {
-                    showSharePrompt.value = true
-                } else if (newCount >= 10 && !latest.hasDismissedRatePrompt && !showSharePrompt.value) {
-                    showRatePrompt.value = true
-                }
             }
 
             safeLogEvent("app_launched", Bundle().apply {
                 putString("package_name", app.packageName)
                 putString("app_name", app.label)
             })
+
+            val url = app.shortcutUrl?.trim()
+            if (!url.isNullOrEmpty()) {
+                val uri = Uri.parse(url)
+                val browserIntent = Intent(Intent.ACTION_VIEW, uri).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                try {
+                    getApplication<Application>().startActivity(browserIntent)
+                } catch (_: Exception) {
+                    Toast.makeText(
+                        getApplication(),
+                        getApplication<Application>().getString(R.string.unable_to_open_url_format, app.label),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+                return
+            }
 
             val pm = getApplication<Application>().packageManager
             val intent = if (app.appType == AppType.LEANBACK) {
@@ -324,8 +312,98 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun moveAppInOrder(app: AppItem, delta: Int, orderedSiblings: List<AppItem>, showFeedbackToast: Boolean = true) {
+        val currentIndex = orderedSiblings.indexOfFirst { it.packageName == app.packageName }
+        if (currentIndex == -1) return
+        val targetIndex = (currentIndex + delta).coerceIn(0, orderedSiblings.lastIndex)
+        if (targetIndex == currentIndex) return
+
+        val mutable = orderedSiblings.map { it.packageName }.toMutableList()
+        val moved = mutable.removeAt(currentIndex)
+        mutable.add(targetIndex, moved)
+
+        viewModelScope.launch {
+            repository.saveAppDisplayOrders(mutable)
+            if (settings.value.sortOrder != "CUSTOM") {
+                repository.updateSettings(settings.value.copy(sortOrder = "CUSTOM"))
+            }
+            val updatedItem = app.copy(displayOrder = targetIndex)
+            if (selectedAppForOptions.value?.packageName == app.packageName) {
+                selectedAppForOptions.value = updatedItem
+            }
+            if (showFeedbackToast) {
+                Toast.makeText(
+                    getApplication(),
+                    getApplication<Application>().getString(
+                        if (delta < 0) R.string.app_moved_left_toast else R.string.app_moved_right_toast,
+                        app.label
+                    ),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+
+    fun toggleQuickPanel() {
+        showQuickPanel.value = !showQuickPanel.value
+    }
+
+    fun setLayoutMode(mode: String) {
+        val cleanMode = if (mode == "ROWS") "ROWS" else "GRID"
+        viewModelScope.launch {
+            repository.updateSettings(settings.value.copy(layoutMode = cleanMode))
+        }
+    }
+
+    fun toggleLayoutMode() {
+        val next = if (settings.value.layoutMode == "ROWS") "GRID" else "ROWS"
+        setLayoutMode(next)
+    }
+
+    fun toggleReorderMode() {
+        val next = !isReorderMode.value
+        isReorderMode.value = next
+        if (next) {
+            showQuickPanel.value = false
+        }
+    }
+
+    fun toggleNightDim() {
+        viewModelScope.launch {
+            val current = repository.getSettings()
+            repository.updateSettings(current.copy(nightDimEnabled = !current.nightDimEnabled))
+        }
+    }
+
+    fun cycleSleepTimer() {
+        val currentSecs = sleepTimerRemainingSeconds.value ?: 0
+        val nextMinutes = when {
+            currentSecs <= 0 -> 15
+            currentSecs <= 15 * 60 -> 30
+            currentSecs <= 30 * 60 -> 60
+            currentSecs <= 60 * 60 -> 90
+            else -> 0
+        }
+        startSleepTimer(nextMinutes)
+    }
+
+    fun setOverscanMarginDp(marginDp: Int) {
+        val clamped = marginDp.coerceIn(0, 48)
+        viewModelScope.launch {
+            val current = repository.getSettings()
+            if (current.overscanMarginDp != clamped) {
+                repository.updateSettings(current.copy(overscanMarginDp = clamped))
+            }
+        }
+    }
+
     fun launchAppByHotkey(key: Int): Boolean {
-        val matchingApp = allApps.value.firstOrNull { it.fastLaunchKey == key && (!it.isHidden || isVaultUnlocked.value) }
+        val guestMode = settings.value.isGuestModeEnabled
+        val matchingApp = allApps.value.firstOrNull { app ->
+            app.fastLaunchKey == key &&
+                (!app.isHidden || isVaultUnlocked.value) &&
+                (!guestMode || app.isGuestApproved)
+        }
         if (matchingApp != null) {
             launchApp(matchingApp)
             return true
@@ -345,6 +423,86 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun openNetworkSettings() {
+        val app = getApplication<Application>()
+        val candidates = listOf(
+            Settings.ACTION_WIFI_SETTINGS,
+            Settings.ACTION_WIRELESS_SETTINGS,
+            Settings.ACTION_SETTINGS
+        )
+        for (action in candidates) {
+            try {
+                val intent = Intent(action).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                app.startActivity(intent)
+                return
+            } catch (_: Exception) {
+            }
+        }
+        Toast.makeText(app, app.getString(R.string.unable_open_network_settings), Toast.LENGTH_SHORT).show()
+    }
+
+    fun openStorageSettings() {
+        val app = getApplication<Application>()
+        val candidates = listOf(
+            Settings.ACTION_INTERNAL_STORAGE_SETTINGS,
+            Settings.ACTION_MEMORY_CARD_SETTINGS,
+            Settings.ACTION_SETTINGS
+        )
+        for (action in candidates) {
+            try {
+                val intent = Intent(action).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                app.startActivity(intent)
+                return
+            } catch (_: Exception) {
+            }
+        }
+        Toast.makeText(app, app.getString(R.string.unable_open_storage_settings), Toast.LENGTH_SHORT).show()
+    }
+
+    fun openDisplaySettings() = launchSettingsIntent(
+        listOf(Settings.ACTION_DISPLAY_SETTINGS, Settings.ACTION_SETTINGS),
+        R.string.unable_open_system_settings
+    )
+
+    fun openSoundSettings() = launchSettingsIntent(
+        listOf(Settings.ACTION_SOUND_SETTINGS, Settings.ACTION_SETTINGS),
+        R.string.unable_open_system_settings
+    )
+
+    fun openBluetoothSettings() = launchSettingsIntent(
+        listOf(Settings.ACTION_BLUETOOTH_SETTINGS, Settings.ACTION_WIRELESS_SETTINGS, Settings.ACTION_SETTINGS),
+        R.string.unable_open_system_settings
+    )
+
+    fun openSystemSettings() = launchSettingsIntent(
+        listOf(Settings.ACTION_SETTINGS),
+        R.string.unable_open_system_settings
+    )
+
+    private fun launchSettingsIntent(actions: List<String>, errorResId: Int) {
+        val app = getApplication<Application>()
+        for (action in actions) {
+            try {
+                val intent = Intent(action).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                app.startActivity(intent)
+                return
+            } catch (_: Exception) {
+            }
+        }
+        Toast.makeText(app, app.getString(errorResId), Toast.LENGTH_SHORT).show()
+    }
+
+    fun resetLaunchStats() {
+        viewModelScope.launch {
+            repository.resetAllLaunchStats()
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.usage_stats_reset_toast),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
     fun toggleAppFavorite(app: AppItem) {
         viewModelScope.launch {
             val newCat = if (app.category == "Favorites") {
@@ -352,6 +510,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                     AppType.LEANBACK -> "TV Apps"
                     AppType.SIDELOADED -> "Sideloaded"
                     AppType.SYSTEM -> "System"
+                    AppType.WEB_SHORTCUT -> "Streaming"
                 }
             } else {
                 "Favorites"
@@ -377,6 +536,34 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    fun unhideAllApps() {
+        val hiddenPackages = allApps.value.filter { it.isHidden }.map { it.packageName }
+        if (hiddenPackages.isEmpty()) return
+        viewModelScope.launch {
+            repository.setAppsHiddenBatch(hiddenPackages, false)
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.bulk_unhidden_toast, hiddenPackages.size),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    fun hideAllSideloadedApps() {
+        val sideloadedPackages = allApps.value
+            .filter { it.appType == AppType.SIDELOADED && !it.isHidden }
+            .map { it.packageName }
+        if (sideloadedPackages.isEmpty()) return
+        viewModelScope.launch {
+            repository.setAppsHiddenBatch(sideloadedPackages, true)
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.bulk_hidden_sideloaded_toast, sideloadedPackages.size),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
     fun setCustomBanner(app: AppItem, bannerPath: String?) {
         viewModelScope.launch {
             repository.setAppCustomBanner(app.packageName, bannerPath)
@@ -388,6 +575,69 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch {
             repository.setAppCategory(app.packageName, category)
             Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.moved_category_format, app.label, category), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun setCustomTitle(app: AppItem, customTitle: String?) {
+        viewModelScope.launch {
+            val cleaned = customTitle?.trim()?.takeIf { it.isNotEmpty() }
+            repository.setAppCustomTitle(app.packageName, cleaned)
+            val toastText = if (cleaned != null) {
+                getApplication<Application>().getString(R.string.app_renamed_toast, cleaned)
+            } else {
+                getApplication<Application>().getString(R.string.app_name_reset_toast)
+            }
+            Toast.makeText(getApplication(), toastText, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun createFolder(folderName: String) {
+        val trimmed = folderName.trim()
+        if (trimmed.isEmpty()) return
+        viewModelScope.launch {
+            val current = repository.getSettings()
+            val list = current.categoriesOrder.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+            val updated = (list + trimmed).distinct().joinToString(",")
+            repository.updateSettings(current.copy(categoriesOrder = updated))
+        }
+    }
+
+    fun renameFolder(oldName: String, newName: String) {
+        val trimmed = newName.trim()
+        if (trimmed.isEmpty() || oldName == trimmed) return
+        viewModelScope.launch {
+            repository.renameCategory(oldName, trimmed)
+            if (selectedCategory.value == oldName) {
+                selectedCategory.value = trimmed
+            }
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.folder_renamed_toast, oldName, trimmed),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    fun deleteFolder(folderName: String) {
+        viewModelScope.launch {
+            val appsInFolder = allApps.value.filter { it.category == folderName }
+            repository.deleteFolder(folderName, appsInFolder)
+            if (selectedCategory.value == folderName) {
+                selectedCategory.value = "All"
+            }
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.folder_deleted_toast, folderName),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    fun reorderFolders(newOrder: List<String>) {
+        viewModelScope.launch {
+            val current = repository.getSettings()
+            val cleaned = newOrder.map { it.trim() }.filter { it.isNotEmpty() }.distinct().joinToString(",")
+            repository.updateSettings(current.copy(categoriesOrder = cleaned))
         }
     }
 
@@ -408,7 +658,224 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    // D-Pad secret sequence tracking for hidden vault unlock
+    fun togglePinSpotlight(app: AppItem) {
+        viewModelScope.launch {
+            val current = repository.getSettings()
+            val isCurrentlyPinned = current.pinnedSpotlightPackage == app.packageName
+            val nextPinned = if (isCurrentlyPinned) "" else app.packageName
+            repository.updateSettings(current.copy(pinnedSpotlightPackage = nextPinned))
+            val msg = if (isCurrentlyPinned) {
+                getApplication<Application>().getString(R.string.spotlight_unpinned_toast, app.label)
+            } else {
+                getApplication<Application>().getString(R.string.spotlight_pinned_toast, app.label)
+            }
+            Toast.makeText(getApplication(), msg, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun setStartupApp(app: AppItem?) {
+        viewModelScope.launch {
+            val current = repository.getSettings()
+            val pkg = app?.packageName ?: ""
+            repository.updateSettings(current.copy(startupAppPackage = pkg))
+            val msg = if (app != null) {
+                getApplication<Application>().getString(R.string.startup_app_saved_toast, app.label)
+            } else {
+                getApplication<Application>().getString(R.string.startup_app_cleared_toast)
+            }
+            Toast.makeText(getApplication(), msg, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun saveWebShortcut(existingPackageName: String?, title: String, url: String, category: String) {
+        val trimmedUrl = url.trim()
+        if (trimmedUrl.isEmpty()) {
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.web_shortcut_invalid_url),
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+        viewModelScope.launch {
+            try {
+                val pkg = repository.upsertWebShortcut(
+                    existingPackageName = existingPackageName,
+                    title = title,
+                    rawUrl = trimmedUrl,
+                    category = category
+                )
+                val displayName = title.trim().ifBlank { repository.inferShortcutLabel(repository.normalizeShortcutUrl(trimmedUrl)) }
+                showWebShortcutDialog.value = false
+                editingWebShortcut.value = null
+                safeLogEvent("web_shortcut_saved", Bundle().apply { putString("shortcut_id", pkg) })
+                Toast.makeText(
+                    getApplication(),
+                    getApplication<Application>().getString(R.string.web_shortcut_saved_toast, displayName),
+                    Toast.LENGTH_SHORT
+                ).show()
+            } catch (_: Exception) {
+                Toast.makeText(
+                    getApplication(),
+                    getApplication<Application>().getString(R.string.web_shortcut_invalid_url),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+
+    fun deleteWebShortcut(app: AppItem) {
+        viewModelScope.launch {
+            val current = repository.getSettings()
+            var updatedSettings = current
+            if (current.pinnedSpotlightPackage == app.packageName) {
+                updatedSettings = updatedSettings.copy(pinnedSpotlightPackage = "")
+            }
+            if (current.startupAppPackage == app.packageName) {
+                updatedSettings = updatedSettings.copy(startupAppPackage = "")
+            }
+            if (updatedSettings != current) {
+                repository.updateSettings(updatedSettings)
+            }
+            repository.deleteWebShortcut(app.packageName)
+            if (selectedAppForOptions.value?.packageName == app.packageName) {
+                selectedAppForOptions.value = null
+            }
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.web_shortcut_deleted_toast, app.label),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    fun startSleepTimer(minutes: Int) {
+        sleepTimerJob?.cancel()
+        sleepTimerJob = null
+        if (minutes <= 0) {
+            sleepTimerRemainingSeconds.value = null
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.sleep_timer_cancelled_toast),
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+        val totalSeconds = minutes * 60
+        sleepTimerRemainingSeconds.value = totalSeconds
+        Toast.makeText(
+            getApplication(),
+            getApplication<Application>().getString(R.string.sleep_timer_started_toast, minutes),
+            Toast.LENGTH_SHORT
+        ).show()
+        sleepTimerJob = viewModelScope.launch {
+            var remaining = totalSeconds
+            while (remaining > 0) {
+                delay(1000L)
+                remaining -= 1
+                sleepTimerRemainingSeconds.value = remaining
+            }
+            sleepTimerRemainingSeconds.value = null
+            sleepTimerScreensaverRequested.value = true
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.sleep_timer_triggered_toast),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    fun cancelSleepTimer() {
+        startSleepTimer(0)
+    }
+
+    fun toggleGuestApproved(app: AppItem) {
+        viewModelScope.launch {
+            repository.setAppGuestApproved(app.packageName, !app.isGuestApproved)
+        }
+    }
+
+    fun approveAllTvAppsForGuest() {
+        viewModelScope.launch {
+            val tvPkgs = allApps.value
+                .filter { !it.isHidden && it.appType == AppType.LEANBACK }
+                .map { it.packageName }
+            if (tvPkgs.isNotEmpty()) {
+                repository.setAppsGuestApprovedBatch(tvPkgs, true)
+                Toast.makeText(
+                    getApplication(),
+                    getApplication<Application>().getString(R.string.guest_approved_tv_toast, tvPkgs.size),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+
+    fun clearGuestApprovals() {
+        viewModelScope.launch {
+            val approvedPkgs = allApps.value.filter { it.isGuestApproved }.map { it.packageName }
+            if (approvedPkgs.isNotEmpty()) {
+                repository.setAppsGuestApprovedBatch(approvedPkgs, false)
+            }
+        }
+    }
+
+    fun enterGuestMode() {
+        val hasApproved = allApps.value.any { it.isGuestApproved && !it.isHidden }
+        if (!hasApproved) {
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.guest_need_one_app),
+                Toast.LENGTH_SHORT
+            ).show()
+            return
+        }
+        viewModelScope.launch {
+            val current = repository.getSettings()
+            repository.updateSettings(current.copy(isGuestModeEnabled = true))
+            isVaultUnlocked.value = false
+            selectedCategory.value = "All"
+            searchQuery.value = ""
+            showSettings.value = false
+            showGuestModeManager.value = false
+            Toast.makeText(
+                getApplication(),
+                getApplication<Application>().getString(R.string.guest_mode_enabled_toast),
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    fun exitGuestModeWithCode(enteredCode: String): Boolean {
+        val raw = enteredCode.trim()
+        val storedHash = settings.value.vaultPinHash
+        val isMatch = if (storedHash.isNotBlank()) {
+            com.example.util.VaultSecurity.matchesCustomPin(raw, storedHash) ||
+                raw.equals(settings.value.vaultSequence, ignoreCase = true)
+        } else {
+            val upper = raw.uppercase()
+            upper == "AURA" || upper == "GHOST" || raw == "1234" ||
+                raw.equals(settings.value.vaultSequence, ignoreCase = true)
+        }
+        if (isMatch) {
+            viewModelScope.launch {
+                val current = repository.getSettings()
+                repository.updateSettings(current.copy(isGuestModeEnabled = false))
+                keySequenceList.clear()
+                showGuestExitDialog.value = false
+                Toast.makeText(
+                    getApplication(),
+                    getApplication<Application>().getString(R.string.guest_mode_exited_toast),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            return true
+        }
+        Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.vault_incorrect_code), Toast.LENGTH_SHORT).show()
+        return false
+    }
+
+    // D-Pad secret sequence tracking for hidden vault unlock or Guest Mode exit
     fun registerDpadKey(keyName: String) {
         keySequenceList.add(keyName)
         if (keySequenceList.size > 8) {
@@ -418,19 +885,42 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         val targetSeq = settings.value.vaultSequence // e.g. "UP,UP,DOWN,LEFT"
 
         if (currentSeq.endsWith(targetSeq)) {
-            isVaultUnlocked.value = !isVaultUnlocked.value
-            Toast.makeText(
-                getApplication(),
-                if (isVaultUnlocked.value) getApplication<Application>().getString(R.string.vault_unlocked_toast) else getApplication<Application>().getString(R.string.vault_locked_toast),
-                Toast.LENGTH_LONG
-            ).show()
             keySequenceList.clear()
+            if (settings.value.isGuestModeEnabled) {
+                viewModelScope.launch {
+                    val current = repository.getSettings()
+                    repository.updateSettings(current.copy(isGuestModeEnabled = false))
+                    showGuestExitDialog.value = false
+                    Toast.makeText(
+                        getApplication(),
+                        getApplication<Application>().getString(R.string.guest_mode_exited_toast),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            } else {
+                isVaultUnlocked.value = !isVaultUnlocked.value
+                Toast.makeText(
+                    getApplication(),
+                    if (isVaultUnlocked.value) getApplication<Application>().getString(R.string.vault_unlocked_toast) else getApplication<Application>().getString(R.string.vault_locked_toast),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
         }
     }
 
     fun unlockVaultWithCode(enteredCode: String): Boolean {
-        val trimmed = enteredCode.trim().uppercase()
-        if (trimmed == "AURA" || trimmed == "GHOST" || enteredCode.trim() == "1234" || enteredCode.trim() == settings.value.vaultSequence) {
+        val raw = enteredCode.trim()
+        val storedHash = settings.value.vaultPinHash
+        val isMatch = if (storedHash.isNotBlank()) {
+            com.example.util.VaultSecurity.matchesCustomPin(raw, storedHash) ||
+                raw.equals(settings.value.vaultSequence, ignoreCase = true)
+        } else {
+            val upper = raw.uppercase()
+            upper == "AURA" || upper == "GHOST" || raw == "1234" ||
+                raw.equals(settings.value.vaultSequence, ignoreCase = true)
+        }
+
+        if (isMatch) {
             isVaultUnlocked.value = true
             Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.vault_unlocked_toast), Toast.LENGTH_SHORT).show()
             return true
@@ -439,31 +929,82 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         return false
     }
 
+    fun lockVault() {
+        isVaultUnlocked.value = false
+        keySequenceList.clear()
+        Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.vault_locked_toast), Toast.LENGTH_SHORT).show()
+    }
+
+    fun setVaultPin(newPin: String) {
+        val trimmed = newPin.trim()
+        if (trimmed.isEmpty()) return
+        viewModelScope.launch {
+            val hash = com.example.util.VaultSecurity.hashPin(trimmed)
+            val current = repository.getSettings()
+            repository.updateSettings(current.copy(vaultPinHash = hash))
+            Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.vault_pin_saved_toast), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun clearVaultPin() {
+        viewModelScope.launch {
+            val current = repository.getSettings()
+            repository.updateSettings(current.copy(vaultPinHash = ""))
+            Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.vault_pin_cleared_toast), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    fun setVaultSequence(sequence: String) {
+        val cleaned = sequence.split(",")
+            .map { it.trim().uppercase() }
+            .filter { it in setOf("UP", "DOWN", "LEFT", "RIGHT") }
+            .joinToString(",")
+        if (cleaned.isEmpty()) return
+        viewModelScope.launch {
+            val current = repository.getSettings()
+            repository.updateSettings(current.copy(vaultSequence = cleaned))
+            keySequenceList.clear()
+            Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.vault_sequence_saved_toast), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    suspend fun generateBackupJson(): String {
+        return repository.exportBackupJson(
+            metadataList = emptyList(),
+            settings = settings.value
+        )
+    }
+
+    fun parseBackupPreview(jsonText: String): LauncherRepository.BackupPreviewSummary {
+        return repository.parseBackupPreview(jsonText)
+    }
+
     fun exportBackup() {
         viewModelScope.launch {
+            val app = getApplication<Application>()
             try {
-                val json = repository.exportBackupJson(
-                    metadataList = emptyList(), // repository gets all from flow
-                    settings = settings.value
-                )
-                val backupFile = File(getApplication<Application>().getExternalFilesDir(null), "auratv_backup.json")
+                val json = generateBackupJson()
+                val backupFile = File(app.getExternalFilesDir(null), "auratv_backup.json")
                 backupFile.writeText(json)
-                statusMessage.value = "Exported backup to: ${backupFile.absolutePath}"
-                Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.backup_saved_toast, backupFile.name), Toast.LENGTH_LONG).show()
+                val msg = app.getString(R.string.backup_saved_toast, backupFile.name)
+                statusMessage.value = msg
+                Toast.makeText(app, msg, Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
-                statusMessage.value = "Backup failed: ${e.localizedMessage}"
+                statusMessage.value = app.getString(R.string.backup_failed_format, e.localizedMessage ?: "")
             }
         }
     }
 
     fun importBackup(jsonText: String) {
         viewModelScope.launch {
+            val app = getApplication<Application>()
             try {
                 repository.importBackupJson(jsonText)
-                statusMessage.value = "Backup restored successfully!"
-                Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.config_restored_toast), Toast.LENGTH_LONG).show()
+                val msg = app.getString(R.string.config_restored_toast)
+                statusMessage.value = msg
+                Toast.makeText(app, msg, Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
-                statusMessage.value = "Import failed: ${e.localizedMessage}"
+                statusMessage.value = app.getString(R.string.import_failed_format, e.localizedMessage ?: "")
             }
         }
     }
@@ -494,6 +1035,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     override fun onCleared() {
         super.onCleared()
+        sleepTimerJob?.cancel()
         try {
             getApplication<Application>().unregisterReceiver(packageChangeReceiver)
         } catch (_: Exception) {

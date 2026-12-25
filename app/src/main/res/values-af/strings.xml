@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aura TV</string>
     <string name="search_hint">Soek toepassings...</string>
     <string name="category_all">Alle toepassings</string>
     <string name="category_favorites">Gunstelinge</string>
@@ -15,7 +14,6 @@
     <string name="show_app_labels">Wys App-etikette</string>
     <string name="card_aspect_ratio">Kaart Aspekverhouding</string>
     <string name="wallpaper_theme">Muurpapier en tema</string>
-    <string name="dim_level">Wallpaper Dim</string>
     <string name="oled_protection">OLED-inbrandbeskerming</string>
     <string name="show_storage_widget">Berging Widget</string>
     <string name="show_clock_widget">Klok- en datum-legstuk</string>
@@ -61,32 +59,23 @@
     <string name="help_settings_desc">Maak lanseerderinstellings oop (4K-muurpapier-enjin, pasgemaakte aksentkleure, werkverrigtingkasskoonmaker).</string>
     <string name="help_hotkey_title">Getalsleutels (0 - 9)</string>
     <string name="help_hotkey_desc">Begin onmiddellik gekarteerde snelsleuteltoepassings vanaf enige plek op die lanseerder.</string>
-    <string name="help_vault_title">Stealth Vault Combo</string>
     <string name="help_vault_desc">Druk D-Pad-kombinasie: OP, OP, AF, LINKS om verborge kluistoepassings te ontsluit of te sluit.</string>
     <string name="help_mic_title">Mikrofoon / Assistent-knoppie</string>
     <string name="help_mic_desc">Aktiveer stem-na-teks soekluisteraar op ondersteunde Android TV-afstandbeheerders.</string>
     <string name="vault_title">Stealth Vault ontsluit</string>
-    <string name="vault_desc">Voer kode in (Verstek: GHOST) of druk D-Pad volgorde OP, OP, AF, LINKS op die tuisskerm.</string>
     <string name="vault_invalid_passcode">Ongeldige wagwoordkode</string>
     <string name="transparency_title">App Discovery Deursigtigheid</string>
-    <string name="transparency_desc">Aura TV vereis toestemming om geïnstalleerde toepassings (QUERY_ALL_PACKAGES) te skandeer. Dit is nodig om beide inheemse TV-toepassings en sylaaide mobiele toepassings outomaties op jou toestel op te spoor en te vertoon.
-
-Aura TV is 100% oopbron, advertensievry en respekteer jou privaatheid. Geen persoonlike data of toepassingslys word ooit versamel of versend nie.</string>
     <string name="transparency_accept">Ek Verstaan ​​&amp; Aanvaar</string>
     <string name="onboarding_welcome_title">Welkom by Aura TV</string>
     <string name="onboarding_welcome_desc">\'n Blitsvinnige, minimalistiese Android TV-lanseerder wat ontwerp is vir moeitelose navigasie, diep aanpassing en skoon estetika.</string>
     <string name="onboarding_cats_title">Slim toepassingkategorieë</string>
-    <string name="onboarding_cats_desc">Organiseer jou stroomtoepassings, speletjies en sylaaide nutsprogramme netjies in gepasmaakte ryafdelingopskrifte met regstreekse toepassingtellings.</string>
     <string name="onboarding_oled_title">OLED-inbrandbeskerming</string>
-    <string name="onboarding_oled_desc">Beskerm jou TV-skerm met konfigureerbare onaktiwiteit-tydtellers wat outomaties \'n OLED-veilige omringende swart skerm aktiveer.</string>
     <string name="hotkey_dialog_title">Kaartsnelsleutel: %1$s</string>
     <string name="hotkey_dialog_desc">Druk \'n afgeleë nommersleutel (0-9) op die lanseerder om hierdie toepassing onmiddellik te begin.</string>
     <string name="category_dialog_title">Dinamiese kategorie: %1$s</string>
     <string name="category_dialog_desc">Kies \'n bestaande kategorievouer of tik \'n nuwe een.</string>
     <string name="create_category_hint">Skep nuwe vouernaam...</string>
     <string name="banner_dialog_title">Banierregstelling: %1$s</string>
-    <string name="banner_dialog_desc">Voer plaaslike lêerpad of prent-URL in vir gepasmaakte 16:9-banier.
-Wenk: Stoor prente na /sdcard/AuraTV/Banners/%1$s.png vir outo-opsporing.</string>
     <string name="wallpaper_gradient">Cyber ​​Obsidian Gradient</string>
     <string name="wallpaper_custom">Pasgemaakte Plaaslike / Galery-muurpapier</string>
     <string name="wallpaper_solid">Minimale suiwer OLED Swart</string>
@@ -97,13 +86,6 @@ Wenk: Stoor prente na /sdcard/AuraTV/Banners/%1$s.png vir outo-opsporing.</strin
     <string name="toast_hotkey_cleared">Sneltoets skoongemaak</string>
     <string name="stealth_vault_unlocked">Stealth Vault ontsluit</string>
     <string name="stealth_vault_locked">Stealth Vault gesluit</string>
-    <string name="maybe_later">Miskien later</string>
-    <string name="share_title">Geniet jy Aura TV?</string>
-    <string name="share_desc">Help jou vriende en familie om \'n skoon, blitsvinnige TV-lanseerder-ervaring te ontdek deur Aura TV te deel!</string>
-    <string name="share_action">Deel Aura TV</string>
-    <string name="rate_title">Beoordeel Aura TV</string>
-    <string name="rate_desc">As jy daarvan hou om Aura TV te gebruik, help ons baie om \'n oomblik te neem om ons in die Play Winkel te beoordeel!</string>
-    <string name="rate_action">Beoordeel nou</string>
     <string name="shortcut_launch">Begin</string>
     <string name="shortcut_options">Opsies</string>
     <string name="shortcut_hotkey">Sneltoets</string>
@@ -116,10 +98,8 @@ Wenk: Stoor prente na /sdcard/AuraTV/Banners/%1$s.png vir outo-opsporing.</strin
     <string name="screensaver_label">OLED-skermbewaarder-onaktiwiteit-timeout</string>
     <string name="screensaver_desc">Aktiveer \'n OLED-veilige omringende swart skerm na onaktiwiteit om te verhoed dat die skerm inbrand.</string>
     <string name="preset_dark_cyber">Donker kuber</string>
-    <string name="preset_neon_aurora">Aurora</string>
     <string name="preset_cyber_grid">Diep leisteen</string>
     <string name="empty_title">Leeg</string>
-    <string name="category_media">Media</string>
     <string name="category_tools">Gereedskap</string>
     <string name="system_app_settings">Stelselprograminstellings</string>
     <string name="uninstall_app">Deïnstalleer toepassing</string>
@@ -148,7 +128,6 @@ Wenk: Stoor prente na /sdcard/AuraTV/Banners/%1$s.png vir outo-opsporing.</strin
     <string name="current_folder_label">Huidige vouer: %1$s</string>
     <string name="current_hotkey_label">Huidig: [%1$s]</string>
     <string name="visible_on_grid">Sigbaar op Grid</string>
-    <string name="stealth_vault_label">Stealth Vault</string>
     <string name="filter_apps_hint">Filter toepassings...</string>
     <string name="total_hidden_summary">%1$d totale programme • %2$d versteek</string>
     <string name="hidden_stealth_vault">Versteek (Stealth Vault)</string>
@@ -184,7 +163,6 @@ Wenk: Stoor prente na /sdcard/AuraTV/Banners/%1$s.png vir outo-opsporing.</strin
     <string name="section_wallpaper_engine">4K Wallpaper Engine &amp; Dimmer</string>
     <string name="preset_themes">Vooraf ingestelde temas</string>
     <string name="custom_wallpaper_path">Pasgemaakte plaaslike 4K-beeldpad / URI</string>
-    <string name="custom_wallpaper_hint">bv. /sdcard/Pictures/wallpaper.jpg of https://...</string>
     <string name="apply">Dien toe</string>
     <string name="brightness_dimmer_format">Agtergrondhelderheiddemper: %1$d%%</string>
     <string name="dimmer_desc">Hoër verduistering verbeter kontras en app-etiket leesbaarheid oor helder 4K-agtergronde.</string>
@@ -198,7 +176,6 @@ Wenk: Stoor prente na /sdcard/AuraTV/Banners/%1$s.png vir outo-opsporing.</strin
     <string name="color_cyan">Siaan</string>
     <string name="color_emerald">Smarag</string>
     <string name="color_gold">Goud</string>
-    <string name="color_crimson">Crimson</string>
     <string name="color_pink">Pienk</string>
     <string name="color_purple">Pers</string>
     <string name="section_custom_folders">Gepasmaakte vouers en kategorieë</string>
@@ -224,11 +201,6 @@ Wenk: Stoor prente na /sdcard/AuraTV/Banners/%1$s.png vir outo-opsporing.</strin
     <string name="badge_mobile">MOBIEL</string>
     <string name="launch_count_format">%1$d begin</string>
     <string name="voice_search_not_available">Stemsoektog nie op hierdie toestel beskikbaar nie</string>
-    <string name="share_subject">Kyk na Aura TV</string>
-    <string name="share_body">Aura TV is \'n fantastiese, minimalistiese Android TV-lanseerder! Check dit uit.</string>
-    <string name="share_chooser_title">Deel Aura TV</string>
-    <string name="unable_to_share">Kan nie program deel nie</string>
-    <string name="unable_to_open_store">Kan nie Play Winkel oopmaak nie</string>
     <string name="unable_to_launch_format">Kan nie %1$s</string>
     <string name="error_launching_format">begin nie Kon nie %1$s begin nie: %2$s</string>
     <string name="app_added_favorites">Het %1$s by gunstelinge gevoeg</string>

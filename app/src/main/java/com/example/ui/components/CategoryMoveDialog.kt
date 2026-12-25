@@ -49,6 +49,7 @@ import com.example.ui.theme.TvSurfaceVariant
 fun CategoryMoveDialog(
     app: AppItem,
     existingCategories: List<String>,
+    accentColor: Color = TvFocusGlow,
     onDismiss: () -> Unit,
     onMoveCategory: (String) -> Unit
 ) {
@@ -65,7 +66,7 @@ fun CategoryMoveDialog(
             color = Color(0xFF0F172A),
             modifier = Modifier
                 .width(420.dp)
-                .border(1.dp, TvFocusGlow, RoundedCornerShape(20.dp))
+                .border(1.dp, accentColor, RoundedCornerShape(20.dp))
         ) {
             Column(
                 modifier = Modifier.padding(20.dp)
@@ -102,7 +103,7 @@ fun CategoryMoveDialog(
                         onValueChange = { newCategoryText = it },
                         singleLine = true,
                         textStyle = TextStyle(color = Color.White, fontSize = 13.sp),
-                        cursorBrush = SolidColor(TvFocusGlow),
+                        cursorBrush = SolidColor(accentColor),
                         modifier = Modifier
                             .weight(1f)
                             .onFocusChanged { isInputFocused = it.isFocused }
@@ -124,7 +125,7 @@ fun CategoryMoveDialog(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(6.dp))
-                                .background(if (isAddFocused) TvFocusGlow else TvPrimary)
+                                .background(if (isAddFocused) Color.White else accentColor)
                                 .onFocusChanged { isAddFocused = it.isFocused }
                                 .focusable()
                                 .clickable {
@@ -135,7 +136,7 @@ fun CategoryMoveDialog(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Add,
-                                contentDescription = "Add",
+                                contentDescription = stringResource(R.string.add_label),
                                 tint = Color.Black,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -150,6 +151,7 @@ fun CategoryMoveDialog(
                     CategoryOptionItem(
                         catName = catName,
                         isSelected = app.category == catName,
+                        accentColor = accentColor,
                         onSelect = {
                             onMoveCategory(catName)
                             onDismiss()
@@ -180,6 +182,7 @@ fun CategoryMoveDialog(
 private fun CategoryOptionItem(
     catName: String,
     isSelected: Boolean,
+    accentColor: Color = TvFocusGlow,
     onSelect: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
@@ -189,7 +192,7 @@ private fun CategoryOptionItem(
             .fillMaxWidth()
             .padding(vertical = 3.dp)
             .clip(RoundedCornerShape(8.dp))
-            .background(if (isFocused) TvFocusGlow else (if (isSelected) TvPrimary.copy(alpha = 0.2f) else TvSurfaceVariant.copy(alpha = 0.4f)))
+            .background(if (isFocused) accentColor else (if (isSelected) accentColor.copy(alpha = 0.2f) else TvSurfaceVariant.copy(alpha = 0.4f)))
             .onFocusChanged { isFocused = it.isFocused }
             .focusable()
             .clickable { onSelect() }
@@ -199,7 +202,7 @@ private fun CategoryOptionItem(
         Icon(
             imageVector = Icons.Default.Folder,
             contentDescription = catName,
-            tint = if (isFocused) Color.Black else (if (isSelected) TvPrimary else Color.White.copy(alpha = 0.7f)),
+            tint = if (isFocused) Color.Black else (if (isSelected) accentColor else Color.White.copy(alpha = 0.7f)),
             modifier = Modifier.size(18.dp)
         )
         Spacer(modifier = Modifier.width(10.dp))

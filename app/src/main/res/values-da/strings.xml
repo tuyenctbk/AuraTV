@@ -1,15 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aura TV</string>
     <string name="search_hint">Søg i applikationer...</string>
     <string name="category_all">Alle apps</string>
     <string name="category_favorites">Favoritter</string>
     <string name="category_tv_apps">TV-apps</string>
     <string name="category_sideloaded">Sidelæsset</string>
     <string name="category_games">Spil</string>
-    <string name="category_streaming">Streaming</string>
     <string name="category_work">Arbejde</string>
-    <string name="category_system">System</string>
     <string name="settings_title">Launcher-indstillinger</string>
     <string name="grid_columns">Gitterkolonner</string>
     <string name="show_app_labels">Vis app-etiketter</string>
@@ -61,32 +58,23 @@
     <string name="help_settings_desc">Åbner Launcher Settings (4K Wallpaper-motor, brugerdefinerede accentfarver, performance cache-rens).</string>
     <string name="help_hotkey_title">Nummertaster (0 - 9)</string>
     <string name="help_hotkey_desc">Starter øjeblikkeligt kortlagte genvejstaster fra hvor som helst på launcheren.</string>
-    <string name="help_vault_title">Stealth Vault Combo</string>
     <string name="help_vault_desc">Tryk på D-Pad combo: OP, OP, NED, VENSTRE for at låse op eller låse skjulte hvælvingsapplikationer.</string>
     <string name="help_mic_title">Mikrofon / Assistent knap</string>
     <string name="help_mic_desc">Udløser stemme-til-tekst-søgningslytter på understøttede Android TV-fjernbetjeninger.</string>
     <string name="vault_title">Oplåsning af Stealth Vault</string>
-    <string name="vault_desc">Indtast kode (Standard: GHOST), eller tryk på D-Pad-sekvens OP, OP, NED, VENSTRE på startskærmen.</string>
     <string name="vault_invalid_passcode">Ugyldig adgangskode</string>
     <string name="transparency_title">App Discovery Transpary</string>
-    <string name="transparency_desc">Aura TV kræver tilladelse til at scanne installerede applikationer (QUERY_ALL_PACKAGES). Dette er nødvendigt for automatisk at registrere og vise både native tv-apps og sideloadede mobilapps på din enhed.
-
-Aura TV er 100 % open source, annoncefri og respekterer dit privatliv. Ingen personlige data eller app-liste indsamles eller overføres nogensinde.</string>
     <string name="transparency_accept">Jeg Forstår &amp; Accepterer</string>
     <string name="onboarding_welcome_title">Velkommen til Aura TV</string>
     <string name="onboarding_welcome_desc">En lynhurtig, minimalistisk Android TV launcher designet til ubesværet navigation, dyb tilpasning og ren æstetik.</string>
     <string name="onboarding_cats_title">Smart App-kategorier</string>
-    <string name="onboarding_cats_desc">Organiser dine streaming-apps, spil og sideloadede hjælpeprogrammer pænt i tilpassede rækkesektionsoverskrifter med live-apptællinger.</string>
     <string name="onboarding_oled_title">OLED-indbrændingsbeskyttelse</string>
-    <string name="onboarding_oled_desc">Beskyt dit tv-skærm med konfigurerbare inaktivitetstimere, der automatisk udløser en OLED-sikker omgivende sort skærm.</string>
     <string name="hotkey_dialog_title">Kort genvejstast: %1$s</string>
     <string name="hotkey_dialog_desc">Tryk på en fjernnummertast (0-9) på startprogrammet for øjeblikkeligt at starte denne applikation.</string>
     <string name="category_dialog_title">Dynamisk kategori: %1$s</string>
     <string name="category_dialog_desc">Vælg en eksisterende kategorimappe, eller skriv en ny.</string>
     <string name="create_category_hint">Opret nyt mappenavn...</string>
     <string name="banner_dialog_title">Bannerfixer: %1$s</string>
-    <string name="banner_dialog_desc">Indtast lokal filsti eller billed-URL for tilpasset 16:9-banner.
-Tip: Gem billeder til /sdcard/AuraTV/Banners/%1$s.png til automatisk registrering.</string>
     <string name="wallpaper_gradient">Cyber Obsidian Gradient</string>
     <string name="wallpaper_custom">Brugerdefineret lokal/galleri tapet</string>
     <string name="wallpaper_solid">Minimal Pure OLED Sort</string>
@@ -97,13 +85,6 @@ Tip: Gem billeder til /sdcard/AuraTV/Banners/%1$s.png til automatisk registrerin
     <string name="toast_hotkey_cleared">Genvejstast ryddet</string>
     <string name="stealth_vault_unlocked">Stealth Vault ulåst</string>
     <string name="stealth_vault_locked">Stealth Vault låst</string>
-    <string name="maybe_later">Måske senere</string>
-    <string name="share_title">Nyder du Aura TV?</string>
-    <string name="share_desc">Hjælp dine venner og familie med at opdage en ren, lynhurtig tv-lanceringsoplevelse ved at dele Aura TV!</string>
-    <string name="share_action">Del Aura TV</string>
-    <string name="rate_title">Bedøm Aura TV</string>
-    <string name="rate_desc">Hvis du kan lide at bruge Aura TV, hjælper det os meget at bruge et øjeblik på at bedømme os i Play Butik!</string>
-    <string name="rate_action">Bedøm nu</string>
     <string name="shortcut_launch">Lancering</string>
     <string name="shortcut_options">Valgmuligheder</string>
     <string name="shortcut_hotkey">Genvejstast</string>
@@ -116,7 +97,6 @@ Tip: Gem billeder til /sdcard/AuraTV/Banners/%1$s.png til automatisk registrerin
     <string name="screensaver_label">OLED Screensaver Timeout for inaktivitet</string>
     <string name="screensaver_desc">Udløser en OLED-sikker omgivende sort skærm efter inaktivitet for at forhindre indbrænding af skærmen.</string>
     <string name="preset_dark_cyber">Mørk Cyber</string>
-    <string name="preset_neon_aurora">Aurora</string>
     <string name="preset_cyber_grid">Dyb Skifer</string>
     <string name="empty_title">Tom</string>
     <string name="category_media">Medier</string>
@@ -126,7 +106,6 @@ Tip: Gem billeder til /sdcard/AuraTV/Banners/%1$s.png til automatisk registrerin
     <string name="uninstall_confirm_title">Vil du afinstallere %1$s?</string>
     <string name="uninstall_system_app_warning">Systemappen kan ikke afinstalleres. Åbning af App Info.</string>
     <string name="app_info_details">Appdetaljer</string>
-    <string name="version_code">Version</string>
     <string name="launch_count">Brug</string>
     <string name="install_date">Installeret</string>
     <string name="last_used">Sidst brugt</string>
@@ -148,7 +127,6 @@ Tip: Gem billeder til /sdcard/AuraTV/Banners/%1$s.png til automatisk registrerin
     <string name="current_folder_label">Aktuel mappe: %1$s</string>
     <string name="current_hotkey_label">Aktuel: [%1$s]</string>
     <string name="visible_on_grid">Synlig på Grid</string>
-    <string name="stealth_vault_label">Stealth Vault</string>
     <string name="filter_apps_hint">Filtrer applikationer...</string>
     <string name="total_hidden_summary">%1$d apps i alt • %2$d skjulte</string>
     <string name="hidden_stealth_vault">Skjult (Stealth Vault)</string>
@@ -163,7 +141,6 @@ Tip: Gem billeder til /sdcard/AuraTV/Banners/%1$s.png til automatisk registrerin
     <string name="toggle_apps_folder_desc">Skift apps til at inkludere i \"%1$s\":</string>
     <string name="section_grid_display">Grid &amp; Display Layout</string>
     <string name="grid_columns_format">Gitterkolonner: %1$d</string>
-    <string name="cols_format">%1$d Cols</string>
     <string name="aspect_ratio_16_9">16:9 tv-banner</string>
     <string name="aspect_ratio_1_1">1:1 Mobile Square</string>
     <string name="reduce_motion_desc">Reducer bevægelse (Low-RAM Performance)</string>
@@ -184,7 +161,6 @@ Tip: Gem billeder til /sdcard/AuraTV/Banners/%1$s.png til automatisk registrerin
     <string name="section_wallpaper_engine">4K Wallpaper Engine &amp; Dimmer</string>
     <string name="preset_themes">Forudindstillede temaer</string>
     <string name="custom_wallpaper_path">Brugerdefineret lokal 4K-billedsti/URI</string>
-    <string name="custom_wallpaper_hint">f.eks. /sdcard/Pictures/wallpaper.jpg eller https://...</string>
     <string name="apply">Anvend</string>
     <string name="brightness_dimmer_format">Baggrundslysstyrkedæmper: %1$d%%</string>
     <string name="dimmer_desc">Højere dæmpning forbedrer kontrasten og app-etikettens læsbarhed over lyse 4K-baggrunde.</string>
@@ -195,11 +171,8 @@ Tip: Gem billeder til /sdcard/AuraTV/Banners/%1$s.png til automatisk registrerin
     <string name="accent_fallback_desc">Bruges som reserve, når ikonpaletten mangler</string>
     <string name="accent_primary_desc">Bruges som primær fokus-kantglødfarve til alle app-kort</string>
     <string name="color_lavender">Lavendel</string>
-    <string name="color_cyan">Cyan</string>
     <string name="color_emerald">Smaragd</string>
     <string name="color_gold">Guld</string>
-    <string name="color_crimson">Crimson</string>
-    <string name="color_pink">Pink</string>
     <string name="color_purple">Lilla</string>
     <string name="section_custom_folders">Brugerdefinerede mapper og kategorier</string>
     <string name="show_category_headers_title">Vis kategorisektionsoverskrifter i gitter</string>
@@ -224,11 +197,6 @@ Tip: Gem billeder til /sdcard/AuraTV/Banners/%1$s.png til automatisk registrerin
     <string name="badge_mobile">MOBIL</string>
     <string name="launch_count_format">%1$d lanceringer</string>
     <string name="voice_search_not_available">Stemmesøgning er ikke tilgængelig på denne enhed</string>
-    <string name="share_subject">Tjek Aura TV</string>
-    <string name="share_body">Aura TV er en fantastisk, minimalistisk Android TV launcher! Tjek det ud.</string>
-    <string name="share_chooser_title">Del Aura TV</string>
-    <string name="unable_to_share">Kan ikke dele app</string>
-    <string name="unable_to_open_store">Kan ikke åbne Play Butik</string>
     <string name="unable_to_launch_format">Kan ikke starte %1$s</string>
     <string name="error_launching_format">Fejl ved lancering af %1$s: %2$s</string>
     <string name="app_added_favorites">Tilføjet %1$s til favoritter</string>

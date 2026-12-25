@@ -17,8 +17,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.R
 import com.example.ui.theme.TvBackground
 
 @Composable
@@ -26,6 +28,7 @@ fun WallpaperBackground(
     wallpaperUri: String?,
     dimLevel: Float,
     reduceMotion: Boolean = false,
+    isNightDimActive: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     Box(modifier = modifier.fillMaxSize().background(TvBackground)) {
@@ -35,7 +38,7 @@ fun WallpaperBackground(
             } else {
                 AsyncImage(
                     model = wallpaperUri,
-                    contentDescription = "Wallpaper",
+                    contentDescription = stringResource(R.string.wallpaper_theme),
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
                 )
@@ -44,12 +47,20 @@ fun WallpaperBackground(
             PresetBackgroundCanvas(preset = "preset_dark_cyber", reduceMotion = reduceMotion)
         }
 
-        // Dimmer overlay
-        if (dimLevel > 0f) {
+        // Dimmer overlay + Scheduled Night Dim eye-comfort scrim
+        val effectiveDim = if (isNightDimActive) maxOf(dimLevel, 0.8f) else dimLevel
+        if (effectiveDim > 0f) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = dimLevel.coerceIn(0f, 0.95f)))
+                    .background(Color.Black.copy(alpha = effectiveDim.coerceIn(0f, 0.95f)))
+            )
+        }
+        if (isNightDimActive) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color(0xFF0A0602).copy(alpha = 0.24f))
             )
         }
     }
@@ -115,6 +126,49 @@ private fun PresetBackgroundCanvas(preset: String, reduceMotion: Boolean) {
                     drawLine(gridColor, Offset(0f, y), Offset(width, y), strokeWidth = 1f)
                     y += step
                 }
+            }
+            "preset_pure_oled" -> {
+                drawRect(color = Color.Black)
+                drawRect(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            Color(0xFF1E1B4B).copy(alpha = 0.22f),
+                            Color.Black
+                        ),
+                        center = Offset(width * (0.25f + shiftX * 0.5f), height * 0.2f),
+                        radius = width * 0.65f
+                    )
+                )
+            }
+            "preset_ember_noir" -> {
+                drawRect(color = Color(0xFF030203))
+                drawRect(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            Color(0xFF7C2D12).copy(alpha = 0.42f),
+                            Color(0xFF450A0A).copy(alpha = 0.26f),
+                            Color(0xFF090405),
+                            Color.Black
+                        ),
+                        center = Offset(width * shiftX, height * 0.72f),
+                        radius = width * 0.75f
+                    )
+                )
+            }
+            "preset_emerald_void" -> {
+                drawRect(color = Color(0xFF010403))
+                drawRect(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            Color(0xFF065F46).copy(alpha = 0.4f),
+                            Color(0xFF064E3B).copy(alpha = 0.22f),
+                            Color(0xFF020B08),
+                            Color.Black
+                        ),
+                        center = Offset(width * (1f - shiftX * 0.6f), height * 0.28f),
+                        radius = width * 0.8f
+                    )
+                )
             }
             else -> {
                 drawRect(

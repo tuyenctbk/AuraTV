@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aura TV</string>
     <string name="search_hint">Tətbiqləri axtarın...</string>
     <string name="category_all">Bütün Proqramlar</string>
     <string name="category_favorites">Sevimlilər</string>
@@ -61,32 +60,23 @@
     <string name="help_settings_desc">Başlatıcı Parametrləri açır (4K Divar kağızı mühərriki, xüsusi vurğu rəngləri, performans önbelleği təmizləyicisi).</string>
     <string name="help_hotkey_title">Nömrə Düymələri (0 - 9)</string>
     <string name="help_hotkey_desc">Başlatıcının istənilən yerindən xəritələşdirilmiş isti düymə proqramlarını dərhal işə salır.</string>
-    <string name="help_vault_title">Stealth Vault Combo</string>
     <string name="help_vault_desc">Gizli saxlama proqramlarının kilidini açmaq və ya kilidləmək üçün D-Pad kombinasiyasına basın: YUXARI, YUKARI, AŞAĞI, SOL.</string>
     <string name="help_mic_title">Mikrofon / Köməkçi düyməsi</string>
     <string name="help_mic_desc">Dəstəklənən Android TV pultlarında səsdən mətnə ​​axtarış dinləyicisini işə salır.</string>
     <string name="vault_title">Gizli Vault Kilidini Açın</string>
-    <string name="vault_desc">Kodu daxil edin (Defolt: GHOST) və ya əsas ekranda D-Pad ardıcıllığını UP, UP, DOWN, LEFT düyməsini basın.</string>
     <string name="vault_invalid_passcode">Yanlış parol</string>
     <string name="transparency_title">Tətbiq kəşfinin şəffaflığı</string>
-    <string name="transparency_desc">Aura TV quraşdırılmış proqramları skan etmək üçün icazə tələb edir (QUERY_ALL_PACKAGES). Bu, həm yerli TV proqramlarını, həm də cihazınızda yan yüklənmiş mobil proqramları avtomatik aşkar etmək və göstərmək üçün lazımdır.
-
-Aura TV 100% açıq mənbədir, reklamsızdır və məxfiliyinizə hörmət edir. Heç bir şəxsi məlumat və ya proqram siyahısı heç vaxt yığılmır və ya ötürülmür.</string>
     <string name="transparency_accept">Anlayıram və Qəbul edirəm</string>
     <string name="onboarding_welcome_title">Aura TV-yə xoş gəlmisiniz</string>
     <string name="onboarding_welcome_desc">Zəhmətsiz naviqasiya, dərin fərdiləşdirmə və təmiz estetika üçün nəzərdə tutulmuş ildırım sürəti, minimalist Android TV başlatma qurğusu.</string>
     <string name="onboarding_cats_title">Ağıllı Tətbiq Kateqoriyaları</string>
-    <string name="onboarding_cats_desc">Yayım proqramlarınızı, oyunlarınızı və yan yüklənmiş kommunal proqramlarınızı canlı proqram saymalarına malik fərdi sıra bölməsinin başlıqlarında səliqəli şəkildə təşkil edin.</string>
     <string name="onboarding_oled_title">OLED Yanma Mühafizəsi</string>
-    <string name="onboarding_oled_desc">OLED üçün təhlükəsiz mühit qara ekranını avtomatik işə salan konfiqurasiya edilə bilən hərəkətsizlik taymerləri ilə televizor ekranınızı qoruyun.</string>
     <string name="hotkey_dialog_title">Xəritə isti düyməsi: %1$s</string>
     <string name="hotkey_dialog_desc">Bu proqramı dərhal işə salmaq üçün başlatma cihazında uzaqdan bir rəqəm düyməsini (0-9) basın.</string>
     <string name="category_dialog_title">Dinamik Kateqoriya: %1$s</string>
     <string name="category_dialog_desc">Mövcud kateqoriya qovluğunu seçin və ya yenisini yazın.</string>
     <string name="create_category_hint">Yeni qovluq adı yaradın...</string>
     <string name="banner_dialog_title">Banner Düzəldən: %1$s</string>
-    <string name="banner_dialog_desc">Fərdi 16:9 banner üçün yerli fayl yolunu və ya şəkil URL-ni daxil edin.
-İpucu: Avtomatik aşkarlanma üçün şəkilləri /sdcard/AuraTV/Banners/%1$s.png-da saxlayın.</string>
     <string name="wallpaper_gradient">Kiber Obsidian Gradient</string>
     <string name="wallpaper_custom">Xüsusi Yerli / Qalereya Divar kağızı</string>
     <string name="wallpaper_solid">Minimal Saf OLED Qara</string>
@@ -97,13 +87,6 @@ Aura TV 100% açıq mənbədir, reklamsızdır və məxfiliyinizə hörmət edir
     <string name="toast_hotkey_cleared">İsti düymə təmizləndi</string>
     <string name="stealth_vault_unlocked">Gizli Vault Kilidi Açıldı</string>
     <string name="stealth_vault_locked">Gizli Anbar Kilidi</string>
-    <string name="maybe_later">Bəlkə sonra</string>
-    <string name="share_title">Aura TV-dən zövq alırsınız?</string>
-    <string name="share_desc">Aura TV-ni paylaşmaqla dostlarınıza və ailənizə təmiz, ildırım sürətində TV işə salma təcrübəsi kəşf etməyə kömək edin!</string>
-    <string name="share_action">Aura TV-ni paylaşın</string>
-    <string name="rate_title">Aura TV-yə qiymət verin</string>
-    <string name="rate_desc">Aura TV-dən istifadə etməkdən zövq alırsınızsa, Play Store-da bizə qiymət vermək üçün vaxt ayırmağınız bizə çox kömək edir!</string>
-    <string name="rate_action">İndi Qiymətləndirin</string>
     <string name="shortcut_launch">Başlayın</string>
     <string name="shortcut_options">Seçimlər</string>
     <string name="shortcut_hotkey">Qaynar düymə</string>
@@ -116,10 +99,8 @@ Aura TV 100% açıq mənbədir, reklamsızdır və məxfiliyinizə hörmət edir
     <string name="screensaver_label">OLED Ekran Qoruyucusu Fəaliyyətsizlik Taymout</string>
     <string name="screensaver_desc">Ekranın yanmasının qarşısını almaq üçün hərəkətsizlikdən sonra OLED üçün təhlükəsiz mühit qara ekranını işə salır.</string>
     <string name="preset_dark_cyber">Qaranlıq kiber</string>
-    <string name="preset_neon_aurora">Aurora</string>
     <string name="preset_cyber_grid">Dərin Slate</string>
     <string name="empty_title">Boş</string>
-    <string name="category_media">Media</string>
     <string name="category_tools">Alətlər</string>
     <string name="system_app_settings">Sistem Tətbiq Parametrləri</string>
     <string name="uninstall_app">Proqramı silin</string>
@@ -163,8 +144,6 @@ Aura TV 100% açıq mənbədir, reklamsızdır və məxfiliyinizə hörmət edir
     <string name="toggle_apps_folder_desc">\"%1$s\" daxil etmək üçün tətbiqləri dəyişdirin:</string>
     <string name="section_grid_display">Şəbəkə və Ekran Düzeni</string>
     <string name="grid_columns_format">Cədvəl Sütunları: %1$d</string>
-    <string name="cols_format">%1$d Cols</string>
-    <string name="aspect_ratio_16_9">16:9 TV Banner</string>
     <string name="aspect_ratio_1_1">1:1 Mobil Meydan</string>
     <string name="reduce_motion_desc">Hərəkəti Azalt (Aşağı RAM Performansı)</string>
     <string name="show_storage_desc">Pulsuz Yaddaş Barını göstərin</string>
@@ -179,12 +158,10 @@ Aura TV 100% açıq mənbədir, reklamsızdır və məxfiliyinizə hörmət edir
     <string name="toggle_apps_home">Əsas ekranınızda görünən proqramları dəyişdirin</string>
     <string name="organize_folders">İstifadəçi Qovluqlarını Təşkil edin</string>
     <string name="organize_folders_desc">Təmiz ev ekranı üçün qovluqlar yaradın və nişanları daşıyın</string>
-    <string name="screensaver_off">Off</string>
     <string name="screensaver_min">%1$d Dəq</string>
     <string name="section_wallpaper_engine">4K Divar kağızı Mühərriki və Dimmer</string>
     <string name="preset_themes">Əvvəlcədən qurulmuş Mövzular</string>
     <string name="custom_wallpaper_path">Xüsusi Yerli 4K Şəkil Yolu / URI</string>
-    <string name="custom_wallpaper_hint">məs. /sdcard/Pictures/wallpaper.jpg və ya https://...</string>
     <string name="apply">Müraciət edin</string>
     <string name="brightness_dimmer_format">Fon Parlaqlığı Dimmer: %1$d%%</string>
     <string name="dimmer_desc">Daha yüksək tutqunlaşdırma parlaq 4K divar kağızları üzərində kontrastı və tətbiq etiketinin oxunmasını yaxşılaşdırır.</string>
@@ -195,10 +172,8 @@ Aura TV 100% açıq mənbədir, reklamsızdır və məxfiliyinizə hörmət edir
     <string name="accent_fallback_desc">Simge palitrası olmadıqda ehtiyat kimi istifadə olunur</string>
     <string name="accent_primary_desc">Bütün proqram kartları üçün əsas diqqət sərhədi parıltı rəngi kimi istifadə olunur</string>
     <string name="color_lavender">Lavanda</string>
-    <string name="color_cyan">Cyan</string>
     <string name="color_emerald">Zümrüd</string>
     <string name="color_gold">Qızıl</string>
-    <string name="color_crimson">Crimson</string>
     <string name="color_pink">Çəhrayı</string>
     <string name="color_purple">Bənövşəyi</string>
     <string name="section_custom_folders">Fərdi Qovluqlar və Kateqoriyalar</string>
@@ -224,11 +199,6 @@ Aura TV 100% açıq mənbədir, reklamsızdır və məxfiliyinizə hörmət edir
     <string name="badge_mobile">MOBİL</string>
     <string name="launch_count_format">%1$d başladı</string>
     <string name="voice_search_not_available">Səsli Axtarış bu cihazda mövcud deyil</string>
-    <string name="share_subject">Aura TV-yə baxın</string>
-    <string name="share_body">Aura TV fantastik, minimalist Android TV başlatma cihazıdır! Yoxlayın.</string>
-    <string name="share_chooser_title">Paylaş Aura TV</string>
-    <string name="unable_to_share">Proqramı paylaşmaq alınmadı</string>
-    <string name="unable_to_open_store">Play Store-u açmaq mümkün deyil</string>
     <string name="unable_to_launch_format">%1$s</string>
     <string name="error_launching_format">başlatmaq mümkün deyil %1$s başlatma xətası: %2$s</string>
     <string name="app_added_favorites">%1$s Sevimlilərə</string>

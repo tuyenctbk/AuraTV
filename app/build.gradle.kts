@@ -8,6 +8,7 @@ plugins {
   alias(libs.plugins.roborazzi)
   alias(libs.plugins.secrets)
   alias(libs.plugins.google.services)
+  alias(libs.plugins.firebase.crashlytics)
 }
 
 val localProperties = Properties().apply {
@@ -25,8 +26,8 @@ android {
     applicationId = "com.soloprono.auratv"
     minSdk = 24
     targetSdk = 36
-    versionCode = 10
-    versionName = "1.7.0"
+    versionCode = 11
+    versionName = "1.7.1"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -127,9 +128,9 @@ dependencies {
   implementation(libs.androidx.palette.ktx)
   implementation(libs.coil.compose)
   implementation(libs.converter.moshi)
-  implementation("com.google.firebase:firebase-analytics")
-  implementation("com.google.firebase:firebase-crashlytics")
-  implementation("com.google.firebase:firebase-config")
+  implementation(libs.firebase.analytics)
+  implementation(libs.firebase.crashlytics)
+  implementation(libs.firebase.config)
   // Uncomment to use Firestore:
   // implementation(libs.firebase.firestore)
 

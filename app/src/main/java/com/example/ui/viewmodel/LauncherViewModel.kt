@@ -131,8 +131,11 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                     FirebaseRemoteConfigSettings.Builder()
                         .setMinimumFetchIntervalInSeconds(3600)
                         .build()
-                )
-                remoteConfig.fetchAndActivate()
+                ).addOnCompleteListener {
+                    try {
+                        remoteConfig.fetchAndActivate()
+                    } catch (_: Exception) {}
+                }
             } catch (e: Exception) {
                 // Ignored if google-services.json not configured
             }
@@ -230,8 +233,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             repository.updateSettings(latest.copy(appLaunchCount = newCount))
         }
         safeLogEvent("app_launched", Bundle().apply {
-            putString("package_name", app.packageName)
-            putString("app_name", app.label)
+            putString("app_type", app.appType.name)
         })
     }
 
@@ -296,7 +298,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             }
             getApplication<Application>().startActivity(intent)
             safeLogEvent("app_uninstall_requested", Bundle().apply {
-                putString("package_name", app.packageName)
+                putString("app_type", app.appType.name)
             })
         } catch (e: Exception) {
             try {
@@ -727,7 +729,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                 val displayName = title.trim().ifBlank { repository.inferShortcutLabel(repository.normalizeShortcutUrl(trimmedUrl)) }
                 showWebShortcutDialog.value = false
                 editingWebShortcut.value = null
-                safeLogEvent("web_shortcut_saved", Bundle().apply { putString("shortcut_id", pkg) })
+                safeLogEvent("web_shortcut_saved", null)
                 Toast.makeText(
                     getApplication(),
                     getApplication<Application>().getString(R.string.web_shortcut_saved_toast, displayName),

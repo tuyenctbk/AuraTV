@@ -37,6 +37,11 @@ import androidx.palette.graphics.Palette
 import com.example.ui.theme.TvFocusGlow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.util.Collections
+import java.util.WeakHashMap
+
+private val paletteColorCache: MutableMap<Drawable, Int> =
+    Collections.synchronizedMap(WeakHashMap<Drawable, Int>())
 
 val LocalFocusClickSoundEnabled = compositionLocalOf { false }
 
@@ -73,6 +78,11 @@ fun Modifier.dpadFocusEffect(
 
     LaunchedEffect(sourceDrawable, usePaletteExtraction) {
         if (usePaletteExtraction && sourceDrawable != null) {
+            val cachedRgb = paletteColorCache[sourceDrawable]
+            if (cachedRgb != null) {
+                extractedColor = Color(cachedRgb)
+                return@LaunchedEffect
+            }
             withContext(Dispatchers.Default) {
                 try {
                     val srcBmp = (sourceDrawable as? BitmapDrawable)?.bitmap
@@ -87,8 +97,9 @@ fun Modifier.dpadFocusEffect(
                         val h = 96
                         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
                         val canvas = android.graphics.Canvas(bmp)
-                        sourceDrawable.setBounds(0, 0, w, h)
-                        sourceDrawable.draw(canvas)
+                        val drawCopy = sourceDrawable.constantState?.newDrawable()?.mutate() ?: sourceDrawable
+                        drawCopy.setBounds(0, 0, w, h)
+                        drawCopy.draw(canvas)
                         bmp
                     }
                     val palette = Palette.from(bitmap).maximumColorCount(16).generate()
@@ -97,6 +108,7 @@ fun Modifier.dpadFocusEffect(
                     }
                     val swatch = palette.vibrantSwatch ?: palette.lightVibrantSwatch ?: palette.dominantSwatch
                     if (swatch != null) {
+                        paletteColorCache[sourceDrawable] = swatch.rgb
                         extractedColor = Color(swatch.rgb)
                     }
                 } catch (_: Exception) {

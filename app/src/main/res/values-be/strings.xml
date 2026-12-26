@@ -91,8 +91,8 @@
     <string name="shortcut_options">Параметры</string>
     <string name="shortcut_hotkey">Гарачая клавіша</string>
     <string name="shortcut_voice">Голас</string>
-    <string name="empty_matching">Няма праграм, якія адпавядаюць \\"%1$s\\"</string>
-    <string name="empty_category">Няма прыкладанняў у \\"%1$s\\"</string>
+    <string name="empty_matching">Няма праграм, якія адпавядаюць \"%1$s\"</string>
+    <string name="empty_category">Няма прыкладанняў у \"%1$s\"</string>
     <string name="empty_tip_vault">Парада: некаторыя прыкладанні могуць быць схаваны ў Stealth Vault.</string>
     <string name="empty_tip_category">Паспрабуйце выбраць іншую тэчку катэгорыі або ачысціць пошук.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — націсніце любую кнопку, каб аднавіць</string>

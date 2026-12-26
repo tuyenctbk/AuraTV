@@ -89,8 +89,8 @@
     <string name="shortcut_options">Alternativer</string>
     <string name="shortcut_hotkey">Hurtigtast</string>
     <string name="shortcut_voice">Stemme</string>
-    <string name="empty_matching">Ingen apper ble funnet som samsvarer med \\"%1$s\\"</string>
-    <string name="empty_category">Ingen applikasjoner i \\"%1$s\\"</string>
+    <string name="empty_matching">Ingen apper ble funnet som samsvarer med \"%1$s\"</string>
+    <string name="empty_category">Ingen applikasjoner i \"%1$s\"</string>
     <string name="empty_tip_vault">Tips: Noen apper kan være skjult i Stealth Vault.</string>
     <string name="empty_tip_category">Prøv å velge en annen kategorimappe eller slett søket.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Trykk på en hvilken som helst knapp for å fortsette</string>

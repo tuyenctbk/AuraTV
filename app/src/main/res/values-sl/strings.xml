@@ -90,8 +90,8 @@
     <string name="shortcut_launch">Zagon</string>
     <string name="shortcut_options">Možnosti</string>
     <string name="shortcut_voice">Glas</string>
-    <string name="empty_matching">Ni najdenih aplikacij, ki bi ustrezale \\"%1$s\\"</string>
-    <string name="empty_category">Ni aplikacij v \\"%1$s\\"</string>
+    <string name="empty_matching">Ni najdenih aplikacij, ki bi ustrezale \"%1$s\"</string>
+    <string name="empty_category">Ni aplikacij v \"%1$s\"</string>
     <string name="empty_tip_vault">Nasvet: Nekatere aplikacije so morda skrite v skritem trezorju.</string>
     <string name="empty_tip_category">Poskusite izbrati drugo mapo kategorije ali počistite iskanje.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Pritisnite kateri koli gumb za nadaljevanje</string>

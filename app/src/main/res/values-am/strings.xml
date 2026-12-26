@@ -91,8 +91,8 @@
     <string name="shortcut_options">አማራጮች</string>
     <string name="shortcut_hotkey">ሆትኪ</string>
     <string name="shortcut_voice">ድምፅ</string>
-    <string name="empty_matching">ከ\\"%1$s\\" ጋር የሚዛመዱ ምንም መተግበሪያዎች አልተገኙም።</string>
-    <string name="empty_category">በ \\"%1$s\\" ውስጥ ምንም መተግበሪያዎች የሉም</string>
+    <string name="empty_matching">ከ\"%1$s\" ጋር የሚዛመዱ ምንም መተግበሪያዎች አልተገኙም።</string>
+    <string name="empty_category">በ \"%1$s\" ውስጥ ምንም መተግበሪያዎች የሉም</string>
     <string name="empty_tip_vault">ጠቃሚ ምክር፡ አንዳንድ መተግበሪያዎች በStealth Vault ውስጥ ሊደበቁ ይችላሉ።</string>
     <string name="empty_tip_category">ሌላ ምድብ አቃፊ ለመምረጥ ይሞክሩ ወይም ፍለጋን ያጽዱ።</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver - ለመቀጠል ማንኛውንም ቁልፍ ይጫኑ</string>
@@ -225,6 +225,6 @@
     <string name="cache_clear_error_format">መሸጎጫ አጽዳ ስህተት፡ %1$s</string>
     <string name="failed_open_app_info">የመተግበሪያ መረጃን መክፈት አልተሳካም</string>
     <string name="uninstall_failed_format">ማራገፍን መጀመር አልተቻለም፡ %1$s</string>
-    <string name="storage_free_format">%1f ጂቢ ነፃ</string>
-    <string name="storage_total_format">%1f ጂቢ ጠቅላላ</string>
+    <string name="storage_free_format">%.1f ጂቢ ነፃ</string>
+    <string name="storage_total_format">%.1f ጂቢ ጠቅላላ</string>
 </resources>

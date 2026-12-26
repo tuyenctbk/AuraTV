@@ -234,8 +234,9 @@ fun SpotlightBanner(
                                     w, h, android.graphics.Bitmap.Config.ARGB_8888
                                 )
                                 val canvas = android.graphics.Canvas(bmp)
-                                d.setBounds(0, 0, canvas.width, canvas.height)
-                                d.draw(canvas)
+                                val drawCopy = d.constantState?.newDrawable()?.mutate() ?: d
+                                drawCopy.setBounds(0, 0, canvas.width, canvas.height)
+                                drawCopy.draw(canvas)
                                 bmp.asImageBitmap()
                             }
                         } catch (_: Exception) {
@@ -527,7 +528,7 @@ fun QuickLaunchRow(
     reduceMotion: Boolean,
     showBadges: Boolean = true,
     onLaunch: (AppItem) -> Unit,
-    onOptions: (AppItem) -> Unit,
+    onOptions: ((AppItem) -> Unit)? = null,
     onFocused: (AppItem) -> Unit,
     modifier: Modifier = Modifier
 ) {

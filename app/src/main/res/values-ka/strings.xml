@@ -91,8 +91,8 @@
     <string name="shortcut_options">ოფციები</string>
     <string name="shortcut_hotkey">ცხელი კლავიში</string>
     <string name="shortcut_voice">ხმა</string>
-    <string name="empty_matching">\\"%1$s\\" შესატყვისი აპები ვერ მოიძებნა</string>
-    <string name="empty_category">\\"%1$s\\"-ში აპლიკაციები არ არის</string>
+    <string name="empty_matching">\"%1$s\" შესატყვისი აპები ვერ მოიძებნა</string>
+    <string name="empty_category">\"%1$s\"-ში აპლიკაციები არ არის</string>
     <string name="empty_tip_vault">რჩევა: ზოგიერთი აპი შესაძლოა დამალული იყოს Stealth Vault-ში.</string>
     <string name="empty_tip_category">სცადეთ აირჩიოთ სხვა კატეგორიის საქაღალდე ან გაასუფთავეთ ძიება.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — დააჭირეთ ნებისმიერ ღილაკს განახლებისთვის</string>

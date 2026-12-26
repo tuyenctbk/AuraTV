@@ -92,8 +92,8 @@
     <string name="shortcut_options">گزینه ها</string>
     <string name="shortcut_hotkey">کلید فوری</string>
     <string name="shortcut_voice">صدا</string>
-    <string name="empty_matching">هیچ برنامه‌ای مطابق با \\"%1$s\\" یافت نشد</string>
-    <string name="empty_category">هیچ برنامه‌ای در \\"%1$s\\" وجود ندارد</string>
+    <string name="empty_matching">هیچ برنامه‌ای مطابق با \"%1$s\" یافت نشد</string>
+    <string name="empty_category">هیچ برنامه‌ای در \"%1$s\" وجود ندارد</string>
     <string name="empty_tip_vault">نکته: برخی از برنامه‌ها ممکن است در خزانه مخفی پنهان باشند.</string>
     <string name="empty_tip_category">پوشه دسته دیگری را انتخاب کنید یا جستجو را پاک کنید.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver - هر دکمه ای را برای از سرگیری فشار دهید</string>

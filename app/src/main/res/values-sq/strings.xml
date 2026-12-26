@@ -90,8 +90,8 @@
     <string name="shortcut_launch">Nisja</string>
     <string name="shortcut_options">Opsionet</string>
     <string name="shortcut_voice">Zëri</string>
-    <string name="empty_matching">Nuk u gjet asnjë aplikacion që përputhet me \\"%1$s\\"</string>
-    <string name="empty_category">Nuk ka aplikacione në \\"%1$s\\"</string>
+    <string name="empty_matching">Nuk u gjet asnjë aplikacion që përputhet me \"%1$s\"</string>
+    <string name="empty_category">Nuk ka aplikacione në \"%1$s\"</string>
     <string name="empty_tip_vault">Këshillë: Disa aplikacione mund të jenë të fshehura në Stealth Vault.</string>
     <string name="empty_tip_category">Provoni të zgjidhni një dosje tjetër kategori ose pastroni kërkimin.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver - Shtypni çdo buton për të rifilluar</string>

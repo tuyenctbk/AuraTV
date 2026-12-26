@@ -115,8 +115,8 @@
     <string name="shortcut_voice">صوت</string>
     <string name="shortcut_key_hold_ok">اضغط مطولاً OK</string>
     <string name="empty_title">فارغ</string>
-    <string name="empty_matching">لم يتم العثور على تطبيقات تطابق \\"%1$s\\"</string>
-    <string name="empty_category">لا توجد تطبيقات في \\"%1$s\\"</string>
+    <string name="empty_matching">لم يتم العثور على تطبيقات تطابق \"%1$s\"</string>
+    <string name="empty_category">لا توجد تطبيقات في \"%1$s\"</string>
     <string name="empty_tip_vault">نصيحة: قد تكون بعض التطبيقات مخفية في Stealth Vault.</string>
     <string name="empty_tip_category">حاول تحديد مجلد فئة آخر أو مسح البحث.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — اضغط على أي زر للاستئناف</string>

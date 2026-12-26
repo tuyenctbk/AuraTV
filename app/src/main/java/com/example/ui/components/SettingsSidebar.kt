@@ -69,6 +69,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -136,6 +137,7 @@ fun SettingsSidebar(
     var pendingRestoreSummary by remember { mutableStateOf<LauncherRepository.BackupPreviewSummary?>(null) }
     val coroutineScope = rememberCoroutineScope()
     val context = LocalContext.current
+    val currentSettings by rememberUpdatedState(settings)
     val initialFocusRequester = remember { FocusRequester() }
     val accentColor = remember(settings.accentColorHex) {
         try {
@@ -165,7 +167,9 @@ fun SettingsSidebar(
                     prefix = "wallpaper"
                 )
                 if (!localPath.isNullOrEmpty()) {
-                    onUpdateSettings(settings.copy(wallpaperUri = localPath))
+                    onUpdateSettings(currentSettings.copy(wallpaperUri = localPath))
+                } else {
+                    Toast.makeText(context, context.getString(R.string.picker_unavailable), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -1114,7 +1118,7 @@ fun SettingsSidebar(
                             modifier = Modifier
                                 .weight(1f)
                                 .clip(RoundedCornerShape(8.dp))
-                                .background(if (isSelected) accentColor else (if (isOptFocused) Color.White else TvSurfaceVariant))
+                                .background(if (isOptFocused) Color.White else (if (isSelected) accentColor else TvSurfaceVariant))
                             .onFocusChanged { isOptFocused = it.isFocused }
                             .focusable()
                             .clickable {
@@ -1238,10 +1242,14 @@ fun SettingsSidebar(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         sleepOptions.forEach { mins ->
-                            val isActive = if (mins == 0) {
-                                sleepTimerRemainingSeconds == null || sleepTimerRemainingSeconds <= 0
-                            } else {
-                                false
+                            val remainingMins = sleepTimerRemainingSeconds?.let { (it + 59) / 60 } ?: 0
+                            val isActive = when (mins) {
+                                0 -> remainingMins <= 0
+                                15 -> remainingMins in 1..15
+                                30 -> remainingMins in 16..30
+                                60 -> remainingMins in 31..60
+                                90 -> remainingMins > 60
+                                else -> false
                             }
                             var isSleepOptFocused by remember { mutableStateOf(false) }
                             val label = if (mins == 0) {
@@ -1684,7 +1692,8 @@ fun SettingsSidebar(
                         }
                     )
 
-                    if (newFolderName.isNotBlank()) {
+                    val sanitizedFolderName = newFolderName.replace(",", " ").trim()
+                    if (sanitizedFolderName.isNotEmpty() && !sanitizedFolderName.equals("All", ignoreCase = true)) {
                         var isAddFolderFocused by remember { mutableStateOf(false) }
                         Box(
                             modifier = Modifier
@@ -1694,7 +1703,7 @@ fun SettingsSidebar(
                                 .focusable()
                                 .clickable {
                                     val currentOrders = settings.categoriesOrder.split(",").map { it.trim() }.filter { it.isNotEmpty() }
-                                    val updatedOrders = (currentOrders + newFolderName.trim()).distinct().joinToString(",")
+                                    val updatedOrders = (currentOrders + sanitizedFolderName).distinct().joinToString(",")
                                     onUpdateSettings(settings.copy(categoriesOrder = updatedOrders))
                                     newFolderName = ""
                                 }
@@ -1855,7 +1864,7 @@ fun SettingsSidebar(
                             .focusable()
                             .clickable {
                                 try {
-                                    backupPickerLauncher.launch(arrayOf("application/json", "text/*"))
+                                    backupPickerLauncher.launch(arrayOf("application/json", "text/*", "application/octet-stream"))
                                 } catch (e: Exception) {
                                     Toast.makeText(context, context.getString(R.string.picker_unavailable), Toast.LENGTH_SHORT).show()
                                 }
@@ -2007,7 +2016,7 @@ fun SettingsSidebar(
                         Box(
                             modifier = Modifier
                                 .weight(1f)
-                                .height(42.dp)
+                                .height(48.dp)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(if (isCancelFocused) accentColor else TvSurfaceVariant)
                                 .onFocusChanged { isCancelFocused = it.isFocused }

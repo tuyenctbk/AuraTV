@@ -91,7 +91,7 @@
     <string name="shortcut_hotkey">Tasta rapidă</string>
     <string name="shortcut_voice">Vocea</string>
     <string name="empty_matching">Nu s-a găsit nicio aplicație care să se potrivească cu „%1$s”</string>
-    <string name="empty_category">Nicio aplicație în \\"%1$s\\"</string>
+    <string name="empty_category">Nicio aplicație în \"%1$s\"</string>
     <string name="empty_tip_vault">Sfat: Unele aplicații pot fi ascunse în Stealth Vault.</string>
     <string name="empty_tip_category">Încercați să selectați un alt folder de categorie sau ștergeți căutarea.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Apăsați orice buton pentru a relua</string>

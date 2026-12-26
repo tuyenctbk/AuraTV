@@ -90,8 +90,8 @@
     <string name="shortcut_launch">Uzinduzi</string>
     <string name="shortcut_options">Chaguo</string>
     <string name="shortcut_voice">Sauti</string>
-    <string name="empty_matching">Hakuna programu zilizopatikana zinazolingana na \\"%1$s\\"</string>
-    <string name="empty_category">Hakuna programu katika \\"%1$s\\"</string>
+    <string name="empty_matching">Hakuna programu zilizopatikana zinazolingana na \"%1$s\"</string>
+    <string name="empty_category">Hakuna programu katika \"%1$s\"</string>
     <string name="empty_tip_vault">Kidokezo: Baadhi ya programu zinaweza kufichwa kwenye Vault ya Stealth.</string>
     <string name="empty_tip_category">Jaribu kuchagua kategoria nyingine au futa utafutaji.</string>
     <string name="screensaver_resume_hint">Kiokoa Mazingira cha OLED - Bonyeza kitufe chochote ili kuanza tena</string>

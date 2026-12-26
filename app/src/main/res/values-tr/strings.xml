@@ -115,8 +115,8 @@
     <string name="shortcut_voice">Ses</string>
     <string name="shortcut_key_hold_ok">OK BASILI TUT</string>
     <string name="empty_title">Boş</string>
-    <string name="empty_matching">\\"%1$s\\" ile eşleşen uygulama bulunamadı</string>
-    <string name="empty_category">\\"%1$s\\" içinde uygulama yok</string>
+    <string name="empty_matching">\"%1$s\" ile eşleşen uygulama bulunamadı</string>
+    <string name="empty_category">\"%1$s\" içinde uygulama yok</string>
     <string name="empty_tip_vault">İpucu: Bazı uygulamalar Gizli Kasa\'da gizlenmiş olabilir.</string>
     <string name="empty_tip_category">Başka bir kategori klasörü seçmeyi deneyin veya aramayı temizleyin.</string>
     <string name="screensaver_resume_hint">OLED Ortam Tasarrufu — Devam etmek için herhangi bir düğmeye basın</string>

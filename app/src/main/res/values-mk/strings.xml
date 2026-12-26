@@ -92,8 +92,8 @@
     <string name="shortcut_options">Опции</string>
     <string name="shortcut_hotkey">Топ копче</string>
     <string name="shortcut_voice">Глас</string>
-    <string name="empty_matching">Не се најдени апликации што одговараат на \\"%1$s\\"</string>
-    <string name="empty_category">Нема апликации во \\"%1$s\\"</string>
+    <string name="empty_matching">Не се најдени апликации што одговараат на \"%1$s\"</string>
+    <string name="empty_category">Нема апликации во \"%1$s\"</string>
     <string name="empty_tip_vault">Совет: некои апликации може да се скриени во Stealth Vault.</string>
     <string name="empty_tip_category">Обидете се да изберете друга папка со категорија или исчистете го пребарувањето.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Притиснете кое било копче за да продолжите</string>

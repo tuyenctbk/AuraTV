@@ -90,8 +90,8 @@
     <string name="shortcut_options">Параметрлер</string>
     <string name="shortcut_hotkey">Ыкчам баскыч</string>
     <string name="shortcut_voice">Үн</string>
-    <string name="empty_matching">\\"%1$s\\" дал келген колдонмолор табылган жок</string>
-    <string name="empty_category">\\"%1$s\\" ичинде колдонмолор жок</string>
+    <string name="empty_matching">\"%1$s\" дал келген колдонмолор табылган жок</string>
+    <string name="empty_category">\"%1$s\" ичинде колдонмолор жок</string>
     <string name="empty_tip_vault">Кеңеш: Кээ бир колдонмолор Stealth Vault ичинде жашырылышы мүмкүн.</string>
     <string name="empty_tip_category">Башка категория папкасын тандап көрүңүз же издөөнү тазалаңыз.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Улантуу үчүн каалаган баскычты басыңыз</string>

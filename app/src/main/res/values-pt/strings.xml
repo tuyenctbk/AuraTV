@@ -115,8 +115,8 @@
     <string name="shortcut_voice">Voz</string>
     <string name="shortcut_key_hold_ok">MANTER OK</string>
     <string name="empty_title">Vazio</string>
-    <string name="empty_matching">Nenhum aplicativo encontrado correspondente a \\"%1$s\\"</string>
-    <string name="empty_category">Nenhum aplicativo em \\"%1$s\\"</string>
+    <string name="empty_matching">Nenhum aplicativo encontrado correspondente a \"%1$s\"</string>
+    <string name="empty_category">Nenhum aplicativo em \"%1$s\"</string>
     <string name="empty_tip_vault">Dica: alguns aplicativos podem estar ocultos no Stealth Vault.</string>
     <string name="empty_tip_category">Tente selecionar outra pasta de categoria ou limpar a pesquisa.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver – Pressione qualquer botão para continuar</string>

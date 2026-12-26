@@ -92,8 +92,8 @@
     <string name="shortcut_options">-\nVaihtoehdot</string>
     <string name="shortcut_hotkey">-\nPikanäppäin</string>
     <string name="shortcut_voice">-\nÄäni</string>
-    <string name="empty_matching">-\nEi löytynyt sovelluksia, jotka vastaavat \\"%1$s\\"</string>
-    <string name="empty_category">-\nEi sovelluksia kohteessa \\"%1$s\\"</string>
+    <string name="empty_matching">-\nEi löytynyt sovelluksia, jotka vastaavat \"%1$s\"</string>
+    <string name="empty_category">-\nEi sovelluksia kohteessa \"%1$s\"</string>
     <string name="empty_tip_vault">-\nVinkki: Jotkut sovellukset voivat olla piilossa Stealth Vaultissa.</string>
     <string name="empty_tip_category">-\nYritä valita toinen luokkakansio tai tyhjennä haku.</string>
     <string name="screensaver_resume_hint">-\nOLED Ambient Saver — Jatka painamalla mitä tahansa painiketta</string>

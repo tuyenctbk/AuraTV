@@ -151,6 +151,7 @@ fun MainLauncherScreen(
 ) {
     val allApps by viewModel.allApps.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val isSettingsLoaded by viewModel.isSettingsLoaded.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
     val isVaultUnlocked by viewModel.isVaultUnlocked.collectAsStateWithLifecycle()
@@ -183,12 +184,37 @@ fun MainLauncherScreen(
     val isReorderMode by viewModel.isReorderMode.collectAsStateWithLifecycle()
     val showOverscanCalibrator by viewModel.showOverscanCalibrator.collectAsStateWithLifecycle()
     var activeStartupApp by remember { mutableStateOf<AppItem?>(null) }
+    var isHeaderSearchFocused by remember { mutableStateOf(false) }
+
+    val hasBlockingOverlay = !isSettingsLoaded ||
+        !settings.isOnboardingCompleted ||
+        showTransparencyNotice ||
+        activeStartupApp != null ||
+        showOverscanCalibrator ||
+        showSettings ||
+        showHelpOverlay ||
+        showVaultUnlockModal ||
+        showCustomBannerDialogForApp != null ||
+        showHotkeyDialogForApp != null ||
+        showCategoryDialogForApp != null ||
+        showAppVisibilityManager ||
+        showFolderManager ||
+        showRenameDialogForApp != null ||
+        showVaultSettings ||
+        showUsageInsights ||
+        showTvSearchDialog ||
+        showStartupAppPicker ||
+        showGuestModeManager ||
+        showGuestExitDialog ||
+        showWebShortcutDialog ||
+        selectedAppForOptions != null
 
     BackHandler(enabled = isReorderMode) {
         viewModel.isReorderMode.value = false
     }
 
     LaunchedEffect(
+        isSettingsLoaded,
         settings.hasAcceptedTransparency,
         settings.isOnboardingCompleted,
         settings.startupAppPackage,
@@ -196,19 +222,21 @@ fun MainLauncherScreen(
         allApps,
         hasHandledStartupAutoLaunch
     ) {
-        if (!hasHandledStartupAutoLaunch &&
+        if (isSettingsLoaded &&
+            !hasHandledStartupAutoLaunch &&
             settings.hasAcceptedTransparency &&
             settings.isOnboardingCompleted &&
-            settings.startupAppPackage.isNotBlank() &&
             allApps.isNotEmpty()
         ) {
-            val target = allApps.firstOrNull {
-                it.packageName == settings.startupAppPackage &&
-                    (!settings.isGuestModeEnabled || (it.isGuestApproved && !it.isHidden))
-            }
             viewModel.hasHandledStartupAutoLaunch.value = true
-            if (target != null) {
-                activeStartupApp = target
+            if (settings.startupAppPackage.isNotBlank()) {
+                val target = allApps.firstOrNull {
+                    it.packageName == settings.startupAppPackage &&
+                        (!settings.isGuestModeEnabled || (it.isGuestApproved && !it.isHidden))
+                }
+                if (target != null) {
+                    activeStartupApp = target
+                }
             }
         }
     }
@@ -272,9 +300,6 @@ fun MainLauncherScreen(
         }
         val map = mutableMapOf<String, Int>()
         map["All"] = visibleApps.size
-        map["Favorites"] = visibleApps.count { it.category == "Favorites" }
-        map["TV Apps"] = visibleApps.count { it.category == "TV Apps" }
-        map["Sideloaded"] = visibleApps.count { it.category == "Sideloaded" }
         visibleApps.forEach { app ->
             map[app.category] = (map[app.category] ?: 0) + 1
         }
@@ -283,10 +308,10 @@ fun MainLauncherScreen(
 
     // Derive list of available categories without cluttering bar with empty unused tabs
     val categoryList = remember(allApps, settings.categoriesOrder, categoryCounts, selectedCategory, settings.isGuestModeEnabled) {
-        val baseCategories = listOf("All", "Favorites", "Games", "Media", "Tools", "TV Apps", "Sideloaded", "Streaming", "System")
-        val customFolders = settings.categoriesOrder.split(",").map { it.trim() }.filter { it.isNotEmpty() }
-        val appCategories = allApps.map { it.category }.distinct()
-        (customFolders + baseCategories + appCategories)
+        val baseCategories = listOf("Favorites", "Games", "Media", "Tools", "TV Apps", "Sideloaded", "Streaming", "System")
+        val customFolders = settings.categoriesOrder.split(",").map { it.trim() }.filter { it.isNotEmpty() && it != "All" }
+        val appCategories = allApps.map { it.category }.distinct().filter { it != "All" }
+        (listOf("All") + (customFolders + baseCategories + appCategories))
             .distinct()
             .filter { cat ->
                 if (settings.isGuestModeEnabled) {
@@ -444,8 +469,14 @@ fun MainLauncherScreen(
         }
     }
 
-    LaunchedEffect(settings.screensaverTimeoutMinutes, lastActivityTime, isScreensaverActive) {
-        if (settings.screensaverTimeoutMinutes > 0 && !isScreensaverActive) {
+    LaunchedEffect(hasBlockingOverlay) {
+        if (!hasBlockingOverlay) {
+            lastActivityTime = System.currentTimeMillis()
+        }
+    }
+
+    LaunchedEffect(settings.screensaverTimeoutMinutes, lastActivityTime, isScreensaverActive, hasBlockingOverlay) {
+        if (settings.screensaverTimeoutMinutes > 0 && !isScreensaverActive && !hasBlockingOverlay) {
             val timeoutMillis = settings.screensaverTimeoutMinutes * 60 * 1000L
             while (true) {
                 kotlinx.coroutines.delay(3000L)
@@ -480,6 +511,15 @@ fun MainLauncherScreen(
                         isScreensaverActive = false
                     }
                     return@onKeyEvent true
+                }
+
+                if (!isSettingsLoaded ||
+                    !settings.isOnboardingCompleted ||
+                    showTransparencyNotice ||
+                    activeStartupApp != null ||
+                    showOverscanCalibrator
+                ) {
+                    return@onKeyEvent false
                 }
 
                 if (keyEvent.type != KeyEventType.KeyUp) {
@@ -527,14 +567,20 @@ fun MainLauncherScreen(
                 }
 
                 if (hotkeyNumber != null) {
-                    viewModel.launchAppByHotkey(hotkeyNumber)
+                    if (isHeaderSearchFocused || isReorderMode) {
+                        false
+                    } else {
+                        viewModel.launchAppByHotkey(hotkeyNumber)
+                    }
                 } else {
-                    // Secret D-Pad Sequence Registration
-                    when (keyEvent.key) {
-                        Key.DirectionUp -> viewModel.registerDpadKey("UP")
-                        Key.DirectionDown -> viewModel.registerDpadKey("DOWN")
-                        Key.DirectionLeft -> viewModel.registerDpadKey("LEFT")
-                        Key.DirectionRight -> viewModel.registerDpadKey("RIGHT")
+                    if (!isReorderMode && !showQuickPanel) {
+                        // Secret D-Pad Sequence Registration
+                        when (keyEvent.key) {
+                            Key.DirectionUp -> viewModel.registerDpadKey("UP")
+                            Key.DirectionDown -> viewModel.registerDpadKey("DOWN")
+                            Key.DirectionLeft -> viewModel.registerDpadKey("LEFT")
+                            Key.DirectionRight -> viewModel.registerDpadKey("RIGHT")
+                        }
                     }
                     false
                 }
@@ -599,7 +645,8 @@ fun MainLauncherScreen(
                     onClickSleepTimer = { viewModel.cancelSleepTimer() },
                     isNightDimActive = isNightDimActive,
                     isQuickPanelOpen = showQuickPanel,
-                    onToggleQuickPanel = { viewModel.toggleQuickPanel() }
+                    onToggleQuickPanel = { viewModel.toggleQuickPanel() },
+                    onSearchFocusChanged = { isHeaderSearchFocused = it }
                 )
 
                 // Slide-Down TV Quick Control Panel
@@ -787,11 +834,7 @@ fun MainLauncherScreen(
                                                 reduceMotion = settings.reduceMotion,
                                                 showBadges = settings.showAppBadges,
                                                 onLaunch = { viewModel.launchApp(it) },
-                                                onOptions = {
-                                                    if (!settings.isGuestModeEnabled) {
-                                                        viewModel.selectedAppForOptions.value = it
-                                                    }
-                                                },
+                                                onOptions = if (settings.isGuestModeEnabled) null else ({ viewModel.selectedAppForOptions.value = it }),
                                                 onFocused = { focusedPackageName = it.packageName },
                                                 modifier = Modifier.padding(bottom = 10.dp)
                                             )
@@ -853,11 +896,7 @@ fun MainLauncherScreen(
                                                             showLabels = settings.showLabels,
                                                             reduceMotion = settings.reduceMotion,
                                                             onLaunch = { viewModel.launchApp(it) },
-                                                            onOptions = {
-                                                                if (!settings.isGuestModeEnabled) {
-                                                                    viewModel.selectedAppForOptions.value = it
-                                                                }
-                                                            },
+                                                            onOptions = if (settings.isGuestModeEnabled) null else ({ viewModel.selectedAppForOptions.value = it }),
                                                             accentColorHex = settings.accentColorHex,
                                                             usePaletteExtraction = settings.usePaletteExtraction,
                                                             showBadges = settings.showAppBadges,
@@ -911,11 +950,7 @@ fun MainLauncherScreen(
                                                 reduceMotion = settings.reduceMotion,
                                                 showBadges = settings.showAppBadges,
                                                 onLaunch = { viewModel.launchApp(it) },
-                                                onOptions = {
-                                                    if (!settings.isGuestModeEnabled) {
-                                                        viewModel.selectedAppForOptions.value = it
-                                                    }
-                                                },
+                                                onOptions = if (settings.isGuestModeEnabled) null else ({ viewModel.selectedAppForOptions.value = it }),
                                                 onFocused = { focusedPackageName = it.packageName },
                                                 modifier = Modifier.padding(bottom = 6.dp)
                                             )
@@ -966,11 +1001,7 @@ fun MainLauncherScreen(
                                                     showLabels = settings.showLabels,
                                                     reduceMotion = settings.reduceMotion,
                                                     onLaunch = { viewModel.launchApp(it) },
-                                                    onOptions = {
-                                                        if (!settings.isGuestModeEnabled) {
-                                                            viewModel.selectedAppForOptions.value = it
-                                                        }
-                                                    },
+                                                    onOptions = if (settings.isGuestModeEnabled) null else ({ viewModel.selectedAppForOptions.value = it }),
                                                     accentColorHex = settings.accentColorHex,
                                                     usePaletteExtraction = settings.usePaletteExtraction,
                                                     showBadges = settings.showAppBadges,
@@ -996,11 +1027,7 @@ fun MainLauncherScreen(
                                                 showLabels = settings.showLabels,
                                                 reduceMotion = settings.reduceMotion,
                                                 onLaunch = { viewModel.launchApp(it) },
-                                                onOptions = {
-                                                    if (!settings.isGuestModeEnabled) {
-                                                        viewModel.selectedAppForOptions.value = it
-                                                    }
-                                                },
+                                                onOptions = if (settings.isGuestModeEnabled) null else ({ viewModel.selectedAppForOptions.value = it }),
                                                 accentColorHex = settings.accentColorHex,
                                                 usePaletteExtraction = settings.usePaletteExtraction,
                                                 showBadges = settings.showAppBadges,
@@ -1035,8 +1062,8 @@ fun MainLauncherScreen(
             // Dialogs
             if (!settings.isGuestModeEnabled) {
             selectedAppForOptions?.let { app ->
-                val siblingList = remember(app, settings.showCategoryHeaders, groupedApps, filteredApps) {
-                    if (settings.showCategoryHeaders) {
+                val siblingList = remember(app, settings.layoutMode, settings.showCategoryHeaders, groupedApps, filteredApps) {
+                    if (settings.layoutMode == "ROWS" || settings.showCategoryHeaders) {
                         groupedApps[app.category] ?: filteredApps
                     } else {
                         filteredApps
@@ -1159,7 +1186,14 @@ fun MainLauncherScreen(
                     accentColor = dynamicAccentColor,
                     onDismiss = { viewModel.showVaultUnlockModal.value = false },
                     onLockVault = { viewModel.lockVault() },
-                    onOpenVaultSettings = { viewModel.showVaultSettings.value = true },
+                    onOpenVaultSettings = {
+                        if (!isVaultUnlocked && settings.vaultPinHash.isNotBlank()) {
+                            viewModel.showSettings.value = false
+                            viewModel.showVaultUnlockModal.value = true
+                        } else {
+                            viewModel.showVaultSettings.value = true
+                        }
+                    },
                     onUnlockWithCode = { code ->
                         viewModel.unlockVaultWithCode(code)
                     }
@@ -1195,12 +1229,28 @@ fun MainLauncherScreen(
                     onExportBackup = { viewModel.exportBackup() },
                     onImportBackup = { jsonText -> viewModel.importBackup(jsonText) },
                     onResetAllBanners = { viewModel.resetAllBannersAndMetadata() },
-                    onToggleVaultUnlock = { viewModel.isVaultUnlocked.value = !isVaultUnlocked },
+                    onToggleVaultUnlock = {
+                        if (isVaultUnlocked) {
+                            viewModel.lockVault()
+                        } else if (settings.vaultPinHash.isNotBlank()) {
+                            viewModel.showSettings.value = false
+                            viewModel.showVaultUnlockModal.value = true
+                        } else {
+                            viewModel.isVaultUnlocked.value = true
+                        }
+                    },
                     onClearCache = { viewModel.clearImageCache() },
                     onOpenHelp = { viewModel.showHelpOverlay.value = true },
                     onOpenAppVisibilityManager = { viewModel.showAppVisibilityManager.value = true },
                     onOpenFolderManager = { viewModel.showFolderManager.value = true },
-                    onOpenVaultSettings = { viewModel.showVaultSettings.value = true },
+                    onOpenVaultSettings = {
+                        if (!isVaultUnlocked && settings.vaultPinHash.isNotBlank()) {
+                            viewModel.showSettings.value = false
+                            viewModel.showVaultUnlockModal.value = true
+                        } else {
+                            viewModel.showVaultSettings.value = true
+                        }
+                    },
                     onPreviewScreensaver = {
                         viewModel.showSettings.value = false
                         isScreensaverActive = true
@@ -1351,6 +1401,8 @@ fun MainLauncherScreen(
                     allApps = if (settings.isGuestModeEnabled) allApps.filter { it.isGuestApproved && !it.isHidden } else allApps,
                     currentVaultSequence = settings.vaultSequence,
                     isVaultUnlocked = isVaultUnlocked,
+                    isGuestModeEnabled = settings.isGuestModeEnabled,
+                    hasCustomPin = settings.vaultPinHash.isNotBlank(),
                     accentColor = dynamicAccentColor,
                     onDismiss = { viewModel.showHelpOverlay.value = false }
                 )
@@ -1360,7 +1412,7 @@ fun MainLauncherScreen(
                 TransparencyNoticeDialog(
                     onAccept = { viewModel.acceptTransparencyNotice() }
                 )
-            } else if (!settings.isOnboardingCompleted) {
+            } else if (isSettingsLoaded && !settings.isOnboardingCompleted) {
                 OnboardingDialog(
                     accentColor = dynamicAccentColor,
                     onComplete = { viewModel.completeOnboarding() }

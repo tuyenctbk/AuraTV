@@ -115,8 +115,8 @@
     <string name="shortcut_voice">Suara</string>
     <string name="shortcut_key_hold_ok">TAHAN OK</string>
     <string name="empty_title">Kosong</string>
-    <string name="empty_matching">Tiada apl ditemui sepadan dengan \\"%1$s\\"</string>
-    <string name="empty_category">Tiada aplikasi dalam \\"%1$s\\"</string>
+    <string name="empty_matching">Tiada apl ditemui sepadan dengan \"%1$s\"</string>
+    <string name="empty_category">Tiada aplikasi dalam \"%1$s\"</string>
     <string name="empty_tip_vault">Petua: Sesetengah apl mungkin tersembunyi dalam Bilik Kebal Stealth.</string>
     <string name="empty_tip_category">Cuba pilih folder kategori lain atau kosongkan carian.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Tekan sebarang butang untuk menyambung semula</string>

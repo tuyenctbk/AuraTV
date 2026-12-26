@@ -92,8 +92,8 @@
     <string name="shortcut_options">ಆಯ್ಕೆಗಳು</string>
     <string name="shortcut_hotkey">ಹಾಟ್‌ಕೀ</string>
     <string name="shortcut_voice">ಧ್ವನಿ</string>
-    <string name="empty_matching">\\"%1$s\\" ಗೆ ಹೊಂದಾಣಿಕೆಯಾಗುವ ಯಾವುದೇ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ</string>
-    <string name="empty_category">\\"%1$s\\" ನಲ್ಲಿ ಯಾವುದೇ ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಲ್ಲ</string>
+    <string name="empty_matching">\"%1$s\" ಗೆ ಹೊಂದಾಣಿಕೆಯಾಗುವ ಯಾವುದೇ ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="empty_category">\"%1$s\" ನಲ್ಲಿ ಯಾವುದೇ ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಲ್ಲ</string>
     <string name="empty_tip_vault">ಸಲಹೆ: ಸ್ಟೆಲ್ತ್ ವಾಲ್ಟ್‌ನಲ್ಲಿ ಕೆಲವು ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ಮರೆಮಾಡಬಹುದು.</string>
     <string name="empty_tip_category">ಇನ್ನೊಂದು ವರ್ಗದ ಫೋಲ್ಡರ್ ಅನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಹುಡುಕಾಟವನ್ನು ತೆರವುಗೊಳಿಸಿ.</string>
     <string name="screensaver_resume_hint">OLED ಆಂಬಿಯೆಂಟ್ ಸೇವರ್ - ಪುನರಾರಂಭಿಸಲು ಯಾವುದೇ ಬಟನ್ ಒತ್ತಿರಿ</string>

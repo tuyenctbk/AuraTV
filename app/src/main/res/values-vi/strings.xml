@@ -115,8 +115,8 @@
     <string name="shortcut_voice">Giọng nói</string>
     <string name="shortcut_key_hold_ok">GIỮ OK</string>
     <string name="empty_title">Trống</string>
-    <string name="empty_matching">Không tìm thấy ứng dụng nào phù hợp với \\"%1$s\\"</string>
-    <string name="empty_category">Không có ứng dụng nào trong \\"%1$s\\"</string>
+    <string name="empty_matching">Không tìm thấy ứng dụng nào phù hợp với \"%1$s\"</string>
+    <string name="empty_category">Không có ứng dụng nào trong \"%1$s\"</string>
     <string name="empty_tip_vault">Mẹo: Một số ứng dụng có thể bị ẩn trong Stealth Vault.</string>
     <string name="empty_tip_category">Hãy thử chọn thư mục danh mục khác hoặc xóa tìm kiếm.</string>
     <string name="screensaver_resume_hint">Trình tiết kiệm môi trường OLED - Nhấn nút bất kỳ để tiếp tục</string>

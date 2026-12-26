@@ -140,14 +140,19 @@ class LauncherRepository(
         }
     }
 
+    fun sanitizeFolderName(name: String): String = name.replace(",", " ").trim()
+
     suspend fun setAppCategory(packageName: String, category: String?) {
         withContext(Dispatchers.IO) {
+            val sanitized = category?.let { sanitizeFolderName(it) }
+                ?.takeIf { it.isNotEmpty() && !it.equals("All", ignoreCase = true) }
+            if (category != null && sanitized == null) return@withContext
             val existing = appDao.getMetadata(packageName)
             if (existing != null) {
-                appDao.setCategory(packageName, category)
+                appDao.setCategory(packageName, sanitized)
             } else {
                 appDao.insertOrUpdate(
-                    AppMetadataEntity(packageName = packageName, category = category)
+                    AppMetadataEntity(packageName = packageName, category = sanitized)
                 )
             }
         }
@@ -169,8 +174,8 @@ class LauncherRepository(
 
     suspend fun renameCategory(oldCategory: String, newCategory: String) {
         withContext(Dispatchers.IO) {
-            val trimmedNew = newCategory.trim()
-            if (trimmedNew.isEmpty() || oldCategory == trimmedNew) return@withContext
+            val trimmedNew = sanitizeFolderName(newCategory)
+            if (trimmedNew.isEmpty() || trimmedNew.equals("All", ignoreCase = true) || oldCategory == trimmedNew) return@withContext
             appDao.renameCategory(oldCategory, trimmedNew)
             val current = getSettings()
             val updatedOrder = current.categoriesOrder
@@ -295,13 +300,33 @@ class LauncherRepository(
 
     fun normalizeShortcutUrl(rawUrl: String): String {
         val trimmed = rawUrl.trim()
-        if (trimmed.isEmpty()) return ""
-        if (trimmed.contains("://")) return trimmed
-        val isLocal = trimmed.startsWith("localhost", ignoreCase = true) ||
-            trimmed.startsWith("192.168.") ||
-            trimmed.startsWith("10.") ||
-            trimmed.startsWith("172.")
-        return if (isLocal) "http://$trimmed" else "https://$trimmed"
+        if (trimmed.isEmpty() || trimmed.any { it.isWhitespace() }) return ""
+        val candidate = if (trimmed.contains("://")) {
+            trimmed
+        } else {
+            val rawScheme = try { Uri.parse(trimmed).scheme } catch (_: Exception) { null }
+            val looksLikeHostPort = Regex("^[A-Za-z0-9.-]+:\\d+(?:[/?#].*)?$").matches(trimmed)
+            if (!rawScheme.isNullOrEmpty() && !looksLikeHostPort) {
+                return ""
+            }
+            val isLocal = trimmed.startsWith("localhost", ignoreCase = true) ||
+                trimmed.startsWith("127.") ||
+                trimmed.startsWith("192.168.") ||
+                trimmed.startsWith("10.") ||
+                trimmed.startsWith("172.")
+            if (isLocal) "http://$trimmed" else "https://$trimmed"
+        }
+        return try {
+            val parsed = Uri.parse(candidate)
+            val scheme = parsed.scheme?.lowercase()
+            if (scheme !in setOf("http", "https") || parsed.host.isNullOrBlank()) {
+                ""
+            } else {
+                candidate
+            }
+        } catch (_: Exception) {
+            ""
+        }
     }
 
     fun inferShortcutLabel(url: String): String {
@@ -320,9 +345,11 @@ class LauncherRepository(
         category: String = "Streaming"
     ): String = withContext(Dispatchers.IO) {
         val normalizedUrl = normalizeShortcutUrl(rawUrl)
-        require(normalizedUrl.isNotBlank()) { "Shortcut URL cannot be blank" }
+        require(normalizedUrl.isNotBlank()) { "Invalid shortcut URL" }
         val cleanTitle = title.trim().ifBlank { inferShortcutLabel(normalizedUrl) }
-        val cleanCategory = category.trim().ifBlank { "Streaming" }
+        val cleanCategory = sanitizeFolderName(category)
+            .takeIf { it.isNotBlank() && !it.equals("All", ignoreCase = true) }
+            ?: "Streaming"
         val pkgName = existingPackageName?.takeIf { it.isNotBlank() }
             ?: "web_shortcut_${UUID.randomUUID().toString().replace("-", "").take(10)}"
         val existing = appDao.getMetadata(pkgName)
@@ -489,16 +516,20 @@ class LauncherRepository(
             }
 
             // Intelligent Auto-Categorization (Games, Media/Streaming, Tools, Work, System)
+            val appCategory = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                resolveInfo.activityInfo.applicationInfo.category
+            } else {
+                -1
+            }
             val detectedCategory = when {
                 // Category Game check
                 meta?.category != null -> meta.category
-                isLeanback && (pkgName.contains("game", ignoreCase = true) || resolveInfo.activityInfo.applicationInfo.category == ApplicationInfo.CATEGORY_GAME) -> "Games"
-                resolveInfo.activityInfo.applicationInfo.category == ApplicationInfo.CATEGORY_GAME ||
+                isLeanback && (pkgName.contains("game", ignoreCase = true) || (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O && appCategory == ApplicationInfo.CATEGORY_GAME)) -> "Games"
+                (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O && appCategory == ApplicationInfo.CATEGORY_GAME) ||
                         pkgName.contains(".game", ignoreCase = true) ||
                         label.contains("game", ignoreCase = true) -> "Games"
                 // Media / Audio / Video / Streaming check
-                resolveInfo.activityInfo.applicationInfo.category == ApplicationInfo.CATEGORY_AUDIO ||
-                        resolveInfo.activityInfo.applicationInfo.category == ApplicationInfo.CATEGORY_VIDEO ||
+                (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O && (appCategory == ApplicationInfo.CATEGORY_AUDIO || appCategory == ApplicationInfo.CATEGORY_VIDEO)) ||
                         pkgName.contains("youtube", ignoreCase = true) ||
                         pkgName.contains("netflix", ignoreCase = true) ||
                         pkgName.contains("media", ignoreCase = true) ||
@@ -704,27 +735,59 @@ class LauncherRepository(
             if (root.has("settings")) {
                 val s = root.getJSONObject("settings")
                 val current = getSettings()
+                val rawVaultSeq = s.optString("vaultSequence", current.vaultSequence)
+                val validVaultSeq = rawVaultSeq.split(",")
+                    .map { it.trim().uppercase() }
+                    .filter { it in setOf("UP", "DOWN", "LEFT", "RIGHT") }
+                    .takeIf { it.size >= 4 }
+                    ?.joinToString(",")
+                    ?: current.vaultSequence
+                val validCategoriesOrder = s.optString("categoriesOrder", current.categoriesOrder)
+                    .split(",")
+                    .map { sanitizeFolderName(it) }
+                    .filter { it.isNotEmpty() && !it.equals("All", ignoreCase = true) }
+                    .distinct()
+                    .joinToString(",")
+                    .ifBlank { current.categoriesOrder }
+                val rawAccentHex = s.optString("accentColorHex", current.accentColorHex).trim()
+                val validAccentHex = rawAccentHex
+                    .takeIf { Regex("^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$").matches(it) }
+                    ?: current.accentColorHex
+                val validSortOrder = s.optString("sortOrder", current.sortOrder)
+                    .takeIf {
+                        it in setOf(
+                            "ALPHABETICAL",
+                            "CUSTOM",
+                            "RECENTLY_USED",
+                            "FREQUENTLY_USED",
+                            "INSTALL_DATE"
+                        )
+                    }
+                    ?: current.sortOrder
+                val validScreensaverStyle = s.optString("screensaverStyle", current.screensaverStyle)
+                    .takeIf { it in setOf("DIGITAL", "MINIMAL", "AMBIENT_RING") }
+                    ?: current.screensaverStyle
                 val updated = current.copy(
-                    columnsCount = s.optInt("columnsCount", current.columnsCount),
+                    columnsCount = s.optInt("columnsCount", current.columnsCount).coerceIn(4, 7),
                     showLabels = s.optBoolean("showLabels", current.showLabels),
-                    cardRatio = s.optString("cardRatio", current.cardRatio),
+                    cardRatio = s.optString("cardRatio", current.cardRatio).takeIf { it == "16:9" || it == "1:1" } ?: current.cardRatio,
                     wallpaperUri = s.optString("wallpaperUri", current.wallpaperUri ?: "").ifBlank { null },
-                    wallpaperDimLevel = s.optDouble("wallpaperDimLevel", current.wallpaperDimLevel.toDouble()).toFloat(),
+                    wallpaperDimLevel = s.optDouble("wallpaperDimLevel", current.wallpaperDimLevel.toDouble()).toFloat().coerceIn(0f, 0.9f),
                     reduceMotion = s.optBoolean("reduceMotion", current.reduceMotion),
                     showStorageWidget = s.optBoolean("showStorageWidget", current.showStorageWidget),
                     showClockWidget = s.optBoolean("showClockWidget", current.showClockWidget),
-                    categoriesOrder = s.optString("categoriesOrder", current.categoriesOrder),
-                    accentColorHex = s.optString("accentColorHex", current.accentColorHex),
+                    categoriesOrder = validCategoriesOrder,
+                    accentColorHex = validAccentHex,
                     usePaletteExtraction = s.optBoolean("usePaletteExtraction", current.usePaletteExtraction),
                     showCategoryHeaders = s.optBoolean("showCategoryHeaders", current.showCategoryHeaders),
-                    screensaverTimeoutMinutes = s.optInt("screensaverTimeoutMinutes", current.screensaverTimeoutMinutes),
-                    sortOrder = s.optString("sortOrder", current.sortOrder),
-                    vaultSequence = s.optString("vaultSequence", current.vaultSequence),
+                    screensaverTimeoutMinutes = s.optInt("screensaverTimeoutMinutes", current.screensaverTimeoutMinutes).coerceAtLeast(0),
+                    sortOrder = validSortOrder,
+                    vaultSequence = validVaultSeq,
                     autoHideSideloaded = s.optBoolean("autoHideSideloaded", current.autoHideSideloaded),
                     vaultPinHash = s.optString("vaultPinHash", current.vaultPinHash),
                     use24HourClock = s.optBoolean("use24HourClock", current.use24HourClock),
                     showSpotlightBanner = s.optBoolean("showSpotlightBanner", current.showSpotlightBanner),
-                    screensaverStyle = s.optString("screensaverStyle", current.screensaverStyle),
+                    screensaverStyle = validScreensaverStyle,
                     screensaverWallpaperTint = s.optBoolean("screensaverWallpaperTint", current.screensaverWallpaperTint),
                     showNetworkWidget = s.optBoolean("showNetworkWidget", current.showNetworkWidget),
                     showAppBadges = s.optBoolean("showAppBadges", current.showAppBadges),
@@ -734,8 +797,8 @@ class LauncherRepository(
                     isGuestModeEnabled = s.optBoolean("isGuestModeEnabled", current.isGuestModeEnabled),
                     focusClickSoundEnabled = s.optBoolean("focusClickSoundEnabled", current.focusClickSoundEnabled),
                     nightDimEnabled = s.optBoolean("nightDimEnabled", current.nightDimEnabled),
-                    nightDimStartHour = s.optInt("nightDimStartHour", current.nightDimStartHour),
-                    nightDimEndHour = s.optInt("nightDimEndHour", current.nightDimEndHour),
+                    nightDimStartHour = s.optInt("nightDimStartHour", current.nightDimStartHour).coerceIn(0, 23),
+                    nightDimEndHour = s.optInt("nightDimEndHour", current.nightDimEndHour).coerceIn(0, 23),
                     layoutMode = s.optString("layoutMode", current.layoutMode).takeIf { it == "GRID" || it == "ROWS" } ?: current.layoutMode,
                     overscanMarginDp = s.optInt("overscanMarginDp", current.overscanMarginDp).coerceIn(0, 48)
                 )
@@ -751,14 +814,20 @@ class LauncherRepository(
                         val existing = appDao.getMetadata(pkg)
                         val banner = obj.optString("customBannerPath").takeIf { it.isNotEmpty() }
                         val title = obj.optString("customTitle").takeIf { it.isNotEmpty() }
-                        val cat = obj.optString("category").takeIf { it.isNotEmpty() }
+                        val cat = sanitizeFolderName(obj.optString("category"))
+                            .takeIf { it.isNotEmpty() && !it.equals("All", ignoreCase = true) }
                         val isHidden = obj.optBoolean("isHidden", false)
-                        val key = obj.optInt("fastLaunchKey", -1).takeIf { it >= 0 }
+                        val key = obj.optInt("fastLaunchKey", -1).takeIf { it in 0..9 }
+                        if (key != null) {
+                            appDao.clearFastLaunchKey(key)
+                        }
                         val displayOrder = obj.optInt("displayOrder", existing?.displayOrder ?: 0)
                         val launchCount = obj.optInt("launchCount", existing?.launchCount ?: 0)
                         val lastLaunched = obj.optLong("lastLaunchedTime", existing?.lastLaunchedTime ?: 0L)
                         val isGuestApproved = obj.optBoolean("isGuestApproved", existing?.isGuestApproved ?: false)
-                        val shortcutUrl = obj.optString("shortcutUrl").takeIf { it.isNotEmpty() }
+                        val shortcutUrl = obj.optString("shortcutUrl")
+                            .takeIf { it.isNotEmpty() }
+                            ?.let { normalizeShortcutUrl(it).takeIf { u -> u.isNotBlank() } }
 
                         appDao.insertOrUpdate(
                             AppMetadataEntity(
@@ -817,7 +886,7 @@ class LauncherRepository(
             for (i in 0 until arr.length()) {
                 val obj = arr.optJSONObject(i) ?: continue
                 if (obj.optBoolean("isHidden", false)) hiddenCount++
-                if (obj.optInt("fastLaunchKey", -1) >= 0) hotkeysCount++
+                if (obj.optInt("fastLaunchKey", -1) in 0..9) hotkeysCount++
                 if (obj.optString("customBannerPath", "").isNotBlank()) customBannersCount++
                 if (obj.optString("customTitle", "").isNotBlank()) customTitlesCount++
             }

@@ -115,8 +115,8 @@
     <string name="shortcut_voice">Voz</string>
     <string name="shortcut_key_hold_ok">MANTENER OK</string>
     <string name="empty_title">Vacío</string>
-    <string name="empty_matching">No se encontraron aplicaciones que coincidan con \\"%1$s\\"</string>
-    <string name="empty_category">No hay aplicaciones en \\"%1$s\\"</string>
+    <string name="empty_matching">No se encontraron aplicaciones que coincidan con \"%1$s\"</string>
+    <string name="empty_category">No hay aplicaciones en \"%1$s\"</string>
     <string name="empty_tip_vault">Consejo: algunas aplicaciones pueden estar ocultas en Stealth Vault.</string>
     <string name="empty_tip_category">Intente seleccionar otra carpeta de categoría o borre la búsqueda.</string>
     <string name="screensaver_resume_hint">Pulsa cualquier tecla para volver</string>

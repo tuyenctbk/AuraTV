@@ -92,8 +92,8 @@
     <string name="shortcut_options">விருப்பங்கள்</string>
     <string name="shortcut_hotkey">ஹாட்கீ</string>
     <string name="shortcut_voice">குரல்</string>
-    <string name="empty_matching">\\"%1$s\\" உடன் பொருந்தக்கூடிய பயன்பாடுகள் எதுவும் இல்லை</string>
-    <string name="empty_category">\\"%1$s\\" இல் பயன்பாடுகள் இல்லை</string>
+    <string name="empty_matching">\"%1$s\" உடன் பொருந்தக்கூடிய பயன்பாடுகள் எதுவும் இல்லை</string>
+    <string name="empty_category">\"%1$s\" இல் பயன்பாடுகள் இல்லை</string>
     <string name="empty_tip_vault">உதவிக்குறிப்பு: சில பயன்பாடுகள் ஸ்டெல்த் வால்ட்டில் மறைக்கப்படலாம்.</string>
     <string name="empty_tip_category">மற்றொரு வகை கோப்புறையைத் தேர்ந்தெடுக்க முயற்சிக்கவும் அல்லது தேடலை அழிக்கவும்.</string>
     <string name="screensaver_resume_hint">OLED ஆம்பியன்ட் சேவர் - மீண்டும் தொடங்க ஏதேனும் பட்டனை அழுத்தவும்</string>

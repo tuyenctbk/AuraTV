@@ -92,8 +92,8 @@
     <string name="shortcut_options">-\nParinktys</string>
     <string name="shortcut_hotkey">-\nSpartusis klavišas</string>
     <string name="shortcut_voice">-\nBalsas</string>
-    <string name="empty_matching">-\nNerasta programų, atitinkančių \\"%1$s\\"</string>
-    <string name="empty_category">-\nNėra programų \\"%1$s\\"</string>
+    <string name="empty_matching">-\nNerasta programų, atitinkančių \"%1$s\"</string>
+    <string name="empty_category">-\nNėra programų \"%1$s\"</string>
     <string name="empty_tip_vault">-\nPatarimas: kai kurios programos gali būti paslėptos Stealth Vault.</string>
     <string name="empty_tip_category">-\nPabandykite pasirinkti kitos kategorijos aplanką arba išvalyti paiešką.</string>
     <string name="screensaver_resume_hint">-\nOLED Ambient Saver – paspauskite bet kurį mygtuką, kad tęstumėte</string>

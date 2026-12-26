@@ -115,8 +115,8 @@
     <string name="shortcut_voice">Boses</string>
     <string name="shortcut_key_hold_ok">PINDUTIN NANG MATAGAL ANG OK</string>
     <string name="empty_title">Walang laman</string>
-    <string name="empty_matching">Walang nakitang app na tumutugma sa \\"%1$s\\"</string>
-    <string name="empty_category">Walang mga application sa \\"%1$s\\"</string>
+    <string name="empty_matching">Walang nakitang app na tumutugma sa \"%1$s\"</string>
+    <string name="empty_category">Walang mga application sa \"%1$s\"</string>
     <string name="empty_tip_vault">Tip: Maaaring nakatago ang ilang app sa Stealth Vault.</string>
     <string name="empty_tip_category">Subukang pumili ng isa pang folder ng kategorya o i-clear ang paghahanap.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Pindutin ang anumang button para ipagpatuloy</string>

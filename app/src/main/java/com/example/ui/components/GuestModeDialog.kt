@@ -519,7 +519,10 @@ fun GuestExitDialog(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
-                    text = stringResource(R.string.guest_exit_desc, formattedSeq.ifBlank { currentSequence }),
+                    text = stringResource(
+                        R.string.guest_exit_desc,
+                        if (hasCustomPin) "• • • •" else formattedSeq.ifBlank { currentSequence }
+                    ),
                     color = Color.White.copy(alpha = 0.72f),
                     fontSize = 12.sp,
                     lineHeight = 18.sp

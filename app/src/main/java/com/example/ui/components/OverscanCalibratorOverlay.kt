@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -80,23 +81,10 @@ fun OverscanCalibratorOverlay(
         modifier = modifier
             .fillMaxSize()
             .background(Color.Black.copy(alpha = 0.45f))
-            .onKeyEvent { event ->
-                if (event.type == KeyEventType.KeyUp) {
-                    when (event.key) {
-                        Key.DirectionLeft -> {
-                            onChangeMargin((overscanMarginDp - 4).coerceIn(0, 48))
-                            true
-                        }
-                        Key.DirectionRight -> {
-                            onChangeMargin((overscanMarginDp + 4).coerceIn(0, 48))
-                            true
-                        }
-                        else -> false
-                    }
-                } else {
-                    false
-                }
-            }
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null
+            ) {}
             .testTag("overscan_calibrator_overlay"),
         contentAlignment = Alignment.Center
     ) {
@@ -217,6 +205,23 @@ fun OverscanCalibratorOverlay(
                     ),
                     modifier = Modifier
                         .weight(1f)
+                        .onKeyEvent { event ->
+                            if (event.type == KeyEventType.KeyDown) {
+                                when (event.key) {
+                                    Key.DirectionLeft -> {
+                                        onChangeMargin((overscanMarginDp - 4).coerceIn(0, 48))
+                                        true
+                                    }
+                                    Key.DirectionRight -> {
+                                        onChangeMargin((overscanMarginDp + 4).coerceIn(0, 48))
+                                        true
+                                    }
+                                    else -> false
+                                }
+                            } else {
+                                false
+                            }
+                        }
                         .testTag("slider_overscan_calibrator")
                 )
 

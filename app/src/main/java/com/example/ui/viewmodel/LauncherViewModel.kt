@@ -31,7 +31,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -40,6 +41,8 @@ import java.io.File
 class LauncherViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository: LauncherRepository
+    private val _isSettingsLoaded = MutableStateFlow(false)
+    val isSettingsLoaded: StateFlow<Boolean> = _isSettingsLoaded
     val settings: StateFlow<UserSettingsEntity>
     val allApps: StateFlow<List<AppItem>>
 
@@ -153,12 +156,11 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         }
 
         settings = repository.settingsFlow
-            .combine(MutableStateFlow(Unit)) { s, _ ->
-                s ?: UserSettingsEntity()
-            }
+            .onEach { _isSettingsLoaded.value = true }
+            .map { s -> s ?: UserSettingsEntity() }
             .stateIn(
                 scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5000),
+                started = SharingStarted.Eagerly,
                 initialValue = UserSettingsEntity()
             )
 
@@ -175,7 +177,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     fun completeOnboarding() {
         viewModelScope.launch {
-            val s = settings.value.copy(
+            val s = repository.getSettings().copy(
                 isOnboardingCompleted = true,
                 hasAcceptedTransparency = true
             )
@@ -214,26 +216,27 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     fun acceptTransparencyNotice() {
         viewModelScope.launch {
-            val s = settings.value.copy(hasAcceptedTransparency = true)
+            val s = repository.getSettings().copy(hasAcceptedTransparency = true)
             repository.updateSettings(s)
             showTransparencyNotice.value = false
         }
     }
 
+    private fun recordSuccessfulLaunch(app: AppItem) {
+        viewModelScope.launch {
+            repository.recordAppLaunch(app.packageName)
+            val latest = repository.getSettings()
+            val newCount = latest.appLaunchCount + 1
+            repository.updateSettings(latest.copy(appLaunchCount = newCount))
+        }
+        safeLogEvent("app_launched", Bundle().apply {
+            putString("package_name", app.packageName)
+            putString("app_name", app.label)
+        })
+    }
+
     fun launchApp(app: AppItem) {
         try {
-            viewModelScope.launch {
-                repository.recordAppLaunch(app.packageName)
-                val latest = repository.getSettings()
-                val newCount = latest.appLaunchCount + 1
-                repository.updateSettings(latest.copy(appLaunchCount = newCount))
-            }
-
-            safeLogEvent("app_launched", Bundle().apply {
-                putString("package_name", app.packageName)
-                putString("app_name", app.label)
-            })
-
             val url = app.shortcutUrl?.trim()
             if (!url.isNullOrEmpty()) {
                 val uri = Uri.parse(url)
@@ -242,6 +245,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                 }
                 try {
                     getApplication<Application>().startActivity(browserIntent)
+                    recordSuccessfulLaunch(app)
                 } catch (_: Exception) {
                     Toast.makeText(
                         getApplication(),
@@ -264,6 +268,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             if (intent != null) {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 getApplication<Application>().startActivity(intent)
+                recordSuccessfulLaunch(app)
             } else {
                 Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.unable_to_launch_format, app.label), Toast.LENGTH_SHORT).show()
             }
@@ -308,7 +313,8 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     fun setSortOrder(sortOrder: String) {
         viewModelScope.launch {
-            repository.updateSettings(settings.value.copy(sortOrder = sortOrder))
+            val current = repository.getSettings()
+            repository.updateSettings(current.copy(sortOrder = sortOrder))
         }
     }
 
@@ -324,8 +330,9 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
         viewModelScope.launch {
             repository.saveAppDisplayOrders(mutable)
-            if (settings.value.sortOrder != "CUSTOM") {
-                repository.updateSettings(settings.value.copy(sortOrder = "CUSTOM"))
+            val current = repository.getSettings()
+            if (current.sortOrder != "CUSTOM") {
+                repository.updateSettings(current.copy(sortOrder = "CUSTOM"))
             }
             val updatedItem = app.copy(displayOrder = targetIndex)
             if (selectedAppForOptions.value?.packageName == app.packageName) {
@@ -351,7 +358,8 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     fun setLayoutMode(mode: String) {
         val cleanMode = if (mode == "ROWS") "ROWS" else "GRID"
         viewModelScope.launch {
-            repository.updateSettings(settings.value.copy(layoutMode = cleanMode))
+            val current = repository.getSettings()
+            repository.updateSettings(current.copy(layoutMode = cleanMode))
         }
     }
 
@@ -398,10 +406,12 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun launchAppByHotkey(key: Int): Boolean {
-        val guestMode = settings.value.isGuestModeEnabled
+        val currentSettings = settings.value
+        val guestMode = currentSettings.isGuestModeEnabled
         val matchingApp = allApps.value.firstOrNull { app ->
             app.fastLaunchKey == key &&
                 (!app.isHidden || isVaultUnlocked.value) &&
+                (!currentSettings.autoHideSideloaded || app.appType != AppType.SIDELOADED || isVaultUnlocked.value) &&
                 (!guestMode || app.isGuestApproved)
         }
         if (matchingApp != null) {
@@ -572,9 +582,11 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun setAppCategory(app: AppItem, category: String) {
+        val sanitized = repository.sanitizeFolderName(category)
+        if (sanitized.isEmpty() || sanitized.equals("All", ignoreCase = true)) return
         viewModelScope.launch {
-            repository.setAppCategory(app.packageName, category)
-            Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.moved_category_format, app.label, category), Toast.LENGTH_SHORT).show()
+            repository.setAppCategory(app.packageName, sanitized)
+            Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.moved_category_format, app.label, sanitized), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -592,8 +604,8 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun createFolder(folderName: String) {
-        val trimmed = folderName.trim()
-        if (trimmed.isEmpty()) return
+        val trimmed = repository.sanitizeFolderName(folderName)
+        if (trimmed.isEmpty() || trimmed.equals("All", ignoreCase = true)) return
         viewModelScope.launch {
             val current = repository.getSettings()
             val list = current.categoriesOrder.split(",").map { it.trim() }.filter { it.isNotEmpty() }
@@ -603,8 +615,8 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun renameFolder(oldName: String, newName: String) {
-        val trimmed = newName.trim()
-        if (trimmed.isEmpty() || oldName == trimmed) return
+        val trimmed = repository.sanitizeFolderName(newName)
+        if (trimmed.isEmpty() || trimmed.equals("All", ignoreCase = true) || oldName == trimmed) return
         viewModelScope.launch {
             repository.renameCategory(oldName, trimmed)
             if (selectedCategory.value == oldName) {
@@ -636,8 +648,15 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     fun reorderFolders(newOrder: List<String>) {
         viewModelScope.launch {
             val current = repository.getSettings()
-            val cleaned = newOrder.map { it.trim() }.filter { it.isNotEmpty() }.distinct().joinToString(",")
-            repository.updateSettings(current.copy(categoriesOrder = cleaned))
+            val hadFavorites = current.categoriesOrder.split(",").map { it.trim() }.any { it == "Favorites" }
+            val cleanedList = newOrder.map { repository.sanitizeFolderName(it) }
+                .filter { it.isNotEmpty() && !it.equals("All", ignoreCase = true) }
+            val finalList = if (hadFavorites && "Favorites" !in cleanedList) {
+                listOf("Favorites") + cleanedList
+            } else {
+                cleanedList
+            }
+            repository.updateSettings(current.copy(categoriesOrder = finalList.distinct().joinToString(",")))
         }
     }
 
@@ -834,6 +853,11 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             val current = repository.getSettings()
             repository.updateSettings(current.copy(isGuestModeEnabled = true))
             isVaultUnlocked.value = false
+            isReorderMode.value = false
+            showQuickPanel.value = false
+            selectedAppForOptions.value = null
+            showOverscanCalibrator.value = false
+            showTvSearchDialog.value = false
             selectedCategory.value = "All"
             searchQuery.value = ""
             showSettings.value = false
@@ -877,14 +901,21 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     // D-Pad secret sequence tracking for hidden vault unlock or Guest Mode exit
     fun registerDpadKey(keyName: String) {
-        keySequenceList.add(keyName)
-        if (keySequenceList.size > 8) {
+        val targetTokens = settings.value.vaultSequence
+            .split(",")
+            .map { it.trim().uppercase() }
+            .filter { it.isNotEmpty() }
+        if (targetTokens.isEmpty()) return
+
+        keySequenceList.add(keyName.trim().uppercase())
+        val maxKeep = maxOf(8, targetTokens.size)
+        while (keySequenceList.size > maxKeep) {
             keySequenceList.removeAt(0)
         }
-        val currentSeq = keySequenceList.joinToString(",")
-        val targetSeq = settings.value.vaultSequence // e.g. "UP,UP,DOWN,LEFT"
 
-        if (currentSeq.endsWith(targetSeq)) {
+        if (keySequenceList.size >= targetTokens.size &&
+            keySequenceList.takeLast(targetTokens.size) == targetTokens
+        ) {
             keySequenceList.clear()
             if (settings.value.isGuestModeEnabled) {
                 viewModelScope.launch {
@@ -955,11 +986,11 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun setVaultSequence(sequence: String) {
-        val cleaned = sequence.split(",")
+        val tokens = sequence.split(",")
             .map { it.trim().uppercase() }
             .filter { it in setOf("UP", "DOWN", "LEFT", "RIGHT") }
-            .joinToString(",")
-        if (cleaned.isEmpty()) return
+        if (tokens.size < 4) return
+        val cleaned = tokens.joinToString(",")
         viewModelScope.launch {
             val current = repository.getSettings()
             repository.updateSettings(current.copy(vaultSequence = cleaned))
@@ -969,9 +1000,10 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     suspend fun generateBackupJson(): String {
+        val currentSettings = repository.getSettings()
         return repository.exportBackupJson(
             metadataList = emptyList(),
-            settings = settings.value
+            settings = currentSettings
         )
     }
 
@@ -984,13 +1016,19 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             val app = getApplication<Application>()
             try {
                 val json = generateBackupJson()
-                val backupFile = File(app.getExternalFilesDir(null), "auratv_backup.json")
-                backupFile.writeText(json)
+                val backupFile = withContext(Dispatchers.IO) {
+                    val targetDir = app.getExternalFilesDir(null) ?: app.filesDir
+                    val file = File(targetDir, "auratv_backup.json")
+                    file.writeText(json)
+                    file
+                }
                 val msg = app.getString(R.string.backup_saved_toast, backupFile.name)
                 statusMessage.value = msg
                 Toast.makeText(app, msg, Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
-                statusMessage.value = app.getString(R.string.backup_failed_format, e.localizedMessage ?: "")
+                val errMsg = app.getString(R.string.backup_failed_format, e.localizedMessage ?: "")
+                statusMessage.value = errMsg
+                Toast.makeText(app, errMsg, Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -1004,7 +1042,9 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
                 statusMessage.value = msg
                 Toast.makeText(app, msg, Toast.LENGTH_LONG).show()
             } catch (e: Exception) {
-                statusMessage.value = app.getString(R.string.import_failed_format, e.localizedMessage ?: "")
+                val errMsg = app.getString(R.string.import_failed_format, e.localizedMessage ?: "")
+                statusMessage.value = errMsg
+                Toast.makeText(app, errMsg, Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -1012,6 +1052,26 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     fun resetAllBannersAndMetadata() {
         viewModelScope.launch {
             repository.clearAllMetadata()
+            val current = repository.getSettings()
+            var updated = current
+            if (current.pinnedSpotlightPackage.startsWith("web_shortcut_")) {
+                updated = updated.copy(pinnedSpotlightPackage = "")
+            }
+            if (current.startupAppPackage.startsWith("web_shortcut_")) {
+                updated = updated.copy(startupAppPackage = "")
+            }
+            if (updated != current) {
+                repository.updateSettings(updated)
+            }
+            withContext(Dispatchers.IO) {
+                try {
+                    val bannersDir = File(getApplication<Application>().filesDir, "banners")
+                    if (bannersDir.exists()) {
+                        bannersDir.listFiles()?.forEach { it.delete() }
+                    }
+                } catch (_: Exception) {
+                }
+            }
             Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.banners_reset_toast), Toast.LENGTH_SHORT).show()
         }
     }

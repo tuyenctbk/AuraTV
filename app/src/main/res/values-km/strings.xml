@@ -91,8 +91,8 @@
     <string name="shortcut_options">ជម្រើស</string>
     <string name="shortcut_hotkey">គ្រាប់ចុចក្តៅ</string>
     <string name="shortcut_voice">សំឡេង</string>
-    <string name="empty_matching">រកមិនឃើញកម្មវិធីដែលត្រូវគ្នានឹង \\"%1$s\\"</string>
-    <string name="empty_category">គ្មានកម្មវិធីនៅក្នុង \\"%1$s\\"</string>
+    <string name="empty_matching">រកមិនឃើញកម្មវិធីដែលត្រូវគ្នានឹង \"%1$s\"</string>
+    <string name="empty_category">គ្មានកម្មវិធីនៅក្នុង \"%1$s\"</string>
     <string name="empty_tip_vault">គន្លឹះ៖ កម្មវិធីមួយចំនួនអាចលាក់នៅក្នុង Stealth Vault។</string>
     <string name="empty_tip_category">សាកល្បងជ្រើសរើសថតប្រភេទផ្សេងទៀត ឬសម្អាតការស្វែងរក។</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver - ចុចប៊ូតុងណាមួយដើម្បីបន្ត</string>

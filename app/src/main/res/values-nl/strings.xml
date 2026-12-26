@@ -115,8 +115,8 @@
     <string name="shortcut_voice">Stem</string>
     <string name="shortcut_key_hold_ok">HOUD OK IN</string>
     <string name="empty_title">Leeg</string>
-    <string name="empty_matching">Geen apps gevonden die overeenkomen met \\"%1$s\\"</string>
-    <string name="empty_category">Geen applicaties in \\"%1$s\\"</string>
+    <string name="empty_matching">Geen apps gevonden die overeenkomen met \"%1$s\"</string>
+    <string name="empty_category">Geen applicaties in \"%1$s\"</string>
     <string name="empty_tip_vault">Tip: Sommige apps zijn mogelijk verborgen in de Stealth Vault.</string>
     <string name="empty_tip_category">Probeer een andere categoriemap te selecteren of de zoekopdracht te wissen.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Druk op een willekeurige knop om door te gaan</string>

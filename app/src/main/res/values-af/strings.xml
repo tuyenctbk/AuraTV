@@ -90,8 +90,8 @@
     <string name="shortcut_options">Opsies</string>
     <string name="shortcut_hotkey">Sneltoets</string>
     <string name="shortcut_voice">Stem</string>
-    <string name="empty_matching">Geen programme gevind wat ooreenstem met \\"%1$s\\" nie</string>
-    <string name="empty_category">Geen toepassings in \\"%1$s\\"</string>
+    <string name="empty_matching">Geen programme gevind wat ooreenstem met \"%1$s\" nie</string>
+    <string name="empty_category">Geen toepassings in \"%1$s\"</string>
     <string name="empty_tip_vault">Wenk: Sommige toepassings is dalk in die Stealth Vault versteek.</string>
     <string name="empty_tip_category">Probeer om \'n ander kategorievouer te kies of maak soektog skoon.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Druk enige knoppie om voort te gaan</string>

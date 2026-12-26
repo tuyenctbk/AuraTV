@@ -66,6 +66,8 @@ fun HelpOverlayDialog(
     allApps: List<AppItem> = emptyList(),
     currentVaultSequence: String = "UP,UP,DOWN,LEFT",
     isVaultUnlocked: Boolean = false,
+    isGuestModeEnabled: Boolean = false,
+    hasCustomPin: Boolean = false,
     accentColor: Color = TvFocusGlow,
     onDismiss: () -> Unit
 ) {
@@ -189,12 +191,17 @@ fun HelpOverlayDialog(
                     accentColor = accentColor
                 )
 
-                HelpShortcutRow(
-                    icon = Icons.Default.Security,
-                    title = stringResource(R.string.help_vault_title),
-                    description = stringResource(R.string.help_vault_dynamic_desc, formattedCombo),
-                    accentColor = accentColor
-                )
+                if (!isGuestModeEnabled) {
+                    HelpShortcutRow(
+                        icon = Icons.Default.Security,
+                        title = stringResource(R.string.help_vault_title),
+                        description = stringResource(
+                            R.string.help_vault_dynamic_desc,
+                            if (!isVaultUnlocked && hasCustomPin) "• • • •" else formattedCombo
+                        ),
+                        accentColor = accentColor
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(12.dp))
                 HorizontalDivider(color = Color.White.copy(alpha = 0.1f))

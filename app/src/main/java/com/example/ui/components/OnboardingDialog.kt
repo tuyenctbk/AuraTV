@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
@@ -68,6 +69,10 @@ fun OnboardingDialog(
 ) {
     var step by remember { mutableIntStateOf(0) }
     val focusRequester = remember { FocusRequester() }
+
+    BackHandler {
+        if (step > 0) step--
+    }
 
     LaunchedEffect(step) {
         try {

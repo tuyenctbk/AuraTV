@@ -92,8 +92,8 @@
     <string name="shortcut_options">विकल्पहरू</string>
     <string name="shortcut_hotkey">हटकी</string>
     <string name="shortcut_voice">आवाज</string>
-    <string name="empty_matching">\\"%1$s\\" सँग मिल्ने कुनै एप भेटिएन</string>
-    <string name="empty_category">\\"%1$s\\" मा कुनै पनि एप छैन</string>
+    <string name="empty_matching">\"%1$s\" सँग मिल्ने कुनै एप भेटिएन</string>
+    <string name="empty_category">\"%1$s\" मा कुनै पनि एप छैन</string>
     <string name="empty_tip_vault">सुझाव: केही एपहरू Stealth Vault मा लुकेका हुन सक्छन्।</string>
     <string name="empty_tip_category">अर्को कोटी फोल्डर वा खाली खोज चयन गर्ने प्रयास गर्नुहोस्।</string>
     <string name="screensaver_resume_hint">OLED एम्बियन्ट सेभर - पुन: सुरु गर्न कुनै पनि बटन थिच्नुहोस्</string>

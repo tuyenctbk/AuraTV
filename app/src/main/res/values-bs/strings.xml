@@ -81,8 +81,8 @@
     <string name="shortcut_launch">Pokreni</string>
     <string name="shortcut_options">Opcije</string>
     <string name="shortcut_voice">Glas</string>
-    <string name="empty_matching">Nije pronađena nijedna aplikacija koja odgovara \\"%1$s\\"</string>
-    <string name="empty_category">Nema aplikacija u \\"%1$s\\"</string>
+    <string name="empty_matching">Nije pronađena nijedna aplikacija koja odgovara \"%1$s\"</string>
+    <string name="empty_category">Nema aplikacija u \"%1$s\"</string>
     <string name="empty_tip_vault">Savjet: Neke aplikacije mogu biti skrivene u Stealth Trezoru.</string>
     <string name="empty_tip_category">Pokušajte odabrati drugu fasciklu kategorije ili obrišite pretragu.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Pritisnite bilo koje dugme da biste nastavili</string>

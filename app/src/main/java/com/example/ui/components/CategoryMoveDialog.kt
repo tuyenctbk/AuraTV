@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Folder
@@ -55,8 +57,9 @@ fun CategoryMoveDialog(
 ) {
     var newCategoryText by remember { mutableStateOf("") }
     val categories = remember(existingCategories) {
-        listOf("Favorites", "TV Apps", "Sideloaded", "Streaming", "Games", "Work", "System")
+        listOf("Favorites", "TV Apps", "Sideloaded", "Streaming", "Games", "Media", "Tools", "Work", "System")
             .plus(existingCategories)
+            .filter { it.isNotBlank() && !it.equals("All", ignoreCase = true) }
             .distinct()
     }
 
@@ -69,7 +72,9 @@ fun CategoryMoveDialog(
                 .border(1.dp, accentColor, RoundedCornerShape(20.dp))
         ) {
             Column(
-                modifier = Modifier.padding(20.dp)
+                modifier = Modifier
+                    .padding(20.dp)
+                    .verticalScroll(rememberScrollState())
             ) {
                 Text(
                     text = stringResource(R.string.category_dialog_title, app.label),
@@ -120,7 +125,8 @@ fun CategoryMoveDialog(
                         }
                     )
 
-                    if (newCategoryText.trim().isNotEmpty()) {
+                    val sanitizedNewCategory = newCategoryText.replace(",", " ").trim()
+                    if (sanitizedNewCategory.isNotEmpty() && !sanitizedNewCategory.equals("All", ignoreCase = true)) {
                         var isAddFocused by remember { mutableStateOf(false) }
                         Box(
                             modifier = Modifier
@@ -129,7 +135,7 @@ fun CategoryMoveDialog(
                                 .onFocusChanged { isAddFocused = it.isFocused }
                                 .focusable()
                                 .clickable {
-                                    onMoveCategory(newCategoryText.trim())
+                                    onMoveCategory(sanitizedNewCategory)
                                     onDismiss()
                                 }
                                 .padding(horizontal = 8.dp, vertical = 4.dp)

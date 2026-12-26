@@ -96,7 +96,7 @@ fun HiddenVaultDialog(
                         isVaultUnlocked -> stringResource(R.string.vault_unlocked_dialog_desc)
                         hasCustomPin -> stringResource(
                             R.string.vault_custom_unlock_desc,
-                            VaultSecurity.formatSequenceArrows(currentSequence)
+                            "• • • •"
                         )
                         else -> stringResource(R.string.vault_desc)
                     },
@@ -113,7 +113,7 @@ fun HiddenVaultDialog(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally)
                     ) {
-                        if (onOpenVaultSettings != null) {
+                        if (onOpenVaultSettings != null && (isVaultUnlocked || !hasCustomPin)) {
                             var isCfgFocused by remember { mutableStateOf(false) }
                             Box(
                                 modifier = Modifier
@@ -225,7 +225,7 @@ fun HiddenVaultDialog(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        if (onOpenVaultSettings != null) {
+                        if (onOpenVaultSettings != null && (isVaultUnlocked || !hasCustomPin)) {
                             var isCfgFocused by remember { mutableStateOf(false) }
                             Box(
                                 modifier = Modifier

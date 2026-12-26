@@ -115,8 +115,8 @@
     <string name="shortcut_voice">음성</string>
     <string name="shortcut_key_hold_ok">OK 길게 누름</string>
     <string name="empty_title">비어 있음</string>
-    <string name="empty_matching">\\"%1$s\\"와 일치하는 앱을 찾을 수 없습니다.</string>
-    <string name="empty_category">\\"%1$s\\"에 애플리케이션이 없습니다.</string>
+    <string name="empty_matching">\"%1$s\"와 일치하는 앱을 찾을 수 없습니다.</string>
+    <string name="empty_category">\"%1$s\"에 애플리케이션이 없습니다.</string>
     <string name="empty_tip_vault">팁: 일부 앱은 Stealth Vault에 숨겨져 있을 수 있습니다.</string>
     <string name="empty_tip_category">다른 카테고리 폴더를 선택하거나 검색을 지워보세요.</string>
     <string name="screensaver_resume_hint">OLED 주변 절전 모드 - 재개하려면 아무 버튼이나 누르세요.</string>

@@ -92,8 +92,8 @@
     <string name="shortcut_options">Opcións</string>
     <string name="shortcut_hotkey">Tecla rápida</string>
     <string name="shortcut_voice">Voz</string>
-    <string name="empty_matching">Non se atopou ningunha aplicación que coincida con \\"%1$s\\"</string>
-    <string name="empty_category">Non hai aplicacións en \\"%1$s\\"</string>
+    <string name="empty_matching">Non se atopou ningunha aplicación que coincida con \"%1$s\"</string>
+    <string name="empty_category">Non hai aplicacións en \"%1$s\"</string>
     <string name="empty_tip_vault">Consello: é posible que algunhas aplicacións estean ocultas no Stealth Vault.</string>
     <string name="empty_tip_category">Proba a seleccionar outro cartafol de categorías ou borra a busca.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver: preme calquera botón para continuar</string>

@@ -115,8 +115,8 @@
     <string name="shortcut_voice">Голос</string>
     <string name="shortcut_key_hold_ok">ТРИМАЙТЕ OK</string>
     <string name="empty_title">Порожньо</string>
-    <string name="empty_matching">Не знайдено програм, що відповідають \\"%1$s\\"</string>
-    <string name="empty_category">Немає програм у \\"%1$s\\"</string>
+    <string name="empty_matching">Не знайдено програм, що відповідають \"%1$s\"</string>
+    <string name="empty_category">Немає програм у \"%1$s\"</string>
     <string name="empty_tip_vault">Порада. Деякі програми можуть бути приховані в Stealth Vault.</string>
     <string name="empty_tip_category">Спробуйте вибрати іншу папку категорії або очистіть пошук.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — натисніть будь-яку кнопку, щоб продовжити</string>

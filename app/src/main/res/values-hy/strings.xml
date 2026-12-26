@@ -90,8 +90,8 @@
     <string name="shortcut_launch">Գործարկել</string>
     <string name="shortcut_options">Ընտրանքներ</string>
     <string name="shortcut_voice">Ձայն</string>
-    <string name="empty_matching">\\"%1$s\\"-ին համապատասխանող հավելվածներ չեն գտնվել</string>
-    <string name="empty_category">\\"%1$s\\"-ում հավելվածներ չկան</string>
+    <string name="empty_matching">\"%1$s\"-ին համապատասխանող հավելվածներ չեն գտնվել</string>
+    <string name="empty_category">\"%1$s\"-ում հավելվածներ չկան</string>
     <string name="empty_tip_vault">Հուշում. որոշ հավելվածներ կարող են թաքնված լինել Stealth Vault-ում:</string>
     <string name="empty_tip_category">Փորձեք ընտրել մեկ այլ կատեգորիայի պանակ կամ մաքրել որոնումը:</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Սեղմեք ցանկացած կոճակ՝ վերսկսելու համար</string>

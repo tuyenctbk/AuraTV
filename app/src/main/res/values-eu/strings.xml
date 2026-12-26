@@ -90,8 +90,8 @@
     <string name="shortcut_options">Aukerak</string>
     <string name="shortcut_hotkey">Laster-tekla</string>
     <string name="shortcut_voice">Ahotsa</string>
-    <string name="empty_matching">Ez da aurkitu \\"%1$s\\" bat datorren aplikaziorik</string>
-    <string name="empty_category">Ez dago aplikaziorik \\"%1$s\\"-n</string>
+    <string name="empty_matching">Ez da aurkitu \"%1$s\" bat datorren aplikaziorik</string>
+    <string name="empty_category">Ez dago aplikaziorik \"%1$s\"-n</string>
     <string name="empty_tip_vault">Aholkua: Baliteke aplikazio batzuk Stealth Vault-en ezkutatuta egotea.</string>
     <string name="empty_tip_category">Saiatu beste kategoriako karpeta bat hautatzen edo garbitu bilaketa.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Sakatu edozein botoi berriro hasteko</string>

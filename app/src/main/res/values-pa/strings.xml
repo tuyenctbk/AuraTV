@@ -92,8 +92,8 @@
     <string name="shortcut_options">ਵਿਕਲਪ</string>
     <string name="shortcut_hotkey">ਹਾਟਕੀ</string>
     <string name="shortcut_voice">ਆਵਾਜ਼</string>
-    <string name="empty_matching">\\"%1$s\\" ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਕੋਈ ਐਪਾਂ ਨਹੀਂ ਮਿਲੀਆਂ</string>
-    <string name="empty_category">\\"%1$s\\" ਵਿੱਚ ਕੋਈ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ</string>
+    <string name="empty_matching">\"%1$s\" ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਕੋਈ ਐਪਾਂ ਨਹੀਂ ਮਿਲੀਆਂ</string>
+    <string name="empty_category">\"%1$s\" ਵਿੱਚ ਕੋਈ ਐਪਲੀਕੇਸ਼ਨ ਨਹੀਂ</string>
     <string name="empty_tip_vault">ਸੰਕੇਤ: ਕੁਝ ਐਪਾਂ ਸਟੀਲਥ ਵਾਲਟ ਵਿੱਚ ਲੁਕੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ।</string>
     <string name="empty_tip_category">ਕੋਈ ਹੋਰ ਸ਼੍ਰੇਣੀ ਫੋਲਡਰ ਚੁਣਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਜਾਂ ਖੋਜ ਸਾਫ਼ ਕਰੋ।</string>
     <string name="screensaver_resume_hint">OLED ਅੰਬੀਨਟ ਸੇਵਰ — ਮੁੜ ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੋਈ ਵੀ ਬਟਨ ਦਬਾਓ</string>

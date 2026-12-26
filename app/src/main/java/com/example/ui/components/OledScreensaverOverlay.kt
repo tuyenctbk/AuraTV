@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -64,6 +65,7 @@ fun OledScreensaverOverlay(
     reduceMotion: Boolean = false,
     onDismiss: () -> Unit
 ) {
+    BackHandler { onDismiss() }
     val focusRequester = remember { FocusRequester() }
     var currentTime by remember { mutableStateOf("") }
     var currentTimeNoSeconds by remember { mutableStateOf("") }

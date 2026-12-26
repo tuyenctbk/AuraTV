@@ -92,8 +92,8 @@
     <string name="shortcut_options">Opcions</string>
     <string name="shortcut_hotkey">Tecla ràpida</string>
     <string name="shortcut_voice">Veu</string>
-    <string name="empty_matching">No s\'ha trobat cap aplicació que coincideixi amb \\"%1$s\\"</string>
-    <string name="empty_category">No hi ha cap aplicació a \\"%1$s\\"</string>
+    <string name="empty_matching">No s\'ha trobat cap aplicació que coincideixi amb \"%1$s\"</string>
+    <string name="empty_category">No hi ha cap aplicació a \"%1$s\"</string>
     <string name="empty_tip_vault">Consell: algunes aplicacions poden estar amagades a Stealth Vault.</string>
     <string name="empty_tip_category">Prova de seleccionar una altra carpeta de categories o esborra la cerca.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver: premeu qualsevol botó per reprendre</string>
@@ -226,5 +226,5 @@
     <string name="failed_open_app_info">No s\'ha pogut obrir la informació de l\'aplicació</string>
     <string name="uninstall_failed_format">No es pot iniciar la desinstal·lació: %1$s</string>
     <string name="storage_free_format">%.1f GB lliures</string>
-    <string name="storage_total_format">%,1f GB en total</string>
+    <string name="storage_total_format">%.1f GB en total</string>
 </resources>

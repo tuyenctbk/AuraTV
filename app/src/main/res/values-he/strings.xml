@@ -92,8 +92,8 @@
     <string name="shortcut_options">אפשרויות</string>
     <string name="shortcut_hotkey">מקש קיצור</string>
     <string name="shortcut_voice">קול</string>
-    <string name="empty_matching">לא נמצאו אפליקציות התואמות ל\\"%1$s\\"</string>
-    <string name="empty_category">אין יישומים ב- \\"%1$s\\"</string>
+    <string name="empty_matching">לא נמצאו אפליקציות התואמות ל\"%1$s\"</string>
+    <string name="empty_category">אין יישומים ב- \"%1$s\"</string>
     <string name="empty_tip_vault">טיפ: אפליקציות מסוימות עשויות להיות מוסתרות בכספת התגנבות.</string>
     <string name="empty_tip_category">נסה לבחור תיקיית קטגוריה אחרת או נקה את החיפוש.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — לחץ על כפתור כלשהו כדי להמשיך</string>

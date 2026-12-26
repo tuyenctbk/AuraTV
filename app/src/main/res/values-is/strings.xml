@@ -90,8 +90,8 @@
     <string name="shortcut_options">Valmöguleikar</string>
     <string name="shortcut_hotkey">Hraðlykill</string>
     <string name="shortcut_voice">Rödd</string>
-    <string name="empty_matching">Engin forrit fundust sem passa við \\"%1$s\\"</string>
-    <string name="empty_category">Engin forrit í \\"%1$s\\"</string>
+    <string name="empty_matching">Engin forrit fundust sem passa við \"%1$s\"</string>
+    <string name="empty_category">Engin forrit í \"%1$s\"</string>
     <string name="empty_tip_vault">Ábending: Sum forrit gætu verið falin í laumuhrafninu.</string>
     <string name="empty_tip_category">Prófaðu að velja aðra flokkamöppu eða hreinsaðu leitina.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Ýttu á hvaða hnapp sem er til að halda áfram</string>

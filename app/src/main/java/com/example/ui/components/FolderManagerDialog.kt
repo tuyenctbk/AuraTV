@@ -244,8 +244,8 @@ fun FolderManagerDialog(
                                     .onFocusChanged { isConfirmFocused = it.isFocused }
                                     .focusable()
                                     .clickable {
-                                        val trimmed = newFolderName.trim()
-                                        if (trimmed.isNotEmpty()) {
+                                        val trimmed = newFolderName.replace(",", " ").trim()
+                                        if (trimmed.isNotEmpty() && !trimmed.equals("All", ignoreCase = true)) {
                                             onCreateFolder?.invoke(trimmed)
                                             selectedFolder = trimmed
                                             newFolderName = ""
@@ -301,8 +301,8 @@ fun FolderManagerDialog(
                                         contentDescription = stringResource(R.string.save),
                                         accentColor = accentColor,
                                         onClick = {
-                                            val trimmed = renameText.trim()
-                                            if (trimmed.isNotEmpty() && trimmed != folderName) {
+                                            val trimmed = renameText.replace(",", " ").trim()
+                                            if (trimmed.isNotEmpty() && !trimmed.equals("All", ignoreCase = true) && trimmed != folderName) {
                                                 onRenameFolder?.invoke(folderName, trimmed)
                                             }
                                             renamingFolder = null

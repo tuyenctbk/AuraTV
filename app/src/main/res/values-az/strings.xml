@@ -91,8 +91,8 @@
     <string name="shortcut_options">Seçimlər</string>
     <string name="shortcut_hotkey">Qaynar düymə</string>
     <string name="shortcut_voice">Səs</string>
-    <string name="empty_matching">\\"%1$s\\" ilə uyğun gələn proqram tapılmadı</string>
-    <string name="empty_category">\\"%1$s\\" daxilində tətbiq yoxdur</string>
+    <string name="empty_matching">\"%1$s\" ilə uyğun gələn proqram tapılmadı</string>
+    <string name="empty_category">\"%1$s\" daxilində tətbiq yoxdur</string>
     <string name="empty_tip_vault">İpucu: Bəzi proqramlar Stealth Vault-da gizlənə bilər.</string>
     <string name="empty_tip_category">Başqa kateqoriya qovluğu seçməyə cəhd edin və ya axtarışı təmizləyin.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Davam etmək üçün istənilən düyməni basın</string>
@@ -139,8 +139,8 @@
     <string name="new_folder">Yeni Qovluq</string>
     <string name="enter_folder_name">Yeni qovluq adını daxil edin...</string>
     <string name="create">Yarat</string>
-    <string name="apps_count_inside"></string>
-    <string name="manage_apps_label">daxilində %1$d proqram Proqramları idarə et →</string>
+    <string name="apps_count_inside">daxilində %1$d proqram</string>
+    <string name="manage_apps_label">Proqramları idarə et →</string>
     <string name="toggle_apps_folder_desc">\"%1$s\" daxil etmək üçün tətbiqləri dəyişdirin:</string>
     <string name="section_grid_display">Şəbəkə və Ekran Düzeni</string>
     <string name="grid_columns_format">Cədvəl Sütunları: %1$d</string>

@@ -91,8 +91,8 @@
     <string name="shortcut_options">Επιλογές</string>
     <string name="shortcut_hotkey">Πλήκτρο συντόμευσης</string>
     <string name="shortcut_voice">Φωνή</string>
-    <string name="empty_matching">Δεν βρέθηκαν εφαρμογές που να ταιριάζουν με το \\"%1$s\\"</string>
-    <string name="empty_category">Δεν υπάρχουν εφαρμογές στο \\"%1$s\\"</string>
+    <string name="empty_matching">Δεν βρέθηκαν εφαρμογές που να ταιριάζουν με το \"%1$s\"</string>
+    <string name="empty_category">Δεν υπάρχουν εφαρμογές στο \"%1$s\"</string>
     <string name="empty_tip_vault">Συμβουλή: Ορισμένες εφαρμογές ενδέχεται να είναι κρυφές στο Stealth Vault.</string>
     <string name="empty_tip_category">Δοκιμάστε να επιλέξετε άλλο φάκελο κατηγορίας ή διαγράψτε την αναζήτηση.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Πατήστε οποιοδήποτε κουμπί για να συνεχίσετε</string>

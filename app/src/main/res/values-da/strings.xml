@@ -89,8 +89,8 @@
     <string name="shortcut_options">Valgmuligheder</string>
     <string name="shortcut_hotkey">Genvejstast</string>
     <string name="shortcut_voice">Stemme</string>
-    <string name="empty_matching">Der blev ikke fundet nogen apps, der matcher \\"%1$s\\"</string>
-    <string name="empty_category">Ingen applikationer i \\"%1$s\\"</string>
+    <string name="empty_matching">Der blev ikke fundet nogen apps, der matcher \"%1$s\"</string>
+    <string name="empty_category">Ingen applikationer i \"%1$s\"</string>
     <string name="empty_tip_vault">Tip: Nogle apps kan være skjult i Stealth Vault.</string>
     <string name="empty_tip_category">Prøv at vælge en anden kategorimappe eller ryd søgning.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Tryk på en vilkårlig knap for at genoptage</string>

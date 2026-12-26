@@ -203,14 +203,24 @@ fun AppVisibilityDialog(
                         }
                     )
                     if (searchQuery.isNotEmpty()) {
-                        Icon(
-                            imageVector = Icons.Default.Close,
-                            contentDescription = stringResource(R.string.close),
-                            tint = Color.White.copy(alpha = 0.6f),
+                        var isClearFocused by remember { mutableStateOf(false) }
+                        Box(
                             modifier = Modifier
-                                .size(18.dp)
-                                .clickable { searchQuery = "" }
-                        )
+                                .size(26.dp)
+                                .clip(RoundedCornerShape(13.dp))
+                                .background(if (isClearFocused) accentColor else Color.Transparent)
+                                .onFocusChanged { isClearFocused = it.isFocused }
+                                .focusable()
+                                .clickable { searchQuery = "" },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = stringResource(R.string.close),
+                                tint = if (isClearFocused) Color.Black else Color.White.copy(alpha = 0.6f),
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
                     }
                 }
 

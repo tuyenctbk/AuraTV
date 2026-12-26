@@ -91,8 +91,8 @@
     <string name="shortcut_options">Valikud</string>
     <string name="shortcut_hotkey">Kiirklahv</string>
     <string name="shortcut_voice">Hääl</string>
-    <string name="empty_matching">Päringule \\"%1$s\\" vastavaid rakendusi ei leitud</string>
-    <string name="empty_category">\\"%1$s\\" pole ühtegi rakendust</string>
+    <string name="empty_matching">Päringule \"%1$s\" vastavaid rakendusi ei leitud</string>
+    <string name="empty_category">\"%1$s\" pole ühtegi rakendust</string>
     <string name="empty_tip_vault">Näpunäide. Mõned rakendused võivad olla Stealth Vaultis peidetud.</string>
     <string name="empty_tip_category">Proovige valida mõni muu kategooria kaust või tühjendada otsing.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver – jätkamiseks vajutage mis tahes nuppu</string>

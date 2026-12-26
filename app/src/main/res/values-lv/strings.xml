@@ -92,8 +92,8 @@
     <string name="shortcut_options">-\nIespējas</string>
     <string name="shortcut_hotkey">-\nKarstais taustiņš</string>
     <string name="shortcut_voice">-\nBalss</string>
-    <string name="empty_matching">-\nNav atrasta neviena lietotne, kas atbilst \\"%1$s\\"</string>
-    <string name="empty_category">-\nNav nevienas lietojumprogrammas mapē \\"%1$s\\"</string>
+    <string name="empty_matching">-\nNav atrasta neviena lietotne, kas atbilst \"%1$s\"</string>
+    <string name="empty_category">-\nNav nevienas lietojumprogrammas mapē \"%1$s\"</string>
     <string name="empty_tip_vault">-\nPadoms. Dažas lietotnes var būt paslēptas Stealth Vault.</string>
     <string name="empty_tip_category">-\nMēģiniet atlasīt citu kategorijas mapi vai notīrīt meklēšanu.</string>
     <string name="screensaver_resume_hint">-\nOLED Ambient Saver — nospiediet jebkuru pogu, lai atsāktu</string>

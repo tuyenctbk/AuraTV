@@ -116,7 +116,7 @@
     <string name="shortcut_key_hold_ok">MAINTENIR OK</string>
     <string name="empty_title">Vide</string>
     <string name="empty_matching">Aucune application trouvée correspondant à « %1$s »</string>
-    <string name="empty_category">Aucune application dans \\"%1$s\\"</string>
+    <string name="empty_category">Aucune application dans \"%1$s\"</string>
     <string name="empty_tip_vault">Astuce : Certaines applications peuvent être masquées dans Stealth Vault.</string>
     <string name="empty_tip_category">Essayez de sélectionner un autre dossier de catégorie ou effacez la recherche.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Appuyez sur n’importe quel bouton pour reprendre</string>

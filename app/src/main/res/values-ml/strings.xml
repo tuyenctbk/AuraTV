@@ -92,8 +92,8 @@
     <string name="shortcut_options">ഓപ്ഷനുകൾ</string>
     <string name="shortcut_hotkey">ഹോട്ട്കീ</string>
     <string name="shortcut_voice">ശബ്ദം</string>
-    <string name="empty_matching">\\"%1$s\\" എന്നതിന് പൊരുത്തപ്പെടുന്ന ആപ്പുകളൊന്നും കണ്ടെത്തിയില്ല</string>
-    <string name="empty_category">\\"%1$s\\" എന്നതിൽ അപ്ലിക്കേഷനുകളൊന്നുമില്ല</string>
+    <string name="empty_matching">\"%1$s\" എന്നതിന് പൊരുത്തപ്പെടുന്ന ആപ്പുകളൊന്നും കണ്ടെത്തിയില്ല</string>
+    <string name="empty_category">\"%1$s\" എന്നതിൽ അപ്ലിക്കേഷനുകളൊന്നുമില്ല</string>
     <string name="empty_tip_vault">നുറുങ്ങ്: ചില ആപ്പുകൾ സ്റ്റെൽത്ത് വോൾട്ടിൽ മറച്ചിരിക്കാം.</string>
     <string name="empty_tip_category">മറ്റൊരു വിഭാഗം ഫോൾഡർ തിരഞ്ഞെടുത്ത് ശ്രമിക്കുക അല്ലെങ്കിൽ തിരയൽ മായ്‌ക്കുക.</string>
     <string name="screensaver_resume_hint">OLED ആംബിയൻ്റ് സേവർ - പുനരാരംഭിക്കാൻ ഏതെങ്കിലും ബട്ടൺ അമർത്തുക</string>

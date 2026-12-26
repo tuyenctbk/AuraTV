@@ -92,8 +92,8 @@
     <string name="shortcut_options">पर्याय</string>
     <string name="shortcut_hotkey">हॉटकी</string>
     <string name="shortcut_voice">आवाज</string>
-    <string name="empty_matching">\\"%1$s\\" शी जुळणारे कोणतेही ॲप आढळले नाहीत</string>
-    <string name="empty_category">\\"%1$s\\" मध्ये कोणतेही अनुप्रयोग नाहीत</string>
+    <string name="empty_matching">\"%1$s\" शी जुळणारे कोणतेही ॲप आढळले नाहीत</string>
+    <string name="empty_category">\"%1$s\" मध्ये कोणतेही अनुप्रयोग नाहीत</string>
     <string name="empty_tip_vault">टीप: काही ॲप्स स्टेल्थ व्हॉल्टमध्ये लपलेले असू शकतात.</string>
     <string name="empty_tip_category">दुसरी श्रेणी फोल्डर निवडून पहा किंवा शोध साफ करा.</string>
     <string name="screensaver_resume_hint">OLED ॲम्बियंट सेव्हर — पुन्हा सुरू करण्यासाठी कोणतेही बटण दाबा</string>

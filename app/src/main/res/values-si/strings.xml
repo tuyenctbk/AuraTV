@@ -90,8 +90,8 @@
     <string name="shortcut_options">විකල්ප</string>
     <string name="shortcut_hotkey">හොට්කී</string>
     <string name="shortcut_voice">හඬ</string>
-    <string name="empty_matching">\\"%1$s\\" ගැළපෙන යෙදුම් කිසිවක් හමු නොවීය</string>
-    <string name="empty_category">\\"%1$s\\" හි යෙදුම් නොමැත</string>
+    <string name="empty_matching">\"%1$s\" ගැළපෙන යෙදුම් කිසිවක් හමු නොවීය</string>
+    <string name="empty_category">\"%1$s\" හි යෙදුම් නොමැත</string>
     <string name="empty_tip_vault">ඉඟිය: සමහර යෙදුම් Stealth Vault තුළ සඟවා තිබිය හැක.</string>
     <string name="empty_tip_category">වෙනත් ප්‍රවර්ග ෆෝල්ඩරයක් තෝරා ගැනීමට උත්සාහ කරන්න හෝ සෙවීම හිස් කරන්න.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver - නැවත ආරම්භ කිරීමට ඕනෑම බොත්තමක් ඔබන්න</string>

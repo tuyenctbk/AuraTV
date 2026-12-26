@@ -85,6 +85,8 @@ fun CustomBannerDialog(
                 )
                 if (!localPath.isNullOrEmpty()) {
                     pathText = localPath
+                } else {
+                    Toast.makeText(context, context.getString(R.string.banner_preview_error), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -107,7 +109,7 @@ fun CustomBannerDialog(
                 )
 
                 Text(
-                    text = stringResource(R.string.banner_dialog_desc, app.packageName),
+                    text = stringResource(R.string.banner_dialog_desc),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color.White.copy(alpha = 0.6f),
                     modifier = Modifier.padding(top = 4.dp)

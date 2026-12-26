@@ -90,8 +90,8 @@
     <string name="shortcut_options">ရွေးချယ်မှုများ</string>
     <string name="shortcut_hotkey">သော့ချက်</string>
     <string name="shortcut_voice">စကားသံ</string>
-    <string name="empty_matching">\\"%1$s\\" နှင့် ကိုက်ညီသော အက်ပ်များ မတွေ့ပါ</string>
-    <string name="empty_category">\\"%1$s\\" တွင် အပလီကေးရှင်းမရှိပါ</string>
+    <string name="empty_matching">\"%1$s\" နှင့် ကိုက်ညီသော အက်ပ်များ မတွေ့ပါ</string>
+    <string name="empty_category">\"%1$s\" တွင် အပလီကေးရှင်းမရှိပါ</string>
     <string name="empty_tip_vault">အကြံပြုချက်- အချို့အက်ပ်များကို Stealth Vault တွင် ဝှက်ထားနိုင်သည်။</string>
     <string name="empty_tip_category">အခြားအမျိုးအစားဖိုင်တွဲကို ရွေးပါ သို့မဟုတ် ရှာဖွေမှုကို ရှင်းထုတ်ကြည့်ပါ။</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — ပြန်လည်စတင်ရန် မည်သည့်ခလုတ်ကို နှိပ်ပါ။</string>

@@ -6,6 +6,9 @@ import android.content.pm.ActivityInfo
 import android.content.pm.ApplicationInfo
 import android.content.pm.ResolveInfo
 import androidx.room.Room
+import androidx.sqlite.db.SupportSQLiteDatabase
+import androidx.sqlite.db.SupportSQLiteOpenHelper
+import androidx.sqlite.db.framework.FrameworkSQLiteOpenHelperFactory
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.db.AppMetadataEntity
 import com.example.data.db.GhostDatabase
@@ -350,5 +353,217 @@ class LauncherRepositoryTest {
         repo.deleteWebShortcut(pkgId)
         val afterDelete = repo.appsFlow.first()
         assertNull(afterDelete.firstOrNull { it.packageName == pkgId })
+    }
+
+    @Test
+    fun `normalizeShortcutUrl validates schemes hosts whitespace and loopback`() {
+        val repo = LauncherRepository(context, db.appDao(), db.settingsDao())
+
+        assertEquals("", repo.normalizeShortcutUrl(""))
+        assertEquals("", repo.normalizeShortcutUrl("   "))
+        assertEquals("", repo.normalizeShortcutUrl("https://"))
+        assertEquals("", repo.normalizeShortcutUrl("http://example.com/has space"))
+        assertEquals("", repo.normalizeShortcutUrl("javascript:alert(1)"))
+        assertEquals("", repo.normalizeShortcutUrl("file:///etc/passwd"))
+        assertEquals("http://127.0.0.1:8080", repo.normalizeShortcutUrl("127.0.0.1:8080"))
+        assertEquals("http://localhost:8096", repo.normalizeShortcutUrl("localhost:8096"))
+        assertEquals("https://app.plex.tv", repo.normalizeShortcutUrl("app.plex.tv"))
+    }
+
+    @Test
+    fun `importConfigJson clamps out-of-range values preserves vaultSequence and resolves hotkey conflicts`() = runBlocking {
+        val repo = LauncherRepository(context, db.appDao(), db.settingsDao())
+        repo.updateSettings(
+            repo.getSettings().copy(
+                vaultSequence = "UP,UP,DOWN,LEFT",
+                accentColorHex = "#38BDF8",
+                sortOrder = "CUSTOM",
+                screensaverStyle = "MINIMAL",
+                categoriesOrder = "Favorites,TV Apps"
+            )
+        )
+
+        val backupJson = """
+            {
+              "settings": {
+                "columnsCount": 99,
+                "cardRatio": "4:3",
+                "wallpaperDimLevel": 2.5,
+                "screensaverTimeoutMinutes": -10,
+                "vaultSequence": "",
+                "accentColorHex": "not-a-color",
+                "sortOrder": "BOGUS_SORT",
+                "screensaverStyle": "PLASMA",
+                "categoriesOrder": "All, Sci-Fi, Movies,TV ,  ,All",
+                "nightDimStartHour": 29,
+                "nightDimEndHour": -3,
+                "overscanMarginDp": 120
+              },
+              "apps": [
+                {
+                  "packageName": "com.first.app",
+                  "category": "All",
+                  "fastLaunchKey": 3,
+                  "shortcutUrl": "javascript:alert(1)"
+                },
+                {
+                  "packageName": "com.second.app",
+                  "category": "Movies,TV",
+                  "fastLaunchKey": 3,
+                  "shortcutUrl": "example.com/stream"
+                },
+                {
+                  "packageName": "com.badkey.app",
+                  "fastLaunchKey": 42
+                }
+              ]
+            }
+        """.trimIndent()
+
+        val preview = repo.parseBackupPreview(backupJson)
+        assertEquals(2, preview.hotkeysCount)
+
+        repo.importConfigJson(backupJson)
+
+        val s = repo.getSettings()
+        assertEquals(7, s.columnsCount)
+        assertEquals("16:9", s.cardRatio)
+        assertEquals(0.9f, s.wallpaperDimLevel, 0.001f)
+        assertEquals(0, s.screensaverTimeoutMinutes)
+        assertEquals("UP,UP,DOWN,LEFT", s.vaultSequence)
+        assertEquals("#38BDF8", s.accentColorHex)
+        assertEquals("CUSTOM", s.sortOrder)
+        assertEquals("MINIMAL", s.screensaverStyle)
+        assertEquals("Sci-Fi,Movies,TV", s.categoriesOrder)
+        assertEquals(23, s.nightDimStartHour)
+        assertEquals(0, s.nightDimEndHour)
+        assertEquals(48, s.overscanMarginDp)
+
+        val first = db.appDao().getMetadata("com.first.app")
+        val second = db.appDao().getMetadata("com.second.app")
+        val badKey = db.appDao().getMetadata("com.badkey.app")
+
+        assertNull(first?.category)
+        assertNull(first?.fastLaunchKey)
+        assertNull(first?.shortcutUrl)
+
+        assertEquals("Movies TV", second?.category)
+        assertEquals(3, second?.fastLaunchKey)
+        assertEquals("https://example.com/stream", second?.shortcutUrl)
+
+        assertNull(badKey?.fastLaunchKey)
+    }
+
+    @Test
+    fun `ghostDatabase migrations v5 to v12 preserve existing rows and populate defaults`() = runBlocking {
+        val dbName = "migration_test_v5_to_v12.db"
+        context.deleteDatabase(dbName)
+
+        val callback = object : SupportSQLiteOpenHelper.Callback(5) {
+            override fun onCreate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `app_entity` (
+                        `packageName` TEXT NOT NULL,
+                        `customBannerPath` TEXT,
+                        `customTitle` TEXT,
+                        `category` TEXT,
+                        `isHidden` INTEGER NOT NULL,
+                        `fastLaunchKey` INTEGER,
+                        `displayOrder` INTEGER NOT NULL,
+                        `launchCount` INTEGER NOT NULL,
+                        `lastLaunchedTime` INTEGER NOT NULL,
+                        `installedTime` INTEGER NOT NULL,
+                        PRIMARY KEY(`packageName`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `user_settings` (
+                        `id` INTEGER NOT NULL,
+                        `columnsCount` INTEGER NOT NULL,
+                        `showLabels` INTEGER NOT NULL,
+                        `cardRatio` TEXT NOT NULL,
+                        `wallpaperUri` TEXT,
+                        `wallpaperDimLevel` REAL NOT NULL,
+                        `reduceMotion` INTEGER NOT NULL,
+                        `showStorageWidget` INTEGER NOT NULL,
+                        `showClockWidget` INTEGER NOT NULL,
+                        `hasAcceptedTransparency` INTEGER NOT NULL,
+                        `vaultSequence` TEXT NOT NULL,
+                        `autoHideSideloaded` INTEGER NOT NULL,
+                        `categoriesOrder` TEXT NOT NULL,
+                        `accentColorHex` TEXT NOT NULL,
+                        `usePaletteExtraction` INTEGER NOT NULL,
+                        `showCategoryHeaders` INTEGER NOT NULL,
+                        `screensaverTimeoutMinutes` INTEGER NOT NULL,
+                        `isOnboardingCompleted` INTEGER NOT NULL,
+                        `appLaunchCount` INTEGER NOT NULL,
+                        `hasDismissedSharePrompt` INTEGER NOT NULL,
+                        `hasDismissedRatePrompt` INTEGER NOT NULL,
+                        `sortOrder` TEXT NOT NULL,
+                        PRIMARY KEY(`id`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    """
+                    INSERT INTO `app_entity` VALUES (
+                        'com.legacy.app', NULL, 'Legacy TV', 'Favorites', 0, 1, 2, 5, 1700000000000, 1690000000000
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    """
+                    INSERT INTO `user_settings` VALUES (
+                        1, 6, 1, '16:9', 'preset_dark_cyber', 0.4, 0, 1, 1, 1,
+                        'UP,UP,DOWN,LEFT', 0, 'Favorites,TV Apps', '#00E5FF', 1, 1, 5, 1, 10, 0, 0, 'CUSTOM'
+                    )
+                    """.trimIndent()
+                )
+            }
+
+            override fun onUpgrade(db: SupportSQLiteDatabase, oldVersion: Int, newVersion: Int) {}
+        }
+
+        val helper = FrameworkSQLiteOpenHelperFactory().create(
+            SupportSQLiteOpenHelper.Configuration.builder(context)
+                .name(dbName)
+                .callback(callback)
+                .build()
+        )
+        helper.writableDatabase.close()
+        helper.close()
+
+        val migratedDb = Room.databaseBuilder(context, GhostDatabase::class.java, dbName)
+            .addMigrations(*GhostDatabase.ALL_MIGRATIONS)
+            .allowMainThreadQueries()
+            .build()
+
+        try {
+            val app = migratedDb.appDao().getMetadata("com.legacy.app")
+            val settings = migratedDb.settingsDao().getSettings()
+
+            assertEquals("Legacy TV", app?.customTitle)
+            assertEquals("Favorites", app?.category)
+            assertEquals(1, app?.fastLaunchKey)
+            assertEquals(5, app?.launchCount)
+            assertFalse(app?.isGuestApproved == true)
+            assertNull(app?.shortcutUrl)
+
+            assertEquals(6, settings?.columnsCount)
+            assertEquals("#00E5FF", settings?.accentColorHex)
+            assertEquals("CUSTOM", settings?.sortOrder)
+            assertEquals("", settings?.vaultPinHash)
+            assertTrue(settings?.use24HourClock == true)
+            assertTrue(settings?.showSpotlightBanner == true)
+            assertEquals("DIGITAL", settings?.screensaverStyle)
+            assertEquals("GRID", settings?.layoutMode)
+            assertEquals(0, settings?.overscanMarginDp)
+        } finally {
+            migratedDb.close()
+            context.deleteDatabase(dbName)
+        }
     }
 }

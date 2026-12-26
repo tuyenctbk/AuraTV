@@ -92,8 +92,8 @@
     <string name="shortcut_options">-\nOpciók</string>
     <string name="shortcut_hotkey">-\nGyorsbillentyű</string>
     <string name="shortcut_voice">-\nHang</string>
-    <string name="empty_matching">-\nNem található a \\"%1$s\\" kifejezésnek megfelelő alkalmazás</string>
-    <string name="empty_category">-\nNincsenek alkalmazások itt: \\"%1$s\\"</string>
+    <string name="empty_matching">-\nNem található a \"%1$s\" kifejezésnek megfelelő alkalmazás</string>
+    <string name="empty_category">-\nNincsenek alkalmazások itt: \"%1$s\"</string>
     <string name="empty_tip_vault">-\nTipp: Előfordulhat, hogy egyes alkalmazások el vannak rejtve a Stealth Vaultban.</string>
     <string name="empty_tip_category">-\nPróbáljon másik kategóriamappát kiválasztani, vagy törölje a keresést.</string>
     <string name="screensaver_resume_hint">-\nOLED Ambient Saver — Nyomja meg bármelyik gombot a folytatáshoz</string>

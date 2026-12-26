@@ -92,8 +92,8 @@
     <string name="shortcut_options">Možnosti</string>
     <string name="shortcut_hotkey">Klávesová skratka</string>
     <string name="shortcut_voice">Hlas</string>
-    <string name="empty_matching">Nenašli sa žiadne aplikácie zodpovedajúce \\"%1$s\\"</string>
-    <string name="empty_category">Žiadne aplikácie v \\"%1$s\\"</string>
+    <string name="empty_matching">Nenašli sa žiadne aplikácie zodpovedajúce \"%1$s\"</string>
+    <string name="empty_category">Žiadne aplikácie v \"%1$s\"</string>
     <string name="empty_tip_vault">Tip: Niektoré aplikácie môžu byť skryté v tajnom trezore.</string>
     <string name="empty_tip_category">Skúste vybrať priečinok inej kategórie alebo zrušte vyhľadávanie.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Ak chcete pokračovať, stlačte ľubovoľné tlačidlo</string>

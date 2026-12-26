@@ -116,7 +116,7 @@
     <string name="shortcut_key_hold_ok">ДЕРЖИТЕ OK</string>
     <string name="empty_title">Пусто</string>
     <string name="empty_matching">Приложений, соответствующих запросу «%1$s», не найдено.</string>
-    <string name="empty_category">Нет приложений в \\"%1$s\\".</string>
+    <string name="empty_category">Нет приложений в \"%1$s\".</string>
     <string name="empty_tip_vault">Совет: Некоторые приложения могут быть скрыты в Stealth Vault.</string>
     <string name="empty_tip_category">Попробуйте выбрать другую папку категории или очистить поиск.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — нажмите любую кнопку, чтобы возобновить работу.</string>

@@ -115,8 +115,8 @@
     <string name="shortcut_voice">Röst</string>
     <string name="shortcut_key_hold_ok">HÅLL OK</string>
     <string name="empty_title">Tomt</string>
-    <string name="empty_matching">Inga appar hittades som matchar \\"%1$s\\"</string>
-    <string name="empty_category">Inga applikationer i \\"%1$s\\"</string>
+    <string name="empty_matching">Inga appar hittades som matchar \"%1$s\"</string>
+    <string name="empty_category">Inga applikationer i \"%1$s\"</string>
     <string name="empty_tip_vault">Tips: Vissa appar kan vara dolda i Stealth Vault.</string>
     <string name="empty_tip_category">Försök att välja en annan kategorimapp eller rensa sökningen.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Tryck på valfri knapp för att fortsätta</string>

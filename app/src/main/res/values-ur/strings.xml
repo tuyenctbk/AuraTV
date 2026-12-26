@@ -92,8 +92,8 @@
     <string name="shortcut_options">اختیارات</string>
     <string name="shortcut_hotkey">ہاٹکی</string>
     <string name="shortcut_voice">آواز</string>
-    <string name="empty_matching">\\"%1$s\\" سے مماثل کوئی ایپس نہیں ملی</string>
-    <string name="empty_category">\\"%1$s\\" میں کوئی درخواستیں نہیں</string>
+    <string name="empty_matching">\"%1$s\" سے مماثل کوئی ایپس نہیں ملی</string>
+    <string name="empty_category">\"%1$s\" میں کوئی درخواستیں نہیں</string>
     <string name="empty_tip_vault">اشارہ: کچھ ایپس اسٹیلتھ والٹ میں چھپ سکتی ہیں۔</string>
     <string name="empty_tip_category">کوئی دوسرا زمرہ فولڈر منتخب کرنے کی کوشش کریں یا تلاش صاف کریں۔</string>
     <string name="screensaver_resume_hint">OLED ایمبیئنٹ سیور — دوبارہ شروع کرنے کے لیے کوئی بھی بٹن دبائیں۔</string>

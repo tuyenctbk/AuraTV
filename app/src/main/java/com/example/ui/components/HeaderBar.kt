@@ -9,6 +9,8 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
 import android.os.BatteryManager
+import android.os.Handler
+import android.os.Looper
 import androidx.core.content.ContextCompat
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
@@ -114,6 +116,7 @@ fun HeaderBar(
     isNightDimActive: Boolean = false,
     isQuickPanelOpen: Boolean = false,
     onToggleQuickPanel: (() -> Unit)? = null,
+    onSearchFocusChanged: ((Boolean) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var currentTimeStr by remember { mutableStateOf("") }
@@ -134,27 +137,33 @@ fun HeaderBar(
                 null
             }
 
-            fun refreshNetworkState() {
-                networkStatus = try {
+            val mainHandler = Handler(Looper.getMainLooper())
+            fun refreshNetworkState(lostNetwork: Network? = null) {
+                val state = try {
                     val active = cm?.activeNetwork
-                    val caps = if (active != null) cm.getNetworkCapabilities(active) else null
-                    when {
-                        caps == null -> NetworkTransportState.OFFLINE
-                        caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> NetworkTransportState.ETHERNET
-                        caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> NetworkTransportState.WIFI
-                        caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) -> NetworkTransportState.OTHER
-                        else -> NetworkTransportState.OFFLINE
+                    if (active == null || (lostNetwork != null && active == lostNetwork)) {
+                        NetworkTransportState.OFFLINE
+                    } else {
+                        val caps = cm.getNetworkCapabilities(active)
+                        when {
+                            caps == null -> NetworkTransportState.OFFLINE
+                            caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> NetworkTransportState.ETHERNET
+                            caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> NetworkTransportState.WIFI
+                            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) -> NetworkTransportState.OTHER
+                            else -> NetworkTransportState.OFFLINE
+                        }
                     }
                 } catch (_: Exception) {
                     NetworkTransportState.OFFLINE
                 }
+                mainHandler.post { networkStatus = state }
             }
 
             refreshNetworkState()
 
             val callback = object : ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: Network) = refreshNetworkState()
-                override fun onLost(network: Network) = refreshNetworkState()
+                override fun onLost(network: Network) = refreshNetworkState(lostNetwork = network)
                 override fun onCapabilitiesChanged(network: Network, networkCapabilities: NetworkCapabilities) = refreshNetworkState()
             }
 
@@ -167,6 +176,7 @@ fun HeaderBar(
             }
 
             onDispose {
+                mainHandler.removeCallbacksAndMessages(null)
                 try {
                     cm?.unregisterNetworkCallback(callback)
                 } catch (_: Exception) {
@@ -419,7 +429,10 @@ fun HeaderBar(
                 cursorBrush = SolidColor(accentColor),
                 modifier = Modifier
                     .weight(1f)
-                    .onFocusChanged { isSearchFocused = it.isFocused }
+                    .onFocusChanged {
+                        isSearchFocused = it.isFocused
+                        onSearchFocusChanged?.invoke(it.isFocused)
+                    }
                     .focusable()
                     .testTag("search_input"),
                 decorationBox = { innerTextField ->
@@ -435,16 +448,27 @@ fun HeaderBar(
             )
 
             if (searchQuery.isNotEmpty()) {
-                Icon(
-                    imageVector = Icons.Default.Close,
-                    contentDescription = stringResource(R.string.clear),
-                    tint = Color.White.copy(alpha = 0.7f),
+                var isClearFocused by remember { mutableStateOf(false) }
+                FocusClickSoundObserver(isClearFocused)
+                Box(
                     modifier = Modifier
                         .minimumInteractiveComponentSize()
-                        .size(18.dp)
+                        .size(28.dp)
+                        .clip(CircleShape)
+                        .background(if (isClearFocused) accentColor else Color.Transparent)
+                        .onFocusChanged { isClearFocused = it.isFocused }
+                        .focusable()
                         .clickable { onSearchQueryChange("") }
-                        .testTag("btn_clear_search")
-                )
+                        .testTag("btn_clear_search"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = stringResource(R.string.clear),
+                        tint = if (isClearFocused) Color.Black else Color.White.copy(alpha = 0.7f),
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
             } else if (onTriggerVoiceSearch != null) {
                 var isMicFocused by remember { mutableStateOf(false) }
                 FocusClickSoundObserver(isMicFocused)

@@ -92,8 +92,8 @@
     <string name="shortcut_options">Параметрлер</string>
     <string name="shortcut_hotkey">Жылдам перне</string>
     <string name="shortcut_voice">Дауыс</string>
-    <string name="empty_matching">\\"%1$s\\" сәйкес қолданбалар табылмады</string>
-    <string name="empty_category">\\"%1$s\\" ішінде қолданбалар жоқ</string>
+    <string name="empty_matching">\"%1$s\" сәйкес қолданбалар табылмады</string>
+    <string name="empty_category">\"%1$s\" ішінде қолданбалар жоқ</string>
     <string name="empty_tip_vault">Кеңес: Кейбір қолданбалар Stealth Vault ішінде жасырын болуы мүмкін.</string>
     <string name="empty_tip_category">Басқа санат қалтасын таңдап көріңіз немесе іздеуді өшіріңіз.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Жалғастыру үшін кез келген түймені басыңыз</string>

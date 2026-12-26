@@ -92,8 +92,8 @@
     <string name="shortcut_options">વિકલ્પો</string>
     <string name="shortcut_hotkey">હોટકી</string>
     <string name="shortcut_voice">અવાજ</string>
-    <string name="empty_matching">\\"%1$s\\" સાથે મેળ ખાતી કોઈ એપ મળી નથી</string>
-    <string name="empty_category">\\"%1$s\\" માં કોઈ એપ્લિકેશન નથી</string>
+    <string name="empty_matching">\"%1$s\" સાથે મેળ ખાતી કોઈ એપ મળી નથી</string>
+    <string name="empty_category">\"%1$s\" માં કોઈ એપ્લિકેશન નથી</string>
     <string name="empty_tip_vault">ટીપ: કેટલીક એપ્લિકેશનો સ્ટીલ્થ વૉલ્ટમાં છુપાયેલી હોઈ શકે છે.</string>
     <string name="empty_tip_category">અન્ય કેટેગરી ફોલ્ડર પસંદ કરવાનો પ્રયાસ કરો અથવા શોધ સાફ કરો.</string>
     <string name="screensaver_resume_hint">OLED એમ્બિયન્ટ સેવર — ફરી શરૂ કરવા માટે કોઈપણ બટન દબાવો</string>

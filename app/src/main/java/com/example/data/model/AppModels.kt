@@ -17,7 +17,7 @@ data class StorageInfo(
 
     fun totalGb(): Double = totalBytes.toDouble() / (1024 * 1024 * 1024)
 
-    fun formatFreeGb(): String = String.format("%.1f GB free", freeGb())
+    fun formatFreeGb(): String = String.format(java.util.Locale.getDefault(), "%.1f GB free", freeGb())
 
-    fun formatTotalGb(): String = String.format("%.1f GB total", totalGb())
+    fun formatTotalGb(): String = String.format(java.util.Locale.getDefault(), "%.1f GB total", totalGb())
 }

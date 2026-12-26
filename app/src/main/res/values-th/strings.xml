@@ -115,8 +115,8 @@
     <string name="shortcut_voice">เสียง</string>
     <string name="shortcut_key_hold_ok">กด OK ค้าง</string>
     <string name="empty_title">ว่างเปล่า</string>
-    <string name="empty_matching">ไม่พบแอปที่ตรงกับ \\"%1$s\\"</string>
-    <string name="empty_category">ไม่มีแอปพลิเคชันใน \\"%1$s\\"</string>
+    <string name="empty_matching">ไม่พบแอปที่ตรงกับ \"%1$s\"</string>
+    <string name="empty_category">ไม่มีแอปพลิเคชันใน \"%1$s\"</string>
     <string name="empty_tip_vault">เคล็ดลับ: บางแอพอาจซ่อนอยู่ใน Stealth Vault</string>
     <string name="empty_tip_category">ลองเลือกโฟลเดอร์หมวดหมู่อื่นหรือล้างการค้นหา</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — กดปุ่มใดก็ได้เพื่อดำเนินการต่อ</string>

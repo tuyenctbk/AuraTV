@@ -90,8 +90,8 @@
     <string name="shortcut_launch">Ishga tushirish</string>
     <string name="shortcut_options">Variantlar</string>
     <string name="shortcut_voice">Ovoz</string>
-    <string name="empty_matching">\\"%1$s\\"ga mos keladigan ilova topilmadi</string>
-    <string name="empty_category">\\"%1$s\\" ichida ilovalar mavjud emas</string>
+    <string name="empty_matching">\"%1$s\"ga mos keladigan ilova topilmadi</string>
+    <string name="empty_category">\"%1$s\" ichida ilovalar mavjud emas</string>
     <string name="empty_tip_vault">Maslahat: Ba\'zi ilovalar Stealth Vault\'da yashirin bo\'lishi mumkin.</string>
     <string name="empty_tip_category">Boshqa turkum papkasini tanlashga harakat qiling yoki qidiruvni tozalang.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Davom etish uchun istalgan tugmani bosing</string>

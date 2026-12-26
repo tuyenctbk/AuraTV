@@ -115,8 +115,8 @@
     <string name="shortcut_voice">Suara</string>
     <string name="shortcut_key_hold_ok">TAHAN OK</string>
     <string name="empty_title">Kosong</string>
-    <string name="empty_matching">Tidak ditemukan aplikasi yang cocok dengan \\"%1$s\\"</string>
-    <string name="empty_category">Tidak ada permohonan di \\"%1$s\\"</string>
+    <string name="empty_matching">Tidak ditemukan aplikasi yang cocok dengan \"%1$s\"</string>
+    <string name="empty_category">Tidak ada permohonan di \"%1$s\"</string>
     <string name="empty_tip_vault">Tip: Beberapa aplikasi mungkin disembunyikan di Stealth Vault.</string>
     <string name="empty_tip_category">Coba pilih folder kategori lain atau hapus pencarian.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Tekan tombol mana saja untuk melanjutkan</string>

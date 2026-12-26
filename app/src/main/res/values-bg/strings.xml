@@ -90,8 +90,8 @@
     <string name="shortcut_options">Опции</string>
     <string name="shortcut_hotkey">Бърз клавиш</string>
     <string name="shortcut_voice">глас</string>
-    <string name="empty_matching">Няма намерени приложения, съответстващи на \\"%1$s\\"</string>
-    <string name="empty_category">Няма приложения в \\"%1$s\\"</string>
+    <string name="empty_matching">Няма намерени приложения, съответстващи на \"%1$s\"</string>
+    <string name="empty_category">Няма приложения в \"%1$s\"</string>
     <string name="empty_tip_vault">Съвет: Някои приложения може да са скрити в Stealth Vault.</string>
     <string name="empty_tip_category">Опитайте да изберете папка с друга категория или изчистете търсенето.</string>
     <string name="screensaver_resume_hint">OLED Ambient Saver — Натиснете произволен бутон, за да възобновите</string>

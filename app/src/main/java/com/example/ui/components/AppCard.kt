@@ -83,7 +83,7 @@ fun AppCard(
     showLabels: Boolean,
     reduceMotion: Boolean,
     onLaunch: (AppItem) -> Unit,
-    onOptions: (AppItem) -> Unit,
+    onOptions: ((AppItem) -> Unit)? = null,
     modifier: Modifier = Modifier,
     accentColorHex: String = "#D0BCFF",
     usePaletteExtraction: Boolean = true,
@@ -168,7 +168,8 @@ fun AppCard(
                             }
                         }
                     }
-                    if (keyEvent.type == KeyEventType.KeyUp &&
+                    if (onOptions != null &&
+                        keyEvent.type == KeyEventType.KeyUp &&
                         (keyEvent.key == Key.Menu || keyEvent.key == Key.Guide)
                     ) {
                         onOptions(app)
@@ -185,7 +186,7 @@ fun AppCard(
                             onLaunch(app)
                         }
                     },
-                    onLongClick = { onOptions(app) }
+                    onLongClick = if (onOptions != null) ({ onOptions(app) }) else null
                 )
         ) {
             val customBanner = app.customBannerPath
@@ -406,8 +407,9 @@ private fun FallbackCardContent(
                     android.graphics.Bitmap.Config.ARGB_8888
                 )
                 val canvas = android.graphics.Canvas(bmp)
-                iconDrawable.setBounds(0, 0, canvas.width, canvas.height)
-                iconDrawable.draw(canvas)
+                val drawCopy = iconDrawable.constantState?.newDrawable()?.mutate() ?: iconDrawable
+                drawCopy.setBounds(0, 0, canvas.width, canvas.height)
+                drawCopy.draw(canvas)
                 bmp.asImageBitmap()
             } catch (e: Exception) {
                 null

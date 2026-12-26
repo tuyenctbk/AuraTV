@@ -115,8 +115,8 @@
     <string name="shortcut_voice">आवाज</string>
     <string name="shortcut_key_hold_ok">OK दबाए रखें</string>
     <string name="empty_title">खाली</string>
-    <string name="empty_matching">\\"%1$s\\" से मेल खाता कोई ऐप नहीं मिला</string>
-    <string name="empty_category">\\"%1$s\\" में कोई एप्लिकेशन नहीं</string>
+    <string name="empty_matching">\"%1$s\" से मेल खाता कोई ऐप नहीं मिला</string>
+    <string name="empty_category">\"%1$s\" में कोई एप्लिकेशन नहीं</string>
     <string name="empty_tip_vault">युक्ति: कुछ ऐप्स स्टील्थ वॉल्ट में छिपे हो सकते हैं।</string>
     <string name="empty_tip_category">किसी अन्य श्रेणी फ़ोल्डर का चयन करने या खोज साफ़ करने का प्रयास करें।</string>
     <string name="screensaver_resume_hint">OLED एम्बिएंट सेवर - फिर से शुरू करने के लिए कोई भी बटन दबाएँ</string>

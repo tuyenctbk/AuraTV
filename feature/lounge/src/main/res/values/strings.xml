@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Focus Lounge</string>
+    <string name="lounge_subtitle">Relaxing background sounds • Works offline, 100% free</string>
+    <string name="lounge_play">Play Mix</string>
+    <string name="lounge_pause">Pause Mix</string>
+    <string name="lounge_oled_blackout">Screen Off</string>
+    <string name="lounge_oled_blackout_desc">Pure black screen while relaxing sounds keep playing</string>
+    <string name="lounge_blackout_wake_hint">Sounds playing • Press any remote key to wake screen</string>
+    <string name="lounge_presets_heading">QUICK MOODS</string>
+    <string name="lounge_mixer_heading">SOUND MIXER  •  ◀ / ▶ TO ADJUST</string>
+    <string name="lounge_backdrops_heading">BACKGROUND SCENE</string>
+    <string name="lounge_timers_heading">FOCUS &amp; SLEEP TIMER</string>
+</resources>

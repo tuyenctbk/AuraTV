@@ -74,6 +74,7 @@
     <string name="free_space">Free</string>
     <string name="voice_search_prompt">Speak to search apps...</string>
     <string name="no_apps_found">No apps found</string>
+    <string name="loading_tv_apps">Loading your TV apps…</string>
 
     <string name="remote_guide">TV Remote Guide</string>
     <string name="help_dpad_title">D-Pad Arrows</string>
@@ -97,13 +98,13 @@
     <string name="transparency_accept">Continue</string>
 
     <string name="onboarding_welcome_title">Welcome to Aura TV</string>
-    <string name="onboarding_welcome_desc">A fast, clean Android TV launcher built for effortless remote control and customization.</string>
-    <string name="onboarding_cats_title">Smart Folders &amp; Shortcuts</string>
-    <string name="onboarding_oled_title">OLED &amp; Privacy Guard</string>
+    <string name="onboarding_welcome_desc">Your fast, 100% free and ad-free smart TV home screen — with Ambient Art, Relaxing Sounds, and a Local Media Player built in.</string>
+    <string name="onboarding_cats_title">Everything Built In • Always Free</string>
+    <string name="onboarding_oled_title">Screen Care &amp; Privacy</string>
     <string name="onboarding_step_badge">STEP %1$d OF 3</string>
     <string name="onboarding_skip">Skip</string>
-    <string name="onboarding_cats_v2_desc">Group apps into folders, pin favorites, add web shortcuts, and reorder tiles with your remote.</string>
-    <string name="onboarding_oled_v2_desc">Protect OLED panels with an ambient screensaver, schedule Night Dim, and lock private apps in Vault.</string>
+    <string name="onboarding_cats_v2_desc">Switch tabs anytime between your TV Apps, 4K Ambient Wall (weather, flights &amp; news), Lo-Fi Sound Lounge, and USB / Home Network Media Player.</string>
+    <string name="onboarding_oled_v2_desc">Protect your TV screen with the Ambient Wall screensaver, true-black Screen Off mode, Night Dim, and a PIN-locked Private Vault.</string>
 
     <string name="hotkey_dialog_title">Hotkey: %1$s</string>
     <string name="hotkey_dialog_desc">Pick a number key (0–9) for instant launch.</string>
@@ -246,8 +247,8 @@
     <string name="remote_shortcuts_legend_btn">TV Remote Guide</string>
 
     <string name="section_about">About</string>
-    <string name="about_app_title">Aura TV v%1$s • Android TV Launcher</string>
-    <string name="about_app_desc">Fast, clean, ad-free home launcher for Android TV.</string>
+    <string name="about_app_title">Aura TV v%1$s • Launcher &amp; Smart Hub</string>
+    <string name="about_app_desc">100% Free &amp; Ad-Free Core Hub — Launcher, Ambient Wall, Lo-Fi Lounge, and USB/SMB Media3 Player.</string>
     <string name="enter_passcode_hint">Enter PIN...</string>
     <string name="aura_shortcuts">Quick Remote Actions</string>
     <string name="badge_mobile">MOBILE</string>
@@ -353,6 +354,7 @@
     <string name="screensaver_style_digital">Digital</string>
     <string name="screensaver_style_minimal">Minimal</string>
     <string name="screensaver_style_ambient">Ambient Ring</string>
+    <string name="screensaver_style_ambient_deck">Ambient Wall</string>
     <string name="screensaver_wallpaper_tint_title">Wallpaper Ambient Tint</string>
     <string name="screensaver_wallpaper_tint_desc">Show a dim wallpaper glow behind the clock</string>
     <string name="screensaver_preview_btn">Preview Screensaver</string>
@@ -517,7 +519,7 @@
     <string name="night_dim_schedule_label">Evening Schedule</string>
     <string name="night_dim_badge">NIGHT</string>
 
-    <string name="onboarding_local_privacy_note">Ad-free &amp; private — installed apps stay local on your TV.</string>
+    <string name="onboarding_local_privacy_note">100% free &amp; ad-free — zero paywalls, zero subscriptions, data stays on your TV.</string>
 
     <string name="quick_panel_title">Quick Panel</string>
     <string name="quick_panel_layout">Layout</string>
@@ -550,4 +552,16 @@
     <string name="reorder_mode_start_option">Reorder Directly in Home</string>
     <string name="reorder_mode_start_desc">Use Left/Right D-Pad arrows directly on tiles</string>
     <string name="reorder_mode_banner_hint">Reorder Mode: Use Left/Right D-Pad on any tile • OK or Back to finish</string>
+
+    <string name="hub_tab_home">Home</string>
+    <string name="hub_tab_ambient">Ambient</string>
+    <string name="hub_tab_lounge">Lounge</string>
+    <string name="hub_tab_media">Media</string>
+    <string name="hub_free_badge">100% Free &amp; Ad-Free</string>
+    <string name="soloprono_shelf_title">More from SoloProno</string>
+    <string name="soloprono_shelf_subtitle">Free companion TV apps</string>
+    <string name="soloprono_shelf_toggle_title">Show More from SoloProno</string>
+    <string name="soloprono_shelf_toggle_desc">Display subtle companion TV app row at the bottom of Home</string>
+    <string name="media_cache_cap_title">On-Demand Asset Cache Cap</string>
+    <string name="media_cache_cap_usage_format">Using %1$.1f MB of %2$d MB cap (4K art &amp; backdrops)</string>
 </resources>

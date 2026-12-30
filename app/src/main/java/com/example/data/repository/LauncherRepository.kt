@@ -765,7 +765,7 @@ class LauncherRepository(
                     }
                     ?: current.sortOrder
                 val validScreensaverStyle = s.optString("screensaverStyle", current.screensaverStyle)
-                    .takeIf { it in setOf("DIGITAL", "MINIMAL", "AMBIENT_RING") }
+                    .takeIf { it in setOf("DIGITAL", "MINIMAL", "AMBIENT_RING", "AMBIENT_DECK") }
                     ?: current.screensaverStyle
                 val updated = current.copy(
                     columnsCount = s.optInt("columnsCount", current.columnsCount).coerceIn(4, 7),

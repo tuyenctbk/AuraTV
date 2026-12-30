@@ -105,11 +105,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.R
 import com.example.data.model.AppItem
 import com.example.ui.components.AppCard
 import com.example.ui.components.AppOptionDialog
 import com.example.ui.components.AppVisibilityDialog
+import com.example.ui.components.AuraHubTab
+import com.example.ui.components.AuraSplashOverlay
 import com.example.ui.components.CategoryMoveDialog
 import com.example.ui.components.CustomBannerDialog
 import com.example.ui.components.FocusClickSoundObserver
@@ -120,6 +123,7 @@ import com.example.ui.components.HeaderBar
 import com.example.ui.components.HelpOverlayDialog
 import com.example.ui.components.HiddenVaultDialog
 import com.example.ui.components.HotkeyDialog
+import com.example.ui.components.HubNavigationBar
 import com.example.data.model.AppType
 import com.example.ui.components.LocalFocusClickSoundEnabled
 import com.example.ui.components.OledScreensaverOverlay
@@ -128,6 +132,7 @@ import com.example.ui.components.QuickControlPanel
 import com.example.ui.components.QuickLaunchRow
 import com.example.ui.components.RenameAppDialog
 import com.example.ui.components.SettingsSidebar
+import com.example.ui.components.SoloPronoCompanionShelf
 import com.example.ui.components.SpotlightBanner
 import com.example.ui.components.StartupAppPickerDialog
 import com.example.ui.components.StartupCountdownOverlay
@@ -142,16 +147,39 @@ import com.example.ui.theme.TvFocusGlow
 import com.example.ui.theme.TvPrimary
 import com.example.ui.theme.TvSurfaceVariant
 import com.example.ui.viewmodel.LauncherViewModel
+import com.soloprono.auratv.feature.ambient.ui.AmbientDeckViewModel
+import com.soloprono.auratv.feature.ambient.ui.AmbientHubScreen
+import com.soloprono.auratv.feature.ambient.ui.AmbientScreensaverOverlay
+import com.soloprono.auratv.feature.lounge.ui.LoungeHubScreen
+import com.soloprono.auratv.feature.lounge.ui.LoungeViewModel
+import com.soloprono.auratv.feature.media.ui.MediaHubScreen
+import com.soloprono.auratv.feature.media.ui.MediaHubViewModel
 import java.util.Calendar
 
 @Composable
 fun MainLauncherScreen(
     viewModel: LauncherViewModel,
+    ambientViewModel: AmbientDeckViewModel = viewModel(),
+    loungeViewModel: LoungeViewModel = viewModel(),
+    mediaHubViewModel: MediaHubViewModel = viewModel(),
     modifier: Modifier = Modifier
 ) {
     val allApps by viewModel.allApps.collectAsStateWithLifecycle()
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val hubSettings by viewModel.hubSettings.collectAsStateWithLifecycle()
+    val cacheUsageMb by viewModel.cacheUsageMb.collectAsStateWithLifecycle()
+    val loungeUiState by loungeViewModel.uiState.collectAsStateWithLifecycle()
+    val mediaUiState by mediaHubViewModel.uiState.collectAsStateWithLifecycle()
     val isSettingsLoaded by viewModel.isSettingsLoaded.collectAsStateWithLifecycle()
+    val isAppsLoaded by viewModel.isAppsLoaded.collectAsStateWithLifecycle()
+    var activeHubTab by remember { mutableStateOf(AuraHubTab.HOME) }
+
+    // Automatically pause Lo-Fi Lounge soundscapes when playing a video or song in Media Hub
+    LaunchedEffect(mediaUiState.activePlayback) {
+        if (mediaUiState.activePlayback != null && loungeUiState.isPlaying) {
+            loungeViewModel.pausePlayback()
+        }
+    }
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
     val isVaultUnlocked by viewModel.isVaultUnlocked.collectAsStateWithLifecycle()
@@ -207,7 +235,19 @@ fun MainLauncherScreen(
         showGuestModeManager ||
         showGuestExitDialog ||
         showWebShortcutDialog ||
-        selectedAppForOptions != null
+        selectedAppForOptions != null ||
+        loungeUiState.isOledBlackoutActive ||
+        mediaUiState.activePlayback != null
+
+    LaunchedEffect(settings.isGuestModeEnabled) {
+        if (settings.isGuestModeEnabled && activeHubTab != AuraHubTab.HOME) {
+            activeHubTab = AuraHubTab.HOME
+        }
+    }
+
+    BackHandler(enabled = !isReorderMode && activeHubTab != AuraHubTab.HOME && !hasBlockingOverlay) {
+        activeHubTab = AuraHubTab.HOME
+    }
 
     BackHandler(enabled = isReorderMode) {
         viewModel.isReorderMode.value = false
@@ -490,6 +530,7 @@ fun MainLauncherScreen(
     }
 
     var isContentVisible by remember { mutableStateOf(false) }
+    var showSplashOverlay by remember { mutableStateOf(true) }
     LaunchedEffect(Unit) {
         isContentVisible = true
     }
@@ -551,8 +592,8 @@ fun MainLauncherScreen(
                     return@onKeyEvent true
                 }
 
-                // Remote Number Hotkeys (0-9)
-                val hotkeyNumber = when (keyEvent.key) {
+                // Remote Number Hotkeys (0-9) — active on Home tab only
+                val hotkeyNumber = if (activeHubTab != AuraHubTab.HOME) null else when (keyEvent.key) {
                     Key.Zero, Key.NumPad0 -> 0
                     Key.One, Key.NumPad1 -> 1
                     Key.Two, Key.NumPad2 -> 2
@@ -611,43 +652,68 @@ fun MainLauncherScreen(
                     .fillMaxSize()
                     .padding(overscanPadding)
             ) {
-                // Header Bar (Clock, Storage, Search Bar, Quick Panel, Settings / Guest Mode Lock)
-                HeaderBar(
-                    searchQuery = searchQuery,
-                    onSearchQueryChange = { viewModel.searchQuery.value = it },
-                    storageInfo = storageInfo,
-                    showStorageWidget = settings.showStorageWidget,
-                    showClockWidget = settings.showClockWidget,
-                    isVaultUnlocked = isVaultUnlocked,
-                    onOpenVaultModal = {
-                        if (!settings.isGuestModeEnabled) {
-                            viewModel.showVaultUnlockModal.value = true
-                        }
-                    },
-                    onOpenSettings = {
-                        if (!settings.isGuestModeEnabled) {
+                // Full Launcher Header Bar on Home; ultra-clean unified top bar on Ambient / Lounge / Media
+                if (activeHubTab == AuraHubTab.HOME || settings.isGuestModeEnabled) {
+                    HeaderBar(
+                        searchQuery = searchQuery,
+                        onSearchQueryChange = { viewModel.searchQuery.value = it },
+                        storageInfo = storageInfo,
+                        showStorageWidget = settings.showStorageWidget,
+                        showClockWidget = settings.showClockWidget,
+                        isVaultUnlocked = isVaultUnlocked,
+                        onOpenVaultModal = {
+                            if (!settings.isGuestModeEnabled) {
+                                viewModel.showVaultUnlockModal.value = true
+                            }
+                        },
+                        onOpenSettings = {
+                            if (!settings.isGuestModeEnabled) {
+                                viewModel.showQuickPanel.value = false
+                                viewModel.showSettings.value = true
+                            }
+                        },
+                        onOpenHelp = { viewModel.showHelpOverlay.value = true },
+                        onTriggerVoiceSearch = launchVoiceSearch,
+                        onOpenTvSearch = { viewModel.showTvSearchDialog.value = true },
+                        onOpenStorageSettings = if (settings.isGuestModeEnabled) null else ({ viewModel.openStorageSettings() }),
+                        onOpenNetworkSettings = if (settings.isGuestModeEnabled) null else ({ viewModel.openNetworkSettings() }),
+                        accentColor = dynamicAccentColor,
+                        reduceMotion = settings.reduceMotion,
+                        use24HourClock = settings.use24HourClock,
+                        showNetworkWidget = settings.showNetworkWidget,
+                        isGuestModeEnabled = settings.isGuestModeEnabled,
+                        onOpenGuestExit = { viewModel.showGuestExitDialog.value = true },
+                        sleepTimerRemainingSeconds = sleepTimerRemainingSeconds,
+                        onClickSleepTimer = { viewModel.cancelSleepTimer() },
+                        isNightDimActive = isNightDimActive,
+                        isQuickPanelOpen = showQuickPanel,
+                        onToggleQuickPanel = { viewModel.toggleQuickPanel() },
+                        onSearchFocusChanged = { isHeaderSearchFocused = it }
+                    )
+                }
+
+                // 4-Pillar Smart Hub Navigation Bar (Home | Ambient | Lounge | Media)
+                if (!settings.isGuestModeEnabled) {
+                    HubNavigationBar(
+                        selectedTab = activeHubTab,
+                        isLoungeAudioPlaying = loungeUiState.isPlaying,
+                        accentColor = dynamicAccentColor,
+                        reduceMotion = settings.reduceMotion,
+                        isCompactMode = activeHubTab != AuraHubTab.HOME,
+                        use24HourClock = settings.use24HourClock,
+                        onOpenSettings = {
                             viewModel.showQuickPanel.value = false
                             viewModel.showSettings.value = true
+                        },
+                        onSelectTab = { nextTab ->
+                            activeHubTab = nextTab
+                            if (nextTab != AuraHubTab.HOME) {
+                                viewModel.isReorderMode.value = false
+                                viewModel.showQuickPanel.value = false
+                            }
                         }
-                    },
-                    onOpenHelp = { viewModel.showHelpOverlay.value = true },
-                    onTriggerVoiceSearch = launchVoiceSearch,
-                    onOpenTvSearch = { viewModel.showTvSearchDialog.value = true },
-                    onOpenStorageSettings = if (settings.isGuestModeEnabled) null else ({ viewModel.openStorageSettings() }),
-                    onOpenNetworkSettings = if (settings.isGuestModeEnabled) null else ({ viewModel.openNetworkSettings() }),
-                    accentColor = dynamicAccentColor,
-                    reduceMotion = settings.reduceMotion,
-                    use24HourClock = settings.use24HourClock,
-                    showNetworkWidget = settings.showNetworkWidget,
-                    isGuestModeEnabled = settings.isGuestModeEnabled,
-                    onOpenGuestExit = { viewModel.showGuestExitDialog.value = true },
-                    sleepTimerRemainingSeconds = sleepTimerRemainingSeconds,
-                    onClickSleepTimer = { viewModel.cancelSleepTimer() },
-                    isNightDimActive = isNightDimActive,
-                    isQuickPanelOpen = showQuickPanel,
-                    onToggleQuickPanel = { viewModel.toggleQuickPanel() },
-                    onSearchFocusChanged = { isHeaderSearchFocused = it }
-                )
+                    )
+                }
 
                 // Slide-Down TV Quick Control Panel
                 QuickControlPanel(
@@ -679,6 +745,50 @@ fun MainLauncherScreen(
                     onDismiss = { viewModel.showQuickPanel.value = false }
                 )
 
+                AnimatedContent(
+                    targetState = activeHubTab,
+                    transitionSpec = {
+                        if (settings.reduceMotion) {
+                            fadeIn(tween(0)) togetherWith fadeOut(tween(0))
+                        } else {
+                            fadeIn(tween(220)) togetherWith fadeOut(tween(150))
+                        }
+                    },
+                    label = "hubTabTransition",
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                ) { currentTab ->
+                    when (currentTab) {
+                        AuraHubTab.AMBIENT -> {
+                            AmbientHubScreen(
+                                viewModel = ambientViewModel,
+                                accentColor = dynamicAccentColor,
+                                use24HourClock = settings.use24HourClock,
+                                reduceMotion = settings.reduceMotion,
+                                onStartAmbientScreensaver = { isScreensaverActive = true }
+                            )
+                        }
+
+                        AuraHubTab.LOUNGE -> {
+                            LoungeHubScreen(
+                                viewModel = loungeViewModel,
+                                accentColor = dynamicAccentColor,
+                                use24HourClock = settings.use24HourClock,
+                                reduceMotion = settings.reduceMotion
+                            )
+                        }
+
+                        AuraHubTab.MEDIA -> {
+                            MediaHubScreen(
+                                viewModel = mediaHubViewModel,
+                                accentColor = dynamicAccentColor,
+                                reduceMotion = settings.reduceMotion
+                            )
+                        }
+
+                        AuraHubTab.HOME -> {
+                            Column(modifier = Modifier.fillMaxSize()) {
                 // Dynamic Category Filter Row + Add URL Pill + Quick Sort Cycle Pill
                 CategoryFilterRow(
                     categories = categoryList,
@@ -914,6 +1024,16 @@ fun MainLauncherScreen(
                                             }
                                         }
                                     }
+
+                                    if (hubSettings.showSoloPronoShelf && !settings.isGuestModeEnabled && selectedCategory == "All" && searchQuery.isBlank()) {
+                                        item(key = "rows_soloprono_shelf") {
+                                            SoloPronoCompanionShelf(
+                                                accentColor = dynamicAccentColor,
+                                                reduceMotion = settings.reduceMotion,
+                                                modifier = Modifier.padding(horizontal = 24.dp)
+                                            )
+                                        }
+                                    }
                                 }
                             } else {
                                 TvLazyVerticalGrid(
@@ -1041,7 +1161,36 @@ fun MainLauncherScreen(
                                             )
                                         }
                                     }
+
+                                    if (hubSettings.showSoloPronoShelf && !settings.isGuestModeEnabled && selectedCategory == "All" && searchQuery.isBlank()) {
+                                        item(span = { TvGridItemSpan(maxLineSpan) }, key = "grid_soloprono_shelf") {
+                                            SoloPronoCompanionShelf(
+                                                accentColor = dynamicAccentColor,
+                                                reduceMotion = settings.reduceMotion
+                                            )
+                                        }
+                                    }
                                 }
+                            }
+                        }
+                    } else if (!isAppsLoaded) {
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                androidx.compose.material3.CircularProgressIndicator(
+                                    color = dynamicAccentColor,
+                                    strokeWidth = 3.dp,
+                                    modifier = Modifier.size(34.dp)
+                                )
+                                Spacer(modifier = Modifier.height(14.dp))
+                                Text(
+                                    text = stringResource(R.string.loading_tv_apps),
+                                    color = Color.White.copy(alpha = 0.72f),
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Medium
+                                )
                             }
                         }
                     } else {
@@ -1057,6 +1206,10 @@ fun MainLauncherScreen(
 
                 // Remote Control Shortcuts Hint Bar
                 RemoteControlShortcutsBar()
+                            }
+                        }
+                    }
+                }
             }
 
             // Dialogs
@@ -1292,7 +1445,12 @@ fun MainLauncherScreen(
                     onOpenOverscanCalibrator = {
                         viewModel.showSettings.value = false
                         viewModel.showOverscanCalibrator.value = true
-                    }
+                    },
+                    mediaCacheCapMb = hubSettings.mediaCacheCapMb,
+                    cacheUsageMb = cacheUsageMb,
+                    onSelectMediaCacheCapMb = { viewModel.setMediaCacheCapMb(it) },
+                    showSoloPronoShelf = hubSettings.showSoloPronoShelf,
+                    onToggleSoloPronoShelf = { viewModel.setShowSoloPronoShelf(it) }
                 )
             }
 
@@ -1408,11 +1566,11 @@ fun MainLauncherScreen(
                 )
             }
 
-            if (showTransparencyNotice) {
+            if (!showSplashOverlay && showTransparencyNotice) {
                 TransparencyNoticeDialog(
                     onAccept = { viewModel.acceptTransparencyNotice() }
                 )
-            } else if (isSettingsLoaded && !settings.isOnboardingCompleted) {
+            } else if (!showSplashOverlay && isSettingsLoaded && !settings.isOnboardingCompleted) {
                 OnboardingDialog(
                     accentColor = dynamicAccentColor,
                     onComplete = { viewModel.completeOnboarding() }
@@ -1420,17 +1578,40 @@ fun MainLauncherScreen(
             }
 
             if (isScreensaverActive) {
-                OledScreensaverOverlay(
+                if (settings.screensaverStyle == "AMBIENT_DECK" || activeHubTab == AuraHubTab.AMBIENT) {
+                    AmbientScreensaverOverlay(
+                        viewModel = ambientViewModel,
+                        accentColor = dynamicAccentColor,
+                        use24HourClock = settings.use24HourClock,
+                        reduceMotion = settings.reduceMotion,
+                        onDismiss = {
+                            isScreensaverActive = false
+                            lastActivityTime = System.currentTimeMillis()
+                        }
+                    )
+                } else {
+                    OledScreensaverOverlay(
+                        accentColor = dynamicAccentColor,
+                        use24HourClock = settings.use24HourClock,
+                        clockStyle = settings.screensaverStyle,
+                        wallpaperTintEnabled = settings.screensaverWallpaperTint,
+                        wallpaperUri = settings.wallpaperUri,
+                        reduceMotion = settings.reduceMotion,
+                        onDismiss = {
+                            isScreensaverActive = false
+                            lastActivityTime = System.currentTimeMillis()
+                        }
+                    )
+                }
+            }
+            AnimatedVisibility(
+                visible = showSplashOverlay,
+                exit = fadeOut(tween(if (settings.reduceMotion) 0 else 280))
+            ) {
+                AuraSplashOverlay(
                     accentColor = dynamicAccentColor,
-                    use24HourClock = settings.use24HourClock,
-                    clockStyle = settings.screensaverStyle,
-                    wallpaperTintEnabled = settings.screensaverWallpaperTint,
-                    wallpaperUri = settings.wallpaperUri,
                     reduceMotion = settings.reduceMotion,
-                    onDismiss = {
-                        isScreensaverActive = false
-                        lastActivityTime = System.currentTimeMillis()
-                    }
+                    onFinished = { showSplashOverlay = false }
                 )
             }
         }
@@ -1556,6 +1737,8 @@ private fun CategoryFilterRow(
             }
         }
         }
+
+        Spacer(modifier = Modifier.width(10.dp))
 
         if (onAddWebShortcut != null) {
             var isAddUrlFocused by remember { mutableStateOf(false) }

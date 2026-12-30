@@ -163,17 +163,17 @@ fun SpotlightBanner(
                     }
                 }
 
-                // Multi-stop horizontal cinema scrim for effortless readability + rich right-hand artwork
+                // Multi-stop horizontal cinema scrim for effortless readability + crisp action buttons
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(
                             brush = Brush.horizontalGradient(
                                 0.0f to Color(0xFF060A13).copy(alpha = 0.98f),
-                                0.36f to Color(0xFF060A13).copy(alpha = 0.92f),
-                                0.58f to Color(0xFF060A13).copy(alpha = 0.6f),
-                                0.80f to Color(0xFF060A13).copy(alpha = 0.22f),
-                                1.0f to Color(0xFF060A13).copy(alpha = 0.08f)
+                                0.42f to Color(0xFF060A13).copy(alpha = 0.92f),
+                                0.68f to Color(0xFF060A13).copy(alpha = 0.72f),
+                                0.88f to Color(0xFF060A13).copy(alpha = 0.52f),
+                                1.0f to Color(0xFF060A13).copy(alpha = 0.46f)
                             )
                         )
                 )
@@ -358,8 +358,6 @@ fun SpotlightBanner(
                             }
                             if (currentApp.lastLaunchedTime > 0L) {
                                 add(stringResource(R.string.spotlight_last_used, dateFormat.format(Date(currentApp.lastLaunchedTime))))
-                            } else if (currentApp.appType != AppType.WEB_SHORTCUT) {
-                                add(currentApp.packageName)
                             }
                         }
                         Text(
@@ -418,10 +416,10 @@ fun SpotlightBanner(
                             Row(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(10.dp))
-                                    .background(if (isOptFocused) accentColor else Color.White.copy(alpha = 0.12f))
+                                    .background(if (isOptFocused) accentColor else Color(0xCC0B101D))
                                     .border(
                                         1.dp,
-                                        if (isOptFocused) accentColor else Color.White.copy(alpha = 0.2f),
+                                        if (isOptFocused) accentColor else Color.White.copy(alpha = 0.28f),
                                         RoundedCornerShape(10.dp)
                                     )
                                     .onFocusChanged { isOptFocused = it.isFocused }
@@ -458,16 +456,16 @@ fun SpotlightBanner(
                                     .background(
                                         when {
                                             isPinFocused -> accentColor
-                                            isPinned -> Color(0xFFF59E0B).copy(alpha = 0.22f)
-                                            else -> Color.White.copy(alpha = 0.12f)
+                                            isPinned -> Color(0xFFF59E0B).copy(alpha = 0.28f)
+                                            else -> Color(0xCC0B101D)
                                         }
                                     )
                                     .border(
                                         1.dp,
                                         when {
                                             isPinFocused -> accentColor
-                                            isPinned -> Color(0xFFF59E0B).copy(alpha = 0.6f)
-                                            else -> Color.White.copy(alpha = 0.2f)
+                                            isPinned -> Color(0xFFF59E0B).copy(alpha = 0.65f)
+                                            else -> Color.White.copy(alpha = 0.28f)
                                         },
                                         RoundedCornerShape(10.dp)
                                     )

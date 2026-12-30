@@ -41,7 +41,7 @@ import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ColorLens
 import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.HelpOutline
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.Palette
@@ -129,7 +129,12 @@ fun SettingsSidebar(
     onOpenAddWebShortcut: (() -> Unit)? = null,
     isReorderMode: Boolean = false,
     onToggleReorderMode: (() -> Unit)? = null,
-    onOpenOverscanCalibrator: (() -> Unit)? = null
+    onOpenOverscanCalibrator: (() -> Unit)? = null,
+    mediaCacheCapMb: Int = 250,
+    cacheUsageMb: Float = 0f,
+    onSelectMediaCacheCapMb: ((Int) -> Unit)? = null,
+    showSoloPronoShelf: Boolean = true,
+    onToggleSoloPronoShelf: ((Boolean) -> Unit)? = null
 ) {
     var versionClickCount by remember { mutableIntStateOf(0) }
     var showResetConfirmDialog by remember { mutableStateOf(false) }
@@ -601,6 +606,16 @@ fun SettingsSidebar(
                     accentColor = accentColor,
                     onCheckedChange = { onUpdateSettings(settings.copy(focusClickSoundEnabled = it)) }
                 )
+
+                if (onToggleSoloPronoShelf != null) {
+                    SettingsToggleRow(
+                        title = stringResource(R.string.soloprono_shelf_toggle_title),
+                        subtitle = stringResource(R.string.soloprono_shelf_toggle_desc),
+                        checked = showSoloPronoShelf,
+                        accentColor = accentColor,
+                        onCheckedChange = onToggleSoloPronoShelf
+                    )
+                }
 
                 Spacer(modifier = Modifier.height(10.dp))
 
@@ -1149,7 +1164,8 @@ fun SettingsSidebar(
                 val styleOptions = listOf(
                     "DIGITAL" to stringResource(R.string.screensaver_style_digital),
                     "MINIMAL" to stringResource(R.string.screensaver_style_minimal),
-                    "AMBIENT_RING" to stringResource(R.string.screensaver_style_ambient)
+                    "AMBIENT_RING" to stringResource(R.string.screensaver_style_ambient),
+                    "AMBIENT_DECK" to stringResource(R.string.screensaver_style_ambient_deck)
                 )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -1744,6 +1760,50 @@ fun SettingsSidebar(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
+                if (onSelectMediaCacheCapMb != null) {
+                    Text(
+                        text = stringResource(R.string.media_cache_cap_title),
+                        color = Color.White,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Text(
+                        text = stringResource(R.string.media_cache_cap_usage_format, cacheUsageMb, mediaCacheCapMb),
+                        color = Color.White.copy(alpha = 0.55f),
+                        fontSize = 10.sp
+                    )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        listOf(50, 150, 250, 500).forEach { cap ->
+                            val isSelected = mediaCacheCapMb == cap
+                            var isCapFocused by remember { mutableStateOf(false) }
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(34.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (isCapFocused) Color.White else if (isSelected) accentColor else TvSurfaceVariant)
+                                    .onFocusChanged { isCapFocused = it.isFocused }
+                                    .focusable()
+                                    .clickable { onSelectMediaCacheCapMb(cap) }
+                                    .testTag("cache_cap_$cap"),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    text = "${cap}MB",
+                                    color = if (isCapFocused || isSelected) Color.Black else Color.White,
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(10.dp))
+                }
+
                 Text(
                     text = stringResource(R.string.image_cache_cleaner_title),
                     color = Color.White,
@@ -1921,7 +1981,7 @@ fun SettingsSidebar(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.HelpOutline,
+                            imageVector = Icons.AutoMirrored.Filled.HelpOutline,
                             contentDescription = stringResource(R.string.remote_guide),
                             tint = if (isHelpBtnFocused) Color.Black else accentColor,
                             modifier = Modifier.size(16.dp)

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Local Media Hub</string>
+    <string name="media_hub_subtitle">Play videos &amp; music from USB drives or your home network</string>
+    <string name="media_continue_watching">CONTINUE WATCHING</string>
+    <string name="media_sources_heading">MEDIA SOURCES</string>
+    <string name="media_pick_local_file">Pick a Video or Song…</string>
+    <string name="media_add_smb_share">+ Connect Home PC / NAS</string>
+    <string name="media_usb_volumes">USB &amp; TV STORAGE</string>
+    <string name="media_smb_shares">HOME NETWORK FOLDERS</string>
+    <string name="media_empty_folder">No playable videos or songs in this folder yet.</string>
+    <string name="media_select_source_hint">Plug in a USB drive, connect a home PC folder, or pick a local file to play.</string>
+    <string name="media_player_buffering">Loading…</string>
+    <string name="media_player_tracks">Audio &amp; Subtitles</string>
+    <string name="media_player_close">Close</string>
+    <string name="media_player_retry">Retry</string>
+</resources>

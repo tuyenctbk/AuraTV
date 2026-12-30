@@ -40,3 +40,13 @@
 
 # Android TV / Leanback components
 -keep class androidx.tv.** { *; }
+
+# Aura TV Modular Hub & Media3 / SMBJ
+-keep class com.soloprono.auratv.feature.ambient.data.** { *; }
+-keep class com.hierynomus.smbj.auth.** { *; }
+-keep class com.hierynomus.security.jce.** { *; }
+-dontwarn com.hierynomus.**
+-dontwarn org.bouncycastle.**
+-dontwarn javax.naming.**
+-dontwarn javax.el.**
+-dontwarn java.lang.management.**

@@ -25,6 +25,9 @@ import com.example.data.model.AppItem
 import com.example.data.model.AppType
 import com.example.data.model.StorageInfo
 import com.example.data.repository.LauncherRepository
+import com.soloprono.auratv.core.network.AssetCacheManager
+import com.soloprono.auratv.core.storage.HubPreferences
+import com.soloprono.auratv.core.storage.HubSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -41,8 +44,14 @@ import java.io.File
 class LauncherViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository: LauncherRepository
+    private val hubPreferences = HubPreferences(application)
+    private val assetCacheManager = AssetCacheManager(application)
+    val hubSettings: StateFlow<HubSettings> = hubPreferences.settings
+    val cacheUsageMb = MutableStateFlow(0f)
     private val _isSettingsLoaded = MutableStateFlow(false)
     val isSettingsLoaded: StateFlow<Boolean> = _isSettingsLoaded
+    private val _isAppsLoaded = MutableStateFlow(false)
+    val isAppsLoaded: StateFlow<Boolean> = _isAppsLoaded
     val settings: StateFlow<UserSettingsEntity>
     val allApps: StateFlow<List<AppItem>>
 
@@ -168,9 +177,10 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             )
 
         allApps = repository.appsFlow
+            .onEach { _isAppsLoaded.value = true }
             .stateIn(
                 scope = viewModelScope,
-                started = SharingStarted.WhileSubscribed(5000),
+                started = SharingStarted.Eagerly,
                 initialValue = emptyList()
             )
 
@@ -193,7 +203,19 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     fun refreshStorage() {
         viewModelScope.launch(Dispatchers.IO) {
             storageInfo.value = repository.getStorageInfo()
+            cacheUsageMb.value = assetCacheManager.getTotalCacheUsageMb()
         }
+    }
+
+    fun setMediaCacheCapMb(capMb: Int) {
+        viewModelScope.launch(Dispatchers.IO) {
+            assetCacheManager.setCacheCapMb(capMb)
+            cacheUsageMb.value = assetCacheManager.getTotalCacheUsageMb()
+        }
+    }
+
+    fun setShowSoloPronoShelf(show: Boolean) {
+        hubPreferences.setShowSoloPronoShelf(show)
     }
 
     fun refreshInstalledApps(showToast: Boolean = false) {
@@ -1078,12 +1100,15 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    @OptIn(coil.annotation.ExperimentalCoilApi::class)
     fun clearImageCache() {
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val loader = coil.Coil.imageLoader(getApplication())
                 loader.memoryCache?.clear()
                 loader.diskCache?.clear()
+                assetCacheManager.clearAllAssetCaches()
+                cacheUsageMb.value = assetCacheManager.getTotalCacheUsageMb()
                 withContext(Dispatchers.Main) {
                     Toast.makeText(getApplication(), getApplication<Application>().getString(R.string.cache_cleared_success_toast), Toast.LENGTH_SHORT).show()
                 }

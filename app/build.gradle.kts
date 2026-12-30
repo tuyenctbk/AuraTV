@@ -26,8 +26,8 @@ android {
     applicationId = "com.soloprono.auratv"
     minSdk = 24
     targetSdk = 36
-    versionCode = 11
-    versionName = "1.7.1"
+    versionCode = 12
+    versionName = "2.0.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -101,6 +101,14 @@ googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.W
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
+  implementation(project(":core:designsystem"))
+  implementation(project(":core:storage"))
+  implementation(project(":core:network"))
+  implementation(project(":core:ai"))
+  implementation(project(":feature:ambient"))
+  implementation(project(":feature:lounge"))
+  implementation(project(":feature:media"))
+
   implementation(platform(libs.androidx.compose.bom))
   implementation(platform(libs.firebase.bom))
   // implementation(libs.accompanist.permissions)

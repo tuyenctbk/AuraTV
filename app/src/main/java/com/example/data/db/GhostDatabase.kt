@@ -92,7 +92,7 @@ abstract class GhostDatabase : RoomDatabase() {
                     "ghost_launcher.db"
                 )
                     .addMigrations(*ALL_MIGRATIONS)
-                    .fallbackToDestructiveMigration()
+                    .fallbackToDestructiveMigration(true)
                     .build()
                 INSTANCE = instance
                 instance

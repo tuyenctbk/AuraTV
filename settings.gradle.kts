@@ -25,3 +25,10 @@ dependencyResolutionManagement {
 rootProject.name = "Aura TV"
 
 include(":app")
+include(":core:designsystem")
+include(":core:storage")
+include(":core:network")
+include(":core:ai")
+include(":feature:ambient")
+include(":feature:lounge")
+include(":feature:media")

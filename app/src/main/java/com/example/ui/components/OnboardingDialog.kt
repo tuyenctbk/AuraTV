@@ -29,6 +29,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.Landscape
+import androidx.compose.material.icons.filled.PermMedia
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -58,9 +61,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.example.R
 import com.example.ui.theme.TvFocusGlow
 import com.example.ui.theme.TvSurfaceVariant
+import kotlinx.coroutines.delay
 
 @Composable
 fun OnboardingDialog(
@@ -75,12 +81,21 @@ fun OnboardingDialog(
     }
 
     LaunchedEffect(step) {
+        delay(80L)
         try {
             focusRequester.requestFocus()
         } catch (_: Exception) {
         }
     }
 
+    Dialog(
+        onDismissRequest = { if (step > 0) step-- },
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            dismissOnBackPress = false,
+            dismissOnClickOutside = false
+        )
+    ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -239,6 +254,35 @@ fun OnboardingDialog(
                         modifier = Modifier.padding(horizontal = 8.dp)
                     )
 
+                    if (activeStep == 1) {
+                        Spacer(modifier = Modifier.height(14.dp))
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            listOf(
+                                Triple(Icons.Default.Landscape, "Ambient Wall", Color(0xFF38BDF8)),
+                                Triple(Icons.Default.GraphicEq, "Lo-Fi Lounge", Color(0xFFA78BFA)),
+                                Triple(Icons.Default.PermMedia, "Media Hub", Color(0xFF10B981))
+                            ).forEach { (pillarIcon, pillarTitle, pillarColor) ->
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.Center,
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(pillarColor.copy(alpha = 0.14f))
+                                        .border(1.dp, pillarColor.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
+                                        .padding(horizontal = 8.dp, vertical = 8.dp)
+                                ) {
+                                    Icon(pillarIcon, contentDescription = null, tint = pillarColor, modifier = Modifier.size(15.dp))
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(pillarTitle, color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+                    }
+
                     if (activeStep == 0) {
                         Spacer(modifier = Modifier.height(14.dp))
                         Row(
@@ -346,5 +390,6 @@ fun OnboardingDialog(
                 }
             }
         }
+    }
     }
 }

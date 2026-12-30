@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Interní úložiště</string>
     <string name="media_folder_movies">Filmy</string>
     <string name="media_folder_downloads">Stahování</string>
+    <string name="media_all_library">Všechna videa a hudba</string>
+    <string name="media_all_library_sub">Prohledáno v TV a USB</string>
+    <string name="media_vol_sub_tv">Interní úložiště TV</string>
+    <string name="media_vol_sub_usb">Externí USB disk</string>
+    <string name="media_vol_sub_movies">Uložené filmy</string>
+    <string name="media_vol_sub_downloads">Stažené soubory</string>
+    <string name="media_library_empty">Zatím nebyla nalezena žádná videa ani hudba. Připojte USB, složku PC nebo vyberte soubor vlevo.</string>
 </resources>

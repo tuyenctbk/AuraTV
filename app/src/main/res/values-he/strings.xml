@@ -207,4 +207,8 @@
     <string name="soloprono_dpad_arcade_desc">מיני-משחקי טלוויזיה רטרו שנבנו עבור שלטים של D-pad</string>
     <string name="soloprono_horizon_tv_desc">מזג אוויר שידור 24/7 ומכ\"ם דופלר חי</string>
     <string name="soloprono_retrotoon_tv_desc">קריקטורות קלאסיות ברשות הציבור ב-Leanback TV</string>
+    <string name="settings_tab_display">תצוגה</string>
+    <string name="settings_tab_ambient">שמירת מסך</string>
+    <string name="settings_tab_privacy">פרטיות</string>
+    <string name="settings_tab_storage">אחסון</string>
 </resources>

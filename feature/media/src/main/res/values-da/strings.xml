@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Intern opbevaring</string>
     <string name="media_folder_movies">Film</string>
     <string name="media_folder_downloads">Downloads</string>
+    <string name="media_all_library">Alle videoer &amp; musik</string>
+    <string name="media_all_library_sub">Scannet på TV &amp; USB</string>
+    <string name="media_vol_sub_tv">Indbygget TV-lager</string>
+    <string name="media_vol_sub_usb">Eksternt USB-drev</string>
+    <string name="media_vol_sub_movies">Gemte film og klip</string>
+    <string name="media_vol_sub_downloads">Downloadede filer</string>
+    <string name="media_library_empty">Ingen lokale videoer eller sange fundet endnu. Tilslut USB, en hjemme-PC eller vælg en fil.</string>
 </resources>

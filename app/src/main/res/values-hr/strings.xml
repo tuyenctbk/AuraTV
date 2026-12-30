@@ -203,4 +203,8 @@
     <string name="soloprono_dpad_arcade_desc">Retro TV mini igrice napravljene za D-pad daljinske upravljače</string>
     <string name="soloprono_horizon_tv_desc">24/7 prijenos vremena i Doppler radar uživo</string>
     <string name="soloprono_retrotoon_tv_desc">Klasični crtići u javnoj domeni na Leanback TV-u</string>
+    <string name="settings_tab_display">Prikaz</string>
+    <string name="settings_tab_ambient">Zaslon</string>
+    <string name="settings_tab_privacy">Privatnost</string>
+    <string name="settings_tab_storage">Pohrana</string>
 </resources>

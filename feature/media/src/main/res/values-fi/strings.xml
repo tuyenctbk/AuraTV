@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Sisäinen tallennustila</string>
     <string name="media_folder_movies">Elokuvat</string>
     <string name="media_folder_downloads">Lataukset</string>
+    <string name="media_all_library">Kaikki videot ja musiikki</string>
+    <string name="media_all_library_sub">Skannattu TV:stä ja USB:ltä</string>
+    <string name="media_vol_sub_tv">TV:n sisäinen muisti</string>
+    <string name="media_vol_sub_usb">Ulkoinen USB-asema</string>
+    <string name="media_vol_sub_movies">Tallennetut elokuvat</string>
+    <string name="media_vol_sub_downloads">Ladatut tiedostot</string>
+    <string name="media_library_empty">Paikallisia videoita tai kappaleita ei löytynyt vielä. Liitä USB, PC-kansio tai valitse tiedosto.</string>
 </resources>

@@ -527,4 +527,8 @@
     <string name="soloprono_dpad_arcade_desc">Ретро-телевізійні міні-ігри, створені для пультів D-pad</string>
     <string name="soloprono_horizon_tv_desc">Цілодобова трансляція погоди та живий доплерівський радар</string>
     <string name="soloprono_retrotoon_tv_desc">Класичні загальнодоступні мультфільми на Leanback TV</string>
+    <string name="settings_tab_display">Екран</string>
+    <string name="settings_tab_ambient">Захист</string>
+    <string name="settings_tab_privacy">Приватність</string>
+    <string name="settings_tab_storage">Пам\'ять</string>
 </resources>

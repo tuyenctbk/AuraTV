@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Penyimpanan Internal</string>
     <string name="media_folder_movies">Film</string>
     <string name="media_folder_downloads">Unduhan</string>
+    <string name="media_all_library">Semua Video &amp; Musik</string>
+    <string name="media_all_library_sub">Dipindai di TV &amp; USB</string>
+    <string name="media_vol_sub_tv">Penyimpanan TV</string>
+    <string name="media_vol_sub_usb">Drive USB eksternal</string>
+    <string name="media_vol_sub_movies">Film &amp; klip tersimpan</string>
+    <string name="media_vol_sub_downloads">File unduhan</string>
+    <string name="media_library_empty">Belum ada video atau lagu lokal. Hubungkan USB, folder PC rumah, atau pilih file di sebelah kiri.</string>
 </resources>

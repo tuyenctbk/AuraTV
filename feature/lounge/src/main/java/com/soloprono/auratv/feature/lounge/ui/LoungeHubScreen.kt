@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -306,17 +307,17 @@ fun LoungeHubScreen(
                     }
                 }
 
-                // Pomodoro & Sleep Timer Card
+                // Pomodoro & Sleep Timer Card (single-row compact strip so Background Scene fits above fold!)
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(18.dp))
                         .background(AuraPalette.GlassOverlay)
                         .border(1.dp, AuraPalette.GlassBorder, RoundedCornerShape(18.dp))
-                        .padding(13.dp)
+                        .padding(12.dp)
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Bedtime, contentDescription = null, tint = accentColor, modifier = Modifier.size(16.dp))
+                        Icon(Icons.Default.Bedtime, contentDescription = null, tint = accentColor, modifier = Modifier.size(15.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = stringResource(R.string.lounge_timers_heading),
@@ -326,8 +327,13 @@ fun LoungeHubScreen(
                             letterSpacing = 1.sp
                         )
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Spacer(modifier = Modifier.height(7.dp))
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(7.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState())
+                    ) {
                         LoungeTimerMode.entries.forEach { mode ->
                             val selected = uiState.timerMode == mode
                             Box(
@@ -341,7 +347,7 @@ fun LoungeHubScreen(
                                         reduceMotion = reduceMotion
                                     )
                                     .clickable { viewModel.selectTimerMode(mode) }
-                                    .padding(horizontal = 11.dp, vertical = 7.dp)
+                                    .padding(horizontal = 10.dp, vertical = 6.dp)
                             ) {
                                 Text(
                                     text = stringResource(mode.labelRes),
@@ -361,7 +367,7 @@ fun LoungeHubScreen(
                         .clip(RoundedCornerShape(18.dp))
                         .background(AuraPalette.GlassOverlay)
                         .border(1.dp, AuraPalette.GlassBorder, RoundedCornerShape(18.dp))
-                        .padding(16.dp)
+                        .padding(12.dp)
                 ) {
                     Text(
                         text = stringResource(R.string.lounge_backdrops_heading),
@@ -399,16 +405,16 @@ fun LoungeHubScreen(
                 }
             }
 
-            // RIGHT COLUMN: 6-Stem D-Pad Sound Mixer (compactly sized so all 6 stems fit above the fold on 1080p)
+            // RIGHT COLUMN: 6-Stem D-Pad Sound Mixer (precisely sized so ALL 6 stems fit above the fold on 1080p)
             Column(
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(5.dp),
                 modifier = Modifier
                     .weight(1.1f)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(18.dp))
                     .background(AuraPalette.GlassOverlay)
                     .border(1.dp, AuraPalette.GlassBorder, RoundedCornerShape(18.dp))
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(horizontal = 14.dp, vertical = 10.dp)
                     .verticalScroll(rememberScrollState())
             ) {
                 Row(
@@ -532,7 +538,7 @@ private fun StemMixerRow(
                 } else false
             }
             .clickable { onToggleMute() }
-            .padding(horizontal = 12.dp, vertical = 7.dp)
+            .padding(horizontal = 12.dp, vertical = 5.dp)
             .testTag("lounge_stem_${stem.id}")
     ) {
         val stemLabel = stringResource(stem.labelRes)
@@ -551,26 +557,26 @@ private fun StemMixerRow(
                 Text(
                     text = if (pct > 0) "$pct%" else stringResource(R.string.lounge_off),
                     color = if (pct > 0) accentColor else AuraPalette.TextMuted,
-                    fontSize = 11.sp,
+                    fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily.Monospace
                 )
             }
-            Text(text = stringResource(stem.subtitleRes), color = AuraPalette.TextMuted, fontSize = 10.sp)
-            Spacer(modifier = Modifier.height(4.dp))
+            Text(text = stringResource(stem.subtitleRes), color = AuraPalette.TextMuted, fontSize = 9.5.sp, maxLines = 1)
+            Spacer(modifier = Modifier.height(3.dp))
             // Visual progress bar
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(5.dp)
-                    .clip(RoundedCornerShape(3.dp))
+                    .height(4.dp)
+                    .clip(RoundedCornerShape(2.dp))
                     .background(Color.White.copy(alpha = 0.1f))
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth(volume.coerceIn(0f, 1f))
                         .fillMaxHeight()
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(2.dp))
                         .background(accentColor)
                 )
             }

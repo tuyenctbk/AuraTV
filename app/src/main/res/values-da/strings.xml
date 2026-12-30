@@ -243,4 +243,8 @@
     <string name="soloprono_dpad_arcade_desc">Retro tv-minispil bygget til D-pad-fjernbetjeninger</string>
     <string name="soloprono_horizon_tv_desc">24/7 udsendelsesvejr og live Doppler-radar</string>
     <string name="soloprono_retrotoon_tv_desc">Klassiske tegnefilm i offentligt domæne på Leanback TV</string>
+    <string name="settings_tab_display">Skærm</string>
+    <string name="settings_tab_ambient">Skærmpleje</string>
+    <string name="settings_tab_privacy">Privatliv</string>
+    <string name="settings_tab_storage">Lager</string>
 </resources>

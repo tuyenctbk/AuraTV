@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Usb
+import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -165,6 +166,19 @@ fun MediaHubScreen(
                         }
                     }
 
+                    // Smart Library: All Videos & Music across TV & USB
+                    item {
+                        SourceActionButton(
+                            icon = Icons.Default.VideoLibrary,
+                            title = stringResource(R.string.media_all_library),
+                            subtitle = stringResource(R.string.media_all_library_sub),
+                            selected = uiState.isSmartLibraryActive,
+                            accentColor = accentColor,
+                            reduceMotion = reduceMotion,
+                            onClick = { viewModel.openSmartLibrary() }
+                        )
+                    }
+
                     // SAF Local/USB File Picker (Play Store compliant)
                     item {
                         SourceActionButton(
@@ -196,8 +210,8 @@ fun MediaHubScreen(
                             SourceActionButton(
                                 icon = if (vol.isRemovableUsb) Icons.Default.Usb else Icons.Default.Folder,
                                 title = vol.label,
-                                subtitle = vol.rootPath,
-                                selected = uiState.activeLocalRoot == vol.rootPath,
+                                subtitle = vol.subtitle,
+                                selected = !uiState.isSmartLibraryActive && uiState.activeLocalRoot == vol.rootPath,
                                 accentColor = accentColor,
                                 reduceMotion = reduceMotion,
                                 onClick = { viewModel.openLocalVolume(vol) }
@@ -307,13 +321,12 @@ fun MediaHubScreen(
                                     fontSize = 16.sp,
                                     fontWeight = FontWeight.Bold
                                 )
-                                val subPath = uiState.activeSmbPath.ifBlank { uiState.activeLocalPath.orEmpty() }
+                                val subPath = uiState.activeSourceSubtitle
                                 if (subPath.isNotBlank()) {
                                     Text(
                                         text = subPath,
                                         color = AuraPalette.TextMuted,
                                         fontSize = 11.sp,
-                                        fontFamily = FontFamily.Monospace,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -341,12 +354,12 @@ fun MediaHubScreen(
                             }
                         }
                         uiState.entries.isEmpty() -> {
-                            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Box(modifier = Modifier.fillMaxSize().padding(horizontal = 32.dp), contentAlignment = Alignment.Center) {
                                 Text(
-                                    text = if (uiState.activeSourceLabel.isBlank()) {
-                                        stringResource(R.string.media_select_source_hint)
-                                    } else {
-                                        stringResource(R.string.media_empty_folder)
+                                    text = when {
+                                        uiState.isSmartLibraryActive -> stringResource(R.string.media_library_empty)
+                                        uiState.activeSourceLabel.isBlank() -> stringResource(R.string.media_select_source_hint)
+                                        else -> stringResource(R.string.media_empty_folder)
                                     },
                                     color = AuraPalette.TextSecondary,
                                     fontSize = 13.sp

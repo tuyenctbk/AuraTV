@@ -205,4 +205,8 @@
     <string name="soloprono_dpad_arcade_desc">Retro TV minihry vytvorené pre diaľkové ovládanie D-pad</string>
     <string name="soloprono_horizon_tv_desc">24/7 vysielanie počasia a živý Dopplerov radar</string>
     <string name="soloprono_retrotoon_tv_desc">Klasické verejnoprávne karikatúry na Leanback TV</string>
+    <string name="settings_tab_display">Zobrazenie</string>
+    <string name="settings_tab_ambient">Obrazovka</string>
+    <string name="settings_tab_privacy">Súkromie</string>
+    <string name="settings_tab_storage">Úložisko</string>
 </resources>

@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Bộ nhớ trong</string>
     <string name="media_folder_movies">Phim</string>
     <string name="media_folder_downloads">Tải xuống</string>
+    <string name="media_all_library">Tất cả Video &amp; Nhạc</string>
+    <string name="media_all_library_sub">Quét từ TV &amp; USB</string>
+    <string name="media_vol_sub_tv">Bộ nhớ trong TV</string>
+    <string name="media_vol_sub_usb">Ổ đĩa USB ngoài</string>
+    <string name="media_vol_sub_movies">Phim &amp; video đã lưu</string>
+    <string name="media_vol_sub_downloads">Tệp đã tải xuống</string>
+    <string name="media_library_empty">Chưa tìm thấy video hoặc nhạc nào. Cắm ổ USB, kết nối thư mục máy tính hoặc chọn tệp ở bên trái.</string>
 </resources>

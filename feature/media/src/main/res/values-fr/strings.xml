@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Stockage interne</string>
     <string name="media_folder_movies">Films</string>
     <string name="media_folder_downloads">Téléchargements</string>
+    <string name="media_all_library">Toutes vidéos &amp; musique</string>
+    <string name="media_all_library_sub">Analysé sur TV et USB</string>
+    <string name="media_vol_sub_tv">Stockage interne TV</string>
+    <string name="media_vol_sub_usb">Clé USB externe</string>
+    <string name="media_vol_sub_movies">Films et vidéos</string>
+    <string name="media_vol_sub_downloads">Fichiers téléchargés</string>
+    <string name="media_library_empty">Aucune vidéo ni musique locale trouvée. Branchez une clé USB, connectez un PC ou choisissez un fichier.</string>
 </resources>

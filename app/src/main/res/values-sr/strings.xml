@@ -209,4 +209,8 @@
     <string name="soloprono_dpad_arcade_desc">Retro TV mini-games built for D-pad remotes</string>
     <string name="soloprono_horizon_tv_desc">24/7 broadcast weather &amp; live Doppler radar</string>
     <string name="soloprono_retrotoon_tv_desc">Classic public-domain cartoons on Leanback TV</string>
+    <string name="settings_tab_display">Приказ</string>
+    <string name="settings_tab_ambient">Екран</string>
+    <string name="settings_tab_privacy">Приватност</string>
+    <string name="settings_tab_storage">Меморија</string>
 </resources>

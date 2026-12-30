@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Storan Dalaman</string>
     <string name="media_folder_movies">Filem</string>
     <string name="media_folder_downloads">Muat turun</string>
+    <string name="media_all_library">Semua Video &amp; Muzik</string>
+    <string name="media_all_library_sub">Diimbas di TV &amp; USB</string>
+    <string name="media_vol_sub_tv">Storan dalaman TV</string>
+    <string name="media_vol_sub_usb">Pemacu USB luaran</string>
+    <string name="media_vol_sub_movies">Filem &amp; klip disimpan</string>
+    <string name="media_vol_sub_downloads">Fail dimuat turun</string>
+    <string name="media_library_empty">Tiada video atau lagu tempatan ditemui lagi. Pasang USB, sambung PC rumah atau pilih fail di kiri.</string>
 </resources>

@@ -527,4 +527,8 @@
     <string name="soloprono_dpad_arcade_desc">Các trò chơi nhỏ trên TV cổ điển được xây dựng cho điều khiển từ xa D-pad</string>
     <string name="soloprono_horizon_tv_desc">Thời tiết phát sóng 24/7 và radar Doppler trực tiếp</string>
     <string name="soloprono_retrotoon_tv_desc">Phim hoạt hình thuộc phạm vi công cộng cổ điển trên Leanback TV</string>
+    <string name="settings_tab_display">Hiển thị</string>
+    <string name="settings_tab_ambient">Bảo vệ</string>
+    <string name="settings_tab_privacy">Riêng tư</string>
+    <string name="settings_tab_storage">Lưu trữ</string>
 </resources>

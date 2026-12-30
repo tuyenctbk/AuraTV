@@ -207,4 +207,8 @@
     <string name="soloprono_dpad_arcade_desc">Retro TV minijátékok D-pad távirányítókhoz</string>
     <string name="soloprono_horizon_tv_desc">A hét minden napján 24 órában sugárzott időjárás és élő Doppler radar</string>
     <string name="soloprono_retrotoon_tv_desc">Klasszikus nyilvános rajzfilmek a Leanback TV-n</string>
+    <string name="settings_tab_display">Kijelző</string>
+    <string name="settings_tab_ambient">Képernyő</string>
+    <string name="settings_tab_privacy">Adatvédelem</string>
+    <string name="settings_tab_storage">Tárhely</string>
 </resources>

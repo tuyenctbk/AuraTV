@@ -43,4 +43,11 @@
     <string name="media_internal_storage">אחסון פנימי</string>
     <string name="media_folder_movies">סרטים</string>
     <string name="media_folder_downloads">הורדות</string>
+    <string name="media_all_library">כל הסרטונים והמוזיקה</string>
+    <string name="media_all_library_sub">נסרק ב-TV וב-USB</string>
+    <string name="media_vol_sub_tv">אחסון פנימי של הטלוויזיה</string>
+    <string name="media_vol_sub_usb">כונן USB חיצוני</string>
+    <string name="media_vol_sub_movies">סרטים וסרטונים</string>
+    <string name="media_vol_sub_downloads">קבצים שהורדו</string>
+    <string name="media_library_empty">לא נמצאו עדיין סרטונים או שירים מקומיים. חבר USB, תיקיית מחשב או בחר קובץ משמאל.</string>
 </resources>

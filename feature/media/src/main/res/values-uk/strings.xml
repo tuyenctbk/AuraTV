@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Внутрішня пам\'ять</string>
     <string name="media_folder_movies">фільми</string>
     <string name="media_folder_downloads">Завантаження</string>
+    <string name="media_all_library">Усі відео та музика</string>
+    <string name="media_all_library_sub">На ТВ та USB-носіях</string>
+    <string name="media_vol_sub_tv">Вбудована пам\'ять ТВ</string>
+    <string name="media_vol_sub_usb">Зовнішній USB-носій</string>
+    <string name="media_vol_sub_movies">Збережені фільми</string>
+    <string name="media_vol_sub_downloads">Завантажені файли</string>
+    <string name="media_library_empty">Локальних відео чи пісень ще не знайдено. Підключіть USB, папку ПК або виберіть файл ліворуч.</string>
 </resources>

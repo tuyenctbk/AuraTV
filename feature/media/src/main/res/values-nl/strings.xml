@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Interne opslag</string>
     <string name="media_folder_movies">Films</string>
     <string name="media_folder_downloads">Downloads</string>
+    <string name="media_all_library">Alle video\'s &amp; muziek</string>
+    <string name="media_all_library_sub">Gescand op TV &amp; USB</string>
+    <string name="media_vol_sub_tv">Interne TV-opslag</string>
+    <string name="media_vol_sub_usb">Externe USB-schijf</string>
+    <string name="media_vol_sub_movies">Opgeslagen films</string>
+    <string name="media_vol_sub_downloads">Gedownloade bestanden</string>
+    <string name="media_library_empty">Nog geen lokale video\'s of muziek gevonden. Sluit een USB aan, verbind een pc of kies een bestand.</string>
 </resources>

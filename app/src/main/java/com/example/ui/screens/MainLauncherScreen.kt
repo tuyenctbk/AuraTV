@@ -154,6 +154,7 @@ import com.soloprono.auratv.feature.lounge.ui.LoungeHubScreen
 import com.soloprono.auratv.feature.lounge.ui.LoungeViewModel
 import com.soloprono.auratv.feature.media.ui.MediaHubScreen
 import com.soloprono.auratv.feature.media.ui.MediaHubViewModel
+import kotlinx.coroutines.delay
 import java.util.Calendar
 
 @Composable
@@ -652,70 +653,43 @@ fun MainLauncherScreen(
                     .fillMaxSize()
                     .padding(overscanPadding)
             ) {
-                // Full Launcher Header Bar on Home; ultra-clean unified top bar on Ambient / Lounge / Media
-                if (activeHubTab == AuraHubTab.HOME || settings.isGuestModeEnabled) {
-                    HeaderBar(
-                        searchQuery = searchQuery,
-                        onSearchQueryChange = { viewModel.searchQuery.value = it },
-                        storageInfo = storageInfo,
-                        showStorageWidget = settings.showStorageWidget,
-                        showClockWidget = settings.showClockWidget,
-                        isVaultUnlocked = isVaultUnlocked,
-                        onOpenVaultModal = {
-                            if (!settings.isGuestModeEnabled) {
-                                viewModel.showVaultUnlockModal.value = true
-                            }
-                        },
-                        onOpenSettings = {
-                            if (!settings.isGuestModeEnabled) {
-                                viewModel.showQuickPanel.value = false
-                                viewModel.showSettings.value = true
-                            }
-                        },
-                        onOpenHelp = { viewModel.showHelpOverlay.value = true },
-                        onTriggerVoiceSearch = launchVoiceSearch,
-                        onOpenTvSearch = { viewModel.showTvSearchDialog.value = true },
-                        onOpenStorageSettings = if (settings.isGuestModeEnabled) null else ({ viewModel.openStorageSettings() }),
-                        onOpenNetworkSettings = if (settings.isGuestModeEnabled) null else ({ viewModel.openNetworkSettings() }),
-                        accentColor = dynamicAccentColor,
-                        reduceMotion = settings.reduceMotion,
-                        use24HourClock = settings.use24HourClock,
-                        showNetworkWidget = settings.showNetworkWidget,
-                        isGuestModeEnabled = settings.isGuestModeEnabled,
-                        onOpenGuestExit = { viewModel.showGuestExitDialog.value = true },
-                        sleepTimerRemainingSeconds = sleepTimerRemainingSeconds,
-                        onClickSleepTimer = { viewModel.cancelSleepTimer() },
-                        isNightDimActive = isNightDimActive,
-                        isQuickPanelOpen = showQuickPanel,
-                        onToggleQuickPanel = { viewModel.toggleQuickPanel() },
-                        onSearchFocusChanged = { isHeaderSearchFocused = it }
-                    )
+                // Single unified top bar shared consistently across all 4 pillars (zero layout jump)
+                val storageSummary = if (storageInfo.totalBytes > 0L) {
+                    val freeGb = storageInfo.freeBytes / (1024.0 * 1024.0 * 1024.0)
+                    String.format(java.util.Locale.getDefault(), "%.1f GB %s", freeGb, stringResource(R.string.free_space))
+                } else {
+                    null
                 }
-
-                // 4-Pillar Smart Hub Navigation Bar (Home | Ambient | Lounge | Media)
-                if (!settings.isGuestModeEnabled) {
-                    HubNavigationBar(
-                        selectedTab = activeHubTab,
-                        isLoungeAudioPlaying = loungeUiState.isPlaying,
-                        accentColor = dynamicAccentColor,
-                        reduceMotion = settings.reduceMotion,
-                        isCompactMode = activeHubTab != AuraHubTab.HOME,
-                        use24HourClock = settings.use24HourClock,
-                        onOpenSettings = {
+                HubNavigationBar(
+                    selectedTab = activeHubTab,
+                    isLoungeAudioPlaying = loungeUiState.isPlaying,
+                    accentColor = dynamicAccentColor,
+                    reduceMotion = settings.reduceMotion,
+                    use24HourClock = settings.use24HourClock,
+                    showClockWidget = settings.showClockWidget,
+                    searchQuery = searchQuery,
+                    onClearSearch = { viewModel.searchQuery.value = "" },
+                    onOpenSearch = { viewModel.showTvSearchDialog.value = true },
+                    isQuickPanelOpen = showQuickPanel,
+                    onToggleQuickPanel = { viewModel.toggleQuickPanel() },
+                    onOpenSettings = {
+                        viewModel.showQuickPanel.value = false
+                        viewModel.showSettings.value = true
+                    },
+                    isGuestModeEnabled = settings.isGuestModeEnabled,
+                    onOpenGuestExit = { viewModel.showGuestExitDialog.value = true },
+                    sleepTimerRemainingSeconds = sleepTimerRemainingSeconds,
+                    onClickSleepTimer = { viewModel.cancelSleepTimer() },
+                    onSelectTab = { nextTab ->
+                        activeHubTab = nextTab
+                        if (nextTab != AuraHubTab.HOME) {
+                            viewModel.isReorderMode.value = false
                             viewModel.showQuickPanel.value = false
-                            viewModel.showSettings.value = true
-                        },
-                        onSelectTab = { nextTab ->
-                            activeHubTab = nextTab
-                            if (nextTab != AuraHubTab.HOME) {
-                                viewModel.isReorderMode.value = false
-                                viewModel.showQuickPanel.value = false
-                            }
                         }
-                    )
-                }
+                    }
+                )
 
-                // Slide-Down TV Quick Control Panel
+                // Slide-Down TV Quick Control Panel (includes Vault, Storage, Network, Remote Guide)
                 QuickControlPanel(
                     visible = showQuickPanel,
                     layoutMode = settings.layoutMode,
@@ -742,7 +716,13 @@ fun MainLauncherScreen(
                     onOpenSoundSettings = { viewModel.openSoundSettings() },
                     onOpenBluetoothSettings = { viewModel.openBluetoothSettings() },
                     onOpenSystemSettings = { viewModel.openSystemSettings() },
-                    onDismiss = { viewModel.showQuickPanel.value = false }
+                    onDismiss = { viewModel.showQuickPanel.value = false },
+                    isVaultUnlocked = isVaultUnlocked,
+                    onOpenVault = { viewModel.showVaultUnlockModal.value = true },
+                    storageSummary = storageSummary,
+                    onOpenStorageSettings = { viewModel.openStorageSettings() },
+                    onOpenNetworkSettings = { viewModel.openNetworkSettings() },
+                    onOpenHelp = { viewModel.showHelpOverlay.value = true }
                 )
 
                 AnimatedContent(
@@ -1204,8 +1184,22 @@ fun MainLauncherScreen(
                     }
                 }
 
-                // Remote Control Shortcuts Hint Bar
-                RemoteControlShortcutsBar()
+                // Auto-fade Remote Control Shortcuts Hint Bar after 9s so more app rows stay visible
+                var showRemoteHintBar by remember(activeHubTab) { mutableStateOf(true) }
+                LaunchedEffect(activeHubTab) {
+                    if (activeHubTab == AuraHubTab.HOME) {
+                        showRemoteHintBar = true
+                        delay(9_000L)
+                        showRemoteHintBar = false
+                    }
+                }
+                AnimatedVisibility(
+                    visible = showRemoteHintBar,
+                    enter = fadeIn(tween(200)) + expandVertically(),
+                    exit = fadeOut(tween(450)) + shrinkVertically()
+                ) {
+                    RemoteControlShortcutsBar()
+                }
                             }
                         }
                     }
@@ -1634,12 +1628,12 @@ private fun CategoryFilterRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(end = 24.dp),
+            .padding(end = 24.dp, top = 2.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         LazyRow(
             contentPadding = PaddingValues(start = 24.dp, end = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
             modifier = Modifier.weight(1f)
         ) {
         items(categories) { catName ->
@@ -1648,92 +1642,87 @@ private fun CategoryFilterRow(
             FocusClickSoundObserver(isFocused)
             val count = categoryCounts[catName] ?: 0
             val chipScale by animateFloatAsState(
-                targetValue = if (isFocused && !reduceMotion) 1.07f else 1f,
+                targetValue = if (isFocused && !reduceMotion) 1.05f else 1f,
                 animationSpec = spring(dampingRatio = 0.65f, stiffness = 420f),
                 label = "chipScale"
             )
             val chipBg by animateColorAsState(
                 targetValue = when {
                     isFocused -> accentColor
-                    isSelected -> accentColor.copy(alpha = 0.88f)
-                    else -> TvSurfaceVariant.copy(alpha = 0.65f)
+                    isSelected -> Color.White.copy(alpha = 0.08f)
+                    else -> Color.Transparent
                 },
-                animationSpec = tween(durationMillis = if (reduceMotion) 0 else 160),
+                animationSpec = tween(durationMillis = if (reduceMotion) 0 else 150),
                 label = "chipBg"
             )
             val chipBorder by animateColorAsState(
                 targetValue = when {
-                    isFocused -> Color.White.copy(alpha = 0.78f)
-                    isSelected -> accentColor.copy(alpha = 0.55f)
-                    else -> Color.White.copy(alpha = 0.1f)
+                    isFocused -> Color.White.copy(alpha = 0.85f)
+                    else -> Color.Transparent
                 },
-                animationSpec = tween(durationMillis = if (reduceMotion) 0 else 160),
+                animationSpec = tween(durationMillis = if (reduceMotion) 0 else 150),
                 label = "chipBorder"
             )
 
-            val iconVector = when (catName) {
-                "All" -> Icons.Default.Apps
-                "Favorites" -> Icons.Default.Star
-                "Games" -> Icons.Default.SportsEsports
-                "Media" -> Icons.Default.PermMedia
-                "Tools" -> Icons.Default.Build
-                "TV Apps" -> Icons.Default.Tv
-                "Sideloaded" -> Icons.Default.Android
-                "Streaming" -> Icons.Default.PlayArrow
-                "System" -> Icons.Default.Settings
-                else -> Icons.Default.Folder
-            }
-
             val localizedTitle = localizedCategoryName(catName)
 
-            Box(
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier
                     .scale(chipScale)
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .background(chipBg)
-                    .border(1.dp, chipBorder, RoundedCornerShape(20.dp))
+                    .border(1.dp, chipBorder, RoundedCornerShape(10.dp))
                     .onFocusChanged { isFocused = it.isFocused }
                     .focusable()
                     .clickable { onSelectCategory(catName) }
-                    .padding(horizontal = 14.dp, vertical = 7.dp)
-                    .testTag("category_chip_$catName"),
-                contentAlignment = Alignment.Center
+                    .padding(horizontal = 12.dp, vertical = 5.dp)
+                    .testTag("category_chip_$catName")
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = iconVector,
-                        contentDescription = localizedTitle,
-                        tint = if (isFocused || isSelected) Color.Black else (if (catName == "Favorites") Color(0xFFF59E0B) else Color.White.copy(alpha = 0.9f)),
-                        modifier = Modifier.size(15.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    if (catName == "Favorites") {
+                        Icon(
+                            imageVector = Icons.Default.Star,
+                            contentDescription = localizedTitle,
+                            tint = if (isFocused) Color.Black else Color(0xFFF59E0B),
+                            modifier = Modifier.size(13.dp)
+                        )
+                        Spacer(modifier = Modifier.width(5.dp))
+                    }
 
                     Text(
                         text = localizedTitle,
-                        color = if (isFocused || isSelected) Color.Black else Color.White,
+                        color = when {
+                            isFocused -> Color.Black
+                            isSelected -> Color.White
+                            else -> Color.White.copy(alpha = 0.64f)
+                        },
                         fontWeight = if (isSelected || isFocused) FontWeight.Bold else FontWeight.Medium,
-                        fontSize = 13.sp
+                        fontSize = 12.sp
                     )
 
                     if (count > 0) {
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(
-                                    if (isFocused || isSelected) Color.Black.copy(alpha = 0.2f) else Color.White.copy(alpha = 0.15f)
-                                )
-                                .padding(horizontal = 6.dp, vertical = 1.dp)
-                        ) {
-                            Text(
-                                text = count.toString(),
-                                color = if (isFocused || isSelected) Color.Black else Color.White.copy(alpha = 0.8f),
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
+                        Spacer(modifier = Modifier.width(5.dp))
+                        Text(
+                            text = count.toString(),
+                            color = when {
+                                isFocused -> Color.Black.copy(alpha = 0.72f)
+                                isSelected -> accentColor
+                                else -> Color.White.copy(alpha = 0.42f)
+                            },
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
                     }
                 }
+                Spacer(modifier = Modifier.height(3.dp))
+                Box(
+                    modifier = Modifier
+                        .width(if (isSelected && !isFocused) 24.dp else 0.dp)
+                        .height(2.5.dp)
+                        .clip(RoundedCornerShape(2.dp))
+                        .background(accentColor)
+                )
             }
         }
         }
@@ -1749,7 +1738,7 @@ private fun CategoryFilterRow(
                 label = "addUrlPillScale"
             )
             val addUrlBg by animateColorAsState(
-                targetValue = if (isAddUrlFocused) accentColor else TvSurfaceVariant.copy(alpha = 0.72f),
+                targetValue = if (isAddUrlFocused) accentColor else Color.White.copy(alpha = 0.06f),
                 animationSpec = tween(durationMillis = if (reduceMotion) 0 else 160),
                 label = "addUrlPillBg"
             )
@@ -1757,17 +1746,17 @@ private fun CategoryFilterRow(
                 modifier = Modifier
                     .scale(addUrlScale)
                     .minimumInteractiveComponentSize()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .background(addUrlBg)
                     .border(
                         width = 1.dp,
-                        color = if (isAddUrlFocused) Color.White.copy(alpha = 0.78f) else accentColor.copy(alpha = 0.42f),
-                        shape = RoundedCornerShape(20.dp)
+                        color = if (isAddUrlFocused) Color.White.copy(alpha = 0.85f) else Color.White.copy(alpha = 0.14f),
+                        shape = RoundedCornerShape(10.dp)
                     )
                     .onFocusChanged { isAddUrlFocused = it.isFocused }
                     .focusable()
                     .clickable { onAddWebShortcut() }
-                    .padding(horizontal = 12.dp, vertical = 7.dp)
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
                     .testTag("btn_quick_add_url"),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -1804,24 +1793,24 @@ private fun CategoryFilterRow(
             else -> stringResource(R.string.sort_alphabetical_short)
         }
         val sortPillBg by animateColorAsState(
-            targetValue = if (isSortPillFocused) accentColor else TvSurfaceVariant.copy(alpha = 0.72f),
+            targetValue = if (isSortPillFocused) accentColor else Color.White.copy(alpha = 0.06f),
             animationSpec = tween(durationMillis = if (reduceMotion) 0 else 160),
             label = "sortPillBg"
         )
         Row(
             modifier = Modifier
                 .scale(sortPillScale)
-                .clip(RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(10.dp))
                 .background(sortPillBg)
                 .border(
                     width = 1.dp,
-                    color = if (isSortPillFocused) Color.White.copy(alpha = 0.78f) else accentColor.copy(alpha = 0.42f),
-                    shape = RoundedCornerShape(20.dp)
+                    color = if (isSortPillFocused) Color.White.copy(alpha = 0.85f) else Color.White.copy(alpha = 0.14f),
+                    shape = RoundedCornerShape(10.dp)
                 )
                 .onFocusChanged { isSortPillFocused = it.isFocused }
                 .focusable()
                 .clickable { onCycleSortOrder() }
-                .padding(horizontal = 12.dp, vertical = 7.dp)
+                .padding(horizontal = 10.dp, vertical = 6.dp)
                 .testTag("quick_sort_pill"),
             verticalAlignment = Alignment.CenterVertically
         ) {

@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Dahili Depolama</string>
     <string name="media_folder_movies">Filmler</string>
     <string name="media_folder_downloads">İndirilenler</string>
+    <string name="media_all_library">Tüm Video ve Müzikler</string>
+    <string name="media_all_library_sub">TV ve USB\'de tarandı</string>
+    <string name="media_vol_sub_tv">Dahili TV depolama</string>
+    <string name="media_vol_sub_usb">Harici USB sürücü</string>
+    <string name="media_vol_sub_movies">Kayıtlı filmler</string>
+    <string name="media_vol_sub_downloads">İndirilen dosyalar</string>
+    <string name="media_library_empty">Henüz yerel video veya şarkı bulunamadı. USB takın, ev bilgisayarı bağlayın veya soldan dosya seçin.</string>
 </resources>

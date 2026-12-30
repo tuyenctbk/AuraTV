@@ -313,8 +313,60 @@ fun SettingsSidebar(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
+                // 4-Category Quick Tab Strip so everyday users find any setting in 1 click
+                var selectedSettingsTab by remember { mutableIntStateOf(0) }
+                val settingsTabs = listOf(
+                    stringResource(R.string.settings_tab_display),
+                    stringResource(R.string.settings_tab_ambient),
+                    stringResource(R.string.settings_tab_privacy),
+                    stringResource(R.string.settings_tab_storage)
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Color.White.copy(alpha = 0.05f))
+                        .padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    settingsTabs.forEachIndexed { idx, tabLabel ->
+                        val isSelected = selectedSettingsTab == idx
+                        var isTabFocused by remember { mutableStateOf(false) }
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(9.dp))
+                                .background(
+                                    when {
+                                        isTabFocused -> Color.White
+                                        isSelected -> accentColor
+                                        else -> Color.Transparent
+                                    }
+                                )
+                                .onFocusChanged { isTabFocused = it.isFocused }
+                                .focusable()
+                                .clickable { selectedSettingsTab = idx }
+                                .padding(vertical = 8.dp)
+                                .testTag("settings_tab_$idx")
+                        ) {
+                            Text(
+                                text = tabLabel,
+                                color = if (isSelected || isTabFocused) Color.Black else Color.White.copy(alpha = 0.78f),
+                                fontSize = 11.sp,
+                                fontWeight = if (isSelected || isTabFocused) FontWeight.Bold else FontWeight.Medium,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                if (selectedSettingsTab == 0) {
                 // Section 1: UI Layout
                 SettingsSectionHeader(icon = Icons.Default.Tv, title = stringResource(R.string.section_grid_display), accentColor = accentColor)
 
@@ -730,9 +782,10 @@ fun SettingsSidebar(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(10.dp))
+                } // end Tab 0 part 1
 
-                // App Visibility & Folder Shortcuts
+                if (selectedSettingsTab == 2) {
+                // App Visibility, Vault & Guest Mode (Privacy & Family)
                 if (onOpenAppVisibilityManager != null || onOpenFolderManager != null || onOpenGuestModeManager != null || onOpenAddWebShortcut != null) {
                     Text(
                         text = stringResource(R.string.app_folder_org),
@@ -1026,6 +1079,9 @@ fun SettingsSidebar(
                     }
                 }
 
+                } // end Tab 2
+
+                if (selectedSettingsTab == 1) {
                 if (onOpenDisplaySettings != null || onOpenSoundSettings != null || onOpenBluetoothSettings != null || onOpenSystemSettings != null) {
                     Spacer(modifier = Modifier.height(14.dp))
                     SettingsSectionHeader(
@@ -1360,6 +1416,9 @@ fun SettingsSidebar(
                     }
                 }
 
+                } // end Tab 1
+
+                if (selectedSettingsTab == 0) {
                 HorizontalDivider(
                     modifier = Modifier.padding(vertical = 16.dp),
                     color = Color.White.copy(alpha = 0.1f)
@@ -1750,297 +1809,47 @@ fun SettingsSidebar(
                     )
                 }
 
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 16.dp),
-                    color = Color.White.copy(alpha = 0.1f)
-                )
+                } // end Tab 0 part 2
 
-                // Section 5: Storage Cleanup Utility
-                SettingsSectionHeader(icon = Icons.Default.CleaningServices, title = stringResource(R.string.section_storage_cleanup), accentColor = accentColor)
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                if (onSelectMediaCacheCapMb != null) {
-                    Text(
-                        text = stringResource(R.string.media_cache_cap_title),
-                        color = Color.White,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Text(
-                        text = stringResource(R.string.media_cache_cap_usage_format, cacheUsageMb, mediaCacheCapMb),
-                        color = Color.White.copy(alpha = 0.55f),
-                        fontSize = 10.sp
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        listOf(50, 150, 250, 500).forEach { cap ->
-                            val isSelected = mediaCacheCapMb == cap
-                            var isCapFocused by remember { mutableStateOf(false) }
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(34.dp)
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(if (isCapFocused) Color.White else if (isSelected) accentColor else TvSurfaceVariant)
-                                    .onFocusChanged { isCapFocused = it.isFocused }
-                                    .focusable()
-                                    .clickable { onSelectMediaCacheCapMb(cap) }
-                                    .testTag("cache_cap_$cap"),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "${cap}MB",
-                                    color = if (isCapFocused || isSelected) Color.Black else Color.White,
-                                    fontSize = 10.sp,
-                                    fontWeight = FontWeight.Bold
-                                )
+                if (selectedSettingsTab == 3) {
+                    SettingsStorageTab(
+                        accentColor = accentColor,
+                        mediaCacheCapMb = mediaCacheCapMb,
+                        cacheUsageMb = cacheUsageMb,
+                        onSelectMediaCacheCapMb = onSelectMediaCacheCapMb,
+                        onClearCache = onClearCache,
+                        hasBackupGenerator = onGenerateBackupJson != null,
+                        onSaveBackupAs = {
+                            try {
+                                saveBackupAsLauncher.launch("auratv_backup.json")
+                            } catch (_: Exception) {
+                                onExportBackup()
                             }
-                        }
-                    }
-                    Spacer(modifier = Modifier.height(10.dp))
-                }
-
-                Text(
-                    text = stringResource(R.string.image_cache_cleaner_title),
-                    color = Color.White,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = stringResource(R.string.image_cache_cleaner_desc),
-                    color = Color.White.copy(alpha = 0.5f),
-                    fontSize = 10.sp,
-                    lineHeight = 14.sp
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                var isClearCacheFocused by remember { mutableStateOf(false) }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(if (isClearCacheFocused) accentColor else TvSurfaceVariant)
-                        .onFocusChanged { isClearCacheFocused = it.isFocused }
-                        .focusable()
-                        .clickable { onClearCache?.invoke() }
-                        .padding(vertical = 11.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.CleaningServices,
-                            contentDescription = stringResource(R.string.clear_cache),
-                            tint = if (isClearCacheFocused) Color.Black else accentColor,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = stringResource(R.string.clear_coil_cache_btn),
-                            color = if (isClearCacheFocused) Color.Black else Color.White,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp
-                        )
-                    }
-                }
-
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 16.dp),
-                    color = Color.White.copy(alpha = 0.1f)
-                )
-
-                // Section 6: Backup & Help
-                SettingsSectionHeader(icon = Icons.Default.Save, title = stringResource(R.string.section_backup_help), accentColor = accentColor)
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                if (onGenerateBackupJson != null) {
-                    var isSaveAsFocused by remember { mutableStateOf(false) }
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (isSaveAsFocused) accentColor else accentColor.copy(alpha = 0.18f))
-                            .border(1.dp, accentColor.copy(alpha = if (isSaveAsFocused) 1f else 0.45f), RoundedCornerShape(10.dp))
-                            .onFocusChanged { isSaveAsFocused = it.isFocused }
-                            .focusable()
-                            .clickable {
-                                try {
-                                    saveBackupAsLauncher.launch("auratv_backup.json")
-                                } catch (_: Exception) {
-                                    onExportBackup()
-                                }
+                        },
+                        onExportBackup = onExportBackup,
+                        hasImportBackup = onImportBackup != null,
+                        onLaunchImportPicker = {
+                            try {
+                                backupPickerLauncher.launch(arrayOf("application/json", "text/*", "application/octet-stream"))
+                            } catch (_: Exception) {
+                                Toast.makeText(context, context.getString(R.string.picker_unavailable), Toast.LENGTH_SHORT).show()
                             }
-                            .padding(vertical = 12.dp)
-                            .testTag("btn_save_backup_as"),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = stringResource(R.string.backup_save_as_btn),
-                            color = if (isSaveAsFocused) Color.Black else accentColor,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-                }
-
-                var isExportFocused by remember { mutableStateOf(false) }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(if (isExportFocused) accentColor else TvSurfaceVariant)
-                        .onFocusChanged { isExportFocused = it.isFocused }
-                        .focusable()
-                        .clickable { onExportBackup() }
-                        .padding(vertical = 12.dp)
-                        .testTag("btn_export_backup"),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = stringResource(R.string.export_backup_btn),
-                        color = if (isExportFocused) Color.Black else Color.White,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 12.sp
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                if (onImportBackup != null) {
-                    var isImportFocused by remember { mutableStateOf(false) }
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (isImportFocused) accentColor else TvSurfaceVariant)
-                            .onFocusChanged { isImportFocused = it.isFocused }
-                            .focusable()
-                            .clickable {
-                                try {
-                                    backupPickerLauncher.launch(arrayOf("application/json", "text/*", "application/octet-stream"))
-                                } catch (e: Exception) {
-                                    Toast.makeText(context, context.getString(R.string.picker_unavailable), Toast.LENGTH_SHORT).show()
-                                }
-                            }
-                            .padding(vertical = 10.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = stringResource(R.string.backup_import),
-                            color = if (isImportFocused) Color.Black else Color.White,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp
-                        )
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-                }
-
-                var isResetFocused by remember { mutableStateOf(false) }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(if (isResetFocused) Color(0xFFEF4444) else Color(0xFFEF4444).copy(alpha = 0.14f))
-                        .border(1.dp, Color(0xFFEF4444).copy(alpha = if (isResetFocused) 1f else 0.35f), RoundedCornerShape(10.dp))
-                        .onFocusChanged { isResetFocused = it.isFocused }
-                        .focusable()
-                        .clickable { showResetConfirmDialog = true }
-                        .padding(vertical = 10.dp)
-                        .testTag("btn_reset_all_metadata"),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = stringResource(R.string.reset_all_banners_btn),
-                        color = if (isResetFocused) Color.Black else Color(0xFFF87171),
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 12.sp
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                var isHelpBtnFocused by remember { mutableStateOf(false) }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(if (isHelpBtnFocused) accentColor else TvSurfaceVariant)
-                        .onFocusChanged { isHelpBtnFocused = it.isFocused }
-                        .focusable()
-                        .clickable { onOpenHelp?.invoke() }
-                        .padding(vertical = 10.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.HelpOutline,
-                            contentDescription = stringResource(R.string.remote_guide),
-                            tint = if (isHelpBtnFocused) Color.Black else accentColor,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = stringResource(R.string.remote_shortcuts_legend_btn),
-                            color = if (isHelpBtnFocused) Color.Black else Color.White,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp
-                        )
-                    }
-                }
-
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 16.dp),
-                    color = Color.White.copy(alpha = 0.1f)
-                )
-
-                // Section 7: About Aura TV
-                SettingsSectionHeader(icon = Icons.Default.Shield, title = stringResource(R.string.section_about), accentColor = accentColor)
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                var isVersionFocused by remember { mutableStateOf(false) }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (isVersionFocused) accentColor else Color.Transparent)
-                        .onFocusChanged { isVersionFocused = it.isFocused }
-                        .focusable()
-                        .clickable {
+                        },
+                        onRequestReset = { showResetConfirmDialog = true },
+                        onOpenHelp = onOpenHelp,
+                        onVersionClick = {
                             versionClickCount++
                             if (versionClickCount >= 5) {
                                 versionClickCount = 0
                                 onToggleVaultUnlock()
                             }
                         }
-                        .padding(vertical = 6.dp)
-                ) {
-                    Column {
-                        Text(
-                            text = stringResource(R.string.about_app_title, BuildConfig.VERSION_NAME),
-                            color = if (isVersionFocused) Color.Black else Color.White.copy(alpha = 0.8f),
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = stringResource(R.string.about_app_desc),
-                            color = if (isVersionFocused) Color.Black.copy(alpha = 0.8f) else Color.White.copy(alpha = 0.5f),
-                            fontSize = 10.sp
-                        )
-                    }
-                }
-            }
+                    )
                 }
             }
         }
+    }
+    }
     }
 
     if (showResetConfirmDialog) {
@@ -2264,6 +2073,269 @@ fun SettingsSidebar(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun SettingsStorageTab(
+    accentColor: Color,
+    mediaCacheCapMb: Int,
+    cacheUsageMb: Float,
+    onSelectMediaCacheCapMb: ((Int) -> Unit)?,
+    onClearCache: (() -> Unit)?,
+    hasBackupGenerator: Boolean,
+    onSaveBackupAs: () -> Unit,
+    onExportBackup: () -> Unit,
+    hasImportBackup: Boolean,
+    onLaunchImportPicker: () -> Unit,
+    onRequestReset: () -> Unit,
+    onOpenHelp: (() -> Unit)?,
+    onVersionClick: () -> Unit
+) {
+    SettingsSectionHeader(icon = Icons.Default.CleaningServices, title = stringResource(R.string.section_storage_cleanup), accentColor = accentColor)
+    Spacer(modifier = Modifier.height(8.dp))
+
+    if (onSelectMediaCacheCapMb != null) {
+        Text(
+            text = stringResource(R.string.media_cache_cap_title),
+            color = Color.White,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+        Text(
+            text = stringResource(R.string.media_cache_cap_usage_format, cacheUsageMb, mediaCacheCapMb),
+            color = Color.White.copy(alpha = 0.55f),
+            fontSize = 10.sp
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            listOf(50, 150, 250, 500).forEach { cap ->
+                val isSelected = mediaCacheCapMb == cap
+                var isCapFocused by remember { mutableStateOf(false) }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(34.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(if (isCapFocused) Color.White else if (isSelected) accentColor else TvSurfaceVariant)
+                        .onFocusChanged { isCapFocused = it.isFocused }
+                        .focusable()
+                        .clickable { onSelectMediaCacheCapMb(cap) }
+                        .testTag("cache_cap_$cap"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "${cap}MB",
+                        color = if (isCapFocused || isSelected) Color.Black else Color.White,
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+    }
+
+    Text(
+        text = stringResource(R.string.image_cache_cleaner_title),
+        color = Color.White,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.SemiBold
+    )
+    Text(
+        text = stringResource(R.string.image_cache_cleaner_desc),
+        color = Color.White.copy(alpha = 0.5f),
+        fontSize = 10.sp,
+        lineHeight = 14.sp
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+
+    var isClearCacheFocused by remember { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (isClearCacheFocused) accentColor else TvSurfaceVariant)
+            .onFocusChanged { isClearCacheFocused = it.isFocused }
+            .focusable()
+            .clickable { onClearCache?.invoke() }
+            .padding(vertical = 11.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = Icons.Default.CleaningServices,
+                contentDescription = stringResource(R.string.clear_cache),
+                tint = if (isClearCacheFocused) Color.Black else accentColor,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = stringResource(R.string.clear_coil_cache_btn),
+                color = if (isClearCacheFocused) Color.Black else Color.White,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp
+            )
+        }
+    }
+
+    HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp), color = Color.White.copy(alpha = 0.1f))
+    SettingsSectionHeader(icon = Icons.Default.Save, title = stringResource(R.string.section_backup_help), accentColor = accentColor)
+    Spacer(modifier = Modifier.height(8.dp))
+
+    if (hasBackupGenerator) {
+        var isSaveAsFocused by remember { mutableStateOf(false) }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .background(if (isSaveAsFocused) accentColor else accentColor.copy(alpha = 0.18f))
+                .border(1.dp, accentColor.copy(alpha = if (isSaveAsFocused) 1f else 0.45f), RoundedCornerShape(10.dp))
+                .onFocusChanged { isSaveAsFocused = it.isFocused }
+                .focusable()
+                .clickable { onSaveBackupAs() }
+                .padding(vertical = 12.dp)
+                .testTag("btn_save_backup_as"),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = stringResource(R.string.backup_save_as_btn),
+                color = if (isSaveAsFocused) Color.Black else accentColor,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+
+    var isExportFocused by remember { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (isExportFocused) accentColor else TvSurfaceVariant)
+            .onFocusChanged { isExportFocused = it.isFocused }
+            .focusable()
+            .clickable { onExportBackup() }
+            .padding(vertical = 12.dp)
+            .testTag("btn_export_backup"),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = stringResource(R.string.export_backup_btn),
+            color = if (isExportFocused) Color.Black else Color.White,
+            fontWeight = FontWeight.Bold,
+            fontSize = 12.sp
+        )
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+
+    if (hasImportBackup) {
+        var isImportFocused by remember { mutableStateOf(false) }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .background(if (isImportFocused) accentColor else TvSurfaceVariant)
+                .onFocusChanged { isImportFocused = it.isFocused }
+                .focusable()
+                .clickable { onLaunchImportPicker() }
+                .padding(vertical = 10.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = stringResource(R.string.backup_import),
+                color = if (isImportFocused) Color.Black else Color.White,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp
+            )
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+    }
+
+    var isResetFocused by remember { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (isResetFocused) Color(0xFFEF4444) else Color(0xFFEF4444).copy(alpha = 0.14f))
+            .border(1.dp, Color(0xFFEF4444).copy(alpha = if (isResetFocused) 1f else 0.35f), RoundedCornerShape(10.dp))
+            .onFocusChanged { isResetFocused = it.isFocused }
+            .focusable()
+            .clickable { onRequestReset() }
+            .padding(vertical = 10.dp)
+            .testTag("btn_reset_all_metadata"),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = stringResource(R.string.reset_all_banners_btn),
+            color = if (isResetFocused) Color.Black else Color(0xFFF87171),
+            fontWeight = FontWeight.Bold,
+            fontSize = 12.sp
+        )
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+
+    var isHelpBtnFocused by remember { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(if (isHelpBtnFocused) accentColor else TvSurfaceVariant)
+            .onFocusChanged { isHelpBtnFocused = it.isFocused }
+            .focusable()
+            .clickable { onOpenHelp?.invoke() }
+            .padding(vertical = 10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.HelpOutline,
+                contentDescription = stringResource(R.string.remote_guide),
+                tint = if (isHelpBtnFocused) Color.Black else accentColor,
+                modifier = Modifier.size(16.dp)
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = stringResource(R.string.remote_shortcuts_legend_btn),
+                color = if (isHelpBtnFocused) Color.Black else Color.White,
+                fontWeight = FontWeight.Bold,
+                fontSize = 12.sp
+            )
+        }
+    }
+
+    HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp), color = Color.White.copy(alpha = 0.1f))
+    SettingsSectionHeader(icon = Icons.Default.Shield, title = stringResource(R.string.section_about), accentColor = accentColor)
+    Spacer(modifier = Modifier.height(6.dp))
+
+    var isVersionFocused by remember { mutableStateOf(false) }
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(if (isVersionFocused) accentColor else Color.Transparent)
+            .onFocusChanged { isVersionFocused = it.isFocused }
+            .focusable()
+            .clickable { onVersionClick() }
+            .padding(vertical = 6.dp)
+    ) {
+        Column {
+            Text(
+                text = stringResource(R.string.about_app_title, BuildConfig.VERSION_NAME),
+                color = if (isVersionFocused) Color.Black else Color.White.copy(alpha = 0.8f),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = stringResource(R.string.about_app_desc),
+                color = if (isVersionFocused) Color.Black.copy(alpha = 0.8f) else Color.White.copy(alpha = 0.5f),
+                fontSize = 10.sp
+            )
         }
     }
 }

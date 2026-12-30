@@ -1,12 +1,15 @@
 package com.soloprono.auratv.feature.lounge.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
@@ -64,6 +67,12 @@ fun AetherBlackoutOverlay(
     BackHandler { onWake() }
     val focusRequester = remember { FocusRequester() }
     var timeText by remember { mutableStateOf("") }
+    var showWakeHint by remember { mutableStateOf(true) }
+
+    LaunchedEffect(Unit) {
+        delay(6_000L)
+        showWakeHint = false
+    }
 
     LaunchedEffect(use24HourClock) {
         runCatching { focusRequester.requestFocus() }
@@ -142,12 +151,18 @@ fun AetherBlackoutOverlay(
                 )
             }
             Spacer(modifier = Modifier.height(14.dp))
-            Text(
-                text = if (isAudioPlaying) stringResource(R.string.lounge_blackout_wake_hint) else stringResource(R.string.lounge_blackout_idle_hint),
-                color = Color.White.copy(alpha = 0.16f),
-                fontSize = 11.sp,
-                modifier = Modifier.padding(horizontal = 24.dp)
-            )
+            AnimatedVisibility(
+                visible = showWakeHint,
+                enter = fadeIn(tween(200)),
+                exit = fadeOut(tween(1200))
+            ) {
+                Text(
+                    text = if (isAudioPlaying) stringResource(R.string.lounge_blackout_wake_hint) else stringResource(R.string.lounge_blackout_idle_hint),
+                    color = Color.White.copy(alpha = 0.16f),
+                    fontSize = 11.sp,
+                    modifier = Modifier.padding(horizontal = 24.dp)
+                )
+            }
         }
     }
     }

@@ -42,4 +42,11 @@
     <string name="media_internal_storage">Internal Storage</string>
     <string name="media_folder_movies">Movies</string>
     <string name="media_folder_downloads">Downloads</string>
+    <string name="media_all_library">All Videos &amp; Music</string>
+    <string name="media_all_library_sub">Scanned across TV &amp; USB storage</string>
+    <string name="media_vol_sub_tv">Built-in TV storage</string>
+    <string name="media_vol_sub_usb">External USB drive</string>
+    <string name="media_vol_sub_movies">Saved movies &amp; clips</string>
+    <string name="media_vol_sub_downloads">Downloaded media files</string>
+    <string name="media_library_empty">No local videos or songs found yet. Plug in a USB drive, connect a home PC folder, or pick a file on the left.</string>
 </resources>

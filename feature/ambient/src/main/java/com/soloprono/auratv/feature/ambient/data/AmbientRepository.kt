@@ -234,7 +234,11 @@ class AmbientRepository(context: Context? = null) {
     suspend fun fetchTodayInHistory(): List<AmbientHistoryItem> = withContext(Dispatchers.IO) {
         try {
             val response = historyApi.getTodayInHistory()
-            val sensitiveKeywords = listOf("massacre", "crucif", "behead", "genocide", "slaughter", "assassinat", "executed", "hanging", "lynch")
+            val sensitiveKeywords = listOf(
+                "massacre", "crucif", "behead", "genocide", "slaughter", "assassinat",
+                "executed", "hanging", "lynch", "kill", "murder", "battle", "war ",
+                "wars ", "bomb", "invasion", "riot", "died", "death", "suicide", "terror"
+            )
             fun isFamilyFriendly(text: String): Boolean {
                 val lower = text.lowercase()
                 return sensitiveKeywords.none { it in lower }

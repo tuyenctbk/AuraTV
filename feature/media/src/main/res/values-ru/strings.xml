@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Внутреннее хранилище</string>
     <string name="media_folder_movies">Фильмы</string>
     <string name="media_folder_downloads">Загрузки</string>
+    <string name="media_all_library">Все видео и музыка</string>
+    <string name="media_all_library_sub">На ТВ и USB-накопителях</string>
+    <string name="media_vol_sub_tv">Встроенная память ТВ</string>
+    <string name="media_vol_sub_usb">Внешний USB-накопитель</string>
+    <string name="media_vol_sub_movies">Фильмы и ролики</string>
+    <string name="media_vol_sub_downloads">Загруженные файлы</string>
+    <string name="media_library_empty">Локальные видео и музыка не найдены. Подключите USB, папку ПК или выберите файл слева.</string>
 </resources>

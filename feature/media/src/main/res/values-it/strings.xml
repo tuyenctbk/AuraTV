@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Archiviazione interna</string>
     <string name="media_folder_movies">Film</string>
     <string name="media_folder_downloads">Download</string>
+    <string name="media_all_library">Tutti i video e musica</string>
+    <string name="media_all_library_sub">Scansionati su TV e USB</string>
+    <string name="media_vol_sub_tv">Memoria interna TV</string>
+    <string name="media_vol_sub_usb">Unità USB esterna</string>
+    <string name="media_vol_sub_movies">Film e video</string>
+    <string name="media_vol_sub_downloads">File scaricati</string>
+    <string name="media_library_empty">Nessun video o brano locale trovato. Collega una chiavetta USB, un PC domestico o scegli un file.</string>
 </resources>

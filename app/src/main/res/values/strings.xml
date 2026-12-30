@@ -570,7 +570,11 @@
     <string name="onboarding_pillar_media">Media Hub</string>
     <string name="soloprono_open_badge">OPEN</string>
     <string name="soloprono_free_badge">FREE</string>
-    <string name="soloprono_dpad_arcade_desc">Retro TV mini-games built for D-pad remotes</string>
-    <string name="soloprono_horizon_tv_desc">24/7 broadcast weather &amp; live Doppler radar</string>
-    <string name="soloprono_retrotoon_tv_desc">Classic public-domain cartoons on Leanback TV</string>
+    <string name="soloprono_dpad_arcade_desc">Retro D-pad TV mini-games</string>
+    <string name="soloprono_horizon_tv_desc">24/7 live weather &amp; radar</string>
+    <string name="soloprono_retrotoon_tv_desc">Classic public-domain cartoons</string>
+    <string name="settings_tab_display">Display</string>
+    <string name="settings_tab_ambient">Screen Care</string>
+    <string name="settings_tab_privacy">Privacy</string>
+    <string name="settings_tab_storage">Storage</string>
 </resources>

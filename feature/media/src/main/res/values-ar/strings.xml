@@ -43,4 +43,11 @@
     <string name="media_internal_storage">التخزين الداخلي</string>
     <string name="media_folder_movies">أفلام</string>
     <string name="media_folder_downloads">التنزيلات</string>
+    <string name="media_all_library">كل الفيديوهات والموسيقى</string>
+    <string name="media_all_library_sub">ممسوح من التلفاز و USB</string>
+    <string name="media_vol_sub_tv">تخزين التلفاز الداخلي</string>
+    <string name="media_vol_sub_usb">محرك USB خارجي</string>
+    <string name="media_vol_sub_movies">الأفلام والمقاطع</string>
+    <string name="media_vol_sub_downloads">الملفات المحمّلة</string>
+    <string name="media_library_empty">لا توجد فيديوهات أو أغانٍ محلية بعد. وصّل USB أو مجلد كمبيوتر أو اختر ملفاً من القائمة.</string>
 </resources>

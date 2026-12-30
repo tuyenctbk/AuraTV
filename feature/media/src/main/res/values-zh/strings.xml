@@ -43,4 +43,11 @@
     <string name="media_internal_storage">内部存储</string>
     <string name="media_folder_movies">电影</string>
     <string name="media_folder_downloads">下载</string>
+    <string name="media_all_library">所有视频和音乐</string>
+    <string name="media_all_library_sub">已扫描电视与 USB</string>
+    <string name="media_vol_sub_tv">电视内置存储</string>
+    <string name="media_vol_sub_usb">外接 USB 设备</string>
+    <string name="media_vol_sub_movies">已保存影片</string>
+    <string name="media_vol_sub_downloads">已下载文件</string>
+    <string name="media_library_empty">暂未找到本地视频或音乐。请插入 USB 设备、连接家庭电脑或在左侧选择文件。</string>
 </resources>

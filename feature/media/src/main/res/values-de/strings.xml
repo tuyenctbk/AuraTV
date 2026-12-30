@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Interner Speicher</string>
     <string name="media_folder_movies">Filme</string>
     <string name="media_folder_downloads">Downloads</string>
+    <string name="media_all_library">Alle Videos &amp; Musik</string>
+    <string name="media_all_library_sub">Auf TV &amp; USB gescannt</string>
+    <string name="media_vol_sub_tv">Interner TV-Speicher</string>
+    <string name="media_vol_sub_usb">Externes USB-Laufwerk</string>
+    <string name="media_vol_sub_movies">Filme &amp; Clips</string>
+    <string name="media_vol_sub_downloads">Heruntergeladene Dateien</string>
+    <string name="media_library_empty">Noch keine lokalen Videos oder Songs gefunden. Schließen Sie ein USB-Laufwerk oder einen PC an.</string>
 </resources>

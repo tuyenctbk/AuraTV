@@ -207,4 +207,8 @@
     <string name="soloprono_dpad_arcade_desc">D-pad రిమోట్‌ల కోసం రూపొందించబడిన రెట్రో టీవీ మినీ-గేమ్‌లు</string>
     <string name="soloprono_horizon_tv_desc">24/7 ప్రసార వాతావరణం &amp; ప్రత్యక్ష డాప్లర్ రాడార్</string>
     <string name="soloprono_retrotoon_tv_desc">లీన్‌బ్యాక్ టీవీలో క్లాసిక్ పబ్లిక్-డొమైన్ కార్టూన్‌లు</string>
+    <string name="settings_tab_display">డిస్‌ప్లే</string>
+    <string name="settings_tab_ambient">స్క్రీన్ కేర్</string>
+    <string name="settings_tab_privacy">గోప్యత</string>
+    <string name="settings_tab_storage">స్టోరేజ్</string>
 </resources>

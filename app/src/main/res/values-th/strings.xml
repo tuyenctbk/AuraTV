@@ -527,4 +527,8 @@
     <string name="soloprono_dpad_arcade_desc">มินิเกมทีวีย้อนยุคที่สร้างขึ้นสำหรับรีโมท D-pad</string>
     <string name="soloprono_horizon_tv_desc">สภาพอากาศที่ออกอากาศทุกวันตลอด 24 ชั่วโมงและเรดาร์ Doppler แบบสด</string>
     <string name="soloprono_retrotoon_tv_desc">การ์ตูนสาธารณะสุดคลาสสิกบน Leanback TV</string>
+    <string name="settings_tab_display">การแสดงผล</string>
+    <string name="settings_tab_ambient">ถนอมจอ</string>
+    <string name="settings_tab_privacy">ความเป็นส่วนตัว</string>
+    <string name="settings_tab_storage">ที่เก็บข้อมูล</string>
 </resources>

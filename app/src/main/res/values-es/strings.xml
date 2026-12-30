@@ -527,4 +527,8 @@
     <string name="soloprono_dpad_arcade_desc">Minijuegos de TV retro diseñados para controles remotos D-pad</string>
     <string name="soloprono_horizon_tv_desc">Transmisión meteorológica las 24 horas, los 7 días de la semana y radar Doppler en vivo</string>
     <string name="soloprono_retrotoon_tv_desc">Dibujos animados clásicos de dominio público en Leanback TV</string>
+    <string name="settings_tab_display">Pantalla</string>
+    <string name="settings_tab_ambient">Cuidado</string>
+    <string name="settings_tab_privacy">Privacidad</string>
+    <string name="settings_tab_storage">Almacenamiento</string>
 </resources>

@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Armazenamento Interno</string>
     <string name="media_folder_movies">Filmes</string>
     <string name="media_folder_downloads">Transferências</string>
+    <string name="media_all_library">Todos os vídeos e músicas</string>
+    <string name="media_all_library_sub">Escaneado na TV e USB</string>
+    <string name="media_vol_sub_tv">Armazenamento da TV</string>
+    <string name="media_vol_sub_usb">Unidade USB externa</string>
+    <string name="media_vol_sub_movies">Filmes e vídeos</string>
+    <string name="media_vol_sub_downloads">Arquivos baixados</string>
+    <string name="media_library_empty">Nenhum vídeo ou música local encontrado. Conecte um USB, adicione uma pasta do PC ou escolha um arquivo.</string>
 </resources>

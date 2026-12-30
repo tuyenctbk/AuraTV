@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Panloob na Imbakan</string>
     <string name="media_folder_movies">Mga pelikula</string>
     <string name="media_folder_downloads">Mga download</string>
+    <string name="media_all_library">Lahat ng Video at Musika</string>
+    <string name="media_all_library_sub">Na-scan sa TV at USB</string>
+    <string name="media_vol_sub_tv">Built-in na TV storage</string>
+    <string name="media_vol_sub_usb">External na USB drive</string>
+    <string name="media_vol_sub_movies">Mga naka-save na pelikula</string>
+    <string name="media_vol_sub_downloads">Mga na-download na file</string>
+    <string name="media_library_empty">Wala pang lokal na video o kanta. Magsaksak ng USB, kumonekta sa PC, o pumili ng file sa kaliwa.</string>
 </resources>

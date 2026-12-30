@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Belső tárhely</string>
     <string name="media_folder_movies">Filmek</string>
     <string name="media_folder_downloads">Letöltések</string>
+    <string name="media_all_library">Minden videó és zene</string>
+    <string name="media_all_library_sub">TV-n és USB-n keresve</string>
+    <string name="media_vol_sub_tv">Beépített TV-tárhely</string>
+    <string name="media_vol_sub_usb">Külső USB meghajtó</string>
+    <string name="media_vol_sub_movies">Mentett filmek</string>
+    <string name="media_vol_sub_downloads">Letöltött fájlok</string>
+    <string name="media_library_empty">Még nincs helyi videó vagy zene. Csatlakoztasson USB-t, hálózati mappát vagy válasszon fájlt.</string>
 </resources>

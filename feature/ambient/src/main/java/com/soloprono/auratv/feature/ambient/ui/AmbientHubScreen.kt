@@ -1,6 +1,7 @@
 package com.soloprono.auratv.feature.ambient.ui
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -36,11 +37,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -54,6 +60,7 @@ import com.soloprono.auratv.core.designsystem.tvFocusHighlight
 import com.soloprono.auratv.feature.ambient.R
 import com.soloprono.auratv.feature.ambient.data.AmbientLayoutMode
 import com.soloprono.auratv.feature.ambient.data.ambientWeatherConditionRes
+import kotlinx.coroutines.delay
 
 @Composable
 fun AmbientHubScreen(
@@ -65,10 +72,20 @@ fun AmbientHubScreen(
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    var showDock by remember { mutableStateOf(true) }
+    var dockInteractionTick by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(use24HourClock) {
         viewModel.ensureStarted(use24HourClock)
         viewModel.setClock24Hour(use24HourClock)
+    }
+
+    LaunchedEffect(dockInteractionTick, uiState.isSettingsOpen, uiState.inspectedWidget) {
+        showDock = true
+        if (!uiState.isSettingsOpen && uiState.inspectedWidget == null) {
+            delay(7_500L)
+            showDock = false
+        }
     }
 
     val shiftX by animateDpAsState(
@@ -85,6 +102,10 @@ fun AmbientHubScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
+            .onPreviewKeyEvent {
+                dockInteractionTick++
+                false
+            }
             .testTag("ambient_hub_screen")
     ) {
         AmbientBackdrop(
@@ -165,42 +186,48 @@ fun AmbientHubScreen(
                     }
                 } ?: Spacer(modifier = Modifier.width(1.dp))
 
+                AnimatedVisibility(
+                    visible = showDock,
+                    enter = fadeIn(tween(220)),
+                    exit = fadeOut(tween(500))
+                ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AmbientDockAction(
                         icon = Icons.Default.Image,
                         label = stringResource(R.string.ambient_next_art),
                         accentColor = accentColor,
                         reduceMotion = reduceMotion,
-                        onClick = { viewModel.nextWallpaper() }
+                        onClick = { dockInteractionTick++; viewModel.nextWallpaper() }
                     )
                     AmbientDockAction(
                         icon = Icons.Default.Dashboard,
                         label = stringResource(R.string.ambient_switch_layout),
                         accentColor = accentColor,
                         reduceMotion = reduceMotion,
-                        onClick = { viewModel.cycleLayoutMode() }
+                        onClick = { dockInteractionTick++; viewModel.cycleLayoutMode() }
                     )
                     AmbientDockAction(
                         icon = Icons.Default.NightsStay,
                         label = stringResource(R.string.ambient_preview_screensaver),
                         accentColor = accentColor,
                         reduceMotion = reduceMotion,
-                        onClick = onStartAmbientScreensaver
+                        onClick = { dockInteractionTick++; onStartAmbientScreensaver() }
                     )
                     AmbientDockAction(
                         icon = Icons.Default.Refresh,
                         label = stringResource(R.string.ambient_refresh_data),
                         accentColor = accentColor,
                         reduceMotion = reduceMotion,
-                        onClick = { viewModel.refreshAllData() }
+                        onClick = { dockInteractionTick++; viewModel.refreshAllData() }
                     )
                     AmbientDockAction(
                         icon = Icons.Default.Tune,
                         label = stringResource(R.string.ambient_customize),
                         accentColor = accentColor,
                         reduceMotion = reduceMotion,
-                        onClick = { viewModel.openSettings(true) }
+                        onClick = { dockInteractionTick++; viewModel.openSettings(true) }
                     )
+                }
                 }
             }
         }

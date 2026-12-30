@@ -250,4 +250,8 @@
     <string name="soloprono_dpad_arcade_desc">Ретро телевизионни мини игри, създадени за дистанционни D-pad</string>
     <string name="soloprono_horizon_tv_desc">Денонощно излъчване на времето и доплеров радар на живо</string>
     <string name="soloprono_retrotoon_tv_desc">Класически анимационни филми за обществено достояние на Leanback TV</string>
+    <string name="settings_tab_display">Екран</string>
+    <string name="settings_tab_ambient">Защита</string>
+    <string name="settings_tab_privacy">Поверителност</string>
+    <string name="settings_tab_storage">Памет</string>
 </resources>

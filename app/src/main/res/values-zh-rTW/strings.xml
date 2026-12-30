@@ -527,4 +527,8 @@
     <string name="soloprono_dpad_arcade_desc">專為 D-pad 遙控器打造的復古電視迷你遊戲</string>
     <string name="soloprono_horizon_tv_desc">24/7 廣播天氣和即時多普勒雷達</string>
     <string name="soloprono_retrotoon_tv_desc">Leanback TV 上的經典公共領域動畫片</string>
+    <string name="settings_tab_display">顯示</string>
+    <string name="settings_tab_ambient">護屏</string>
+    <string name="settings_tab_privacy">隱私</string>
+    <string name="settings_tab_storage">儲存空間</string>
 </resources>

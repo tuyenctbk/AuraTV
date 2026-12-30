@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Вътрешна памет</string>
     <string name="media_folder_movies">Филми</string>
     <string name="media_folder_downloads">Изтегляния</string>
+    <string name="media_all_library">Всички видеа и музика</string>
+    <string name="media_all_library_sub">Сканирани в ТВ и USB</string>
+    <string name="media_vol_sub_tv">Вградена ТВ памет</string>
+    <string name="media_vol_sub_usb">Външно USB устройство</string>
+    <string name="media_vol_sub_movies">Запазени филми</string>
+    <string name="media_vol_sub_downloads">Изтеглени файлове</string>
+    <string name="media_library_empty">Все още няма намерени локални видеа или песни. Свържете USB, папка от компютър или изберете файл.</string>
 </resources>

@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Pamięć wewnętrzna</string>
     <string name="media_folder_movies">Filmy</string>
     <string name="media_folder_downloads">Pliki do pobrania</string>
+    <string name="media_all_library">Wszystkie wideo i muzyka</string>
+    <string name="media_all_library_sub">Zeskanowane z TV i USB</string>
+    <string name="media_vol_sub_tv">Pamięć wewnętrzna TV</string>
+    <string name="media_vol_sub_usb">Zewnętrzny dysk USB</string>
+    <string name="media_vol_sub_movies">Zapisane filmy</string>
+    <string name="media_vol_sub_downloads">Pobrane pliki</string>
+    <string name="media_library_empty">Nie znaleziono lokalnych filmów ani muzyki. Podłącz USB, folder PC lub wybierz plik po lewej.</string>
 </resources>

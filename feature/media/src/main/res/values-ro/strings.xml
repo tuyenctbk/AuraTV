@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Stocare internă</string>
     <string name="media_folder_movies">Filme</string>
     <string name="media_folder_downloads">Descărcări</string>
+    <string name="media_all_library">Toate videourile și muzica</string>
+    <string name="media_all_library_sub">Scanat pe TV și USB</string>
+    <string name="media_vol_sub_tv">Stocare internă TV</string>
+    <string name="media_vol_sub_usb">Unitate USB externă</string>
+    <string name="media_vol_sub_movies">Filme și clipuri</string>
+    <string name="media_vol_sub_downloads">Fișiere descărcate</string>
+    <string name="media_library_empty">Nu au fost găsite videouri sau melodii locale. Conectează un USB, un PC sau alege un fișier.</string>
 </resources>

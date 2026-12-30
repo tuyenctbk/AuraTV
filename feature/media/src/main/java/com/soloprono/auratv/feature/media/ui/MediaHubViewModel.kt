@@ -36,7 +36,9 @@ data class MediaHubUiState(
     val continueWatching: List<MediaResumeItem> = emptyList(),
     val volumes: List<StorageVolumeRoot> = emptyList(),
     val smbShares: List<SmbShareConfig> = emptyList(),
+    val isSmartLibraryActive: Boolean = false,
     val activeSourceLabel: String = "",
+    val activeSourceSubtitle: String = "",
     val activeLocalRoot: String? = null,
     val activeLocalPath: String? = null,
     val activeSmbShare: SmbShareConfig? = null,
@@ -74,16 +76,41 @@ class MediaHubViewModel(application: Application) : AndroidViewModel(application
                     continueWatching = resume
                 )
             }
-            if (_uiState.value.activeLocalPath == null && _uiState.value.activeSmbShare == null && volumes.isNotEmpty()) {
-                openLocalVolume(volumes.first())
+            if (!_uiState.value.isSmartLibraryActive && _uiState.value.activeLocalPath == null && _uiState.value.activeSmbShare == null) {
+                openSmartLibrary(volumes)
             }
+        }
+    }
+
+    fun openSmartLibrary(preloadedVolumes: List<StorageVolumeRoot>? = null) {
+        browseJob?.cancel()
+        val app = getApplication<Application>()
+        _uiState.update {
+            it.copy(
+                isSmartLibraryActive = true,
+                activeSourceLabel = app.getString(R.string.media_all_library),
+                activeSourceSubtitle = app.getString(R.string.media_all_library_sub),
+                activeLocalRoot = null,
+                activeLocalPath = null,
+                activeSmbShare = null,
+                activeSmbPath = "",
+                isLoading = true,
+                errorMessage = null
+            )
+        }
+        browseJob = viewModelScope.launch {
+            val vols = preloadedVolumes ?: _uiState.value.volumes.ifEmpty { localScanner.discoverVolumes() }
+            val items = localScanner.scanAllPlayableMedia(vols)
+            _uiState.update { it.copy(entries = items, isLoading = false, errorMessage = null) }
         }
     }
 
     fun openLocalVolume(volume: StorageVolumeRoot) {
         _uiState.update {
             it.copy(
+                isSmartLibraryActive = false,
                 activeSourceLabel = volume.label,
+                activeSourceSubtitle = volume.subtitle,
                 activeLocalRoot = volume.rootPath,
                 activeLocalPath = volume.rootPath,
                 activeSmbShare = null,
@@ -96,7 +123,16 @@ class MediaHubViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun openLocalDirectory(path: String) {
-        _uiState.update { it.copy(activeLocalPath = path, isLoading = true, errorMessage = null) }
+        val folderName = File(path).name.ifBlank { path }
+        _uiState.update {
+            it.copy(
+                isSmartLibraryActive = false,
+                activeLocalPath = path,
+                activeSourceSubtitle = folderName,
+                isLoading = true,
+                errorMessage = null
+            )
+        }
         loadLocalDirectory(path)
     }
 
@@ -122,7 +158,9 @@ class MediaHubViewModel(application: Application) : AndroidViewModel(application
         browseJob?.cancel()
         _uiState.update {
             it.copy(
+                isSmartLibraryActive = false,
                 activeSourceLabel = share.displayName,
+                activeSourceSubtitle = if (relativePath.isBlank()) "${share.host} • ${share.shareName}" else relativePath.replace('\\', '/'),
                 activeLocalRoot = null,
                 activeLocalPath = null,
                 activeSmbShare = share,

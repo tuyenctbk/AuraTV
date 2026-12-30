@@ -289,11 +289,15 @@ fun SpotlightBanner(
                                 backgroundColor = accentColor.copy(alpha = 0.24f),
                                 textColor = accentColor
                             )
-                            SpotlightPill(
-                                text = localizedAppTypeName(currentApp.appType).uppercase(),
-                                backgroundColor = Color.White.copy(alpha = 0.12f),
-                                textColor = Color.White.copy(alpha = 0.9f)
-                            )
+                            val showAppTypePill = !(currentApp.appType == AppType.LEANBACK &&
+                                currentApp.category.equals("TV Apps", ignoreCase = true))
+                            if (showAppTypePill) {
+                                SpotlightPill(
+                                    text = localizedAppTypeName(currentApp.appType).uppercase(),
+                                    backgroundColor = Color.White.copy(alpha = 0.12f),
+                                    textColor = Color.White.copy(alpha = 0.9f)
+                                )
+                            }
                             if (isPinned) {
                                 SpotlightPill(
                                     text = stringResource(R.string.spotlight_pinned_badge),

@@ -43,4 +43,11 @@
     <string name="media_internal_storage">ที่จัดเก็บข้อมูลภายใน</string>
     <string name="media_folder_movies">ภาพยนตร์</string>
     <string name="media_folder_downloads">ดาวน์โหลด</string>
+    <string name="media_all_library">วิดีโอและเพลงทั้งหมด</string>
+    <string name="media_all_library_sub">สแกนจาก TV และ USB</string>
+    <string name="media_vol_sub_tv">ที่เก็บข้อมูลใน TV</string>
+    <string name="media_vol_sub_usb">ไดรฟ์ USB ภายนอก</string>
+    <string name="media_vol_sub_movies">ภาพยนตร์และคลิป</string>
+    <string name="media_vol_sub_downloads">ไฟล์ที่ดาวน์โหลด</string>
+    <string name="media_library_empty">ยังไม่พบวิดีโอหรือเพลงในเครื่อง เสียบ USB เชื่อมต่อโฟลเดอร์ PC หรือเลือกไฟล์ด้านซ้าย</string>
 </resources>

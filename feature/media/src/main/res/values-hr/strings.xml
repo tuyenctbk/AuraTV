@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Unutarnja pohrana</string>
     <string name="media_folder_movies">Filmovi</string>
     <string name="media_folder_downloads">Preuzimanja</string>
+    <string name="media_all_library">Svi videozapisi i glazba</string>
+    <string name="media_all_library_sub">Skenirano na TV-u i USB-u</string>
+    <string name="media_vol_sub_tv">Ugrađena pohrana TV-a</string>
+    <string name="media_vol_sub_usb">Vanjski USB pogon</string>
+    <string name="media_vol_sub_movies">Spremljeni filmovi</string>
+    <string name="media_vol_sub_downloads">Preuzete datoteke</string>
+    <string name="media_library_empty">Još nema lokalnih videozapisa ili pjesama. Priključite USB, kućno računalo ili odaberite datoteku.</string>
 </resources>

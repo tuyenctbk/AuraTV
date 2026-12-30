@@ -252,4 +252,8 @@
     <string name="soloprono_dpad_arcade_desc">D-pad রিমোটের জন্য তৈরি রেট্রো টিভি মিনি-গেমস</string>
     <string name="soloprono_horizon_tv_desc">24/7 সম্প্রচার আবহাওয়া এবং লাইভ ডপলার রাডার</string>
     <string name="soloprono_retrotoon_tv_desc">Leanback TV-তে ক্লাসিক পাবলিক-ডোমেন কার্টুন</string>
+    <string name="settings_tab_display">ডিসপ্লে</string>
+    <string name="settings_tab_ambient">স্ক্রিন কেয়ার</string>
+    <string name="settings_tab_privacy">গোপনীয়তা</string>
+    <string name="settings_tab_storage">স্টোরেজ</string>
 </resources>

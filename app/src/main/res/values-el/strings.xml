@@ -250,4 +250,8 @@
     <string name="soloprono_dpad_arcade_desc">Μίνι-παιχνίδια ρετρό τηλεόρασης κατασκευασμένα για τηλεχειριστήρια D-pad</string>
     <string name="soloprono_horizon_tv_desc">24/7 μετάδοση καιρού και ζωντανά ραντάρ Doppler</string>
     <string name="soloprono_retrotoon_tv_desc">Κλασικά κινούμενα σχέδια δημόσιου τομέα στο Leanback TV</string>
+    <string name="settings_tab_display">Οθόνη</string>
+    <string name="settings_tab_ambient">Φροντίδα</string>
+    <string name="settings_tab_privacy">Απόρρητο</string>
+    <string name="settings_tab_storage">Αποθήκευση</string>
 </resources>

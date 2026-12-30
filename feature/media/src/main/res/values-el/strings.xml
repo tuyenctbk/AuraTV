@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Εσωτερική αποθήκευση</string>
     <string name="media_folder_movies">Ταινίες</string>
     <string name="media_folder_downloads">Λήψεις</string>
+    <string name="media_all_library">Όλα τα βίντεο &amp; μουσική</string>
+    <string name="media_all_library_sub">Σάρωση σε TV &amp; USB</string>
+    <string name="media_vol_sub_tv">Εσωτερικός χώρος TV</string>
+    <string name="media_vol_sub_usb">Εξωτερικός δίσκος USB</string>
+    <string name="media_vol_sub_movies">Αποθηκευμένες ταινίες</string>
+    <string name="media_vol_sub_downloads">Ληφθέντα αρχεία</string>
+    <string name="media_library_empty">Δεν βρέθηκαν τοπικά βίντεο ή τραγούδια. Συνδέστε USB, φάκελο PC ή επιλέξτε αρχείο αριστερά.</string>
 </resources>

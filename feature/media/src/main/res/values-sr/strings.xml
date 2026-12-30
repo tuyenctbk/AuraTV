@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Internal Storage</string>
     <string name="media_folder_movies">Movies</string>
     <string name="media_folder_downloads">Downloads</string>
+    <string name="media_all_library">Сви видео и музика</string>
+    <string name="media_all_library_sub">Скенирано на ТВ и USB</string>
+    <string name="media_vol_sub_tv">Уграђена ТВ меморија</string>
+    <string name="media_vol_sub_usb">Спољни USB диск</string>
+    <string name="media_vol_sub_movies">Сачувани филмови</string>
+    <string name="media_vol_sub_downloads">Преузете датотеке</string>
+    <string name="media_library_empty">Још нема локалних видео снимака или песама. Прикључите USB, кућни рачунар или изаберите датотеку.</string>
 </resources>

@@ -43,4 +43,11 @@
     <string name="media_internal_storage">ذخیره سازی داخلی</string>
     <string name="media_folder_movies">فیلم ها</string>
     <string name="media_folder_downloads">دانلودها</string>
+    <string name="media_all_library">همه ویدیوها و موسیقی</string>
+    <string name="media_all_library_sub">اسکن‌شده در تلویزیون و USB</string>
+    <string name="media_vol_sub_tv">حافظه داخلی تلویزیون</string>
+    <string name="media_vol_sub_usb">درایو USB خارجی</string>
+    <string name="media_vol_sub_movies">فیلم‌ها و کلیپ‌ها</string>
+    <string name="media_vol_sub_downloads">فایل‌های دانلودشده</string>
+    <string name="media_library_empty">هنوز ویدیو یا آهنگی یافت نشد. یک USB وصل کنید، پوشه رایانه خانگی اضافه کنید یا فایلی انتخاب کنید.</string>
 </resources>

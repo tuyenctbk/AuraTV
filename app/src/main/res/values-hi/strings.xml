@@ -527,4 +527,8 @@
     <string name="soloprono_dpad_arcade_desc">D-pad रिमोट के लिए निर्मित रेट्रो टीवी मिनी-गेम</string>
     <string name="soloprono_horizon_tv_desc">24/7 प्रसारण मौसम और लाइव डॉपलर रडार</string>
     <string name="soloprono_retrotoon_tv_desc">लीनबैक टीवी पर क्लासिक सार्वजनिक-डोमेन कार्टून</string>
+    <string name="settings_tab_display">डिस्प्ले</string>
+    <string name="settings_tab_ambient">स्क्रीन केयर</string>
+    <string name="settings_tab_privacy">गोपनीयता</string>
+    <string name="settings_tab_storage">स्टोरेज</string>
 </resources>

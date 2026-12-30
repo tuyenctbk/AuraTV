@@ -207,4 +207,8 @@
     <string name="soloprono_dpad_arcade_desc">D-pad ரிமோட்டுகளுக்காக உருவாக்கப்பட்ட ரெட்ரோ டிவி மினி-கேம்கள்</string>
     <string name="soloprono_horizon_tv_desc">24/7 ஒளிபரப்பு வானிலை &amp; நேரடி டாப்ளர் ரேடார்</string>
     <string name="soloprono_retrotoon_tv_desc">லீன்பேக் டிவியில் கிளாசிக் பொது டொமைன் கார்ட்டூன்கள்</string>
+    <string name="settings_tab_display">காட்சி</string>
+    <string name="settings_tab_ambient">திரை பாதுகாப்பு</string>
+    <string name="settings_tab_privacy">தனியுரிமை</string>
+    <string name="settings_tab_storage">சேமிப்பு</string>
 </resources>

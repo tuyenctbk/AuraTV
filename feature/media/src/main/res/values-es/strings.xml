@@ -43,4 +43,11 @@
     <string name="media_internal_storage">Almacenamiento interno</string>
     <string name="media_folder_movies">Películas</string>
     <string name="media_folder_downloads">Descargas</string>
+    <string name="media_all_library">Todos los vídeos y música</string>
+    <string name="media_all_library_sub">Escaneado en TV y USB</string>
+    <string name="media_vol_sub_tv">Almacenamiento interno</string>
+    <string name="media_vol_sub_usb">Unidad USB externa</string>
+    <string name="media_vol_sub_movies">Películas y vídeos</string>
+    <string name="media_vol_sub_downloads">Archivos descargados</string>
+    <string name="media_library_empty">Aún no hay vídeos ni canciones locales. Conecta un USB, añade una carpeta de PC o elige un archivo.</string>
 </resources>

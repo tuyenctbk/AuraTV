@@ -43,4 +43,11 @@
     <string name="media_internal_storage">内部ストレージ</string>
     <string name="media_folder_movies">映画</string>
     <string name="media_folder_downloads">ダウンロード</string>
+    <string name="media_all_library">すべての動画と音楽</string>
+    <string name="media_all_library_sub">TV・USB内をスキャン</string>
+    <string name="media_vol_sub_tv">TV内蔵ストレージ</string>
+    <string name="media_vol_sub_usb">外付けUSBドライブ</string>
+    <string name="media_vol_sub_movies">保存した動画</string>
+    <string name="media_vol_sub_downloads">ダウンロード済み</string>
+    <string name="media_library_empty">ローカルの動画や音楽はまだありません。USBを接続するか、左からファイルを選択してください。</string>
 </resources>

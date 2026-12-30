@@ -99,10 +99,11 @@ fun AmbientClockWidget(
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(AuraPalette.GlassOverlay)
+        val cardGlass = Color(0x9E070B14)
+        Column(
+            modifier = modifier
+                .clip(RoundedCornerShape(18.dp))
+                .background(cardGlass)
             .tvFocusHighlight(
                 shape = RoundedCornerShape(18.dp),
                 focusedBorderColor = accentColor,
@@ -205,10 +206,11 @@ fun AmbientWeatherAqiWidget(
     modifier: Modifier = Modifier,
     isOfflineFallback: Boolean = false
 ) {
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(AuraPalette.GlassOverlay)
+        val cardGlass = Color(0x9E070B14)
+        Column(
+            modifier = modifier
+                .clip(RoundedCornerShape(18.dp))
+                .background(cardGlass)
             .tvFocusHighlight(
                 shape = RoundedCornerShape(18.dp),
                 focusedBorderColor = accentColor,
@@ -382,10 +384,11 @@ fun AmbientCryptoTickerWidget(
     onInspect: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(AuraPalette.GlassOverlay)
+        val cardGlass = Color(0x9E070B14)
+        Column(
+            modifier = modifier
+                .clip(RoundedCornerShape(18.dp))
+                .background(cardGlass)
             .tvFocusHighlight(
                 shape = RoundedCornerShape(18.dp),
                 focusedBorderColor = AuraPalette.SunsetAmber,
@@ -514,10 +517,11 @@ fun AmbientFlightRadarWidget(
         label = "sweep"
     )
 
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(AuraPalette.GlassOverlay)
+        val cardGlass = Color(0x9E070B14)
+        Column(
+            modifier = modifier
+                .clip(RoundedCornerShape(18.dp))
+                .background(cardGlass)
             .tvFocusHighlight(
                 shape = RoundedCornerShape(18.dp),
                 focusedBorderColor = AuraPalette.EmeraldGreen,
@@ -661,10 +665,11 @@ fun AmbientHistoryWidget(
     isOfflineFallback: Boolean = false
 ) {
     val item = items.getOrNull(activeIndex.coerceIn(0, (items.size - 1).coerceAtLeast(0)))
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(AuraPalette.GlassOverlay)
+        val cardGlass = Color(0x9E070B14)
+        Column(
+            modifier = modifier
+                .clip(RoundedCornerShape(18.dp))
+                .background(cardGlass)
             .tvFocusHighlight(
                 shape = RoundedCornerShape(18.dp),
                 focusedBorderColor = accentColor,

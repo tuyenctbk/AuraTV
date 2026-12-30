@@ -43,4 +43,11 @@
     <string name="media_internal_storage">অভ্যন্তরীণ স্টোরেজ</string>
     <string name="media_folder_movies">সিনেমা</string>
     <string name="media_folder_downloads">ডাউনলোড</string>
+    <string name="media_all_library">সব ভিডিও ও মিউজিক</string>
+    <string name="media_all_library_sub">TV ও USB থেকে স্ক্যান করা</string>
+    <string name="media_vol_sub_tv">TV বিল্ট-ইন স্টোরেজ</string>
+    <string name="media_vol_sub_usb">বাহ্যিক USB ড্রাইভ</string>
+    <string name="media_vol_sub_movies">সংরক্ষিত মুভি ও ক্লিপ</string>
+    <string name="media_vol_sub_downloads">ডাউনলোড করা ফাইল</string>
+    <string name="media_library_empty">কোনো স্থানীয় ভিডিও বা গান পাওয়া যায়নি। USB লাগান, হোম PC যুক্ত করুন বা বাম দিক থেকে ফাইল বেছে নিন।</string>
 </resources>

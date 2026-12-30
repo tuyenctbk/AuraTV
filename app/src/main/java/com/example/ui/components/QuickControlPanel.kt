@@ -30,6 +30,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.Bedtime
@@ -37,12 +38,16 @@ import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Brightness6
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.SwapHoriz
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.ViewCarousel
+import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -104,6 +109,12 @@ fun QuickControlPanel(
     onOpenBluetoothSettings: () -> Unit,
     onOpenSystemSettings: () -> Unit,
     onDismiss: () -> Unit,
+    isVaultUnlocked: Boolean = false,
+    onOpenVault: (() -> Unit)? = null,
+    storageSummary: String? = null,
+    onOpenStorageSettings: (() -> Unit)? = null,
+    onOpenNetworkSettings: (() -> Unit)? = null,
+    onOpenHelp: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     if (visible) {
@@ -213,6 +224,70 @@ fun QuickControlPanel(
                 )
             )
             if (!isGuestModeEnabled) {
+                if (onOpenVault != null) {
+                    add(
+                        QuickTileSpec(
+                            id = "vault",
+                            icon = if (isVaultUnlocked) Icons.Default.LockOpen else Icons.Default.Lock,
+                            title = stringResource(R.string.vault_title),
+                            statusText = if (isVaultUnlocked) stringResource(R.string.quick_tile_on) else stringResource(R.string.quick_tile_off),
+                            isActive = isVaultUnlocked,
+                            testTag = "quick_tile_vault",
+                            onClick = {
+                                onDismiss()
+                                onOpenVault()
+                            }
+                        )
+                    )
+                }
+                if (onOpenStorageSettings != null) {
+                    add(
+                        QuickTileSpec(
+                            id = "storage",
+                            icon = Icons.Default.Storage,
+                            title = stringResource(R.string.storage_used),
+                            statusText = storageSummary ?: stringResource(R.string.quick_panel_device),
+                            isActive = false,
+                            testTag = "quick_tile_storage",
+                            onClick = {
+                                onDismiss()
+                                onOpenStorageSettings()
+                            }
+                        )
+                    )
+                }
+                if (onOpenNetworkSettings != null) {
+                    add(
+                        QuickTileSpec(
+                            id = "network",
+                            icon = Icons.Default.Wifi,
+                            title = stringResource(R.string.open_network_settings_desc),
+                            statusText = stringResource(R.string.quick_panel_device),
+                            isActive = false,
+                            testTag = "quick_tile_network",
+                            onClick = {
+                                onDismiss()
+                                onOpenNetworkSettings()
+                            }
+                        )
+                    )
+                }
+                if (onOpenHelp != null) {
+                    add(
+                        QuickTileSpec(
+                            id = "help",
+                            icon = Icons.AutoMirrored.Filled.HelpOutline,
+                            title = stringResource(R.string.remote_guide),
+                            statusText = "?",
+                            isActive = false,
+                            testTag = "quick_tile_help",
+                            onClick = {
+                                onDismiss()
+                                onOpenHelp()
+                            }
+                        )
+                    )
+                }
                 add(
                     QuickTileSpec(
                         id = "overscan",

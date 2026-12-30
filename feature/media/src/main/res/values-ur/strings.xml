@@ -43,4 +43,11 @@
     <string name="media_internal_storage">اندرونی اسٹوریج</string>
     <string name="media_folder_movies">فلمیں</string>
     <string name="media_folder_downloads">ڈاؤن لوڈز</string>
+    <string name="media_all_library">تمام ویڈیوز اور موسیقی</string>
+    <string name="media_all_library_sub">TV اور USB سے اسکین شدہ</string>
+    <string name="media_vol_sub_tv">TV بلٹ ان اسٹوریج</string>
+    <string name="media_vol_sub_usb">بیرونی USB ڈرائیو</string>
+    <string name="media_vol_sub_movies">محفوظ شدہ فلمیں</string>
+    <string name="media_vol_sub_downloads">ڈاؤن لوڈ کردہ فائلیں</string>
+    <string name="media_library_empty">ابھی تک کوئی مقامی ویڈیو یا گانا نہیں ملا۔ USB لگائیں، ہوم PC جوڑیں یا بائیں جانب سے فائل منتخب کریں۔</string>
 </resources>

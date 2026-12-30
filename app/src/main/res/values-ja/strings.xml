@@ -527,4 +527,8 @@
     <string name="soloprono_dpad_arcade_desc">D-pad リモコン用に構築されたレトロ TV ミニゲーム</string>
     <string name="soloprono_horizon_tv_desc">24 時間 365 日放送の天気予報とライブ ドップラー レーダー</string>
     <string name="soloprono_retrotoon_tv_desc">Leanback TV の古典的なパブリックドメインの漫画</string>
+    <string name="settings_tab_display">表示</string>
+    <string name="settings_tab_ambient">画面保護</string>
+    <string name="settings_tab_privacy">プライバシー</string>
+    <string name="settings_tab_storage">ストレージ</string>
 </resources>

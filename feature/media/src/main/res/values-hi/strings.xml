@@ -43,4 +43,11 @@
     <string name="media_internal_storage">आंतरिक भंडारण</string>
     <string name="media_folder_movies">चलचित्र</string>
     <string name="media_folder_downloads">डाउनलोड</string>
+    <string name="media_all_library">सभी वीडियो और संगीत</string>
+    <string name="media_all_library_sub">TV और USB से स्कैन किया गया</string>
+    <string name="media_vol_sub_tv">TV आंतरिक स्टोरेज</string>
+    <string name="media_vol_sub_usb">बाहरी USB ड्राइव</string>
+    <string name="media_vol_sub_movies">सहेजी गई फिल्में</string>
+    <string name="media_vol_sub_downloads">डाउनलोड की गई फ़ाइलें</string>
+    <string name="media_library_empty">अभी कोई स्थानीय वीडियो या गाना नहीं मिला। USB लगाएं, होम PC जोड़ें या बाईं ओर से फ़ाइल चुनें।</string>
 </resources>

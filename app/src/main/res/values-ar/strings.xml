@@ -527,4 +527,8 @@
     <string name="soloprono_dpad_arcade_desc">ألعاب تلفزيونية صغيرة قديمة مصممة لأجهزة التحكم عن بعد D-pad</string>
     <string name="soloprono_horizon_tv_desc">بث الطقس على مدار الساعة طوال أيام الأسبوع ورادار دوبلر المباشر</string>
     <string name="soloprono_retrotoon_tv_desc">الرسوم الكاريكاتورية الكلاسيكية ذات الملكية العامة على تلفزيون Leanback</string>
+    <string name="settings_tab_display">العرض</string>
+    <string name="settings_tab_ambient">حماية الشاشة</string>
+    <string name="settings_tab_privacy">الخصوصية</string>
+    <string name="settings_tab_storage">التخزين</string>
 </resources>

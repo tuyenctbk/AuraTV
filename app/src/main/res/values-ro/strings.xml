@@ -204,4 +204,8 @@
     <string name="soloprono_dpad_arcade_desc">Mini-jocuri retro TV create pentru telecomenzile D-pad</string>
     <string name="soloprono_horizon_tv_desc">Vremea transmisă 24/7 și radar Doppler în direct</string>
     <string name="soloprono_retrotoon_tv_desc">Desene animate clasice de domeniu public pe Leanback TV</string>
+    <string name="settings_tab_display">Afișaj</string>
+    <string name="settings_tab_ambient">Ecran</string>
+    <string name="settings_tab_privacy">Confidențialitate</string>
+    <string name="settings_tab_storage">Stocare</string>
 </resources>

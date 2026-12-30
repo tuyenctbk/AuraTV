@@ -43,4 +43,11 @@
     <string name="media_internal_storage">내부 저장소</string>
     <string name="media_folder_movies">영화</string>
     <string name="media_folder_downloads">다운로드</string>
+    <string name="media_all_library">모든 동영상 및 음악</string>
+    <string name="media_all_library_sub">TV 및 USB에서 검색됨</string>
+    <string name="media_vol_sub_tv">TV 내장 저장공간</string>
+    <string name="media_vol_sub_usb">외장 USB 드라이브</string>
+    <string name="media_vol_sub_movies">저장된 영화 및 영상</string>
+    <string name="media_vol_sub_downloads">다운로드한 파일</string>
+    <string name="media_library_empty">로컬 동영상이나 음악이 아직 없습니다. USB를 연결하거나 왼쪽에서 파일을 선택하세요.</string>
 </resources>

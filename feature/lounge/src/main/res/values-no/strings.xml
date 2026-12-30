@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Focus Lounge</string>
+    <string name="lounge_subtitle">Avslappende bakgrunnslyder • Fungerer offline, 100 % gratis</string>
+    <string name="lounge_play">Spill Mix</string>
+    <string name="lounge_pause">Sett blandingen på pause</string>
+    <string name="lounge_oled_blackout">Skjerm av</string>
+    <string name="lounge_oled_blackout_desc">Ren svart skjerm mens avslappende lyder fortsetter å spille</string>
+    <string name="lounge_blackout_wake_hint">Lyder som spilles av • Trykk på en hvilken som helst fjernkontrolltast for å vekke skjermen</string>
+    <string name="lounge_blackout_idle_hint">Skjerm av • Trykk på en hvilken som helst fjerntast for å vekke</string>
+    <string name="lounge_presets_heading">RASK STEMNINGER</string>
+    <string name="lounge_mixer_heading">LYDBILDER • ◀ / ▶ FOR Å JUSTERE</string>
+    <string name="lounge_backdrops_heading">BAKGRUNNSSCENE</string>
+    <string name="lounge_timers_heading">FOKUS OG SLEEP TIMER</string>
+    <string name="lounge_off">AV</string>
+    <string name="lounge_tag_sleep">SOVE</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">FOKUS</string>
+    <string name="lounge_stem_rain">Midnattsregn</string>
+    <string name="lounge_stem_rain_sub">Lett regn på et stille tak</string>
+    <string name="lounge_stem_thunder">Fjernt torden</string>
+    <string name="lounge_stem_thunder_sub">Myk rullende storm i det fjerne</string>
+    <string name="lounge_stem_fire">Koselig peis</string>
+    <string name="lounge_stem_fire_sub">Varmt knitrende tre og glør</string>
+    <string name="lounge_stem_ocean">Havbølger</string>
+    <string name="lounge_stem_ocean_sub">Langsomt beroligende kystvann</string>
+    <string name="lounge_stem_cafe">Cafe atmosfære</string>
+    <string name="lounge_stem_cafe_sub">Koselig lav kaffebar-romtone</string>
+    <string name="lounge_stem_focus">Deep Focus Hum</string>
+    <string name="lounge_stem_focus_sub">Myk beroligende tone for studier og arbeid</string>
+    <string name="lounge_preset_tokyo">Regnfull Tokyo</string>
+    <string name="lounge_preset_cabin">Hytte ildsted</string>
+    <string name="lounge_preset_focus">Dyp fokus</string>
+    <string name="lounge_preset_ocean">Midnattshavet</string>
+    <string name="lounge_preset_study">Lo-Fi-studie</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (frakoblet)</string>
+    <string name="lounge_bg_rain">Regnfull natt</string>
+    <string name="lounge_bg_cabin">Nordic Cabin Dusk</string>
+    <string name="lounge_bg_ocean">Månebelyst Stillehavet</string>
+    <string name="lounge_timer_off">Av</string>
+    <string name="lounge_timer_focus25">Fokus 25/5</string>
+    <string name="lounge_timer_deep50">Deep 50/10</string>
+    <string name="lounge_timer_sleep15">Sov 15m</string>
+    <string name="lounge_timer_sleep30">Sov 30m</string>
+    <string name="lounge_timer_sleep60">Sov 60m</string>
+</resources>

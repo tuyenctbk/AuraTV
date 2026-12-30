@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Helyi médiaközpont</string>
+    <string name="media_hub_subtitle">Lejátszhat videókat és zenét a USB meghajtókról vagy otthoni hálózatáról</string>
+    <string name="media_continue_watching">NÉZÉS TOVÁBB</string>
+    <string name="media_sources_heading">MÉDIAFORRÁSOK</string>
+    <string name="media_pick_local_file">Válassz videót vagy dalt…</string>
+    <string name="media_pick_local_file_sub">Videók, filmek és zenék (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Csatlakoztassa az otthoni számítógépet / NAS</string>
+    <string name="media_usb_volumes">USB &amp; TV TÁROLÓ</string>
+    <string name="media_smb_shares">HÁLÓZATI HÁLÓZATI MAPPÁK</string>
+    <string name="media_items_count">%1$d tételek</string>
+    <string name="media_empty_folder">Ebben a mappában még nincsenek lejátszható videók vagy dalok.</string>
+    <string name="media_select_source_hint">Csatlakoztasson egy USB meghajtót, csatlakoztasson egy otthoni számítógép mappát, vagy válasszon egy helyi fájlt a lejátszáshoz.</string>
+    <string name="media_player_now_playing">MOST JÁTSZIK</string>
+    <string name="media_player_error_title">Lejátszási hiba</string>
+    <string name="media_player_buffering">Betöltés…</string>
+    <string name="media_player_tracks">Hang és feliratok</string>
+    <string name="media_player_subtitles_heading">FELIRATOK</string>
+    <string name="media_player_subtitles_off">Feliratok kikapcsolva</string>
+    <string name="media_player_audio_heading">AUDIO SZÁMOK</string>
+    <string name="media_player_track_number">%1$d pálya</string>
+    <string name="media_player_close">Bezárás</string>
+    <string name="media_player_retry">Próbálja újra</string>
+    <string name="media_smb_dialog_title">Csatlakoztassa az otthoni hálózati mappát</string>
+    <string name="media_smb_dialog_desc">Streameljen filmeket és zenét otthoni számítógépéről vagy a NAS-ről a Wi-Fi-n keresztül. A jelszó titkosítva marad ezen a tévén.</string>
+    <string name="media_smb_field_name">Barátságos név (opcionális, pl. nappali PC)</string>
+    <string name="media_smb_field_host">Számítógép IP-címe (pl. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Megosztott mappa neve (pl. filmek)</string>
+    <string name="media_smb_field_port">Port (általában 445)</string>
+    <string name="media_smb_field_user">Felhasználónév (Vendégnél hagyja üresen)</string>
+    <string name="media_smb_field_pass">Jelszó (a vendégnél hagyja üresen)</string>
+    <string name="media_smb_validation_host">Kérjük, adja meg a teljes IP-címet vagy a számítógép nevét.</string>
+    <string name="media_smb_validation_share">Kérjük, adja meg a megosztott mappa nevét.</string>
+    <string name="media_cancel">Mégse</string>
+    <string name="media_connect_save">Csatlakozás és mentés</string>
+    <string name="media_err_folder_open">Nem sikerült megnyitni ezt a mappát. Próbálja ki a Válasszon videót vagy dalt a bal oldalon.</string>
+    <string name="media_err_smb_auth">Sikertelen bejelentkezés. Ellenőrizze felhasználónevét és jelszavát ehhez a megosztott mappához.</string>
+    <string name="media_err_smb_reach">Nem sikerült elérni a számítógépet vagy a NAS-t. Győződjön meg arról, hogy be van kapcsolva, és ugyanazon a Wi-Fi-n van.</string>
+    <string name="media_err_smb_share">A megosztott mappa nem található. Ellenőrizze még egyszer a mappa nevét.</string>
+    <string name="media_err_smb_generic">Nem sikerült csatlakozni a hálózati mappához. Ellenőrizze az IP-címet, a mappa nevét és a Wi-Fi-t.</string>
+    <string name="media_usb_drive_format">USB hajtás (%1$s)</string>
+    <string name="media_internal_storage">Belső tárhely</string>
+    <string name="media_folder_movies">Filmek</string>
+    <string name="media_folder_downloads">Letöltések</string>
+</resources>

@@ -185,7 +185,7 @@ fun AmbientClockWidget(
             )
             if (lastUpdatedTime != null) {
                 Text(
-                    text = "Synced $lastUpdatedTime",
+                    text = stringResource(R.string.ambient_synced_format, lastUpdatedTime),
                     color = AuraPalette.TextMuted,
                     fontSize = 10.sp
                 )
@@ -321,7 +321,7 @@ fun AmbientWeatherAqiWidget(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.WaterDrop, contentDescription = null, tint = accentColor, modifier = Modifier.size(12.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text(text = "${weather.humidity}% humidity", color = AuraPalette.TextSecondary, fontSize = 11.sp)
+                        Text(text = stringResource(R.string.ambient_humidity_format, weather.humidity), color = AuraPalette.TextSecondary, fontSize = 11.sp)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Default.Air, contentDescription = null, tint = AuraPalette.TextSecondary, modifier = Modifier.size(12.dp))
@@ -351,7 +351,7 @@ fun AmbientWeatherAqiWidget(
                         val minT = if (isCelsius) day.minTemp else day.minTemp * 9 / 5 + 32
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
                             Text(
-                                text = if (day.isToday) "Today" else day.dayName,
+                                text = if (day.isToday) stringResource(R.string.ambient_today) else day.dayName,
                                 color = AuraPalette.TextSecondary,
                                 fontSize = 9.sp
                             )
@@ -715,7 +715,7 @@ fun AmbientHistoryWidget(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (active.isBirth) "BIRTH" else "EVENT",
+                            text = stringResource(if (active.isBirth) R.string.ambient_history_birth else R.string.ambient_history_event),
                             color = accentColor,
                             fontSize = 10.sp,
                             fontWeight = FontWeight.Bold

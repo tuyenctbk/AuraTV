@@ -83,14 +83,14 @@
     <string name="transparency_title">Avviso accesso alle app</string>
     <string name="transparency_desc">Aura TV elenca localmente le app TV e mobili installate per avviarle e organizzarle.\n\nAura TV è senza pubblicità e privato. I tuoi dati restano sul dispositivo.</string>
     <string name="transparency_accept">Continua</string>
-    <string name="onboarding_welcome_title">Benvenuti su Aura TV</string>
-    <string name="onboarding_welcome_desc">Un launcher per Android TV velocissimo e minimalista progettato per una navigazione semplice, una personalizzazione approfondita e un\'estetica pulita.</string>
-    <string name="onboarding_cats_title">Categorie di app intelligenti</string>
-    <string name="onboarding_oled_title">Protezione dal burn-in dell\'OLED</string>
+    <string name="onboarding_welcome_title">Benvenuti in Aura TV</string>
+    <string name="onboarding_welcome_desc">La schermata iniziale della tua smart TV veloce, gratuita al 100% e senza pubblicità, con grafica ambientale, suoni rilassanti e un lettore multimediale locale integrato.</string>
+    <string name="onboarding_cats_title">Tutto integrato • Sempre gratuito</string>
+    <string name="onboarding_oled_title">Cura dello schermo e privacy</string>
     <string name="onboarding_step_badge">PASSO %1$d DI 3</string>
     <string name="onboarding_skip">Salta</string>
-    <string name="onboarding_cats_v2_desc">Raggruppa app in cartelle, fissa preferite, aggiungi link web e riordina col telecomando.</string>
-    <string name="onboarding_oled_v2_desc">Proteggi gli schermi OLED con lo screensaver, programma Modalità Notte e proteggi app in Cassaforte.</string>
+    <string name="onboarding_cats_v2_desc">Passa in qualsiasi momento dalle schede tra le app TV, 4K Ambient Wall (meteo, voli e notizie), Lo-Fi Sound Lounge e USB/Home Network Media Player.</string>
+    <string name="onboarding_oled_v2_desc">Proteggi il tuo schermo TV con lo screensaver Ambient Wall, la modalità True-Black Screen Off, Night Dim e un caveau privato con blocco PIN.</string>
     <string name="hotkey_dialog_title">Tasto di scelta rapida mappa: %1$s</string>
     <string name="hotkey_dialog_desc">Premere un tasto numerico remoto (0-9) sul launcher per avviare immediatamente questa applicazione.</string>
     <string name="category_dialog_title">Categoria dinamica: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">Attenua lo schermo con filtro caldo la sera</string>
     <string name="night_dim_schedule_label">Orario serale</string>
     <string name="night_dim_badge">NOTTE</string>
-
     <string name="onboarding_local_privacy_note">Senza pubblicità e privato: le app restano in locale sulla TV.</string>
     <string name="quick_panel_title">Pannello rapido</string>
     <string name="quick_panel_layout">Layout</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">Riordina nella Home</string>
     <string name="reorder_mode_start_desc">Usa Sinistra/Destra del D-Pad direttamente sui riquadri</string>
     <string name="reorder_mode_banner_hint">Riordino: Sinistra/Destra per spostare • OK o Indietro per terminare</string>
+    <string name="loading_tv_apps">Caricamento delle app TV…</string>
+    <string name="screensaver_style_ambient_deck">Muro ambientale</string>
+    <string name="hub_tab_home">Casa</string>
+    <string name="hub_tab_ambient">Ambiente</string>
+    <string name="hub_tab_lounge">Salotto</string>
+    <string name="hub_tab_media">Media</string>
+    <string name="hub_free_badge">100% gratuito e senza pubblicità</string>
+    <string name="soloprono_shelf_title">Altro da SoloProno</string>
+    <string name="soloprono_shelf_subtitle">App TV complementari gratuite</string>
+    <string name="soloprono_shelf_toggle_title">Mostra altro da SoloProno</string>
+    <string name="soloprono_shelf_toggle_desc">Visualizza la riga discreta dell\'app TV complementare nella parte inferiore della Home</string>
+    <string name="media_cache_cap_title">Limite cache risorse su richiesta</string>
+    <string name="media_cache_cap_usage_format">Utilizzo del limite %1$.1f MB o %2$d MB (grafica e fondali 4K)</string>
+    <string name="splash_tagline">HUB SMART TV • 100% GRATUITO E SENZA PUBBLICITÀ</string>
+    <string name="onboarding_pillar_ambient">Muro ambientale</string>
+    <string name="onboarding_pillar_lounge">Sala Lo-Fi</string>
+    <string name="onboarding_pillar_media">Hub multimediale</string>
+    <string name="soloprono_open_badge">APERTO</string>
+    <string name="soloprono_free_badge">GRATUITO</string>
+    <string name="soloprono_dpad_arcade_desc">Minigiochi TV retrò realizzati per telecomandi D-pad</string>
+    <string name="soloprono_horizon_tv_desc">Meteo trasmesso 24 ore su 24, 7 giorni su 7 e radar Doppler in tempo reale</string>
+    <string name="soloprono_retrotoon_tv_desc">Cartoni animati classici di pubblico dominio su Leanback TV</string>
 </resources>

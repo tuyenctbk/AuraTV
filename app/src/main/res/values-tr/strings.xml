@@ -84,13 +84,13 @@
     <string name="transparency_desc">Aura TV, TV ve mobil uygulamaları düzenleyip açabilmeniz için yerel olarak listeler.\n\nAura TV reklamsız ve gizlidir. Uygulama listeniz ve ayarlarınız cihazınızda kalır.</string>
     <string name="transparency_accept">Devam Et</string>
     <string name="onboarding_welcome_title">Aura TV\'ye hoş geldiniz</string>
-    <string name="onboarding_welcome_desc">Zahmetsiz gezinme, derin özelleştirme ve temiz estetik için tasarlanmış, ışık hızında, minimalist bir Android TV başlatıcısı.</string>
-    <string name="onboarding_cats_title">Akıllı Uygulama Kategorileri</string>
-    <string name="onboarding_oled_title">OLED Yanma Koruması</string>
+    <string name="onboarding_welcome_desc">Hızlı, %100 ücretsiz ve reklamsız akıllı TV ana ekranınız — Ortam Sanatı, Rahatlatıcı Sesler ve yerleşik Yerel Medya Oynatıcı ile.</string>
+    <string name="onboarding_cats_title">Her Şey Yerleşik • Her Zaman Ücretsiz</string>
+    <string name="onboarding_oled_title">Ekran Bakımı ve Gizlilik</string>
     <string name="onboarding_step_badge">ADIM %1$d / 3</string>
     <string name="onboarding_skip">Atla</string>
-    <string name="onboarding_cats_v2_desc">Uygulamaları klasörlere ayırın, favorileri sabitleyin, web kısayolları ekleyin ve kumandayla sıralayın.</string>
-    <string name="onboarding_oled_v2_desc">OLED ekranları koruyucuyla koruyun, Gece Karartmasını planlayın ve özel uygulamaları Kasaya kilitleyin.</string>
+    <string name="onboarding_cats_v2_desc">TV Uygulamalarınız, 4K Ambient Wall (hava durumu, uçuşlar ve haberler), Lo-Fi Sound Lounge ve USB / Ev Ağı Medya Oynatıcınız arasında istediğiniz zaman sekmeler arasında geçiş yapın.</string>
+    <string name="onboarding_oled_v2_desc">Ambiyans Duvarı ekran koruyucusu, gerçek siyah Ekran Kapalı modu, Gece Karartma ve PIN kilitli Özel Kasa ile TV ekranınızı koruyun.</string>
     <string name="hotkey_dialog_title">Harita Kısayol Tuşu: %1$s</string>
     <string name="hotkey_dialog_desc">Bu uygulamayı anında başlatmak için başlatıcıdaki uzak sayı tuşuna (0-9) basın.</string>
     <string name="category_dialog_title">Dinamik Kategori: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">Akşamları ekranı sıcak bir filtreyle kısar</string>
     <string name="night_dim_schedule_label">Akşam Programı</string>
     <string name="night_dim_badge">GECE</string>
-
     <string name="onboarding_local_privacy_note">Reklamsız ve gizli — uygulamalarınız yalnızca TV cihazınızda kalır.</string>
     <string name="quick_panel_title">Hızlı Panel</string>
     <string name="quick_panel_layout">Düzen</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">Ana Ekranda Doğrudan Sırala</string>
     <string name="reorder_mode_start_desc">Kutucuklar üzerinde D-Pad Sol/Sağ oklarını kullanın</string>
     <string name="reorder_mode_banner_hint">Sıralama Modu: Taşımak için Sol/Sağ D-Pad • Bitirmek için OK veya Geri</string>
+    <string name="loading_tv_apps">TV uygulamalarınız yükleniyor…</string>
+    <string name="screensaver_style_ambient_deck">Ortam Duvarı</string>
+    <string name="hub_tab_home">Ana sayfa</string>
+    <string name="hub_tab_ambient">Ortam</string>
+    <string name="hub_tab_lounge">Salon</string>
+    <string name="hub_tab_media">Medya</string>
+    <string name="hub_free_badge">%100 Ücretsiz ve Reklamsız</string>
+    <string name="soloprono_shelf_title">SoloProno\'den daha fazlası</string>
+    <string name="soloprono_shelf_subtitle">Ücretsiz tamamlayıcı TV uygulamaları</string>
+    <string name="soloprono_shelf_toggle_title">SoloProno\'den Daha Fazla Göster</string>
+    <string name="soloprono_shelf_toggle_desc">Ana Sayfanın alt kısmında ince tamamlayıcı TV uygulaması satırını görüntüleyin</string>
+    <string name="media_cache_cap_title">İsteğe Bağlı Varlık Önbellek Sınırı</string>
+    <string name="media_cache_cap_usage_format">%1$.1f MB ve %2$d MB kapağının kullanılması (4K görselleri ve arka planlar)</string>
+    <string name="splash_tagline">AKILLI TV MERKEZİ • %100 ÜCRETSİZ ve REKLAMSIZ</string>
+    <string name="onboarding_pillar_ambient">Ortam Duvarı</string>
+    <string name="onboarding_pillar_lounge">Lo-Fi Salonu</string>
+    <string name="onboarding_pillar_media">Medya Merkezi</string>
+    <string name="soloprono_open_badge">AÇIK</string>
+    <string name="soloprono_free_badge">ÜCRETSİZ</string>
+    <string name="soloprono_dpad_arcade_desc">D-pad uzaktan kumandaları için oluşturulmuş retro TV mini oyunları</string>
+    <string name="soloprono_horizon_tv_desc">7/24 yayın hava durumu ve canlı Doppler radarı</string>
+    <string name="soloprono_retrotoon_tv_desc">Leanback TV\'de kamuya açık klasik çizgi filmler</string>
 </resources>

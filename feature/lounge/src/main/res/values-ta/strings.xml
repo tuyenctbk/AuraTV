@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; ஃபோகஸ் லவுஞ்ச்</string>
+    <string name="lounge_subtitle">நிதானமான பின்னணி ஒலிகள் • ஆஃப்லைனில் வேலை செய்யும், 100% இலவசம்</string>
+    <string name="lounge_play">மிக்ஸ் விளையாடு</string>
+    <string name="lounge_pause">இடைநிறுத்தம் கலவை</string>
+    <string name="lounge_oled_blackout">திரை ஆஃப்</string>
+    <string name="lounge_oled_blackout_desc">நிதானமான ஒலிகள் ஒலித்துக்கொண்டே இருக்கும் போது சுத்தமான கருப்புத் திரை</string>
+    <string name="lounge_blackout_wake_hint">ஒலிகள் இயங்குகின்றன • திரையை எழுப்ப ஏதேனும் ரிமோட் விசையை அழுத்தவும்</string>
+    <string name="lounge_blackout_idle_hint">திரையை முடக்கு • எழுப்புவதற்கு ஏதேனும் ரிமோட் விசையை அழுத்தவும்</string>
+    <string name="lounge_presets_heading">விரைவான மனநிலை</string>
+    <string name="lounge_mixer_heading">சவுண்ட் மிக்சர் • ◀ / ▶ சரிசெய்ய</string>
+    <string name="lounge_backdrops_heading">பின்னணிக் காட்சி</string>
+    <string name="lounge_timers_heading">ஃபோகஸ் &amp; ஸ்லீப் டைமர்</string>
+    <string name="lounge_off">முடக்கப்பட்டுள்ளது</string>
+    <string name="lounge_tag_sleep">தூங்கு</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">கவனம்</string>
+    <string name="lounge_stem_rain">நள்ளிரவு மழை</string>
+    <string name="lounge_stem_rain_sub">அமைதியான கூரையில் மெல்லிய மழை</string>
+    <string name="lounge_stem_thunder">தொலைதூர இடி</string>
+    <string name="lounge_stem_thunder_sub">தூரத்தில் மென்மையான புயல்</string>
+    <string name="lounge_stem_fire">வசதியான நெருப்பிடம்</string>
+    <string name="lounge_stem_fire_sub">வெதுவெதுப்பான வெடிக்கும் மரம் &amp; எரிமலை</string>
+    <string name="lounge_stem_ocean">கடல் அலைகள்</string>
+    <string name="lounge_stem_ocean_sub">மெதுவான அமைதியான கடலோர அலை</string>
+    <string name="lounge_stem_cafe">கஃபே சூழல்</string>
+    <string name="lounge_stem_cafe_sub">வசதியான குறைந்த காபி-ஷாப் அறை தொனி</string>
+    <string name="lounge_stem_focus">டீப் ஃபோகஸ் ஹம்</string>
+    <string name="lounge_stem_focus_sub">படிப்பிற்கும் வேலைக்கும் மென்மையான அமைதியான தொனி</string>
+    <string name="lounge_preset_tokyo">மழைக்கால டோக்கியோ</string>
+    <string name="lounge_preset_cabin">கேபின் ஹார்த்</string>
+    <string name="lounge_preset_focus">ஆழ்ந்த கவனம்</string>
+    <string name="lounge_preset_ocean">நள்ளிரவு பெருங்கடல்</string>
+    <string name="lounge_preset_study">Lo-Fi படிப்பு</string>
+    <string name="lounge_bg_velvet">மிட்நைட் வெல்வெட் (ஆஃப்லைன்)</string>
+    <string name="lounge_bg_rain">மழை பெய்யும் இரவு</string>
+    <string name="lounge_bg_cabin">நார்டிக் கேபின் டஸ்க்</string>
+    <string name="lounge_bg_ocean">நிலவொளி பசிபிக்</string>
+    <string name="lounge_timer_off">ஆஃப்</string>
+    <string name="lounge_timer_focus25">கவனம் 25/5</string>
+    <string name="lounge_timer_deep50">ஆழமான 50/10</string>
+    <string name="lounge_timer_sleep15">தூக்கம் 15 மீ</string>
+    <string name="lounge_timer_sleep30">தூக்கம் 30 மீ</string>
+    <string name="lounge_timer_sleep60">தூக்கம் 60 மீ</string>
+</resources>

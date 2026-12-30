@@ -105,14 +105,14 @@ fun HubNavigationBar(
             if (isCompactMode) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = "AURA",
+                        text = stringResource(R.string.app_brand_aura),
                         color = accentColor,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Black,
                         letterSpacing = 1.6.sp
                     )
                     Text(
-                        text = "TV",
+                        text = stringResource(R.string.app_brand_tv),
                         color = Color.White,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Light,

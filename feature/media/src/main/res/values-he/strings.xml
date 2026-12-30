@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">מרכז מדיה מקומי</string>
+    <string name="media_hub_subtitle">הפעל סרטונים ומוזיקה מכונני USB או מהרשת הביתית שלך</string>
+    <string name="media_continue_watching">המשך לצפות</string>
+    <string name="media_sources_heading">מקורות מדיה</string>
+    <string name="media_pick_local_file">בחר סרטון או שיר...</string>
+    <string name="media_pick_local_file_sub">סרטונים, סרטים ומוזיקה (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">חבר למחשב ביתי / NAS</string>
+    <string name="media_usb_volumes">USB ואחסון טלוויזיה</string>
+    <string name="media_smb_shares">תיקיות רשת ביתית</string>
+    <string name="media_items_count">פריטי %1$d</string>
+    <string name="media_empty_folder">אין עדיין סרטונים או שירים שניתנים להפעלה בתיקייה זו.</string>
+    <string name="media_select_source_hint">חבר כונן USB, חבר תיקיית מחשב ביתי או בחר קובץ מקומי להפעלה.</string>
+    <string name="media_player_now_playing">משחק עכשיו</string>
+    <string name="media_player_error_title">שגיאת השמעה</string>
+    <string name="media_player_buffering">טוען...</string>
+    <string name="media_player_tracks">אודיו וכתוביות</string>
+    <string name="media_player_subtitles_heading">כתוביות</string>
+    <string name="media_player_subtitles_off">כתוביות כבויות</string>
+    <string name="media_player_audio_heading">רצועות אודיו</string>
+    <string name="media_player_track_number">עקוב אחר %1$d</string>
+    <string name="media_player_close">סגור</string>
+    <string name="media_player_retry">נסה שוב</string>
+    <string name="media_smb_dialog_title">חיבור תיקיית רשת ביתית</string>
+    <string name="media_smb_dialog_desc">הזרם סרטים ומוזיקה ממחשב ביתי או NAS על Wi-Fi. הסיסמה נשארת מוצפנת בטלוויזיה הזו.</string>
+    <string name="media_smb_field_name">שם ידידותי (אופציונלי, למשל מחשב סלון)</string>
+    <string name="media_smb_field_host">כתובת IP של מחשב (למשל 192.168.1.50)</string>
+    <string name="media_smb_field_share">שם תיקייה משותפת (למשל סרטים)</string>
+    <string name="media_smb_field_port">נמל (בדרך כלל 445)</string>
+    <string name="media_smb_field_user">שם משתמש (להשאיר ריק עבור אורח)</string>
+    <string name="media_smb_field_pass">סיסמה (להשאיר ריקה עבור אורח)</string>
+    <string name="media_smb_validation_host">אנא הזן את כתובת ה-IP המלאה או את שם המחשב.</string>
+    <string name="media_smb_validation_share">נא להזין את שם התיקיה המשותפת.</string>
+    <string name="media_cancel">בטל</string>
+    <string name="media_connect_save">התחבר ושמור</string>
+    <string name="media_err_folder_open">לא ניתן היה לפתוח את התיקיה הזו. נסה לבחור סרטון או שיר בצד שמאל.</string>
+    <string name="media_err_smb_auth">הכניסה נכשלה. בדוק את שם המשתמש והסיסמה שלך עבור תיקייה משותפת זו.</string>
+    <string name="media_err_smb_reach">לא ניתן היה להגיע למחשב או ל-NAS. ודא שהוא מופעל ומופעל באותו Wi-Fi.</string>
+    <string name="media_err_smb_share">התיקייה המשותפת לא נמצאה. בדוק שוב את שם התיקיה.</string>
+    <string name="media_err_smb_generic">לא ניתן להתחבר לתיקיית הרשת. בדוק את כתובת ה-IP, שם התיקיה ו-Wi-Fi.</string>
+    <string name="media_usb_drive_format">כונן USB (%1$s)</string>
+    <string name="media_internal_storage">אחסון פנימי</string>
+    <string name="media_folder_movies">סרטים</string>
+    <string name="media_folder_downloads">הורדות</string>
+</resources>

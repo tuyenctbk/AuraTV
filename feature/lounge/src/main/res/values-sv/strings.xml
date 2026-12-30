@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Focus Lounge</string>
+    <string name="lounge_subtitle">Avslappnande bakgrundsljud • Fungerar offline, 100 % gratis</string>
+    <string name="lounge_play">Spela Mix</string>
+    <string name="lounge_pause">Pausa Mix</string>
+    <string name="lounge_oled_blackout">Skärm av</string>
+    <string name="lounge_oled_blackout_desc">Ren svart skärm medan avslappnande ljud fortsätter att spelas</string>
+    <string name="lounge_blackout_wake_hint">Ljud som spelas upp • Tryck på valfri fjärrknapp för att väcka skärmen</string>
+    <string name="lounge_blackout_idle_hint">Skärm av • Tryck på valfri fjärrknapp för att väcka</string>
+    <string name="lounge_presets_heading">SNABB STÄMNING</string>
+    <string name="lounge_mixer_heading">LJUDBLANDARE • ◀ / ▶ ATT JUSTERA</string>
+    <string name="lounge_backdrops_heading">BAKGRUNDSCEN</string>
+    <string name="lounge_timers_heading">FOKUS &amp; Sömntimer</string>
+    <string name="lounge_off">AV</string>
+    <string name="lounge_tag_sleep">SOVA</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">FOKUS</string>
+    <string name="lounge_stem_rain">Midnattsregn</string>
+    <string name="lounge_stem_rain_sub">Milt regn på ett lugnt tak</string>
+    <string name="lounge_stem_thunder">Avlägsen åska</string>
+    <string name="lounge_stem_thunder_sub">Mjuk rullande storm i fjärran</string>
+    <string name="lounge_stem_fire">Mysig öppen spis</string>
+    <string name="lounge_stem_fire_sub">Varmt sprakande trä och glöd</string>
+    <string name="lounge_stem_ocean">Havsvågor</string>
+    <string name="lounge_stem_ocean_sub">Långsamt lugnande kustvatten</string>
+    <string name="lounge_stem_cafe">Café atmosfär</string>
+    <string name="lounge_stem_cafe_sub">Mysig låg kaférumston</string>
+    <string name="lounge_stem_focus">Djupt fokus Hum</string>
+    <string name="lounge_stem_focus_sub">Mjuk lugnande ton för studier och arbete</string>
+    <string name="lounge_preset_tokyo">Regniga Tokyo</string>
+    <string name="lounge_preset_cabin">Stuga härd</string>
+    <string name="lounge_preset_focus">Djupt fokus</string>
+    <string name="lounge_preset_ocean">Midnattshavet</string>
+    <string name="lounge_preset_study">Lo-Fi-studie</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (Offline)</string>
+    <string name="lounge_bg_rain">Regnig natt</string>
+    <string name="lounge_bg_cabin">Nordic Cabin Dusk</string>
+    <string name="lounge_bg_ocean">Månbelyst Stilla havet</string>
+    <string name="lounge_timer_off">Av</string>
+    <string name="lounge_timer_focus25">Fokus 25/5</string>
+    <string name="lounge_timer_deep50">Djup 50/10</string>
+    <string name="lounge_timer_sleep15">Sov 15m</string>
+    <string name="lounge_timer_sleep30">Sov 30m</string>
+    <string name="lounge_timer_sleep60">Sov 60m</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Yerel Medya Merkezi</string>
+    <string name="media_hub_subtitle">USB sürücülerinden veya ev ağınızdan video ve müzik oynatın</string>
+    <string name="media_continue_watching">İZLEMEYE DEVAM EDİN</string>
+    <string name="media_sources_heading">MEDYA KAYNAKLARI</string>
+    <string name="media_pick_local_file">Bir Video veya Şarkı Seçin…</string>
+    <string name="media_pick_local_file_sub">Videolar, filmler ve müzik (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Ev PC\'sini bağlayın / NAS</string>
+    <string name="media_usb_volumes">USB ve TV DEPOLAMA</string>
+    <string name="media_smb_shares">EV AĞ KLASÖRLERİ</string>
+    <string name="media_items_count">%1$d öğeleri</string>
+    <string name="media_empty_folder">Bu klasörde henüz oynatılabilir video veya şarkı yok.</string>
+    <string name="media_select_source_hint">Bir USB sürücüsünü takın, bir ev bilgisayarına klasör bağlayın veya oynatmak için yerel bir dosya seçin.</string>
+    <string name="media_player_now_playing">ŞİMDİ OYNANIYOR</string>
+    <string name="media_player_error_title">Oynatma Hatası</string>
+    <string name="media_player_buffering">Yükleniyor…</string>
+    <string name="media_player_tracks">Ses ve Altyazı</string>
+    <string name="media_player_subtitles_heading">ALTYAZILAR</string>
+    <string name="media_player_subtitles_off">Altyazı Kapalı</string>
+    <string name="media_player_audio_heading">SES PARÇALARI</string>
+    <string name="media_player_track_number">%1$d\'yi takip edin</string>
+    <string name="media_player_close">Kapat</string>
+    <string name="media_player_retry">Yeniden dene</string>
+    <string name="media_smb_dialog_title">Ev Ağı Klasörünü Bağlayın</string>
+    <string name="media_smb_dialog_desc">Wi-Fi üzerinden ev bilgisayarından veya NAS\'den film ve müzik akışı gerçekleştirin. Şifre bu TV\'de şifreli kalır.</string>
+    <string name="media_smb_field_name">Kolay Ad (isteğe bağlı, örneğin Oturma Odasındaki Bilgisayar)</string>
+    <string name="media_smb_field_host">Bilgisayar IP Adresi (ör. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Paylaşılan Klasör Adı (ör. Filmler)</string>
+    <string name="media_smb_field_port">Bağlantı noktası (genellikle 445)</string>
+    <string name="media_smb_field_user">Kullanıcı adı (Misafir için boş bırakın)</string>
+    <string name="media_smb_field_pass">Şifre (Misafir için boş bırakın)</string>
+    <string name="media_smb_validation_host">Lütfen tam IP adresini veya bilgisayar adını girin.</string>
+    <string name="media_smb_validation_share">Lütfen paylaşılan klasör adını girin.</string>
+    <string name="media_cancel">İptal</string>
+    <string name="media_connect_save">Bağlan ve Kaydet</string>
+    <string name="media_err_folder_open">Bu klasör açılamadı. Sol taraftan bir Video veya Şarkı Seçmeyi deneyin.</string>
+    <string name="media_err_smb_auth">Oturum açma başarısız oldu. Bu paylaşılan klasör için kullanıcı adınızı ve şifrenizi kontrol edin.</string>
+    <string name="media_err_smb_reach">Bilgisayara veya NAS\'ye ulaşılamadı. Açık olduğundan ve aynı Wi-Fi üzerinde olduğundan emin olun.</string>
+    <string name="media_err_smb_share">Paylaşılan klasör bulunamadı. Klasör adını bir kez daha kontrol edin.</string>
+    <string name="media_err_smb_generic">Ağ klasörüne bağlanılamadı. IP adresini, klasör adını ve Wi-Fi\'yi kontrol edin.</string>
+    <string name="media_usb_drive_format">USB Sürücü (%1$s)</string>
+    <string name="media_internal_storage">Dahili Depolama</string>
+    <string name="media_folder_movies">Filmler</string>
+    <string name="media_folder_downloads">İndirilenler</string>
+</resources>

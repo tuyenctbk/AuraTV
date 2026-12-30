@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi और फोकस लाउंज</string>
+    <string name="lounge_subtitle">आरामदायक पृष्ठभूमि ध्वनियाँ • ऑफ़लाइन काम करती है, 100% मुफ़्त</string>
+    <string name="lounge_play">मिक्स खेलें</string>
+    <string name="lounge_pause">मिश्रण रोकें</string>
+    <string name="lounge_oled_blackout">स्क्रीन बंद</string>
+    <string name="lounge_oled_blackout_desc">शुद्ध काली स्क्रीन पर आरामदायक ध्वनियाँ बजती रहती हैं</string>
+    <string name="lounge_blackout_wake_hint">बजने वाली ध्वनियाँ • स्क्रीन को सक्रिय करने के लिए कोई भी रिमोट कुंजी दबाएँ</string>
+    <string name="lounge_blackout_idle_hint">स्क्रीन बंद • सक्रिय करने के लिए कोई भी रिमोट कुंजी दबाएँ</string>
+    <string name="lounge_presets_heading">त्वरित मूड</string>
+    <string name="lounge_mixer_heading">ध्वनि मिक्सर • समायोजित करने के लिए ◀ / ▶</string>
+    <string name="lounge_backdrops_heading">पृष्ठभूमि दृश्य</string>
+    <string name="lounge_timers_heading">फोकस और स्लीप टाइमर</string>
+    <string name="lounge_off">बंद</string>
+    <string name="lounge_tag_sleep">सो जाओ</string>
+    <string name="lounge_tag_break">तोड़ना</string>
+    <string name="lounge_tag_focus">केंद्र</string>
+    <string name="lounge_stem_rain">आधी रात की बारिश</string>
+    <string name="lounge_stem_rain_sub">शांत छत पर हल्की बारिश</string>
+    <string name="lounge_stem_thunder">दूर की गड़गड़ाहट</string>
+    <string name="lounge_stem_thunder_sub">दूरी में नरम घुमड़ता तूफ़ान</string>
+    <string name="lounge_stem_fire">आरामदायक चिमनी</string>
+    <string name="lounge_stem_fire_sub">गर्म चटकती लकड़ी और अंगारे</string>
+    <string name="lounge_stem_ocean">महासागरीय लहरें</string>
+    <string name="lounge_stem_ocean_sub">धीमी गति से शांत होने वाला तटीय ज्वार</string>
+    <string name="lounge_stem_cafe">कैफ़े का माहौल</string>
+    <string name="lounge_stem_cafe_sub">आरामदायक कम कॉफ़ी-शॉप रूम टोन</string>
+    <string name="lounge_stem_focus">डीप फोकस हम</string>
+    <string name="lounge_stem_focus_sub">अध्ययन और कार्य के लिए नरम शांत स्वर</string>
+    <string name="lounge_preset_tokyo">बरसाती टोक्यो</string>
+    <string name="lounge_preset_cabin">केबिन चूल्हा</string>
+    <string name="lounge_preset_focus">गहरा फोकस</string>
+    <string name="lounge_preset_ocean">आधी रात का महासागर</string>
+    <string name="lounge_preset_study">Lo-Fi अध्ययन</string>
+    <string name="lounge_bg_velvet">मिडनाइट वेलवेट (ऑफ़लाइन)</string>
+    <string name="lounge_bg_rain">बरसात की रात</string>
+    <string name="lounge_bg_cabin">नॉर्डिक केबिन गोधूलि बेला</string>
+    <string name="lounge_bg_ocean">चांदनी प्रशांत</string>
+    <string name="lounge_timer_off">बंद</string>
+    <string name="lounge_timer_focus25">फोकस 25/5</string>
+    <string name="lounge_timer_deep50">गहरा 50/10</string>
+    <string name="lounge_timer_sleep15">नींद 15 मी</string>
+    <string name="lounge_timer_sleep30">नींद 30 मी</string>
+    <string name="lounge_timer_sleep60">नींद 60 मी</string>
+</resources>

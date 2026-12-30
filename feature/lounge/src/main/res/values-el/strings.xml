@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Focus Lounge</string>
+    <string name="lounge_subtitle">Χαλαρωτικοί ήχοι φόντου • Λειτουργεί εκτός σύνδεσης, 100% δωρεάν</string>
+    <string name="lounge_play">Παίξτε Mix</string>
+    <string name="lounge_pause">Παύση ανάμειξης</string>
+    <string name="lounge_oled_blackout">Απενεργοποίηση οθόνης</string>
+    <string name="lounge_oled_blackout_desc">Καθαρή μαύρη οθόνη ενώ οι χαλαροί ήχοι συνεχίζουν να παίζουν</string>
+    <string name="lounge_blackout_wake_hint">Αναπαραγωγή ήχων • Πατήστε οποιοδήποτε τηλεχειριστήριο για να ενεργοποιήσετε την οθόνη</string>
+    <string name="lounge_blackout_idle_hint">Απενεργοποίηση οθόνης • Πατήστε οποιοδήποτε τηλεχειριστήριο για αφύπνιση</string>
+    <string name="lounge_presets_heading">ΓΡΗΓΟΡΕΣ ΔΙΑΘΕΣΕΙΣ</string>
+    <string name="lounge_mixer_heading">ΜΙΚΤΗΣ ΗΧΟΥ • ◀ / ▶ ΓΙΑ ΡΥΘΜΙΣΗ</string>
+    <string name="lounge_backdrops_heading">ΣΚΗΝΗ ΙΣΤΟΡΙΚΟ</string>
+    <string name="lounge_timers_heading">Εστίαση &amp; ΧΡΟΝΟΔΙΑΚΟΠΤΗΣ ΥΠΝΟΥ</string>
+    <string name="lounge_off">ΑΠΕΝΕΡΓΟΠΟΙΗΣΗ</string>
+    <string name="lounge_tag_sleep">ΚΟΙΜΗΣΕ</string>
+    <string name="lounge_tag_break">ΔΙΑΚΟΠΗ</string>
+    <string name="lounge_tag_focus">ΕΣΤΙΑ</string>
+    <string name="lounge_stem_rain">Μεσονύκτια Βροχή</string>
+    <string name="lounge_stem_rain_sub">Ήπια βροχή σε μια ήσυχη ταράτσα</string>
+    <string name="lounge_stem_thunder">Μακρινή βροντή</string>
+    <string name="lounge_stem_thunder_sub">Μαλακή κυλιόμενη καταιγίδα στο βάθος</string>
+    <string name="lounge_stem_fire">Άνετο τζάκι</string>
+    <string name="lounge_stem_fire_sub">Ζεστό τρίξιμο ξύλο &amp; χόβολη</string>
+    <string name="lounge_stem_ocean">Κύματα Ωκεανού</string>
+    <string name="lounge_stem_ocean_sub">Αργή ηρεμιστική παράκτια παλίρροια</string>
+    <string name="lounge_stem_cafe">Cafe Ambience</string>
+    <string name="lounge_stem_cafe_sub">Άνετο, χαμηλό τόνο δωματίου καφέ</string>
+    <string name="lounge_stem_focus">Βαθιά εστίαση βουητό</string>
+    <string name="lounge_stem_focus_sub">Απαλός ηρεμιστικός τόνος για μελέτη και εργασία</string>
+    <string name="lounge_preset_tokyo">Βροχερό Τόκιο</string>
+    <string name="lounge_preset_cabin">Εστία καμπίνας</string>
+    <string name="lounge_preset_focus">Βαθιά εστίαση</string>
+    <string name="lounge_preset_ocean">Μεσάνυχτα Ωκεανός</string>
+    <string name="lounge_preset_study">Lo-Fi Μελέτη</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (Εκτός σύνδεσης)</string>
+    <string name="lounge_bg_rain">Βροχερή νύχτα</string>
+    <string name="lounge_bg_cabin">Nordic Cabin Dusk</string>
+    <string name="lounge_bg_ocean">Φεγγαρόφωτος Ειρηνικός</string>
+    <string name="lounge_timer_off">Απενεργοποίηση</string>
+    <string name="lounge_timer_focus25">Εστίαση 25/5</string>
+    <string name="lounge_timer_deep50">Βαθιά 50/10</string>
+    <string name="lounge_timer_sleep15">Ύπνος 15μ</string>
+    <string name="lounge_timer_sleep30">Ύπνος 30μ</string>
+    <string name="lounge_timer_sleep60">Ύπνος 60μ</string>
+</resources>

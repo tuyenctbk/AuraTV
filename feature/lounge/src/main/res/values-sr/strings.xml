@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Focus Lounge</string>
+    <string name="lounge_subtitle">Relaxing background sounds • Works offline, 100% free</string>
+    <string name="lounge_play">Play Mix</string>
+    <string name="lounge_pause">Pause Mix</string>
+    <string name="lounge_oled_blackout">Screen Off</string>
+    <string name="lounge_oled_blackout_desc">Pure black screen while relaxing sounds keep playing</string>
+    <string name="lounge_blackout_wake_hint">Sounds playing • Press any remote key to wake screen</string>
+    <string name="lounge_blackout_idle_hint">Screen Off • Press any remote key to wake</string>
+    <string name="lounge_presets_heading">QUICK MOODS</string>
+    <string name="lounge_mixer_heading">SOUND MIXER  •  ◀ / ▶ TO ADJUST</string>
+    <string name="lounge_backdrops_heading">BACKGROUND SCENE</string>
+    <string name="lounge_timers_heading">FOCUS &amp; SLEEP TIMER</string>
+    <string name="lounge_off">OFF</string>
+    <string name="lounge_tag_sleep">SLEEP</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">FOCUS</string>
+    <string name="lounge_stem_rain">Midnight Rain</string>
+    <string name="lounge_stem_rain_sub">Gentle rain on a quiet rooftop</string>
+    <string name="lounge_stem_thunder">Distant Thunder</string>
+    <string name="lounge_stem_thunder_sub">Soft rolling storm in the distance</string>
+    <string name="lounge_stem_fire">Cozy Fireplace</string>
+    <string name="lounge_stem_fire_sub">Warm crackling wood &amp; embers</string>
+    <string name="lounge_stem_ocean">Ocean Waves</string>
+    <string name="lounge_stem_ocean_sub">Slow calming coastal tide</string>
+    <string name="lounge_stem_cafe">Cafe Ambience</string>
+    <string name="lounge_stem_cafe_sub">Cozy low coffee-shop room tone</string>
+    <string name="lounge_stem_focus">Deep Focus Hum</string>
+    <string name="lounge_stem_focus_sub">Soft calming tone for study &amp; work</string>
+    <string name="lounge_preset_tokyo">Rainy Tokyo</string>
+    <string name="lounge_preset_cabin">Cabin Hearth</string>
+    <string name="lounge_preset_focus">Deep Focus</string>
+    <string name="lounge_preset_ocean">Midnight Ocean</string>
+    <string name="lounge_preset_study">Lo-Fi Study</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (Offline)</string>
+    <string name="lounge_bg_rain">Rainy Night</string>
+    <string name="lounge_bg_cabin">Nordic Cabin Dusk</string>
+    <string name="lounge_bg_ocean">Moonlit Pacific</string>
+    <string name="lounge_timer_off">Off</string>
+    <string name="lounge_timer_focus25">Focus 25/5</string>
+    <string name="lounge_timer_deep50">Deep 50/10</string>
+    <string name="lounge_timer_sleep15">Sleep 15m</string>
+    <string name="lounge_timer_sleep30">Sleep 30m</string>
+    <string name="lounge_timer_sleep60">Sleep 60m</string>
+</resources>

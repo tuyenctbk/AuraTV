@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi și Focus Lounge</string>
+    <string name="lounge_subtitle">Sunete de fundal relaxante • Funcționează offline, 100% gratuit</string>
+    <string name="lounge_play">Joacă Mix</string>
+    <string name="lounge_pause">Pauză Mix</string>
+    <string name="lounge_oled_blackout">Ecran oprit</string>
+    <string name="lounge_oled_blackout_desc">Ecran negru pur în timp ce sunetele relaxante continuă să redă</string>
+    <string name="lounge_blackout_wake_hint">Sunete redate • Apăsați orice tastă de la telecomandă pentru a activa ecranul</string>
+    <string name="lounge_blackout_idle_hint">Ecran oprit • Apăsaţi orice tastă de la telecomandă pentru a trezi</string>
+    <string name="lounge_presets_heading">DISPOZIȚII RAPIDE</string>
+    <string name="lounge_mixer_heading">MIXER DE SUNET • ◀ / ▶ PENTRU REGLARE</string>
+    <string name="lounge_backdrops_heading">SCENA DE FUNDAL</string>
+    <string name="lounge_timers_heading">FOCUS &amp; SLEEP TIMER</string>
+    <string name="lounge_off">OFF</string>
+    <string name="lounge_tag_sleep">adormi</string>
+    <string name="lounge_tag_break">PAUZĂ</string>
+    <string name="lounge_tag_focus">FOCUS</string>
+    <string name="lounge_stem_rain">Ploaie de la miezul nopții</string>
+    <string name="lounge_stem_rain_sub">Ploaie blândă pe un acoperiș liniștit</string>
+    <string name="lounge_stem_thunder">Tunetul îndepărtat</string>
+    <string name="lounge_stem_thunder_sub">Furtună moale în depărtare</string>
+    <string name="lounge_stem_fire">Semineu confortabil</string>
+    <string name="lounge_stem_fire_sub">Lemn tropit și jar cald</string>
+    <string name="lounge_stem_ocean">Valurile Oceanului</string>
+    <string name="lounge_stem_ocean_sub">Valoare lentă de coastă</string>
+    <string name="lounge_stem_cafe">Ambianta de cafenea</string>
+    <string name="lounge_stem_cafe_sub">Ton scăzut și confortabil de cameră de cafenea</string>
+    <string name="lounge_stem_focus">Focalizare profundă zumzet</string>
+    <string name="lounge_stem_focus_sub">Ton calmant pentru studiu și muncă</string>
+    <string name="lounge_preset_tokyo">Tokyo ploios</string>
+    <string name="lounge_preset_cabin">Vatra de cabană</string>
+    <string name="lounge_preset_focus">Focalizare profundă</string>
+    <string name="lounge_preset_ocean">Oceanul de la miezul nopții</string>
+    <string name="lounge_preset_study">Studiu Lo-Fi</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (offline)</string>
+    <string name="lounge_bg_rain">Noapte ploioasă</string>
+    <string name="lounge_bg_cabin">Nordic Cabin Amurg</string>
+    <string name="lounge_bg_ocean">Pacificul luminat de lună</string>
+    <string name="lounge_timer_off">Oprit</string>
+    <string name="lounge_timer_focus25">Focus 25/5</string>
+    <string name="lounge_timer_deep50">Adâncă 50/10</string>
+    <string name="lounge_timer_sleep15">Dormi 15m</string>
+    <string name="lounge_timer_sleep30">Dormi 30m</string>
+    <string name="lounge_timer_sleep60">Dormi 60m</string>
+</resources>

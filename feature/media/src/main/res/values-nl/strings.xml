@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Lokale mediahub</string>
+    <string name="media_hub_subtitle">Speel video\'s en muziek af vanaf USB-schijven of uw thuisnetwerk</string>
+    <string name="media_continue_watching">BLIJF KIJKEN</string>
+    <string name="media_sources_heading">MEDIABRONNEN</string>
+    <string name="media_pick_local_file">Kies een video of nummer...</string>
+    <string name="media_pick_local_file_sub">Video\'s, films en muziek (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Sluit thuis-pc / NAS aan</string>
+    <string name="media_usb_volumes">USB &amp; TV-OPSLAG</string>
+    <string name="media_smb_shares">THUISNETWERKMAPPEN</string>
+    <string name="media_items_count">%1$d-artikelen</string>
+    <string name="media_empty_folder">Er staan ​​nog geen afspeelbare video\'s of nummers in deze map.</string>
+    <string name="media_select_source_hint">Sluit een USB-schijf aan, sluit een thuiscomputermap aan of kies een lokaal bestand om af te spelen.</string>
+    <string name="media_player_now_playing">NU SPEELT</string>
+    <string name="media_player_error_title">Afspeelfout</string>
+    <string name="media_player_buffering">Laden...</string>
+    <string name="media_player_tracks">Audio en ondertitels</string>
+    <string name="media_player_subtitles_heading">ONDERTITELS</string>
+    <string name="media_player_subtitles_off">Ondertiteling uitgeschakeld</string>
+    <string name="media_player_audio_heading">AUDIO-TRACKS</string>
+    <string name="media_player_track_number">Volg %1$d</string>
+    <string name="media_player_close">Sluiten</string>
+    <string name="media_player_retry">Opnieuw proberen</string>
+    <string name="media_smb_dialog_title">Verbind de thuisnetwerkmap</string>
+    <string name="media_smb_dialog_desc">Stream films en muziek vanaf een thuis-pc of NAS via Wi-Fi. Het wachtwoord blijft gecodeerd op deze tv.</string>
+    <string name="media_smb_field_name">Beschrijvende naam (optioneel, bijv. PC in de woonkamer)</string>
+    <string name="media_smb_field_host">IP-adres van computer (bijvoorbeeld 192.168.1.50)</string>
+    <string name="media_smb_field_share">Naam gedeelde map (bijvoorbeeld films)</string>
+    <string name="media_smb_field_port">Poort (meestal 445)</string>
+    <string name="media_smb_field_user">Gebruikersnaam (leeg laten voor Gast)</string>
+    <string name="media_smb_field_pass">Wachtwoord (laat leeg voor Gast)</string>
+    <string name="media_smb_validation_host">Voer het volledige IP-adres of de computernaam in.</string>
+    <string name="media_smb_validation_share">Voer de naam van de gedeelde map in.</string>
+    <string name="media_cancel">Annuleer</string>
+    <string name="media_connect_save">Verbinden en opslaan</string>
+    <string name="media_err_folder_open">Kan deze map niet openen. Probeer Kies een video of nummer aan de linkerkant.</string>
+    <string name="media_err_smb_auth">Inloggen is mislukt. Controleer uw gebruikersnaam en wachtwoord voor deze gedeelde map.</string>
+    <string name="media_err_smb_reach">Kon de computer of NAS niet bereiken. Zorg ervoor dat deze is ingeschakeld en op dezelfde Wi-Fi.</string>
+    <string name="media_err_smb_share">Gedeelde map niet gevonden. Controleer de mapnaam nogmaals.</string>
+    <string name="media_err_smb_generic">Kan geen verbinding maken met de netwerkmap. Controleer het IP-adres, de mapnaam en Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB-aandrijving (%1$s)</string>
+    <string name="media_internal_storage">Interne opslag</string>
+    <string name="media_folder_movies">Films</string>
+    <string name="media_folder_downloads">Downloads</string>
+</resources>

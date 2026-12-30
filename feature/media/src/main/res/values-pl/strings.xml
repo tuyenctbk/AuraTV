@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Lokalne centrum mediów</string>
+    <string name="media_hub_subtitle">Odtwarzaj filmy i muzykę z dysków USB lub sieci domowej</string>
+    <string name="media_continue_watching">KONTYNUUJ OGLĄDANIE</string>
+    <string name="media_sources_heading">ŹRÓDŁA MEDIÓW</string>
+    <string name="media_pick_local_file">Wybierz film lub piosenkę…</string>
+    <string name="media_pick_local_file_sub">Filmy, filmy i muzyka (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Podłącz komputer domowy / NAS</string>
+    <string name="media_usb_volumes">USB i schowek na telewizor</string>
+    <string name="media_smb_shares">FOLDERY SIECIOWE DOMOWE</string>
+    <string name="media_items_count">Elementy %1$d</string>
+    <string name="media_empty_folder">W tym folderze nie ma jeszcze żadnych filmów ani utworów, które można odtworzyć.</string>
+    <string name="media_select_source_hint">Podłącz dysk USB, podłącz folder komputera domowego lub wybierz plik lokalny do odtworzenia.</string>
+    <string name="media_player_now_playing">TERAZ GRA</string>
+    <string name="media_player_error_title">Błąd odtwarzania</string>
+    <string name="media_player_buffering">Ładowanie…</string>
+    <string name="media_player_tracks">Dźwięk i napisy</string>
+    <string name="media_player_subtitles_heading">NAPISY</string>
+    <string name="media_player_subtitles_off">Napisy wyłączone</string>
+    <string name="media_player_audio_heading">ŚCIEŻKI AUDIO</string>
+    <string name="media_player_track_number">Śledź %1$d</string>
+    <string name="media_player_close">Zamknij</string>
+    <string name="media_player_retry">Spróbuj ponownie</string>
+    <string name="media_smb_dialog_title">Podłącz folder sieci domowej</string>
+    <string name="media_smb_dialog_desc">Przesyłaj strumieniowo filmy i muzykę z domowego komputera lub NAS przez Wi-Fi. Hasło pozostaje zaszyfrowane na tym telewizorze.</string>
+    <string name="media_smb_field_name">Przyjazna nazwa (opcjonalnie, np. komputer w salonie)</string>
+    <string name="media_smb_field_host">Adres IP komputera (np. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Nazwa folderu udostępnionego (np. filmy)</string>
+    <string name="media_smb_field_port">Port (zwykle 445)</string>
+    <string name="media_smb_field_user">Nazwa użytkownika (pozostaw puste dla gościa)</string>
+    <string name="media_smb_field_pass">Hasło (pozostaw puste dla gościa)</string>
+    <string name="media_smb_validation_host">Proszę podać pełny adres IP lub nazwę komputera.</string>
+    <string name="media_smb_validation_share">Proszę wprowadzić nazwę udostępnionego folderu.</string>
+    <string name="media_cancel">Anuluj</string>
+    <string name="media_connect_save">Połącz i zapisz</string>
+    <string name="media_err_folder_open">Nie można otworzyć tego folderu. Spróbuj wybrać film lub utwór po lewej stronie.</string>
+    <string name="media_err_smb_auth">Logowanie nie powiodło się. Sprawdź swoją nazwę użytkownika i hasło do tego udostępnionego folderu.</string>
+    <string name="media_err_smb_reach">Nie udało się połączyć z komputerem lub NAS. Upewnij się, że jest włączony i podłączony do tego samego Wi-Fi.</string>
+    <string name="media_err_smb_share">Nie znaleziono folderu udostępnionego. Sprawdź dokładnie nazwę folderu.</string>
+    <string name="media_err_smb_generic">Nie można połączyć się z folderem sieciowym. Sprawdź adres IP, nazwę folderu i Wi-Fi.</string>
+    <string name="media_usb_drive_format">Napęd USB (%1$s)</string>
+    <string name="media_internal_storage">Pamięć wewnętrzna</string>
+    <string name="media_folder_movies">Filmy</string>
+    <string name="media_folder_downloads">Pliki do pobrania</string>
+</resources>

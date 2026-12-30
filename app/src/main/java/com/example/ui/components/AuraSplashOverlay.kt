@@ -141,7 +141,7 @@ fun AuraSplashOverlay(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "SMART TV HUB  •  100% FREE & AD-FREE",
+                text = stringResource(R.string.splash_tagline),
                 color = Color.White.copy(alpha = 0.65f),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,

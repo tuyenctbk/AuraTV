@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">स्थानीय मीडिया हब</string>
+    <string name="media_hub_subtitle">USB ड्राइव या अपने होम नेटवर्क से वीडियो और संगीत चलाएं</string>
+    <string name="media_continue_watching">देखना जारी रखें</string>
+    <string name="media_sources_heading">मीडिया स्रोत</string>
+    <string name="media_pick_local_file">कोई वीडियो या गाना चुनें...</string>
+    <string name="media_pick_local_file_sub">वीडियो, फिल्में और संगीत (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">होम पीसी / NAS कनेक्ट करें</string>
+    <string name="media_usb_volumes">USB और टीवी भंडारण</string>
+    <string name="media_smb_shares">होम नेटवर्क फ़ोल्डर</string>
+    <string name="media_items_count">%1$d आइटम</string>
+    <string name="media_empty_folder">इस फ़ोल्डर में अभी तक कोई बजाने योग्य वीडियो या गाना नहीं है।</string>
+    <string name="media_select_source_hint">USB ड्राइव में प्लग इन करें, होम पीसी फ़ोल्डर कनेक्ट करें, या चलाने के लिए एक स्थानीय फ़ाइल चुनें।</string>
+    <string name="media_player_now_playing">अभी खेल रहा है</string>
+    <string name="media_player_error_title">प्लेबैक त्रुटि</string>
+    <string name="media_player_buffering">लोड हो रहा है...</string>
+    <string name="media_player_tracks">ऑडियो एवं उपशीर्षक</string>
+    <string name="media_player_subtitles_heading">उपशीर्षक</string>
+    <string name="media_player_subtitles_off">उपशीर्षक बंद</string>
+    <string name="media_player_audio_heading">ऑडियो ट्रैक</string>
+    <string name="media_player_track_number">ट्रैक %1$d</string>
+    <string name="media_player_close">बंद करें</string>
+    <string name="media_player_retry">पुनः प्रयास करें</string>
+    <string name="media_smb_dialog_title">होम नेटवर्क फ़ोल्डर कनेक्ट करें</string>
+    <string name="media_smb_dialog_desc">होम पीसी या NAS से Wi-Fi पर फिल्में और संगीत स्ट्रीम करें। इस टीवी पर पासवर्ड एन्क्रिप्टेड रहता है.</string>
+    <string name="media_smb_field_name">अनुकूल नाम (वैकल्पिक, जैसे लिविंग रूम पीसी)</string>
+    <string name="media_smb_field_host">कंप्यूटर आईपी पता (जैसे 192.168.1.50)</string>
+    <string name="media_smb_field_share">साझा फ़ोल्डर का नाम (उदा. फिल्में)</string>
+    <string name="media_smb_field_port">पोर्ट (आमतौर पर 445)</string>
+    <string name="media_smb_field_user">उपयोगकर्ता नाम (अतिथि के लिए खाली छोड़ें)</string>
+    <string name="media_smb_field_pass">पासवर्ड (अतिथि के लिए खाली छोड़ें)</string>
+    <string name="media_smb_validation_host">कृपया पूरा आईपी पता या कंप्यूटर नाम दर्ज करें।</string>
+    <string name="media_smb_validation_share">कृपया साझा फ़ोल्डर नाम दर्ज करें.</string>
+    <string name="media_cancel">रद्द करें</string>
+    <string name="media_connect_save">कनेक्ट करें और सहेजें</string>
+    <string name="media_err_folder_open">यह फ़ोल्डर नहीं खुल सका. बाईं ओर एक वीडियो या गीत चुनें का प्रयास करें।</string>
+    <string name="media_err_smb_auth">भाग लेना विफल हुआ। इस साझा फ़ोल्डर के लिए अपना उपयोगकर्ता नाम और पासवर्ड जांचें।</string>
+    <string name="media_err_smb_reach">कंप्यूटर या NAS तक नहीं पहुंच सका. सुनिश्चित करें कि यह उसी Wi-Fi पर संचालित है।</string>
+    <string name="media_err_smb_share">साझा फ़ोल्डर नहीं मिला. फ़ोल्डर का नाम दोबारा जांचें.</string>
+    <string name="media_err_smb_generic">नेटवर्क फ़ोल्डर से कनेक्ट नहीं हो सका. IP पता, फ़ोल्डर नाम और Wi-Fi जांचें।</string>
+    <string name="media_usb_drive_format">USB ड्राइव (%1$s)</string>
+    <string name="media_internal_storage">आंतरिक भंडारण</string>
+    <string name="media_folder_movies">चलचित्र</string>
+    <string name="media_folder_downloads">डाउनलोड</string>
+</resources>

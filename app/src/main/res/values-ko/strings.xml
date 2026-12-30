@@ -83,14 +83,14 @@
     <string name="transparency_title">앱 접근 안내</string>
     <string name="transparency_desc">Aura TV는 실행 및 정리를 위해 설치된 TV 및 모바일 앱 목록을 기기 내에서만 불러옵니다.\n\nAura TV는 광고 없이 안전하며 모든 설정과 목록은 기기에만 저장됩니다.</string>
     <string name="transparency_accept">계속</string>
-    <string name="onboarding_welcome_title">아우라TV에 오신 것을 환영합니다</string>
-    <string name="onboarding_welcome_desc">손쉬운 탐색, 심층적인 맞춤설정, 깔끔한 미학을 위해 설계된 번개처럼 빠르고 미니멀한 Android TV 런처입니다.</string>
-    <string name="onboarding_cats_title">스마트 앱 카테고리</string>
-    <string name="onboarding_oled_title">OLED 번인 방지</string>
+    <string name="onboarding_welcome_title">Aura TV에 오신 것을 환영합니다</string>
+    <string name="onboarding_welcome_desc">앰비언트 아트, 편안한 사운드, 로컬 미디어 플레이어가 내장된 빠르고 100% 무료이며 광고 없는 스마트 TV 홈 화면입니다.</string>
+    <string name="onboarding_cats_title">모든 기능 내장 • 항상 무료</string>
+    <string name="onboarding_oled_title">화면 관리 및 개인정보 보호</string>
     <string name="onboarding_step_badge">3단계 중 %1$d단계</string>
     <string name="onboarding_skip">건너뛰기</string>
-    <string name="onboarding_cats_v2_desc">앱을 폴더로 묶고, 즐겨찾기와 웹 바로가기를 고정하고, 리모컨으로 순서를 바꾸세요.</string>
-    <string name="onboarding_oled_v2_desc">화면 보호기로 OLED를 보호하고, 야간 어둡기 예약 및 보관함 잠금을 설정하세요.</string>
+    <string name="onboarding_cats_v2_desc">TV 앱, 4K Ambient Wall(날씨, 항공편 및 뉴스), Lo-Fi 사운드 라운지 및 USB/홈 네트워크 미디어 플레이어 간에 언제든지 탭을 전환하세요.</string>
+    <string name="onboarding_oled_v2_desc">앰비언트 월 화면 보호기, 완전 검정색 화면 끄기 모드, Night Dim 및 PIN 잠금 개인 금고로 TV 화면을 보호하세요.</string>
     <string name="hotkey_dialog_title">지도 단축키: %1$s</string>
     <string name="hotkey_dialog_desc">이 애플리케이션을 즉시 실행하려면 런처에서 원격 숫자 키(0-9)를 누르세요.</string>
     <string name="category_dialog_title">동적 카테고리: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">저녁 시간대에 따뜻한 필터로 화면 밝기를 낮춥니다</string>
     <string name="night_dim_schedule_label">야간 예약 시간</string>
     <string name="night_dim_badge">야간</string>
-
     <string name="onboarding_local_privacy_note">광고 없음 및 개인정보 보호 — 앱 목록은 TV 기기에만 저장됩니다.</string>
     <string name="quick_panel_title">빠른 패널</string>
     <string name="quick_panel_layout">레이아웃</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">홈에서 바로 순서 변경</string>
     <string name="reorder_mode_start_desc">타일에서 좌/우 방향키로 바로 위치를 바꿉니다</string>
     <string name="reorder_mode_banner_hint">순서 변경 모드: 좌/우 방향키로 이동 • 완료하려면 확인 또는 뒤로 가기</string>
+    <string name="loading_tv_apps">TV 앱 로드 중…</string>
+    <string name="screensaver_style_ambient_deck">주변 벽</string>
+    <string name="hub_tab_home">홈</string>
+    <string name="hub_tab_ambient">주변</string>
+    <string name="hub_tab_lounge">라운지</string>
+    <string name="hub_tab_media">미디어</string>
+    <string name="hub_free_badge">100% 무료 &amp; 광고 없음</string>
+    <string name="soloprono_shelf_title">SoloProno가 참여한 작품 더보기</string>
+    <string name="soloprono_shelf_subtitle">무료 컴패니언 TV 앱</string>
+    <string name="soloprono_shelf_toggle_title">SoloProno에서 더 보기</string>
+    <string name="soloprono_shelf_toggle_desc">홈 하단에 미묘한 컴패니언 TV 앱 행 표시</string>
+    <string name="media_cache_cap_title">온디맨드 자산 캐시 한도</string>
+    <string name="media_cache_cap_usage_format">%2$d MB 캡 중 %1$.1f MB 사용(4K 아트 및 배경)</string>
+    <string name="splash_tagline">스마트 TV 허브 • 100% 무료 및 광고 없음</string>
+    <string name="onboarding_pillar_ambient">주변 벽</string>
+    <string name="onboarding_pillar_lounge">Lo-Fi 라운지</string>
+    <string name="onboarding_pillar_media">미디어 허브</string>
+    <string name="soloprono_open_badge">오픈</string>
+    <string name="soloprono_free_badge">무료</string>
+    <string name="soloprono_dpad_arcade_desc">D-pad 리모컨용으로 제작된 레트로 TV 미니 게임</string>
+    <string name="soloprono_horizon_tv_desc">연중무휴 방송 날씨 및 실시간 도플러 레이더</string>
+    <string name="soloprono_retrotoon_tv_desc">Leanback TV의 클래식 공개 도메인 만화</string>
 </resources>

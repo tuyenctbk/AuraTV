@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Местный медиа-центр</string>
+    <string name="media_hub_subtitle">Воспроизведение видео и музыки с дисков USB или из домашней сети</string>
+    <string name="media_continue_watching">ПРОДОЛЖИТЬ СМОТРЕТЬ</string>
+    <string name="media_sources_heading">МЕДИА ИСТОЧНИКИ</string>
+    <string name="media_pick_local_file">Выберите видео или песню…</string>
+    <string name="media_pick_local_file_sub">Видео, фильмы и музыка (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Подключение домашнего ПК / NAS</string>
+    <string name="media_usb_volumes">USB И ХРАНЕНИЕ ТВ</string>
+    <string name="media_smb_shares">ПАПКИ ДОМАШНЕЙ СЕТИ</string>
+    <string name="media_items_count">%1$d предметы</string>
+    <string name="media_empty_folder">В этой папке пока нет воспроизводимых видео или песен.</string>
+    <string name="media_select_source_hint">Подключите диск USB, подключите папку на домашнем компьютере или выберите локальный файл для воспроизведения.</string>
+    <string name="media_player_now_playing">СЕЙЧАС ИГРАЕТ</string>
+    <string name="media_player_error_title">Ошибка воспроизведения</string>
+    <string name="media_player_buffering">Загрузка…</string>
+    <string name="media_player_tracks">Аудио и субтитры</string>
+    <string name="media_player_subtitles_heading">СУБТИТРЫ</string>
+    <string name="media_player_subtitles_off">Субтитры выключены</string>
+    <string name="media_player_audio_heading">АУДИО ДОРОЖКИ</string>
+    <string name="media_player_track_number">Трек %1$d</string>
+    <string name="media_player_close">Закрыть</string>
+    <string name="media_player_retry">Повторить попытку</string>
+    <string name="media_smb_dialog_title">Подключить папку домашней сети</string>
+    <string name="media_smb_dialog_desc">Потоковая передача фильмов и музыки с домашнего ПК или NAS через Wi-Fi. Пароль на этом телевизоре остается зашифрованным.</string>
+    <string name="media_smb_field_name">Понятное имя (необязательно, например, ПК в гостиной)</string>
+    <string name="media_smb_field_host">IP-адрес компьютера (например, 192.168.1.50)</string>
+    <string name="media_smb_field_share">Имя общей папки (например, «Фильмы»)</string>
+    <string name="media_smb_field_port">Порт (обычно 445)</string>
+    <string name="media_smb_field_user">Имя пользователя (оставьте пустым для гостя)</string>
+    <string name="media_smb_field_pass">Пароль (оставьте пустым для гостя)</string>
+    <string name="media_smb_validation_host">Пожалуйста, введите полный IP-адрес или имя компьютера.</string>
+    <string name="media_smb_validation_share">Введите имя общей папки.</string>
+    <string name="media_cancel">Отмена</string>
+    <string name="media_connect_save">Подключитесь и сохраните</string>
+    <string name="media_err_folder_open">Не удалось открыть эту папку. Попробуйте выбрать видео или песню слева.</string>
+    <string name="media_err_smb_auth">Не удалось войти в систему. Проверьте свое имя пользователя и пароль для этой общей папки.</string>
+    <string name="media_err_smb_reach">Не удалось связаться с компьютером или NAS. Убедитесь, что он включен и находится на одном и том же Wi-Fi.</string>
+    <string name="media_err_smb_share">Общая папка не найдена. Дважды проверьте имя папки.</string>
+    <string name="media_err_smb_generic">Не удалось подключиться к сетевой папке. Проверьте IP-адрес, имя папки и Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB Привод (%1$s)</string>
+    <string name="media_internal_storage">Внутреннее хранилище</string>
+    <string name="media_folder_movies">Фильмы</string>
+    <string name="media_folder_downloads">Загрузки</string>
+</resources>

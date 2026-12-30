@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Локален медиен център</string>
+    <string name="media_hub_subtitle">Възпроизвеждайте видеоклипове и музика от USB устройства или вашата домашна мрежа</string>
+    <string name="media_continue_watching">ПРОДЪЛЖЕТЕ ГЛЕДАНЕТО</string>
+    <string name="media_sources_heading">МЕДИЙНИ ИЗТОЧНИЦИ</string>
+    <string name="media_pick_local_file">Изберете видеоклип или песен...</string>
+    <string name="media_pick_local_file_sub">Видео, филми и музика (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Свържете домашен компютър / NAS</string>
+    <string name="media_usb_volumes">USB И ТВ СЪХРАНЕНИЕ</string>
+    <string name="media_smb_shares">ПАПКИ В ДОМАШНАТА МРЕЖА</string>
+    <string name="media_items_count">%1$d елементи</string>
+    <string name="media_empty_folder">Все още няма възпроизвеждани видеоклипове или песни в тази папка.</string>
+    <string name="media_select_source_hint">Включете устройство USB, свържете папка на домашен компютър или изберете локален файл за възпроизвеждане.</string>
+    <string name="media_player_now_playing">СЕГА СЕ ИГРАЕ</string>
+    <string name="media_player_error_title">Грешка при възпроизвеждане</string>
+    <string name="media_player_buffering">Зарежда се...</string>
+    <string name="media_player_tracks">Аудио и субтитри</string>
+    <string name="media_player_subtitles_heading">СУБТИТРИ</string>
+    <string name="media_player_subtitles_off">Субтитрите са изключени</string>
+    <string name="media_player_audio_heading">АУДИО ЗАПИСИ</string>
+    <string name="media_player_track_number">Следете %1$d</string>
+    <string name="media_player_close">затвори</string>
+    <string name="media_player_retry">Опитайте отново</string>
+    <string name="media_smb_dialog_title">Свързване на папка за домашна мрежа</string>
+    <string name="media_smb_dialog_desc">Предавайте поточно филми и музика от домашен компютър или NAS през Wi-Fi. Паролата остава шифрована на този телевизор.</string>
+    <string name="media_smb_field_name">Удобно име (по избор, напр. компютър за всекидневна)</string>
+    <string name="media_smb_field_host">IP адрес на компютъра (напр. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Име на споделена папка (напр. Филми)</string>
+    <string name="media_smb_field_port">Порт (обикновено 445)</string>
+    <string name="media_smb_field_user">Потребителско име (оставете празно за гост)</string>
+    <string name="media_smb_field_pass">Парола (оставете празно за гост)</string>
+    <string name="media_smb_validation_host">Моля, въведете пълния IP адрес или името на компютъра.</string>
+    <string name="media_smb_validation_share">Моля, въведете името на споделената папка.</string>
+    <string name="media_cancel">Отказ</string>
+    <string name="media_connect_save">Свържете и запазете</string>
+    <string name="media_err_folder_open">Тази папка не можа да се отвори. Опитайте да изберете видеоклип или песен отляво.</string>
+    <string name="media_err_smb_auth">Неуспешно влизане. Проверете вашето потребителско име и парола за тази споделена папка.</string>
+    <string name="media_err_smb_reach">Не може да се достигне до компютъра или NAS. Уверете се, че е включен и на същия Wi-Fi.</string>
+    <string name="media_err_smb_share">Споделената папка не е намерена. Проверете отново името на папката.</string>
+    <string name="media_err_smb_generic">Не можа да се свърже с мрежовата папка. Проверете IP адреса, името на папката и Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB Drive (%1$s)</string>
+    <string name="media_internal_storage">Вътрешна памет</string>
+    <string name="media_folder_movies">Филми</string>
+    <string name="media_folder_downloads">Изтегляния</string>
+</resources>

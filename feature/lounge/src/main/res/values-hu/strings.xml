@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Focus Lounge</string>
+    <string name="lounge_subtitle">Pihentető háttérhangok • Offline, 100%-ban ingyenes</string>
+    <string name="lounge_play">Play Mix</string>
+    <string name="lounge_pause">Keverés szüneteltetése</string>
+    <string name="lounge_oled_blackout">Képernyő kikapcsolva</string>
+    <string name="lounge_oled_blackout_desc">Tiszta fekete képernyő, miközben pihentető hangok szólalnak meg</string>
+    <string name="lounge_blackout_wake_hint">Hangok lejátszása • Nyomja meg a távvezérlő bármelyik gombját a képernyő felébresztéséhez</string>
+    <string name="lounge_blackout_idle_hint">Képernyő kikapcsolva • Nyomja meg bármelyik távvezérlő gombot az ébresztéshez</string>
+    <string name="lounge_presets_heading">GYORS HANGULATOK</string>
+    <string name="lounge_mixer_heading">HANGKEVERŐ • ◀ / ▶ BEÁLLÍTÁSHOZ</string>
+    <string name="lounge_backdrops_heading">HÁTTÉR JELENET</string>
+    <string name="lounge_timers_heading">FOCUS &amp; SLEEP IDŐZÍTŐ</string>
+    <string name="lounge_off">KI</string>
+    <string name="lounge_tag_sleep">ALVÁS</string>
+    <string name="lounge_tag_break">SZÜNET</string>
+    <string name="lounge_tag_focus">FÓKUSZ</string>
+    <string name="lounge_stem_rain">Éjféli eső</string>
+    <string name="lounge_stem_rain_sub">Enyhe eső egy csendes tetőn</string>
+    <string name="lounge_stem_thunder">Távoli mennydörgés</string>
+    <string name="lounge_stem_thunder_sub">Lágy gördülő vihar a távolban</string>
+    <string name="lounge_stem_fire">Hangulatos kandalló</string>
+    <string name="lounge_stem_fire_sub">Melegen pattogó fa és parázs</string>
+    <string name="lounge_stem_ocean">Óceán hullámai</string>
+    <string name="lounge_stem_ocean_sub">Lassan nyugtató tengerparti dagály</string>
+    <string name="lounge_stem_cafe">Cafe Ambience</string>
+    <string name="lounge_stem_cafe_sub">Hangulatos, alacsony kávézószoba-tónus</string>
+    <string name="lounge_stem_focus">Deep Focus Hum</string>
+    <string name="lounge_stem_focus_sub">Lágy nyugtató hang tanuláshoz és munkához</string>
+    <string name="lounge_preset_tokyo">Esős Tokió</string>
+    <string name="lounge_preset_cabin">Cabin Hearth</string>
+    <string name="lounge_preset_focus">Mély fókusz</string>
+    <string name="lounge_preset_ocean">Midnight Ocean</string>
+    <string name="lounge_preset_study">Lo-Fi Tanulmány</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (offline)</string>
+    <string name="lounge_bg_rain">Esős éjszaka</string>
+    <string name="lounge_bg_cabin">Nordic Cabin Dusk</string>
+    <string name="lounge_bg_ocean">Holdfényes Csendes-óceán</string>
+    <string name="lounge_timer_off">Ki</string>
+    <string name="lounge_timer_focus25">Fókusz 25/5</string>
+    <string name="lounge_timer_deep50">Mély 50/10</string>
+    <string name="lounge_timer_sleep15">Alvás 15 m</string>
+    <string name="lounge_timer_sleep30">Alvás 30 m</string>
+    <string name="lounge_timer_sleep60">Alvás 60 m</string>
+</resources>

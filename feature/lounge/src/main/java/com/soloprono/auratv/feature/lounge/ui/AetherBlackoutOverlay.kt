@@ -143,7 +143,7 @@ fun AetherBlackoutOverlay(
             }
             Spacer(modifier = Modifier.height(14.dp))
             Text(
-                text = if (isAudioPlaying) stringResource(R.string.lounge_blackout_wake_hint) else "Screen Off • Press any remote key to wake",
+                text = if (isAudioPlaying) stringResource(R.string.lounge_blackout_wake_hint) else stringResource(R.string.lounge_blackout_idle_hint),
                 color = Color.White.copy(alpha = 0.16f),
                 fontSize = 11.sp,
                 modifier = Modifier.padding(horizontal = 24.dp)

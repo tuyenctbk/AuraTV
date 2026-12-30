@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; フォーカス ラウンジ</string>
+    <string name="lounge_subtitle">リラックスできるバックグラウンドサウンド • オフラインでも動作し、完全に無料です</string>
+    <string name="lounge_play">プレイミックス</string>
+    <string name="lounge_pause">ミックスを一時停止する</string>
+    <string name="lounge_oled_blackout">画面オフ</string>
+    <string name="lounge_oled_blackout_desc">真っ黒な画面ながらリラックスできるサウンドが鳴り続ける</string>
+    <string name="lounge_blackout_wake_hint">サウンドの再生 • リモート キーのいずれかを押して画面を起動します。</string>
+    <string name="lounge_blackout_idle_hint">画面オフ • リモートキーを押すと起動します</string>
+    <string name="lounge_presets_heading">気の早い気分</string>
+    <string name="lounge_mixer_heading">サウンドミキサー • ◀ / ▶ で調整します</string>
+    <string name="lounge_backdrops_heading">背景シーン</string>
+    <string name="lounge_timers_heading">フォーカス&amp;スリープタイマー</string>
+    <string name="lounge_off">オフ</string>
+    <string name="lounge_tag_sleep">睡眠</string>
+    <string name="lounge_tag_break">ブレイク</string>
+    <string name="lounge_tag_focus">集中</string>
+    <string name="lounge_stem_rain">真夜中の雨</string>
+    <string name="lounge_stem_rain_sub">静かな屋上に優しい雨</string>
+    <string name="lounge_stem_thunder">遠雷</string>
+    <string name="lounge_stem_thunder_sub">遠くで静かに揺れる嵐</string>
+    <string name="lounge_stem_fire">居心地の良い暖炉</string>
+    <string name="lounge_stem_fire_sub">暖かいパチパチ音を立てる木と残り火</string>
+    <string name="lounge_stem_ocean">海の波</string>
+    <string name="lounge_stem_ocean_sub">ゆっくりと穏やかな沿岸の潮流</string>
+    <string name="lounge_stem_cafe">カフェの雰囲気</string>
+    <string name="lounge_stem_cafe_sub">居心地の良い低いコーヒーショップの部屋のトーン</string>
+    <string name="lounge_stem_focus">ディープフォーカスのハム音</string>
+    <string name="lounge_stem_focus_sub">勉強や仕事に最適な、穏やかなトーン</string>
+    <string name="lounge_preset_tokyo">雨の東京</string>
+    <string name="lounge_preset_cabin">キャビンハース</string>
+    <string name="lounge_preset_focus">ディープフォーカス</string>
+    <string name="lounge_preset_ocean">ミッドナイト・オーシャン</string>
+    <string name="lounge_preset_study">Lo-Fi 研究</string>
+    <string name="lounge_bg_velvet">ミッドナイトベルベット(オフライン)</string>
+    <string name="lounge_bg_rain">雨の夜</string>
+    <string name="lounge_bg_cabin">ノルディックキャビンの夕暮れ</string>
+    <string name="lounge_bg_ocean">月明かりに照らされた太平洋</string>
+    <string name="lounge_timer_off">オフ</string>
+    <string name="lounge_timer_focus25">25時間365日集中</string>
+    <string name="lounge_timer_deep50">ディープ 50/10</string>
+    <string name="lounge_timer_sleep15">15分睡眠</string>
+    <string name="lounge_timer_sleep30">30分睡眠</string>
+    <string name="lounge_timer_sleep60">睡眠60分</string>
+</resources>

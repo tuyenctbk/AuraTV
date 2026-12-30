@@ -99,7 +99,7 @@ fun SpotlightBanner(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 24.dp)
-            .height(166.dp)
+            .height(140.dp)
             .clip(shape)
             .border(
                 width = 1.dp,
@@ -246,10 +246,10 @@ fun SpotlightBanner(
 
                     Box(
                         modifier = Modifier
-                            .size(76.dp)
-                            .clip(RoundedCornerShape(16.dp))
+                            .size(66.dp)
+                            .clip(RoundedCornerShape(15.dp))
                             .background(Color.White.copy(alpha = 0.08f))
-                            .border(1.dp, accentColor.copy(alpha = 0.45f), RoundedCornerShape(16.dp)),
+                            .border(1.dp, accentColor.copy(alpha = 0.45f), RoundedCornerShape(15.dp)),
                         contentAlignment = Alignment.Center
                     ) {
                         if (iconBmp != null) {
@@ -257,8 +257,8 @@ fun SpotlightBanner(
                                 bitmap = iconBmp,
                                 contentDescription = currentApp.label,
                                 modifier = Modifier
-                                    .size(60.dp)
-                                    .clip(RoundedCornerShape(12.dp))
+                                    .size(52.dp)
+                                    .clip(RoundedCornerShape(11.dp))
                             )
                         } else {
                             Icon(
@@ -336,12 +336,12 @@ fun SpotlightBanner(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(5.dp))
 
                         Text(
                             text = currentApp.label,
                             color = Color.White,
-                            fontSize = 26.sp,
+                            fontSize = 23.sp,
                             fontWeight = FontWeight.ExtraBold,
                             letterSpacing = 0.3.sp,
                             maxLines = 1,

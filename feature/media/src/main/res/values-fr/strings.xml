@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Hub des médias locaux</string>
+    <string name="media_hub_subtitle">Lisez des vidéos et de la musique à partir de lecteurs USB ou de votre réseau domestique</string>
+    <string name="media_continue_watching">CONTINUER À REGARDER</string>
+    <string name="media_sources_heading">SOURCES MÉDIAS</string>
+    <string name="media_pick_local_file">Choisissez une vidéo ou une chanson…</string>
+    <string name="media_pick_local_file_sub">Vidéos, films et musique (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Connecter le PC domestique / NAS</string>
+    <string name="media_usb_volumes">STOCKAGE USB ET TÉLÉVISEUR</string>
+    <string name="media_smb_shares">DOSSIERS DE RÉSEAU DOMESTIQUE</string>
+    <string name="media_items_count">Articles %1$d</string>
+    <string name="media_empty_folder">Aucune vidéo ni chanson lisible dans ce dossier pour l\'instant.</string>
+    <string name="media_select_source_hint">Branchez un lecteur USB, connectez un dossier PC personnel ou choisissez un fichier local à lire.</string>
+    <string name="media_player_now_playing">MAINTENANT JOUER</string>
+    <string name="media_player_error_title">Erreur de lecture</string>
+    <string name="media_player_buffering">Chargement…</string>
+    <string name="media_player_tracks">Audio et sous-titres</string>
+    <string name="media_player_subtitles_heading">SOUS-TITRES</string>
+    <string name="media_player_subtitles_off">Sous-titres désactivés</string>
+    <string name="media_player_audio_heading">PISTES AUDIO</string>
+    <string name="media_player_track_number">Piste %1$d</string>
+    <string name="media_player_close">Fermer</string>
+    <string name="media_player_retry">Réessayer</string>
+    <string name="media_smb_dialog_title">Connecter le dossier du réseau domestique</string>
+    <string name="media_smb_dialog_desc">Diffusez des films et de la musique depuis un PC domestique ou NAS via Wi-Fi. Le mot de passe reste crypté sur ce téléviseur.</string>
+    <string name="media_smb_field_name">Nom convivial (facultatif, par exemple PC du salon)</string>
+    <string name="media_smb_field_host">Adresse IP de l\'ordinateur (par exemple 192.168.1.50)</string>
+    <string name="media_smb_field_share">Nom du dossier partagé (par exemple, Films)</string>
+    <string name="media_smb_field_port">Port (généralement 445)</string>
+    <string name="media_smb_field_user">Nom d\'utilisateur (laisser vide pour l\'invité)</string>
+    <string name="media_smb_field_pass">Mot de passe (laisser vide pour l\'invité)</string>
+    <string name="media_smb_validation_host">Veuillez saisir l\'adresse IP complète ou le nom de l\'ordinateur.</string>
+    <string name="media_smb_validation_share">Veuillez saisir le nom du dossier partagé.</string>
+    <string name="media_cancel">Annuler</string>
+    <string name="media_connect_save">Connectez-vous et économisez</string>
+    <string name="media_err_folder_open">Impossible d\'ouvrir ce dossier. Essayez de choisir une vidéo ou une chanson sur la gauche.</string>
+    <string name="media_err_smb_auth">La connexion a échoué. Vérifiez votre nom d\'utilisateur et votre mot de passe pour ce dossier partagé.</string>
+    <string name="media_err_smb_reach">Impossible d\'atteindre l\'ordinateur ou NAS. Assurez-vous qu\'il est sous tension et sur le même Wi-Fi.</string>
+    <string name="media_err_smb_share">Dossier partagé introuvable. Vérifiez à nouveau le nom du dossier.</string>
+    <string name="media_err_smb_generic">Impossible de se connecter au dossier réseau. Vérifiez l\'adresse IP, le nom du dossier et Wi-Fi.</string>
+    <string name="media_usb_drive_format">Lecteur USB (%1$s)</string>
+    <string name="media_internal_storage">Stockage interne</string>
+    <string name="media_folder_movies">Films</string>
+    <string name="media_folder_downloads">Téléchargements</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">உள்ளூர் ஊடக மையம்</string>
+    <string name="media_hub_subtitle">USB டிரைவ்கள் அல்லது உங்கள் வீட்டு நெட்வொர்க்கில் இருந்து வீடியோக்களையும் இசையையும் இயக்கவும்</string>
+    <string name="media_continue_watching">தொடர்ந்து பார்க்கவும்</string>
+    <string name="media_sources_heading">ஊடக ஆதாரங்கள்</string>
+    <string name="media_pick_local_file">வீடியோ அல்லது பாடலைத் தேர்ந்தெடுங்கள்...</string>
+    <string name="media_pick_local_file_sub">வீடியோக்கள், திரைப்படங்கள் &amp; இசை (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Home PC / NAS ஐ இணைக்கவும்</string>
+    <string name="media_usb_volumes">USB &amp; டிவி சேமிப்பு</string>
+    <string name="media_smb_shares">வீட்டு நெட்வொர்க் கோப்புறைகள்</string>
+    <string name="media_items_count">%1$d உருப்படிகள்</string>
+    <string name="media_empty_folder">இந்தக் கோப்புறையில் இதுவரை இயக்கக்கூடிய வீடியோக்கள் அல்லது பாடல்கள் எதுவும் இல்லை.</string>
+    <string name="media_select_source_hint">USB டிரைவைச் செருகவும், ஹோம் பிசி கோப்புறையை இணைக்கவும் அல்லது இயக்குவதற்கு உள்ளூர் கோப்பைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="media_player_now_playing">இப்போது விளையாடுகிறது</string>
+    <string name="media_player_error_title">பின்னணி பிழை</string>
+    <string name="media_player_buffering">ஏற்றுகிறது…</string>
+    <string name="media_player_tracks">ஆடியோ &amp; வசனங்கள்</string>
+    <string name="media_player_subtitles_heading">துணைத் தலைப்புகள்</string>
+    <string name="media_player_subtitles_off">வசன வரிகள் முடக்கப்பட்டுள்ளன</string>
+    <string name="media_player_audio_heading">ஆடியோ டிராக்குகள்</string>
+    <string name="media_player_track_number">%1$dஐக் கண்காணிக்கவும்</string>
+    <string name="media_player_close">மூடு</string>
+    <string name="media_player_retry">மீண்டும் முயற்சிக்கவும்</string>
+    <string name="media_smb_dialog_title">முகப்பு நெட்வொர்க் கோப்புறையை இணைக்கவும்</string>
+    <string name="media_smb_dialog_desc">Wi-Fi வழியாக வீட்டு PC அல்லது NAS இலிருந்து திரைப்படங்கள் &amp; இசையை ஸ்ட்ரீம் செய்யவும். இந்த டிவியில் கடவுச்சொல் மறைகுறியாக்கப்பட்ட நிலையில் இருக்கும்.</string>
+    <string name="media_smb_field_name">நட்பு பெயர் (விரும்பினால், எ.கா. வாழ்க்கை அறை PC)</string>
+    <string name="media_smb_field_host">கணினி ஐபி முகவரி (எ.கா. 192.168.1.50)</string>
+    <string name="media_smb_field_share">பகிரப்பட்ட கோப்புறை பெயர் (எ.கா. திரைப்படங்கள்)</string>
+    <string name="media_smb_field_port">துறைமுகம் (பொதுவாக 445)</string>
+    <string name="media_smb_field_user">பயனர் பெயர் (விருந்தினருக்கு காலியாக விடவும்)</string>
+    <string name="media_smb_field_pass">கடவுச்சொல் (விருந்தினருக்கு காலியாக விடவும்)</string>
+    <string name="media_smb_validation_host">முழு ஐபி முகவரி அல்லது கணினி பெயரை உள்ளிடவும்.</string>
+    <string name="media_smb_validation_share">பகிரப்பட்ட கோப்புறையின் பெயரை உள்ளிடவும்.</string>
+    <string name="media_cancel">ரத்து செய்</string>
+    <string name="media_connect_save">இணைத்து சேமி</string>
+    <string name="media_err_folder_open">இந்தக் கோப்புறையைத் திறக்க முடியவில்லை. இடதுபுறத்தில் ஒரு வீடியோ அல்லது பாடலைத் தேர்வுசெய்ய முயற்சிக்கவும்.</string>
+    <string name="media_err_smb_auth">உள்நுழைவு தோல்வியடைந்தது. இந்தப் பகிரப்பட்ட கோப்புறைக்கான உங்கள் பயனர்பெயர் மற்றும் கடவுச்சொல்லைச் சரிபார்க்கவும்.</string>
+    <string name="media_err_smb_reach">கணினி அல்லது NAS ஐ அடைய முடியவில்லை. அது இயக்கப்பட்டு அதே Wi-Fi இல் உள்ளதா என்பதை உறுதிப்படுத்தவும்.</string>
+    <string name="media_err_smb_share">பகிரப்பட்ட கோப்புறை கிடைக்கவில்லை. கோப்புறையின் பெயரை இருமுறை சரிபார்க்கவும்.</string>
+    <string name="media_err_smb_generic">பிணைய கோப்புறையுடன் இணைக்க முடியவில்லை. ஐபி முகவரி, கோப்புறை பெயர் மற்றும் Wi-Fi ஆகியவற்றைச் சரிபார்க்கவும்.</string>
+    <string name="media_usb_drive_format">USB இயக்கி (%1$s)</string>
+    <string name="media_internal_storage">உள் சேமிப்பு</string>
+    <string name="media_folder_movies">திரைப்படங்கள்</string>
+    <string name="media_folder_downloads">பதிவிறக்கங்கள்</string>
+</resources>

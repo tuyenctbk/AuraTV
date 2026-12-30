@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Phòng chờ tập trung</string>
+    <string name="lounge_subtitle">Âm thanh nền thư giãn • Hoạt động ngoại tuyến, miễn phí 100%</string>
+    <string name="lounge_play">Chơi kết hợp</string>
+    <string name="lounge_pause">Tạm dừng trộn</string>
+    <string name="lounge_oled_blackout">Tắt màn hình</string>
+    <string name="lounge_oled_blackout_desc">Màn hình đen tuyền trong khi âm thanh thư giãn vẫn tiếp tục phát</string>
+    <string name="lounge_blackout_wake_hint">Đang phát âm thanh • Nhấn phím bất kỳ trên điều khiển từ xa để đánh thức màn hình</string>
+    <string name="lounge_blackout_idle_hint">Tắt màn hình • Nhấn phím bất kỳ trên điều khiển từ xa để đánh thức</string>
+    <string name="lounge_presets_heading">TÂM TRÍ NHANH CHÓNG</string>
+    <string name="lounge_mixer_heading">BỘ TRỘN ÂM THANH • ◀ / ▶ ĐỂ ĐIỀU CHỈNH</string>
+    <string name="lounge_backdrops_heading">CẢNH NỀN</string>
+    <string name="lounge_timers_heading">HẸN GIỜ TẬP TRUNG &amp; NGỦ</string>
+    <string name="lounge_off">TẮT</string>
+    <string name="lounge_tag_sleep">NGỦ</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">TẬP TRUNG</string>
+    <string name="lounge_stem_rain">Mưa lúc nửa đêm</string>
+    <string name="lounge_stem_rain_sub">Cơn mưa nhẹ trên mái nhà yên tĩnh</string>
+    <string name="lounge_stem_thunder">Sấm xa</string>
+    <string name="lounge_stem_thunder_sub">Cơn bão nhẹ lăn ở phương xa</string>
+    <string name="lounge_stem_fire">Lò sưởi ấm cúng</string>
+    <string name="lounge_stem_fire_sub">Gỗ tanh tách ấm áp và than hồng</string>
+    <string name="lounge_stem_ocean">Sóng Biển</string>
+    <string name="lounge_stem_ocean_sub">Thủy triều ven biển dịu dần</string>
+    <string name="lounge_stem_cafe">Không gian quán cà phê</string>
+    <string name="lounge_stem_cafe_sub">Tông màu phòng quán cà phê trầm ấm cúng</string>
+    <string name="lounge_stem_focus">Tập trung sâu</string>
+    <string name="lounge_stem_focus_sub">Tông màu êm dịu nhẹ nhàng cho học tập và làm việc</string>
+    <string name="lounge_preset_tokyo">Tokyo mưa</string>
+    <string name="lounge_preset_cabin">lò sưởi cabin</string>
+    <string name="lounge_preset_focus">Tập trung sâu</string>
+    <string name="lounge_preset_ocean">Đại dương nửa đêm</string>
+    <string name="lounge_preset_study">Nghiên cứu Lo-Fi</string>
+    <string name="lounge_bg_velvet">Nhung Nửa Đêm (Ngoại Tuyến)</string>
+    <string name="lounge_bg_rain">Đêm mưa</string>
+    <string name="lounge_bg_cabin">Cabin Bắc Âu Hoàng hôn</string>
+    <string name="lounge_bg_ocean">Ánh trăng Thái Bình Dương</string>
+    <string name="lounge_timer_off">Tắt</string>
+    <string name="lounge_timer_focus25">Tập trung 25/5</string>
+    <string name="lounge_timer_deep50">Sâu 50/10</string>
+    <string name="lounge_timer_sleep15">Ngủ 15m</string>
+    <string name="lounge_timer_sleep30">Ngủ 30m</string>
+    <string name="lounge_timer_sleep60">Ngủ 60m</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Središte lokalnih medija</string>
+    <string name="media_hub_subtitle">Reproducirajte videozapise i glazbu s pogona USB ili vaše kućne mreže</string>
+    <string name="media_continue_watching">NASTAVI GLEDATI</string>
+    <string name="media_sources_heading">IZVORI MEDIJA</string>
+    <string name="media_pick_local_file">Odaberite video ili pjesmu…</string>
+    <string name="media_pick_local_file_sub">Videozapisi, filmovi i glazba (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Connect Home PC / NAS</string>
+    <string name="media_usb_volumes">USB &amp; TV SKLADIŠTENJE</string>
+    <string name="media_smb_shares">MAPE KUĆNE MREŽE</string>
+    <string name="media_items_count">%1$d stavke</string>
+    <string name="media_empty_folder">U ovoj mapi još nema videozapisa ili pjesama koje se mogu reproducirati.</string>
+    <string name="media_select_source_hint">Priključite pogon USB, povežite mapu kućnog računala ili odaberite lokalnu datoteku za reprodukciju.</string>
+    <string name="media_player_now_playing">SADA SE IGRA</string>
+    <string name="media_player_error_title">Pogreška reprodukcije</string>
+    <string name="media_player_buffering">učitavanje...</string>
+    <string name="media_player_tracks">Audio i titlovi</string>
+    <string name="media_player_subtitles_heading">TITLOVI</string>
+    <string name="media_player_subtitles_off">Titlovi isključeni</string>
+    <string name="media_player_audio_heading">AUDIO ZAPISI</string>
+    <string name="media_player_track_number">Pjesma %1$d</string>
+    <string name="media_player_close">Zatvori</string>
+    <string name="media_player_retry">Pokušaj ponovo</string>
+    <string name="media_smb_dialog_title">Poveži mapu kućne mreže</string>
+    <string name="media_smb_dialog_desc">Streaming filmova i glazbe s kućnog računala ili NAS preko Wi-Fi. Lozinka ostaje šifrirana na ovom TV-u.</string>
+    <string name="media_smb_field_name">Prijateljski naziv (neobavezno, npr. Living Room PC)</string>
+    <string name="media_smb_field_host">IP adresa računala (npr. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Naziv dijeljene mape (npr. filmovi)</string>
+    <string name="media_smb_field_port">Port (obično 445)</string>
+    <string name="media_smb_field_user">Korisničko ime (ostavite prazno za gosta)</string>
+    <string name="media_smb_field_pass">Lozinka (ostavite prazno za gosta)</string>
+    <string name="media_smb_validation_host">Unesite punu IP adresu ili naziv računala.</string>
+    <string name="media_smb_validation_share">Unesite naziv dijeljene mape.</string>
+    <string name="media_cancel">Odustani</string>
+    <string name="media_connect_save">Povežite se i uštedite</string>
+    <string name="media_err_folder_open">Nije moguće otvoriti ovu mapu. Pokušajte odabrati video ili pjesmu na lijevoj strani.</string>
+    <string name="media_err_smb_auth">Prijava nije uspjela. Provjerite svoje korisničko ime i lozinku za ovu dijeljenu mapu.</string>
+    <string name="media_err_smb_reach">Nije moguće pristupiti računalu ili NAS. Provjerite je li uključen i na istom Wi-Fi.</string>
+    <string name="media_err_smb_share">Dijeljena mapa nije pronađena. Još jednom provjerite naziv mape.</string>
+    <string name="media_err_smb_generic">Nije moguće povezati se s mrežnom mapom. Provjerite IP adresu, naziv mape i Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB pogon (%1$s)</string>
+    <string name="media_internal_storage">Unutarnja pohrana</string>
+    <string name="media_folder_movies">Filmovi</string>
+    <string name="media_folder_downloads">Preuzimanja</string>
+</resources>

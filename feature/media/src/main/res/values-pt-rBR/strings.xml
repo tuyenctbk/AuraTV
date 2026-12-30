@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Centro de mídia local</string>
+    <string name="media_hub_subtitle">Reproduza vídeos e músicas de unidades USB ou de sua rede doméstica</string>
+    <string name="media_continue_watching">CONTINUE ASSISTINDO</string>
+    <string name="media_sources_heading">FONTES DE MÍDIA</string>
+    <string name="media_pick_local_file">Escolha um vídeo ou música…</string>
+    <string name="media_pick_local_file_sub">Vídeos, filmes e música (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Conectar PC doméstico / NAS</string>
+    <string name="media_usb_volumes">USB e ARMAZENAMENTO DE TV</string>
+    <string name="media_smb_shares">PASTAS DE REDE DOMÉSTICA</string>
+    <string name="media_items_count">Itens %1$d</string>
+    <string name="media_empty_folder">Ainda não há vídeos ou músicas reproduzíveis nesta pasta.</string>
+    <string name="media_select_source_hint">Conecte uma unidade USB, conecte uma pasta do PC doméstico ou escolha um arquivo local para reproduzir.</string>
+    <string name="media_player_now_playing">AGORA JOGANDO</string>
+    <string name="media_player_error_title">Erro de reprodução</string>
+    <string name="media_player_buffering">Carregando…</string>
+    <string name="media_player_tracks">Áudio e legendas</string>
+    <string name="media_player_subtitles_heading">LEGENDAS</string>
+    <string name="media_player_subtitles_off">Legendas desativadas</string>
+    <string name="media_player_audio_heading">FAIXAS DE ÁUDIO</string>
+    <string name="media_player_track_number">Rastrear %1$d</string>
+    <string name="media_player_close">Fechar</string>
+    <string name="media_player_retry">Tentar novamente</string>
+    <string name="media_smb_dialog_title">Conectar pasta de rede doméstica</string>
+    <string name="media_smb_dialog_desc">Transmita filmes e músicas de um PC doméstico ou NAS pelo Wi-Fi. A senha permanece criptografada nesta TV.</string>
+    <string name="media_smb_field_name">Nome amigável (opcional, por exemplo, PC da sala de estar)</string>
+    <string name="media_smb_field_host">Endereço IP do computador (por exemplo, 192.168.1.50)</string>
+    <string name="media_smb_field_share">Nome da pasta compartilhada (por exemplo, filmes)</string>
+    <string name="media_smb_field_port">Porta (geralmente 445)</string>
+    <string name="media_smb_field_user">Nome de usuário (deixe em branco para Convidado)</string>
+    <string name="media_smb_field_pass">Senha (deixe em branco para Convidado)</string>
+    <string name="media_smb_validation_host">Insira o endereço IP completo ou o nome do computador.</string>
+    <string name="media_smb_validation_share">Digite o nome da pasta compartilhada.</string>
+    <string name="media_cancel">Cancelar</string>
+    <string name="media_connect_save">Conecte e economize</string>
+    <string name="media_err_folder_open">Não foi possível abrir esta pasta. Tente escolher um vídeo ou música à esquerda.</string>
+    <string name="media_err_smb_auth">Falha no login. Verifique seu nome de usuário e senha desta pasta compartilhada.</string>
+    <string name="media_err_smb_reach">Não foi possível acessar o computador ou NAS. Certifique-se de que esteja ligado e ligado no mesmo Wi-Fi.</string>
+    <string name="media_err_smb_share">Pasta compartilhada não encontrada. Verifique novamente o nome da pasta.</string>
+    <string name="media_err_smb_generic">Não foi possível conectar-se à pasta de rede. Verifique o endereço IP, o nome da pasta e Wi-Fi.</string>
+    <string name="media_usb_drive_format">Unidade USB (%1$s)</string>
+    <string name="media_internal_storage">Armazenamento Interno</string>
+    <string name="media_folder_movies">Filmes</string>
+    <string name="media_folder_downloads">Transferências</string>
+</resources>

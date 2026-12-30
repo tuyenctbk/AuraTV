@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi וטרקלין פוקוס</string>
+    <string name="lounge_subtitle">צלילי רקע מרגיעים • עובד במצב לא מקוון, 100% בחינם</string>
+    <string name="lounge_play">שחק מיקס</string>
+    <string name="lounge_pause">השהה מיקס</string>
+    <string name="lounge_oled_blackout">מסך כבוי</string>
+    <string name="lounge_oled_blackout_desc">מסך שחור טהור בזמן שצלילים מרגיעים ממשיכים להתנגן</string>
+    <string name="lounge_blackout_wake_hint">צלילים מתנגנים • לחץ על מקש כלשהו בשלט רחוק כדי להעיר את המסך</string>
+    <string name="lounge_blackout_idle_hint">מסך כבוי • לחץ על מקש שלט רחוק כלשהו כדי להתעורר</string>
+    <string name="lounge_presets_heading">מצבי רוח מהירים</string>
+    <string name="lounge_mixer_heading">מיקסר קול • ◀ / ▶ להתאמה</string>
+    <string name="lounge_backdrops_heading">סצנת רקע</string>
+    <string name="lounge_timers_heading">טיימר פוקוס ושינה</string>
+    <string name="lounge_off">כבוי</string>
+    <string name="lounge_tag_sleep">שינה</string>
+    <string name="lounge_tag_break">שבר</string>
+    <string name="lounge_tag_focus">מוֹקֵד</string>
+    <string name="lounge_stem_rain">גשם חצות</string>
+    <string name="lounge_stem_rain_sub">גשם עדין על גג שקט</string>
+    <string name="lounge_stem_thunder">רעם רחוק</string>
+    <string name="lounge_stem_thunder_sub">סופה מתגלגלת רכה מרחוק</string>
+    <string name="lounge_stem_fire">אח נעים</string>
+    <string name="lounge_stem_fire_sub">עץ מתפצפץ חמים וגחלים</string>
+    <string name="lounge_stem_ocean">גלי האוקיינוס</string>
+    <string name="lounge_stem_ocean_sub">גאות חוף מרגיעה אטית</string>
+    <string name="lounge_stem_cafe">בית קפה אווירה</string>
+    <string name="lounge_stem_cafe_sub">גוון חדר קפה נמוך ונעים</string>
+    <string name="lounge_stem_focus">המהום של מיקוד עמוק</string>
+    <string name="lounge_stem_focus_sub">גוון מרגיע רך ללימודים ולעבודה</string>
+    <string name="lounge_preset_tokyo">טוקיו הגשומה</string>
+    <string name="lounge_preset_cabin">בקתה האח</string>
+    <string name="lounge_preset_focus">מיקוד עמוק</string>
+    <string name="lounge_preset_ocean">אוקיינוס ​​חצות</string>
+    <string name="lounge_preset_study">מחקר Lo-Fi</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (לא מקוון)</string>
+    <string name="lounge_bg_rain">לילה גשום</string>
+    <string name="lounge_bg_cabin">בקתה נורדית בין ערביים</string>
+    <string name="lounge_bg_ocean">האוקיינוס השקט מואר ירח</string>
+    <string name="lounge_timer_off">כבוי</string>
+    <string name="lounge_timer_focus25">פוקוס 25/5</string>
+    <string name="lounge_timer_deep50">עמוק 50/10</string>
+    <string name="lounge_timer_sleep15">לישון 15 מ\'</string>
+    <string name="lounge_timer_sleep30">לישון 30 מ\'</string>
+    <string name="lounge_timer_sleep60">לישון 60 מ\'</string>
+</resources>

@@ -84,13 +84,13 @@
     <string name="transparency_desc">Lokal na nililista ng Aura TV ang naka-install na mga TV at mobile app upang mabuksan at maayos mo ang mga ito.\n\nAng Aura TV ay walang ad at pribado. Nananatili sa device ang iyong listahan at mga setting.</string>
     <string name="transparency_accept">Magpatuloy</string>
     <string name="onboarding_welcome_title">Maligayang pagdating sa Aura TV</string>
-    <string name="onboarding_welcome_desc">Isang napakabilis ng kidlat, minimalist na Android TV launcher na idinisenyo para sa walang hirap na pag-navigate, malalim na pag-customize, at malinis na aesthetics.</string>
-    <string name="onboarding_cats_title">Mga Kategorya ng Smart App</string>
-    <string name="onboarding_oled_title">Proteksyon sa Burn-In ng OLED</string>
+    <string name="onboarding_welcome_desc">Ang iyong mabilis, 100% libre at walang ad na smart TV home screen — na may naka-built in na Ambient Art, Mga Nakaka-relax na Tunog, at Local Media Player.</string>
+    <string name="onboarding_cats_title">Lahat ng Built In • Palaging Libre</string>
+    <string name="onboarding_oled_title">Pangangalaga sa Screen at Privacy</string>
     <string name="onboarding_step_badge">HAKBANG %1$d SA 3</string>
     <string name="onboarding_skip">Laktawan</string>
-    <string name="onboarding_cats_v2_desc">Igrupo ang apps sa mga folder, mag-pin ng paborito, magdagdag ng web shortcut, at mag-ayos gamit ang remote.</string>
-    <string name="onboarding_oled_v2_desc">Protektahan ang OLED screen gamit ang screensaver, mag-iskedyul ng Night Dim, at itago ang pribadong apps sa Vault.</string>
+    <string name="onboarding_cats_v2_desc">Lumipat ng mga tab anumang oras sa pagitan ng iyong TV Apps, 4K Ambient Wall (panahon, flight at balita), Lo-Fi Sound Lounge, at USB / Home Network Media Player.</string>
+    <string name="onboarding_oled_v2_desc">Protektahan ang iyong TV screen gamit ang Ambient Wall screensaver, true-black Screen Off mode, Night Dim, at PIN-locked Private Vault.</string>
     <string name="hotkey_dialog_title">Map Hotkey: %1$s</string>
     <string name="hotkey_dialog_desc">Pindutin ang remote na number key (0-9) sa launcher upang agad na ilunsad ang application na ito.</string>
     <string name="category_dialog_title">Dynamic na Kategorya: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">Palamlamin ang screen gamit ang warm filter sa gabi</string>
     <string name="night_dim_schedule_label">Iskedyul sa Gabi</string>
     <string name="night_dim_badge">GABI</string>
-
     <string name="onboarding_local_privacy_note">Walang ad at pribado — nananatiling lokal ang iyong mga app sa TV.</string>
     <string name="quick_panel_title">Quick Panel</string>
     <string name="quick_panel_layout">Layout</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">Direktang Ayusin sa Home</string>
     <string name="reorder_mode_start_desc">Gamitin ang Kaliwa/Kanan sa D-Pad sa mga tile</string>
     <string name="reorder_mode_banner_hint">Reorder Mode: Kaliwa/Kanan sa D-Pad para ilipat • OK o Back para tapusin</string>
+    <string name="loading_tv_apps">Nilo-load ang iyong mga TV app…</string>
+    <string name="screensaver_style_ambient_deck">Ambient Wall</string>
+    <string name="hub_tab_home">Bahay</string>
+    <string name="hub_tab_ambient">Ambient</string>
+    <string name="hub_tab_lounge">Lounge</string>
+    <string name="hub_tab_media">Media</string>
+    <string name="hub_free_badge">100% Libre at Walang Ad</string>
+    <string name="soloprono_shelf_title">Higit pa mula sa SoloProno</string>
+    <string name="soloprono_shelf_subtitle">Libreng kasamang TV app</string>
+    <string name="soloprono_shelf_toggle_title">Magpakita ng Higit pa mula sa SoloProno</string>
+    <string name="soloprono_shelf_toggle_desc">Ipakita ang banayad na kasamang TV app row sa ibaba ng Home</string>
+    <string name="media_cache_cap_title">On-Demand na Asset Cache Cap</string>
+    <string name="media_cache_cap_usage_format">Gamit ang %1$.1f MB ng %2$d MB cap (4K art at mga backdrop)</string>
+    <string name="splash_tagline">SMART TV HUB • 100% LIBRE at AD-FREE</string>
+    <string name="onboarding_pillar_ambient">Ambient Wall</string>
+    <string name="onboarding_pillar_lounge">Lo-Fi Lounge</string>
+    <string name="onboarding_pillar_media">Media Hub</string>
+    <string name="soloprono_open_badge">BUKAS</string>
+    <string name="soloprono_free_badge">LIBRE</string>
+    <string name="soloprono_dpad_arcade_desc">Mga mini-game ng retro TV na ginawa para sa mga D-pad remote</string>
+    <string name="soloprono_horizon_tv_desc">24/7 broadcast weather at live na Doppler radar</string>
+    <string name="soloprono_retrotoon_tv_desc">Mga klasikong pampublikong domain na cartoon sa Leanback TV</string>
 </resources>

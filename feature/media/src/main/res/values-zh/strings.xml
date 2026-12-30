@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">本地媒体中心</string>
+    <string name="media_hub_subtitle">播放 USB 驱动器或家庭网络中的视频和音乐</string>
+    <string name="media_continue_watching">继续观看</string>
+    <string name="media_sources_heading">媒体来源</string>
+    <string name="media_pick_local_file">选择视频或歌曲...</string>
+    <string name="media_pick_local_file_sub">视频、电影和音乐（MP4、MKV、MP3）</string>
+    <string name="media_add_smb_share">连接家用电脑 / NAS</string>
+    <string name="media_usb_volumes">USB 和电视存储</string>
+    <string name="media_smb_shares">家庭网络文件夹</string>
+    <string name="media_items_count">%1$d 项目</string>
+    <string name="media_empty_folder">此文件夹中还没有可播放的视频或歌曲。</string>
+    <string name="media_select_source_hint">插入 USB 驱动器、连接家庭 PC 文件夹或选择本地文件进行播放。</string>
+    <string name="media_player_now_playing">正在播放</string>
+    <string name="media_player_error_title">播放错误</string>
+    <string name="media_player_buffering">加载中...</string>
+    <string name="media_player_tracks">音频和字幕</string>
+    <string name="media_player_subtitles_heading">字幕</string>
+    <string name="media_player_subtitles_off">字幕关闭</string>
+    <string name="media_player_audio_heading">音轨</string>
+    <string name="media_player_track_number">轨道 %1$d</string>
+    <string name="media_player_close">关闭</string>
+    <string name="media_player_retry">重试</string>
+    <string name="media_smb_dialog_title">连接家庭网络文件夹</string>
+    <string name="media_smb_dialog_desc">通过 Wi-Fi 从家庭 PC 或 NAS 流式传输电影和音乐。密码在此电视上保持加密状态。</string>
+    <string name="media_smb_field_name">友好名称（可选，例如客厅电脑）</string>
+    <string name="media_smb_field_host">计算机 IP 地址（例如 192.168.1.50）</string>
+    <string name="media_smb_field_share">共享文件夹名称（例如电影）</string>
+    <string name="media_smb_field_port">端口（通常为 445）</string>
+    <string name="media_smb_field_user">用户名（访客留空）</string>
+    <string name="media_smb_field_pass">密码（访客留空）</string>
+    <string name="media_smb_validation_host">请输入完整的 IP 地址或计算机名称。</string>
+    <string name="media_smb_validation_share">请输入共享文件夹名称。</string>
+    <string name="media_cancel">取消</string>
+    <string name="media_connect_save">连接并保存</string>
+    <string name="media_err_folder_open">无法打开该文件夹。尝试在左侧选择一个视频或歌曲。</string>
+    <string name="media_err_smb_auth">登录失败。检查此共享文件夹的用户名和密码。</string>
+    <string name="media_err_smb_reach">无法连接到计算机或 NAS。确保其已通电且位于同一 Wi-Fi 上。</string>
+    <string name="media_err_smb_share">未找到共享文件夹。仔细检查文件夹名称。</string>
+    <string name="media_err_smb_generic">无法连接到网络文件夹。检查 IP 地址、文件夹名称和 Wi-Fi。</string>
+    <string name="media_usb_drive_format">USB 驱动器 (%1$s)</string>
+    <string name="media_internal_storage">内部存储</string>
+    <string name="media_folder_movies">电影</string>
+    <string name="media_folder_downloads">下载</string>
+</resources>

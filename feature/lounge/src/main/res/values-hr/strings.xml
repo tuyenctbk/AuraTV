@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Focus Lounge</string>
+    <string name="lounge_subtitle">Opuštajući pozadinski zvukovi • Radi izvan mreže, 100% besplatno</string>
+    <string name="lounge_play">Igrajte Mix</string>
+    <string name="lounge_pause">Pauziraj miks</string>
+    <string name="lounge_oled_blackout">Zaslon isključen</string>
+    <string name="lounge_oled_blackout_desc">Čisto crni ekran dok se opuštajući zvukovi nastavljaju reproducirati</string>
+    <string name="lounge_blackout_wake_hint">Reprodukcija zvukova • Pritisnite bilo koju tipku na daljinskom upravljaču za buđenje zaslona</string>
+    <string name="lounge_blackout_idle_hint">Zaslon isključen • Pritisnite bilo koju daljinsku tipku za buđenje</string>
+    <string name="lounge_presets_heading">BRZA RASPOLOŽENJA</string>
+    <string name="lounge_mixer_heading">MJEŠALICA ZVUKA • ◀ / ▶ ZA PODEŠAVANJE</string>
+    <string name="lounge_backdrops_heading">POZADINA SCENE</string>
+    <string name="lounge_timers_heading">FOKUS &amp; SLEEP TIMER</string>
+    <string name="lounge_off">ISKLJUČENO</string>
+    <string name="lounge_tag_sleep">SPAVAJ</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">FOKUS</string>
+    <string name="lounge_stem_rain">Ponoćna kiša</string>
+    <string name="lounge_stem_rain_sub">Nježna kiša na tihom krovu</string>
+    <string name="lounge_stem_thunder">Daleka grmljavina</string>
+    <string name="lounge_stem_thunder_sub">Lagano kotrljanje oluje u daljini</string>
+    <string name="lounge_stem_fire">Ugodan kamin</string>
+    <string name="lounge_stem_fire_sub">Toplo pucketavo drvo i žeravica</string>
+    <string name="lounge_stem_ocean">Oceanski valovi</string>
+    <string name="lounge_stem_ocean_sub">Polagano smirivanje obalne plime</string>
+    <string name="lounge_stem_cafe">Ambijent kafića</string>
+    <string name="lounge_stem_cafe_sub">Ugodan niski ton prostorije kavane</string>
+    <string name="lounge_stem_focus">Deep Focus Hum</string>
+    <string name="lounge_stem_focus_sub">Blagi umirujući ton za učenje i posao</string>
+    <string name="lounge_preset_tokyo">Kišni Tokio</string>
+    <string name="lounge_preset_cabin">Kabina Ognjište</string>
+    <string name="lounge_preset_focus">Duboki fokus</string>
+    <string name="lounge_preset_ocean">Ponoćni ocean</string>
+    <string name="lounge_preset_study">Studija Lo-Fi</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (izvan mreže)</string>
+    <string name="lounge_bg_rain">Kišna noć</string>
+    <string name="lounge_bg_cabin">Nordijska kabina Sumrak</string>
+    <string name="lounge_bg_ocean">Pacifik obasjan mjesečinom</string>
+    <string name="lounge_timer_off">Isključeno</string>
+    <string name="lounge_timer_focus25">Fokus 25/5</string>
+    <string name="lounge_timer_deep50">Duboko 50/10</string>
+    <string name="lounge_timer_sleep15">Spavanje 15m</string>
+    <string name="lounge_timer_sleep30">Spavanje 30m</string>
+    <string name="lounge_timer_sleep60">Spavanje 60m</string>
+</resources>

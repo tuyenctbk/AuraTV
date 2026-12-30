@@ -84,13 +84,13 @@
     <string name="transparency_desc">Aura TV leest lokaal je geïnstalleerde TV- en mobiele apps uit om ze te ordenen en te openen.\n\nAura TV is reclamevrij en privé. Je gegevens blijven op je apparaat.</string>
     <string name="transparency_accept">Doorgaan</string>
     <string name="onboarding_welcome_title">Welkom bij Aura TV</string>
-    <string name="onboarding_welcome_desc">Een bliksemsnelle, minimalistische Android TV-launcher, ontworpen voor moeiteloze navigatie, diepgaande aanpassingen en een strakke esthetiek.</string>
-    <string name="onboarding_cats_title">Slimme app-categorieën</string>
-    <string name="onboarding_oled_title">OLED-inbrandbeveiliging</string>
+    <string name="onboarding_welcome_desc">Uw snelle, 100% gratis en reclamevrije smart TV-startscherm — met Ambient Art, ontspannende geluiden en een ingebouwde lokale mediaspeler.</string>
+    <string name="onboarding_cats_title">Alles ingebouwd • Altijd gratis</string>
+    <string name="onboarding_oled_title">Schermonderhoud en privacy</string>
     <string name="onboarding_step_badge">STAP %1$d VAN 3</string>
     <string name="onboarding_skip">Overslaan</string>
-    <string name="onboarding_cats_v2_desc">Orden apps in mappen, pin favorieten, voeg websnelkoppelingen toe en herschik met je afstandsbediening.</string>
-    <string name="onboarding_oled_v2_desc">Bescherm OLED-schermen met de schermbeveiliging, plan Nachtdim en vergrendel apps in de kluis.</string>
+    <string name="onboarding_cats_v2_desc">Schakel op elk gewenst moment tussen uw tv-apps, 4K Ambient Wall (weer, vluchten en nieuws), Lo-Fi Sound Lounge en USB / Home Network Media Player.</string>
+    <string name="onboarding_oled_v2_desc">Bescherm uw tv-scherm met de Ambient Wall-screensaver, de echt zwarte Screen Off-modus, Night Dim en een PIN-vergrendelde privékluis.</string>
     <string name="hotkey_dialog_title">Kaartsneltoets: %1$s</string>
     <string name="hotkey_dialog_desc">Druk op een cijfertoets op afstand (0-9) op het opstartprogramma om deze applicatie onmiddellijk te starten.</string>
     <string name="category_dialog_title">Dynamische categorie: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">Dimt het scherm \'s avonds met een warm filter</string>
     <string name="night_dim_schedule_label">Avondschema</string>
     <string name="night_dim_badge">NACHT</string>
-
     <string name="onboarding_local_privacy_note">Advertentievrij &amp; privé — geïnstalleerde apps blijven lokaal op je tv.</string>
     <string name="quick_panel_title">Snelpaneel</string>
     <string name="quick_panel_layout">Indeling</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">Direct op startscherm ordenen</string>
     <string name="reorder_mode_start_desc">Gebruik D-Pad Links/Rechts rechtstreeks op tegels</string>
     <string name="reorder_mode_banner_hint">Ordenmodus: Links/Rechts om te verplaatsen • OK of Terug om te stoppen</string>
+    <string name="loading_tv_apps">Uw tv-apps laden…</string>
+    <string name="screensaver_style_ambient_deck">Omgevingsmuur</string>
+    <string name="hub_tab_home">Thuis</string>
+    <string name="hub_tab_ambient">Omgeving</string>
+    <string name="hub_tab_lounge">Lounge</string>
+    <string name="hub_tab_media">Media</string>
+    <string name="hub_free_badge">100% gratis en advertentievrij</string>
+    <string name="soloprono_shelf_title">Meer van SoloProno</string>
+    <string name="soloprono_shelf_subtitle">Gratis begeleidende tv-apps</string>
+    <string name="soloprono_shelf_toggle_title">Toon meer van SoloProno</string>
+    <string name="soloprono_shelf_toggle_desc">Geef de subtiele rij met begeleidende tv-apps onderaan Home weer</string>
+    <string name="media_cache_cap_title">On-demand activacachelimiet</string>
+    <string name="media_cache_cap_usage_format">Met behulp van %1$.1f MB of %2$d MB cap (4K kunst en achtergronden)</string>
+    <string name="splash_tagline">SMART TV HUB • 100% GRATIS EN ADVERTENTIEVRIJ</string>
+    <string name="onboarding_pillar_ambient">Omgevingsmuur</string>
+    <string name="onboarding_pillar_lounge">Lo-Fi Lounge</string>
+    <string name="onboarding_pillar_media">Mediahub</string>
+    <string name="soloprono_open_badge">GEOPEND</string>
+    <string name="soloprono_free_badge">GRATIS</string>
+    <string name="soloprono_dpad_arcade_desc">Retro tv-minigames gebouwd voor D-pad-afstandsbedieningen</string>
+    <string name="soloprono_horizon_tv_desc">24/7 uitzendweer en live Doppler-radar</string>
+    <string name="soloprono_retrotoon_tv_desc">Klassieke tekenfilms in het publieke domein op Leanback TV</string>
 </resources>

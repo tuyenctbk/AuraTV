@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -53,7 +54,7 @@ import com.example.R
 data class SoloPronoAppEntry(
     val packageName: String,
     val title: String,
-    val subtitle: String,
+    @StringRes val subtitleRes: Int,
     val icon: ImageVector,
     val accentHex: Long
 )
@@ -63,21 +64,21 @@ object SoloPronoCatalog {
         SoloPronoAppEntry(
             packageName = "com.tdpham.dpadarcade",
             title = "Dpad Arcade",
-            subtitle = "Retro TV mini-games built for D-pad remotes",
+            subtitleRes = R.string.soloprono_dpad_arcade_desc,
             icon = Icons.Default.SportsEsports,
             accentHex = 0xFF38BDF8
         ),
         SoloPronoAppEntry(
             packageName = "com.soloprono.horizontv",
             title = "Horizon TV",
-            subtitle = "24/7 broadcast weather & live Doppler radar",
+            subtitleRes = R.string.soloprono_horizon_tv_desc,
             icon = Icons.Default.Cloud,
             accentHex = 0xFF10B981
         ),
         SoloPronoAppEntry(
             packageName = "com.soloprono.retrotoontv",
             title = "RetroToon TV",
-            subtitle = "Classic public-domain cartoons on Leanback TV",
+            subtitleRes = R.string.soloprono_retrotoon_tv_desc,
             icon = Icons.Default.Movie,
             accentHex = 0xFFF59E0B
         )
@@ -207,7 +208,7 @@ fun SoloPronoCompanionShelf(
                             )
                             Spacer(modifier = Modifier.width(6.dp))
                             Text(
-                                text = if (isInstalled) "OPEN" else "FREE",
+                                text = if (isInstalled) stringResource(R.string.soloprono_open_badge) else stringResource(R.string.soloprono_free_badge),
                                 color = if (isInstalled) Color.Black else cardAccent,
                                 fontSize = 9.sp,
                                 fontWeight = FontWeight.Bold,
@@ -219,7 +220,7 @@ fun SoloPronoCompanionShelf(
                         }
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = app.subtitle,
+                            text = stringResource(app.subtitleRes),
                             color = Color.White.copy(alpha = 0.65f),
                             fontSize = 10.sp,
                             maxLines = 1,

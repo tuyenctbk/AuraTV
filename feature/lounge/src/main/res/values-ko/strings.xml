@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi 및 포커스 라운지</string>
+    <string name="lounge_subtitle">편안한 배경음 • 오프라인에서도 작동, 100% 무료</string>
+    <string name="lounge_play">믹스 재생</string>
+    <string name="lounge_pause">믹스 일시 정지</string>
+    <string name="lounge_oled_blackout">화면 끄기</string>
+    <string name="lounge_oled_blackout_desc">편안한 소리가 계속 재생되는 동안 순수한 검은 화면</string>
+    <string name="lounge_blackout_wake_hint">소리가 재생 중입니다. • 화면을 깨우려면 아무 리모컨이나 누르세요.</string>
+    <string name="lounge_blackout_idle_hint">화면 끄기 • 깨우려면 아무 리모컨 키나 누르세요.</string>
+    <string name="lounge_presets_heading">빠른 기분</string>
+    <string name="lounge_mixer_heading">사운드 믹서 • ◀ / ▶ 조정</string>
+    <string name="lounge_backdrops_heading">배경 장면</string>
+    <string name="lounge_timers_heading">초점 및 수면 타이머</string>
+    <string name="lounge_off">꺼짐</string>
+    <string name="lounge_tag_sleep">수면</string>
+    <string name="lounge_tag_break">휴식</string>
+    <string name="lounge_tag_focus">집중하다</string>
+    <string name="lounge_stem_rain">한밤중의 비</string>
+    <string name="lounge_stem_rain_sub">조용한 옥상에 내리는 비</string>
+    <string name="lounge_stem_thunder">먼 천둥</string>
+    <string name="lounge_stem_thunder_sub">멀리서 부드러운 폭풍이 몰아친다</string>
+    <string name="lounge_stem_fire">아늑한 벽난로</string>
+    <string name="lounge_stem_fire_sub">따스하고 딱딱거리는 나무와 불씨</string>
+    <string name="lounge_stem_ocean">바다의 파도</string>
+    <string name="lounge_stem_ocean_sub">천천히 잔잔해지는 해안 조수</string>
+    <string name="lounge_stem_cafe">카페 분위기</string>
+    <string name="lounge_stem_cafe_sub">아늑하고 낮은 커피숍 룸 톤</string>
+    <string name="lounge_stem_focus">딥 포커스 험</string>
+    <string name="lounge_stem_focus_sub">공부와 업무를 위한 부드럽고 차분한 톤</string>
+    <string name="lounge_preset_tokyo">비오는 도쿄</string>
+    <string name="lounge_preset_cabin">캐빈 난로</string>
+    <string name="lounge_preset_focus">딥 포커스</string>
+    <string name="lounge_preset_ocean">미드나잇 오션</string>
+    <string name="lounge_preset_study">Lo-Fi 연구</string>
+    <string name="lounge_bg_velvet">미드나잇 벨벳 (오프라인)</string>
+    <string name="lounge_bg_rain">비오는 밤</string>
+    <string name="lounge_bg_cabin">노르딕 캐빈 더스크</string>
+    <string name="lounge_bg_ocean">문릿 퍼시픽</string>
+    <string name="lounge_timer_off">끄기</string>
+    <string name="lounge_timer_focus25">집중 25/5</string>
+    <string name="lounge_timer_deep50">깊은 50/10</string>
+    <string name="lounge_timer_sleep15">수면 15분</string>
+    <string name="lounge_timer_sleep30">30분 수면</string>
+    <string name="lounge_timer_sleep60">수면 60m</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Lokalt medieknutepunkt</string>
+    <string name="media_hub_subtitle">Spill av videoer og musikk fra USB-stasjoner eller hjemmenettverket ditt</string>
+    <string name="media_continue_watching">FORTSETT Å SE</string>
+    <string name="media_sources_heading">MEDIEKILDER</string>
+    <string name="media_pick_local_file">Velg en video eller sang...</string>
+    <string name="media_pick_local_file_sub">Videoer, filmer og musikk (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Koble til hjemme-PC / NAS</string>
+    <string name="media_usb_volumes">USB &amp; TV-LAGRING</string>
+    <string name="media_smb_shares">HJEMMENETTVERK-MAPPER</string>
+    <string name="media_items_count">%1$d varer</string>
+    <string name="media_empty_folder">Ingen spillbare videoer eller sanger i denne mappen ennå.</string>
+    <string name="media_select_source_hint">Koble til en USB-stasjon, koble til en hjemme-PC-mappe, eller velg en lokal fil å spille av.</string>
+    <string name="media_player_now_playing">SPILLER NÅ</string>
+    <string name="media_player_error_title">Avspillingsfeil</string>
+    <string name="media_player_buffering">Laster inn …</string>
+    <string name="media_player_tracks">Lyd og undertekster</string>
+    <string name="media_player_subtitles_heading">UNDERTITELSER</string>
+    <string name="media_player_subtitles_off">Undertekster av</string>
+    <string name="media_player_audio_heading">LYDSPOR</string>
+    <string name="media_player_track_number">Spor %1$d</string>
+    <string name="media_player_close">Lukk</string>
+    <string name="media_player_retry">Prøv på nytt</string>
+    <string name="media_smb_dialog_title">Koble til hjemmenettverksmappen</string>
+    <string name="media_smb_dialog_desc">Strøm filmer og musikk fra en hjemme-PC eller NAS over Wi-Fi. Passordet forblir kryptert på denne TV-en.</string>
+    <string name="media_smb_field_name">Vennlig navn (valgfritt, f.eks. Living Room PC)</string>
+    <string name="media_smb_field_host">Datamaskinens IP-adresse (f.eks. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Navn på delt mappe (f.eks. filmer)</string>
+    <string name="media_smb_field_port">Port (vanligvis 445)</string>
+    <string name="media_smb_field_user">Brukernavn (la stå tomt for gjest)</string>
+    <string name="media_smb_field_pass">Passord (la stå tomt for gjest)</string>
+    <string name="media_smb_validation_host">Vennligst skriv inn hele IP-adressen eller datamaskinnavnet.</string>
+    <string name="media_smb_validation_share">Vennligst skriv inn navnet på den delte mappen.</string>
+    <string name="media_cancel">Avbryt</string>
+    <string name="media_connect_save">Koble til og lagre</string>
+    <string name="media_err_folder_open">Kunne ikke åpne denne mappen. Prøv Velg en video eller sang til venstre.</string>
+    <string name="media_err_smb_auth">Pålogging mislyktes. Sjekk brukernavnet og passordet ditt for denne delte mappen.</string>
+    <string name="media_err_smb_reach">Kunne ikke nå datamaskinen eller NAS. Sørg for at den er slått på og på samme Wi-Fi.</string>
+    <string name="media_err_smb_share">Finner ikke delt mappe. Dobbeltsjekk mappenavnet.</string>
+    <string name="media_err_smb_generic">Kunne ikke koble til nettverksmappen. Sjekk IP-adresse, mappenavn og Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB Drive (%1$s)</string>
+    <string name="media_internal_storage">Intern lagring</string>
+    <string name="media_folder_movies">Filmer</string>
+    <string name="media_folder_downloads">Nedlastinger</string>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Trung tâm truyền thông địa phương</string>
+    <string name="media_hub_subtitle">Phát video và nhạc từ ổ USB hoặc mạng gia đình của bạn</string>
+    <string name="media_continue_watching">TIẾP TỤC XEM</string>
+    <string name="media_sources_heading">NGUỒN TRUYỀN THÔNG</string>
+    <string name="media_pick_local_file">Chọn một Video hoặc Bài hát…</string>
+    <string name="media_pick_local_file_sub">Video, phim và nhạc (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Kết nối PC gia đình/NAS</string>
+    <string name="media_usb_volumes">USB &amp; BỘ LƯU TRỮ TIVI</string>
+    <string name="media_smb_shares">THƯ MỤC MẠNG TRANG CHỦ</string>
+    <string name="media_items_count">Vật phẩm %1$d</string>
+    <string name="media_empty_folder">Chưa có video hoặc bài hát nào có thể phát trong thư mục này.</string>
+    <string name="media_select_source_hint">Cắm ổ USB, kết nối thư mục PC ở nhà hoặc chọn tệp cục bộ để phát.</string>
+    <string name="media_player_now_playing">ĐANG CHƠI</string>
+    <string name="media_player_error_title">Lỗi phát lại</string>
+    <string name="media_player_buffering">Đang tải…</string>
+    <string name="media_player_tracks">Âm thanh &amp; Phụ đề</string>
+    <string name="media_player_subtitles_heading">PHỤ ĐỀ</string>
+    <string name="media_player_subtitles_off">Tắt phụ đề</string>
+    <string name="media_player_audio_heading">ÂM THANH ÂM THANH</string>
+    <string name="media_player_track_number">Theo dõi %1$d</string>
+    <string name="media_player_close">Đóng</string>
+    <string name="media_player_retry">Thử lại</string>
+    <string name="media_smb_dialog_title">Kết nối thư mục mạng gia đình</string>
+    <string name="media_smb_dialog_desc">Truyền phát phim và nhạc từ PC tại nhà hoặc NAS qua Wi-Fi. Mật khẩu vẫn được mã hóa trên TV này.</string>
+    <string name="media_smb_field_name">Tên thân thiện (tùy chọn, ví dụ: PC phòng khách)</string>
+    <string name="media_smb_field_host">Địa chỉ IP máy tính (ví dụ: 192.168.1.50)</string>
+    <string name="media_smb_field_share">Tên thư mục dùng chung (ví dụ: Phim)</string>
+    <string name="media_smb_field_port">Cổng (thường là 445)</string>
+    <string name="media_smb_field_user">Tên người dùng (để trống cho Khách)</string>
+    <string name="media_smb_field_pass">Mật khẩu (để trống cho Khách)</string>
+    <string name="media_smb_validation_host">Vui lòng nhập địa chỉ IP đầy đủ hoặc tên máy tính.</string>
+    <string name="media_smb_validation_share">Vui lòng nhập tên thư mục được chia sẻ.</string>
+    <string name="media_cancel">Hủy bỏ</string>
+    <string name="media_connect_save">Kết nối &amp; Lưu</string>
+    <string name="media_err_folder_open">Không thể mở thư mục này. Hãy thử Chọn một video hoặc bài hát ở bên trái.</string>
+    <string name="media_err_smb_auth">Đăng nhập không thành công. Kiểm tra tên người dùng và mật khẩu của bạn cho thư mục dùng chung này.</string>
+    <string name="media_err_smb_reach">Không thể kết nối với máy tính hoặc NAS. Đảm bảo rằng nó được bật và trên cùng một Wi-Fi.</string>
+    <string name="media_err_smb_share">Không tìm thấy thư mục chia sẻ. Kiểm tra kỹ tên thư mục.</string>
+    <string name="media_err_smb_generic">Không thể kết nối với thư mục mạng. Kiểm tra địa chỉ IP, tên thư mục và Wi-Fi.</string>
+    <string name="media_usb_drive_format">Ổ đĩa USB (%1$s)</string>
+    <string name="media_internal_storage">Bộ nhớ trong</string>
+    <string name="media_folder_movies">Phim</string>
+    <string name="media_folder_downloads">Tải xuống</string>
+</resources>

@@ -84,13 +84,13 @@
     <string name="transparency_desc">Aura TV läser lokalt av installerade TV- och mobilappar så att du kan starta och ordna dem.\n\nAura TV är reklamfritt och privat. Dina data stannar på enheten.</string>
     <string name="transparency_accept">Fortsätt</string>
     <string name="onboarding_welcome_title">Välkommen till Aura TV</string>
-    <string name="onboarding_welcome_desc">En blixtsnabb, minimalistisk Android TV-startare designad för enkel navigering, djup anpassning och ren estetik.</string>
-    <string name="onboarding_cats_title">Smarta appkategorier</string>
-    <string name="onboarding_oled_title">OLED-inbränningsskydd</string>
+    <string name="onboarding_welcome_desc">Your fast, 100% free and ad-free smart TV home screen — with Ambient Art, Relaxing Sounds, and a Local Media Player built in.</string>
+    <string name="onboarding_cats_title">Allt inbyggt • Alltid gratis</string>
+    <string name="onboarding_oled_title">Skärmvård och integritet</string>
     <string name="onboarding_step_badge">STEG %1$d AV 3</string>
     <string name="onboarding_skip">Hoppa över</string>
-    <string name="onboarding_cats_v2_desc">Gruppera appar i mappar, fäst favoriter, lägg till webbgenvägar och sortera med fjärren.</string>
-    <string name="onboarding_oled_v2_desc">Skydda OLED-paneler med skärmsläckaren, schemalägg Nattdämpning och lås appar i valvet.</string>
+    <string name="onboarding_cats_v2_desc">Byt flikar när som helst mellan dina TV-appar, 4K Ambient Wall (väder, flyg och nyheter), Lo-Fi Sound Lounge och USB / Home Network Media Player.</string>
+    <string name="onboarding_oled_v2_desc">Protect your TV screen with the Ambient Wall screensaver, true-black Screen Off mode, Night Dim, and a PIN-locked Private Vault.</string>
     <string name="hotkey_dialog_title">Kortkommando: %1$s</string>
     <string name="hotkey_dialog_desc">Tryck på en fjärrsifferknapp (0-9) på startprogrammet för att omedelbart starta det här programmet.</string>
     <string name="category_dialog_title">Dynamisk kategori: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">Dämpar skärmen med varm ton på kvällen</string>
     <string name="night_dim_schedule_label">Kvällsschema</string>
     <string name="night_dim_badge">NATT</string>
-
     <string name="onboarding_local_privacy_note">Reklamfri &amp; privat — installerade appar stannar lokalt på din TV.</string>
     <string name="quick_panel_title">Snabbpanel</string>
     <string name="quick_panel_layout">Layout</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">Ändra ordning på startsidan</string>
     <string name="reorder_mode_start_desc">Använd Vänster/Höger på fjärrkontrollen direkt på brickor</string>
     <string name="reorder_mode_banner_hint">Sorteringsläge: Vänster/Höger för att flytta • OK eller Tillbaka för att avsluta</string>
+    <string name="loading_tv_apps">Laddar dina tv-appar...</string>
+    <string name="screensaver_style_ambient_deck">Ambient vägg</string>
+    <string name="hub_tab_home">Hem</string>
+    <string name="hub_tab_ambient">Ambient</string>
+    <string name="hub_tab_lounge">Lounge</string>
+    <string name="hub_tab_media">Media</string>
+    <string name="hub_free_badge">100 % gratis och annonsfritt</string>
+    <string name="soloprono_shelf_title">Mer från SoloProno</string>
+    <string name="soloprono_shelf_subtitle">Gratis medföljande TV-appar</string>
+    <string name="soloprono_shelf_toggle_title">Visa mer från SoloProno</string>
+    <string name="soloprono_shelf_toggle_desc">Visa den subtila raden för TV-appar längst ned på Home</string>
+    <string name="media_cache_cap_title">On-Demand Asset Cache Cap</string>
+    <string name="media_cache_cap_usage_format">Använda %1$.1f MB av %2$d MB cap (4K konst och bakgrunder)</string>
+    <string name="splash_tagline">SMART TV HUB • 100 % GRATIS OCH ANNONSFRI</string>
+    <string name="onboarding_pillar_ambient">Ambient vägg</string>
+    <string name="onboarding_pillar_lounge">Lo-Fi Lounge</string>
+    <string name="onboarding_pillar_media">Media Hub</string>
+    <string name="soloprono_open_badge">ÖPPEN</string>
+    <string name="soloprono_free_badge">GRATIS</string>
+    <string name="soloprono_dpad_arcade_desc">Retro TV-minispel byggda för D-pad fjärrkontroller</string>
+    <string name="soloprono_horizon_tv_desc">24/7 sändningsväder &amp; live Doppler-radar</string>
+    <string name="soloprono_retrotoon_tv_desc">Klassiska tecknade serier av allmän egendom på Leanback TV</string>
 </resources>

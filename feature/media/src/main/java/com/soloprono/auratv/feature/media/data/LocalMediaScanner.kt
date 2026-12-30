@@ -4,6 +4,7 @@ import android.content.Context
 import android.os.Build
 import android.os.Environment
 import android.os.storage.StorageManager
+import com.soloprono.auratv.feature.media.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -33,7 +34,7 @@ class LocalMediaScanner(private val context: Context) {
                     val dir = vol.directory
                     if (dir != null && dir.exists() && dir.canRead() && seenPaths.add(dir.absolutePath)) {
                         val label = vol.getDescription(context)?.takeIf { it.isNotBlank() }
-                            ?: if (vol.isRemovable) "USB Drive (${dir.name})" else "Internal Storage"
+                            ?: if (vol.isRemovable) context.getString(R.string.media_usb_drive_format, dir.name) else context.getString(R.string.media_internal_storage)
                         volumes.add(
                             StorageVolumeRoot(
                                 id = "vol_${dir.absolutePath}",
@@ -60,7 +61,7 @@ class LocalMediaScanner(private val context: Context) {
                     volumes.add(
                         StorageVolumeRoot(
                             id = "usb_${child.name}",
-                            label = "USB (${child.name})",
+                            label = context.getString(R.string.media_usb_drive_format, child.name),
                             rootPath = child.absolutePath,
                             isRemovableUsb = true
                         )
@@ -69,11 +70,10 @@ class LocalMediaScanner(private val context: Context) {
             }
         }
 
-        // 3. Fallback Movies / Downloads / App external files directory so browsing works immediately
+        // 3. Fallback Movies / Downloads directories (hide empty app-private folder to keep rail clean)
         val fallbackDirs = listOfNotNull(
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES) to "Movies",
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS) to "Downloads",
-            context.getExternalFilesDir(Environment.DIRECTORY_MOVIES)?.let { it to "Aura TV Media" }
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES) to context.getString(R.string.media_folder_movies),
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS) to context.getString(R.string.media_folder_downloads)
         )
         fallbackDirs.forEach { (dir, title) ->
             if (dir.exists() && dir.canRead() && seenPaths.add(dir.absolutePath)) {

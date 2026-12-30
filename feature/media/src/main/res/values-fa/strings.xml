@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">مرکز رسانه محلی</string>
+    <string name="media_hub_subtitle">ویدیو و موسیقی را از درایوهای USB یا شبکه خانگی خود پخش کنید</string>
+    <string name="media_continue_watching">به تماشای ادامه دهید</string>
+    <string name="media_sources_heading">منابع رسانه ای</string>
+    <string name="media_pick_local_file">انتخاب یک ویدیو یا آهنگ…</string>
+    <string name="media_pick_local_file_sub">ویدیوها، فیلم‌ها و موسیقی (MP4، MKV، MP3)</string>
+    <string name="media_add_smb_share">اتصال کامپیوتر خانگی / NAS</string>
+    <string name="media_usb_volumes">USB و ذخیره سازی تلویزیون</string>
+    <string name="media_smb_shares">پوشه های شبکه خانگی</string>
+    <string name="media_items_count">اقلام %1$d</string>
+    <string name="media_empty_folder">هنوز ویدیو یا آهنگ قابل پخشی در این پوشه وجود ندارد.</string>
+    <string name="media_select_source_hint">یک درایو USB را وصل کنید، یک پوشه کامپیوتر خانگی را وصل کنید، یا یک فایل محلی را برای پخش انتخاب کنید.</string>
+    <string name="media_player_now_playing">در حال حاضر بازی</string>
+    <string name="media_player_error_title">خطای پخش</string>
+    <string name="media_player_buffering">در حال بارگیری…</string>
+    <string name="media_player_tracks">صدا و زیرنویس</string>
+    <string name="media_player_subtitles_heading">زیرنویس ها</string>
+    <string name="media_player_subtitles_off">زیرنویس خاموش است</string>
+    <string name="media_player_audio_heading">آهنگ های صوتی</string>
+    <string name="media_player_track_number">%1$d را دنبال کنید</string>
+    <string name="media_player_close">بستن</string>
+    <string name="media_player_retry">دوباره امتحان کنید</string>
+    <string name="media_smb_dialog_title">اتصال پوشه شبکه خانگی</string>
+    <string name="media_smb_dialog_desc">پخش جریانی فیلم و موسیقی از رایانه خانگی یا NAS از طریق Wi-Fi. رمز عبور در این تلویزیون رمزگذاری می شود.</string>
+    <string name="media_smb_field_name">نام دوستانه (اختیاری، به عنوان مثال رایانه شخصی اتاق نشیمن)</string>
+    <string name="media_smb_field_host">آدرس IP کامپیوتر (به عنوان مثال 192.168.1.50)</string>
+    <string name="media_smb_field_share">نام پوشه مشترک (به عنوان مثال فیلم)</string>
+    <string name="media_smb_field_port">بندر (معمولاً 445)</string>
+    <string name="media_smb_field_user">نام کاربری (برای مهمان خالی بگذارید)</string>
+    <string name="media_smb_field_pass">رمز عبور (برای مهمان خالی بگذارید)</string>
+    <string name="media_smb_validation_host">لطفا آدرس IP کامل یا نام کامپیوتر را وارد کنید.</string>
+    <string name="media_smb_validation_share">لطفا نام پوشه مشترک را وارد کنید.</string>
+    <string name="media_cancel">لغو کنید</string>
+    <string name="media_connect_save">اتصال و ذخیره</string>
+    <string name="media_err_folder_open">این پوشه باز نشد. انتخاب یک ویدیو یا آهنگ در سمت چپ را امتحان کنید.</string>
+    <string name="media_err_smb_auth">ورود به سیستم انجام نشد. نام کاربری و رمز عبور خود را برای این پوشه مشترک بررسی کنید.</string>
+    <string name="media_err_smb_reach">به رایانه یا NAS دسترسی پیدا نکرد. مطمئن شوید که آن را روشن و روی همان Wi-Fi است.</string>
+    <string name="media_err_smb_share">پوشه مشترک یافت نشد. نام پوشه را دوبار بررسی کنید.</string>
+    <string name="media_err_smb_generic">اتصال به پوشه شبکه امکان پذیر نیست. آدرس IP، نام پوشه و Wi-Fi را بررسی کنید.</string>
+    <string name="media_usb_drive_format">درایو USB (%1$s)</string>
+    <string name="media_internal_storage">ذخیره سازی داخلی</string>
+    <string name="media_folder_movies">فیلم ها</string>
+    <string name="media_folder_downloads">دانلودها</string>
+</resources>

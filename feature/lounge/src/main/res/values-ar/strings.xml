@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi وصالة التركيز</string>
+    <string name="lounge_subtitle">أصوات خلفية مريحة • يعمل دون اتصال بالإنترنت، مجانًا بنسبة 100%</string>
+    <string name="lounge_play">تشغيل المزيج</string>
+    <string name="lounge_pause">وقفة ميكس</string>
+    <string name="lounge_oled_blackout">الشاشة معطلة</string>
+    <string name="lounge_oled_blackout_desc">شاشة سوداء نقية بينما تستمر أصوات الاسترخاء في اللعب</string>
+    <string name="lounge_blackout_wake_hint">تشغيل الأصوات • اضغط على أي مفتاح بعيد لتنشيط الشاشة</string>
+    <string name="lounge_blackout_idle_hint">إيقاف الشاشة • اضغط على أي مفتاح بعيد للتنبيه</string>
+    <string name="lounge_presets_heading">مزاج سريع</string>
+    <string name="lounge_mixer_heading">جهاز مزج الصوت • ◀ / ▶ للضبط</string>
+    <string name="lounge_backdrops_heading">مشهد الخلفية</string>
+    <string name="lounge_timers_heading">التركيز ومؤقت النوم</string>
+    <string name="lounge_off">إيقاف</string>
+    <string name="lounge_tag_sleep">النوم</string>
+    <string name="lounge_tag_break">استراحة</string>
+    <string name="lounge_tag_focus">ركز</string>
+    <string name="lounge_stem_rain">منتصف الليل المطر</string>
+    <string name="lounge_stem_rain_sub">أمطار خفيفة على سطح هادئ</string>
+    <string name="lounge_stem_thunder">الرعد البعيد</string>
+    <string name="lounge_stem_thunder_sub">عاصفة متدحرجة ناعمة في المسافة</string>
+    <string name="lounge_stem_fire">مدفأة مريحة</string>
+    <string name="lounge_stem_fire_sub">طقطقة الخشب والجمر الدافئة</string>
+    <string name="lounge_stem_ocean">أمواج المحيط</string>
+    <string name="lounge_stem_ocean_sub">تهدئة المد الساحلي ببطء</string>
+    <string name="lounge_stem_cafe">أجواء المقهى</string>
+    <string name="lounge_stem_cafe_sub">نغمة غرفة المقهى منخفضة ومريحة</string>
+    <string name="lounge_stem_focus">التركيز العميق هوم</string>
+    <string name="lounge_stem_focus_sub">نغمة هادئة هادئة للدراسة والعمل</string>
+    <string name="lounge_preset_tokyo">طوكيو الممطرة</string>
+    <string name="lounge_preset_cabin">موقد المقصورة</string>
+    <string name="lounge_preset_focus">التركيز العميق</string>
+    <string name="lounge_preset_ocean">منتصف الليل المحيط</string>
+    <string name="lounge_preset_study">دراسة Lo-Fi</string>
+    <string name="lounge_bg_velvet">منتصف الليل المخملية (غير متصل)</string>
+    <string name="lounge_bg_rain">ليلة ممطرة</string>
+    <string name="lounge_bg_cabin">الشمال المقصورة الغسق</string>
+    <string name="lounge_bg_ocean">المحيط الهادئ المقمر</string>
+    <string name="lounge_timer_off">إيقاف</string>
+    <string name="lounge_timer_focus25">التركيز 25/5</string>
+    <string name="lounge_timer_deep50">عميق 50/10</string>
+    <string name="lounge_timer_sleep15">النوم 15 م</string>
+    <string name="lounge_timer_sleep30">النوم 30 م</string>
+    <string name="lounge_timer_sleep60">النوم 60 م</string>
+</resources>

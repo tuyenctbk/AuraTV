@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi และ โฟกัส เลานจ์</string>
+    <string name="lounge_subtitle">เสียงพื้นหลังที่ผ่อนคลาย • ทำงานแบบออฟไลน์ ฟรี 100%</string>
+    <string name="lounge_play">เล่นมิกซ์</string>
+    <string name="lounge_pause">หยุดมิกซ์ชั่วคราว</string>
+    <string name="lounge_oled_blackout">ปิดหน้าจอ</string>
+    <string name="lounge_oled_blackout_desc">หน้าจอสีดำสนิทในขณะที่เสียงที่ผ่อนคลายยังคงเล่นต่อไป</string>
+    <string name="lounge_blackout_wake_hint">เสียงกำลังเล่น • กดปุ่มรีโมตใดก็ได้เพื่อปลุกหน้าจอ</string>
+    <string name="lounge_blackout_idle_hint">ปิดหน้าจอ • กดปุ่มรีโมตใดก็ได้เพื่อปลุก</string>
+    <string name="lounge_presets_heading">อารมณ์ที่รวดเร็ว</string>
+    <string name="lounge_mixer_heading">มิกเซอร์เสียง • ◀ / ▶ เพื่อปรับ</string>
+    <string name="lounge_backdrops_heading">ฉากหลัง</string>
+    <string name="lounge_timers_heading">โฟกัสและตั้งเวลาปิดเครื่อง</string>
+    <string name="lounge_off">ปิด</string>
+    <string name="lounge_tag_sleep">นอนหลับ</string>
+    <string name="lounge_tag_break">หยุดพัก</string>
+    <string name="lounge_tag_focus">จุดสนใจ</string>
+    <string name="lounge_stem_rain">ฝนเที่ยงคืน</string>
+    <string name="lounge_stem_rain_sub">ฝนโปรยปรายบนหลังคาอันเงียบสงบ</string>
+    <string name="lounge_stem_thunder">ฟ้าร้องอันห่างไกล</string>
+    <string name="lounge_stem_thunder_sub">พายุลูกอ่อนพัดมาแต่ไกล</string>
+    <string name="lounge_stem_fire">เตาผิงแสนสบาย</string>
+    <string name="lounge_stem_fire_sub">ไม้ประทุที่อบอุ่นและคุ</string>
+    <string name="lounge_stem_ocean">คลื่นทะเล</string>
+    <string name="lounge_stem_ocean_sub">กระแสน้ำชายฝั่งสงบลงอย่างช้าๆ</string>
+    <string name="lounge_stem_cafe">บรรยากาศคาเฟ่</string>
+    <string name="lounge_stem_cafe_sub">โทนสีห้องร้านกาแฟสบายๆ</string>
+    <string name="lounge_stem_focus">ดีพโฟกัสฮัม</string>
+    <string name="lounge_stem_focus_sub">โทนสีสงบนุ่มนวลสำหรับการเรียนและการทำงาน</string>
+    <string name="lounge_preset_tokyo">โตเกียวฝนตก</string>
+    <string name="lounge_preset_cabin">เตาเคบิน</string>
+    <string name="lounge_preset_focus">โฟกัสชัดลึก</string>
+    <string name="lounge_preset_ocean">มหาสมุทรเที่ยงคืน</string>
+    <string name="lounge_preset_study">Lo-Fi การศึกษา</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (ออฟไลน์)</string>
+    <string name="lounge_bg_rain">คืนฝนตก</string>
+    <string name="lounge_bg_cabin">นอร์ดิกเคบินพลบค่ำ</string>
+    <string name="lounge_bg_ocean">แปซิฟิกแสงจันทร์</string>
+    <string name="lounge_timer_off">ปิด</string>
+    <string name="lounge_timer_focus25">โฟกัส 25/5</string>
+    <string name="lounge_timer_deep50">ลึก 50/10</string>
+    <string name="lounge_timer_sleep15">นอน 15 ม</string>
+    <string name="lounge_timer_sleep30">นอน 30 ม</string>
+    <string name="lounge_timer_sleep60">นอน 60 ม</string>
+</resources>

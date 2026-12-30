@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi و سالن فوکوس</string>
+    <string name="lounge_subtitle">صداهای پس زمینه آرامش بخش • به صورت آفلاین، 100٪ رایگان کار می کند</string>
+    <string name="lounge_play">میکس را پخش کنید</string>
+    <string name="lounge_pause">مکث میکس</string>
+    <string name="lounge_oled_blackout">صفحه خاموش</string>
+    <string name="lounge_oled_blackout_desc">صفحه سیاه خالص در حالی که صداهای آرامش بخش همچنان پخش می شوند</string>
+    <string name="lounge_blackout_wake_hint">صداها در حال پخش • برای بیدار کردن صفحه، هر کلید از راه دور را فشار دهید</string>
+    <string name="lounge_blackout_idle_hint">صفحه خاموش • برای بیدار کردن هر کلید از راه دور را فشار دهید</string>
+    <string name="lounge_presets_heading">خلق و خوی سریع</string>
+    <string name="lounge_mixer_heading">میکسر صدا • ◀ / ▶ برای تنظیم</string>
+    <string name="lounge_backdrops_heading">صحنه پس زمینه</string>
+    <string name="lounge_timers_heading">تایمر تمرکز و خواب</string>
+    <string name="lounge_off">خاموش</string>
+    <string name="lounge_tag_sleep">بخواب</string>
+    <string name="lounge_tag_break">شکستن</string>
+    <string name="lounge_tag_focus">تمرکز</string>
+    <string name="lounge_stem_rain">باران نیمه شب</string>
+    <string name="lounge_stem_rain_sub">باران ملایم در پشت بام آرام</string>
+    <string name="lounge_stem_thunder">رعد دور</string>
+    <string name="lounge_stem_thunder_sub">طوفان نورد نرم در دوردست</string>
+    <string name="lounge_stem_fire">شومینه دنج</string>
+    <string name="lounge_stem_fire_sub">چوب گرم ترق و اخگر</string>
+    <string name="lounge_stem_ocean">امواج اقیانوس</string>
+    <string name="lounge_stem_ocean_sub">جزر و مد ساحلی آرام آرام</string>
+    <string name="lounge_stem_cafe">محیط کافه</string>
+    <string name="lounge_stem_cafe_sub">لحن اتاق کافی شاپ دنج و کم</string>
+    <string name="lounge_stem_focus">فوکوس عمیق هوم</string>
+    <string name="lounge_stem_focus_sub">لحن آرام بخش برای مطالعه و کار</string>
+    <string name="lounge_preset_tokyo">توکیو بارانی</string>
+    <string name="lounge_preset_cabin">اجاق کابین</string>
+    <string name="lounge_preset_focus">تمرکز عمیق</string>
+    <string name="lounge_preset_ocean">نیمه شب اقیانوس</string>
+    <string name="lounge_preset_study">مطالعه Lo-Fi</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (آفلاین)</string>
+    <string name="lounge_bg_rain">شب بارانی</string>
+    <string name="lounge_bg_cabin">غروب کابین نوردیک</string>
+    <string name="lounge_bg_ocean">مهتاب اقیانوس آرام</string>
+    <string name="lounge_timer_off">خاموش</string>
+    <string name="lounge_timer_focus25">تمرکز 25/5</string>
+    <string name="lounge_timer_deep50">عمق 50/10</string>
+    <string name="lounge_timer_sleep15">15 متر بخوابید</string>
+    <string name="lounge_timer_sleep30">30 متر بخوابید</string>
+    <string name="lounge_timer_sleep60">60 متر بخوابید</string>
+</resources>

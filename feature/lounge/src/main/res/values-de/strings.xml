@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Focus Lounge</string>
+    <string name="lounge_subtitle">Entspannende Hintergrundgeräusche • Funktioniert offline, 100 % kostenlos</string>
+    <string name="lounge_play">Spielen Sie Mix</string>
+    <string name="lounge_pause">Mix pausieren</string>
+    <string name="lounge_oled_blackout">Bildschirm aus</string>
+    <string name="lounge_oled_blackout_desc">Rein schwarzer Bildschirm, während entspannende Geräusche weiter abgespielt werden</string>
+    <string name="lounge_blackout_wake_hint">Abgespielte Töne • Drücken Sie eine beliebige Fernbedienungstaste, um den Bildschirm zu aktivieren</string>
+    <string name="lounge_blackout_idle_hint">Bildschirm aus • Drücken Sie zum Aufwecken eine beliebige Fernbedienungstaste</string>
+    <string name="lounge_presets_heading">SCHNELLE STIMMUNGEN</string>
+    <string name="lounge_mixer_heading">TONMISCHER • ◀ / ▶ ZUM EINSTELLEN</string>
+    <string name="lounge_backdrops_heading">HINTERGRUNDSZENE</string>
+    <string name="lounge_timers_heading">Fokus und Sleep-Timer</string>
+    <string name="lounge_off">AUS</string>
+    <string name="lounge_tag_sleep">SCHLAF</string>
+    <string name="lounge_tag_break">PAUSE</string>
+    <string name="lounge_tag_focus">FOKUS</string>
+    <string name="lounge_stem_rain">Mitternachtsregen</string>
+    <string name="lounge_stem_rain_sub">Sanfter Regen auf einem ruhigen Dach</string>
+    <string name="lounge_stem_thunder">Ferner Donner</string>
+    <string name="lounge_stem_thunder_sub">Sanft rollender Sturm in der Ferne</string>
+    <string name="lounge_stem_fire">Gemütlicher Kamin</string>
+    <string name="lounge_stem_fire_sub">Warmes knisterndes Holz und Glut</string>
+    <string name="lounge_stem_ocean">Meereswellen</string>
+    <string name="lounge_stem_ocean_sub">Langsam beruhigende Küstenflut</string>
+    <string name="lounge_stem_cafe">Café-Ambiente</string>
+    <string name="lounge_stem_cafe_sub">Gemütlicher, leiser Coffeeshop-Raumton</string>
+    <string name="lounge_stem_focus">Deep Focus Brummen</string>
+    <string name="lounge_stem_focus_sub">Sanfter, beruhigender Ton für Studium und Arbeit</string>
+    <string name="lounge_preset_tokyo">Regnerisches Tokio</string>
+    <string name="lounge_preset_cabin">Hüttenherd</string>
+    <string name="lounge_preset_focus">Tiefer Fokus</string>
+    <string name="lounge_preset_ocean">Mitternachtsozean</string>
+    <string name="lounge_preset_study">Lo-Fi-Studie</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (Offline)</string>
+    <string name="lounge_bg_rain">Regnerische Nacht</string>
+    <string name="lounge_bg_cabin">Nordische Hüttendämmerung</string>
+    <string name="lounge_bg_ocean">Mondbeschienener Pazifik</string>
+    <string name="lounge_timer_off">Aus</string>
+    <string name="lounge_timer_focus25">Fokus 25/5</string>
+    <string name="lounge_timer_deep50">Tief 50/10</string>
+    <string name="lounge_timer_sleep15">Schlafen Sie 15 Minuten</string>
+    <string name="lounge_timer_sleep30">Schlafen Sie 30 Minuten</string>
+    <string name="lounge_timer_sleep60">60m schlafen</string>
+</resources>

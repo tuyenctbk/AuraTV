@@ -564,4 +564,13 @@
     <string name="soloprono_shelf_toggle_desc">Display subtle companion TV app row at the bottom of Home</string>
     <string name="media_cache_cap_title">On-Demand Asset Cache Cap</string>
     <string name="media_cache_cap_usage_format">Using %1$.1f MB of %2$d MB cap (4K art &amp; backdrops)</string>
+    <string name="splash_tagline">SMART TV HUB  •  100% FREE &amp; AD-FREE</string>
+    <string name="onboarding_pillar_ambient">Ambient Wall</string>
+    <string name="onboarding_pillar_lounge">Lo-Fi Lounge</string>
+    <string name="onboarding_pillar_media">Media Hub</string>
+    <string name="soloprono_open_badge">OPEN</string>
+    <string name="soloprono_free_badge">FREE</string>
+    <string name="soloprono_dpad_arcade_desc">Retro TV mini-games built for D-pad remotes</string>
+    <string name="soloprono_horizon_tv_desc">24/7 broadcast weather &amp; live Doppler radar</string>
+    <string name="soloprono_retrotoon_tv_desc">Classic public-domain cartoons on Leanback TV</string>
 </resources>

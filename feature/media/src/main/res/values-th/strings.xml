@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">ศูนย์กลางสื่อท้องถิ่น</string>
+    <string name="media_hub_subtitle">เล่นวิดีโอและเพลงจากไดรฟ์ USB หรือเครือข่ายในบ้านของคุณ</string>
+    <string name="media_continue_watching">ดูต่อ</string>
+    <string name="media_sources_heading">แหล่งสื่อ</string>
+    <string name="media_pick_local_file">เลือกวิดีโอหรือเพลง...</string>
+    <string name="media_pick_local_file_sub">วิดีโอ ภาพยนตร์ และเพลง (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">เชื่อมต่อโฮมพีซี / NAS</string>
+    <string name="media_usb_volumes">USB และที่เก็บทีวี</string>
+    <string name="media_smb_shares">โฟลเดอร์เครือข่ายที่บ้าน</string>
+    <string name="media_items_count">รายการ %1$d</string>
+    <string name="media_empty_folder">ยังไม่มีวิดีโอหรือเพลงที่สามารถเล่นได้ในโฟลเดอร์นี้</string>
+    <string name="media_select_source_hint">เสียบไดรฟ์ USB เชื่อมต่อโฟลเดอร์พีซีที่บ้าน หรือเลือกไฟล์ในเครื่องที่จะเล่น</string>
+    <string name="media_player_now_playing">กำลังเล่นอยู่</string>
+    <string name="media_player_error_title">ข้อผิดพลาดในการเล่น</string>
+    <string name="media_player_buffering">กำลังโหลด...</string>
+    <string name="media_player_tracks">เสียงและคำบรรยาย</string>
+    <string name="media_player_subtitles_heading">คำบรรยาย</string>
+    <string name="media_player_subtitles_off">ปิดคำบรรยาย</string>
+    <string name="media_player_audio_heading">แทร็กเสียง</string>
+    <string name="media_player_track_number">ติดตาม %1$d</string>
+    <string name="media_player_close">ปิด</string>
+    <string name="media_player_retry">ลองอีกครั้ง</string>
+    <string name="media_smb_dialog_title">เชื่อมต่อโฟลเดอร์เครือข่ายในบ้าน</string>
+    <string name="media_smb_dialog_desc">สตรีมภาพยนตร์และเพลงจากพีซีที่บ้านหรือ NAS ผ่าน Wi-Fi รหัสผ่านจะถูกเข้ารหัสบนทีวีเครื่องนี้</string>
+    <string name="media_smb_field_name">ชื่อที่จำง่าย (ไม่บังคับ เช่น PC ในห้องนั่งเล่น)</string>
+    <string name="media_smb_field_host">ที่อยู่ IP ของคอมพิวเตอร์ (เช่น 192.168.1.50)</string>
+    <string name="media_smb_field_share">ชื่อโฟลเดอร์ที่ใช้ร่วมกัน (เช่น ภาพยนตร์)</string>
+    <string name="media_smb_field_port">พอร์ต (ปกติ 445)</string>
+    <string name="media_smb_field_user">ชื่อผู้ใช้ (เว้นว่างไว้สำหรับผู้เยี่ยมชม)</string>
+    <string name="media_smb_field_pass">รหัสผ่าน (เว้นว่างไว้สำหรับผู้เยี่ยมชม)</string>
+    <string name="media_smb_validation_host">โปรดป้อนที่อยู่ IP แบบเต็มหรือชื่อคอมพิวเตอร์</string>
+    <string name="media_smb_validation_share">กรุณากรอกชื่อโฟลเดอร์ที่แชร์</string>
+    <string name="media_cancel">ยกเลิก</string>
+    <string name="media_connect_save">เชื่อมต่อและบันทึก</string>
+    <string name="media_err_folder_open">Could not open this folder. Try Pick a Video or Song on the left.</string>
+    <string name="media_err_smb_auth">การลงชื่อเข้าใช้ล้มเหลว ตรวจสอบชื่อผู้ใช้และรหัสผ่านของคุณสำหรับโฟลเดอร์แชร์นี้</string>
+    <string name="media_err_smb_reach">Could not reach the computer or NAS. ตรวจสอบให้แน่ใจว่าเปิดอยู่และเปิด Wi-Fi เดียวกัน</string>
+    <string name="media_err_smb_share">ไม่พบโฟลเดอร์ที่ใช้ร่วมกัน Double-check the folder name.</string>
+    <string name="media_err_smb_generic">Could not connect to network folder. Check IP address, folder name, and Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB ไดรฟ์ (%1$s)</string>
+    <string name="media_internal_storage">ที่จัดเก็บข้อมูลภายใน</string>
+    <string name="media_folder_movies">ภาพยนตร์</string>
+    <string name="media_folder_downloads">ดาวน์โหลด</string>
+</resources>

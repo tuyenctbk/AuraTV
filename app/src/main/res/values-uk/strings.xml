@@ -83,14 +83,14 @@
     <string name="transparency_title">Доступ до додатків</string>
     <string name="transparency_desc">Aura TV локально зчитує встановлені ТВ та мобільні додатки для їх запуску й сортування.\n\nAura TV без реклами і приватний. Ваші дані залишаються на пристрої.</string>
     <string name="transparency_accept">Продовжити</string>
-    <string name="onboarding_welcome_title">Ласкаво просимо на Aura TV</string>
-    <string name="onboarding_welcome_desc">Блискавично швидка, мінімалістична програма запуску Android TV, створена для легкої навігації, глибоких налаштувань і чистої естетики.</string>
-    <string name="onboarding_cats_title">Розумні категорії програм</string>
-    <string name="onboarding_oled_title">Захист від вигорання OLED</string>
+    <string name="onboarding_welcome_title">Ласкаво просимо до Aura TV</string>
+    <string name="onboarding_welcome_desc">Ваш швидкий, 100% безкоштовний головний екран смарт-телевізора без реклами — із вбудованим ембієнтом, розслаблюючими звуками та локальним медіаплеєром.</string>
+    <string name="onboarding_cats_title">Усе вбудоване • Завжди безкоштовно</string>
+    <string name="onboarding_oled_title">Догляд за екраном і конфіденційність</string>
     <string name="onboarding_step_badge">КРОК %1$d З 3</string>
     <string name="onboarding_skip">Пропустити</string>
-    <string name="onboarding_cats_v2_desc">Групуйте додатки в теки, закріплюйте обране, додавайте веб-ярлики й міняйте порядок пультом.</string>
-    <string name="onboarding_oled_v2_desc">Захистіть OLED-екран заставкою, налаштуйте Нічний режим і приховайте додатки в сейфі.</string>
+    <string name="onboarding_cats_v2_desc">Перемикайте вкладки в будь-який час між телепрограмами, 4K Ambient Wall (погода, авіарейси та новини), Lo-Fi Sound Lounge і USB / Home Network Media Player.</string>
+    <string name="onboarding_oled_v2_desc">Захистіть екран свого телевізора за допомогою заставки Ambient Wall, режиму справжнього чорного вимкнення екрана, нічного затемнення та приватного сховища, заблокованого PIN.</string>
     <string name="hotkey_dialog_title">Гаряча клавіша карти: %1$s</string>
     <string name="hotkey_dialog_desc">Натисніть віддалену цифрову клавішу (0-9) на панелі запуску, щоб миттєво запустити цю програму.</string>
     <string name="category_dialog_title">Динамічна категорія: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">Приглушує екран теплим фільтром увечері</string>
     <string name="night_dim_schedule_label">Вечірній розклад</string>
     <string name="night_dim_badge">НІЧ</string>
-
     <string name="onboarding_local_privacy_note">Без реклами та приватно — список додатків зберігається локально на ТБ.</string>
     <string name="quick_panel_title">Швидка панель</string>
     <string name="quick_panel_layout">Макет</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">Змінити порядок на головній</string>
     <string name="reorder_mode_start_desc">Використовуйте стрілки D-Pad Вліво/Вправо на плитках</string>
     <string name="reorder_mode_banner_hint">Режим упорядкування: Вліво/Вправо для переміщення • OK або Назад для завершення</string>
+    <string name="loading_tv_apps">Завантаження телевізійних програм…</string>
+    <string name="screensaver_style_ambient_deck">Навколишня стіна</string>
+    <string name="hub_tab_home">додому</string>
+    <string name="hub_tab_ambient">Ембіент</string>
+    <string name="hub_tab_lounge">кімната відпочинку</string>
+    <string name="hub_tab_media">ЗМІ</string>
+    <string name="hub_free_badge">100% безкоштовно та без реклами</string>
+    <string name="soloprono_shelf_title">Більше від SoloProno</string>
+    <string name="soloprono_shelf_subtitle">Безкоштовні телевізійні програми-супутники</string>
+    <string name="soloprono_shelf_toggle_title">Показати більше від SoloProno</string>
+    <string name="soloprono_shelf_toggle_desc">Відобразити тонкий рядок телевізійної програми-супутника внизу головної панелі</string>
+    <string name="media_cache_cap_title">Обсяг кешу ресурсів на вимогу</string>
+    <string name="media_cache_cap_usage_format">Використання %1$.1f MB з %2$d MB cap (4K мистецтво та фони)</string>
+    <string name="splash_tagline">SMART TV HUB • 100% БЕЗКОШТОВНО ТА БЕЗ РЕКЛАМИ</string>
+    <string name="onboarding_pillar_ambient">Навколишня стіна</string>
+    <string name="onboarding_pillar_lounge">Lo-Fi Lounge</string>
+    <string name="onboarding_pillar_media">Медіа-центр</string>
+    <string name="soloprono_open_badge">ВІДКРИТИ</string>
+    <string name="soloprono_free_badge">БЕЗКОШТОВНО</string>
+    <string name="soloprono_dpad_arcade_desc">Ретро-телевізійні міні-ігри, створені для пультів D-pad</string>
+    <string name="soloprono_horizon_tv_desc">Цілодобова трансляція погоди та живий доплерівський радар</string>
+    <string name="soloprono_retrotoon_tv_desc">Класичні загальнодоступні мультфільми на Leanback TV</string>
 </resources>

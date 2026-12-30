@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Focuslounge</string>
+    <string name="lounge_subtitle">Ontspannende achtergrondgeluiden • Werkt offline, 100% gratis</string>
+    <string name="lounge_play">Speel Mix</string>
+    <string name="lounge_pause">Pauzeer mix</string>
+    <string name="lounge_oled_blackout">Scherm uit</string>
+    <string name="lounge_oled_blackout_desc">Puur zwart scherm terwijl ontspannende geluiden blijven spelen</string>
+    <string name="lounge_blackout_wake_hint">Geluiden spelen • Druk op een willekeurige toets op de afstandsbediening om het scherm te activeren</string>
+    <string name="lounge_blackout_idle_hint">Scherm uit • Druk op een willekeurige toets op de afstandsbediening om te ontwaken</string>
+    <string name="lounge_presets_heading">SNELLE GEESTEN</string>
+    <string name="lounge_mixer_heading">GELUID MIXER • ◀ / ▶ AAN TE PASSEN</string>
+    <string name="lounge_backdrops_heading">ACHTERGROND SCÈNE</string>
+    <string name="lounge_timers_heading">FOCUS &amp; SLAAPTIMER</string>
+    <string name="lounge_off">UIT</string>
+    <string name="lounge_tag_sleep">SLAAP</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">FOCUS</string>
+    <string name="lounge_stem_rain">Middernacht regen</string>
+    <string name="lounge_stem_rain_sub">Zachte regen op een rustig dak</string>
+    <string name="lounge_stem_thunder">Verre donder</string>
+    <string name="lounge_stem_thunder_sub">Zacht rollend onweer in de verte</string>
+    <string name="lounge_stem_fire">Gezellige open haard</string>
+    <string name="lounge_stem_fire_sub">Warm knetterend hout en sintels</string>
+    <string name="lounge_stem_ocean">Oceaan golven</string>
+    <string name="lounge_stem_ocean_sub">Langzaam kalmerend kusttij</string>
+    <string name="lounge_stem_cafe">Café sfeer</string>
+    <string name="lounge_stem_cafe_sub">Gezellige lage koffiebar-kamertoon</string>
+    <string name="lounge_stem_focus">Diepe Focus Hum</string>
+    <string name="lounge_stem_focus_sub">Zachte, kalmerende toon voor studie en werk</string>
+    <string name="lounge_preset_tokyo">Regenachtig Tokio</string>
+    <string name="lounge_preset_cabin">Cabine Haard</string>
+    <string name="lounge_preset_focus">Diepe focus</string>
+    <string name="lounge_preset_ocean">Middernacht Oceaan</string>
+    <string name="lounge_preset_study">Lo-Fi-studie</string>
+    <string name="lounge_bg_velvet">Middernachtfluweel (offline)</string>
+    <string name="lounge_bg_rain">Regenachtige nacht</string>
+    <string name="lounge_bg_cabin">Noordse cabineschemering</string>
+    <string name="lounge_bg_ocean">Maanverlichte Stille Oceaan</string>
+    <string name="lounge_timer_off">Uit</string>
+    <string name="lounge_timer_focus25">Focus 25/5</string>
+    <string name="lounge_timer_deep50">Diep 50/10</string>
+    <string name="lounge_timer_sleep15">Slaap 15m</string>
+    <string name="lounge_timer_sleep30">Slaap 30m</string>
+    <string name="lounge_timer_sleep60">Slaap 60m</string>
+</resources>

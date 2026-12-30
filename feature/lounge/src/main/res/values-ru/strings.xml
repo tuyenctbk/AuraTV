@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi и Фокус-зал</string>
+    <string name="lounge_subtitle">Расслабляющие фоновые звуки • Работает в автономном режиме, 100 % бесплатно.</string>
+    <string name="lounge_play">Воспроизвести микс</string>
+    <string name="lounge_pause">Пауза микса</string>
+    <string name="lounge_oled_blackout">Экран выключен</string>
+    <string name="lounge_oled_blackout_desc">Чистый черный экран, а расслабляющие звуки продолжают играть.</string>
+    <string name="lounge_blackout_wake_hint">Воспроизводятся звуки • Нажмите любую кнопку на пульте дистанционного управления, чтобы включить экран.</string>
+    <string name="lounge_blackout_idle_hint">Экран выключен • Чтобы выйти из режима сна, нажмите любую кнопку на пульте дистанционного управления.</string>
+    <string name="lounge_presets_heading">БЫСТРОЕ НАСТРОЕНИЕ</string>
+    <string name="lounge_mixer_heading">ЗВУКОВОЙ МИКШЕР • ◀ / ▶ ДЛЯ НАСТРОЙКИ</string>
+    <string name="lounge_backdrops_heading">ФОНОВАЯ СЦЕНА</string>
+    <string name="lounge_timers_heading">ФОКУС И ТАЙМЕР СНА</string>
+    <string name="lounge_off">ВЫКЛ.</string>
+    <string name="lounge_tag_sleep">СПАТЬ</string>
+    <string name="lounge_tag_break">ПЕРЕРЫВ</string>
+    <string name="lounge_tag_focus">ФОКУС</string>
+    <string name="lounge_stem_rain">Полуночный дождь</string>
+    <string name="lounge_stem_rain_sub">Нежный дождь на тихой крыше</string>
+    <string name="lounge_stem_thunder">Далекий гром</string>
+    <string name="lounge_stem_thunder_sub">Мягкий катящийся шторм вдалеке</string>
+    <string name="lounge_stem_fire">Уютный Камин</string>
+    <string name="lounge_stem_fire_sub">Теплая потрескивающая древесина и угли</string>
+    <string name="lounge_stem_ocean">Океанские волны</string>
+    <string name="lounge_stem_ocean_sub">Медленный успокаивающийся прибрежный прилив</string>
+    <string name="lounge_stem_cafe">Кафе Эмбиенс</string>
+    <string name="lounge_stem_cafe_sub">Уютный, тихий тон комнаты кофейни</string>
+    <string name="lounge_stem_focus">Глубокий фокус, гул</string>
+    <string name="lounge_stem_focus_sub">Мягкий успокаивающий тон для учебы и работы</string>
+    <string name="lounge_preset_tokyo">Дождливый Токио</string>
+    <string name="lounge_preset_cabin">Хижина Очага</string>
+    <string name="lounge_preset_focus">Глубокий фокус</string>
+    <string name="lounge_preset_ocean">Полуночный океан</string>
+    <string name="lounge_preset_study">Lo-Fi Исследование</string>
+    <string name="lounge_bg_velvet">Полуночный бархат (Не в сети)</string>
+    <string name="lounge_bg_rain">Дождливая ночь</string>
+    <string name="lounge_bg_cabin">Скандинавская хижина в сумерках</string>
+    <string name="lounge_bg_ocean">Лунный Тихий океан</string>
+    <string name="lounge_timer_off">Выкл.</string>
+    <string name="lounge_timer_focus25">Фокус 25/5</string>
+    <string name="lounge_timer_deep50">Глубокий 50/10</string>
+    <string name="lounge_timer_sleep15">Спать 15 м.</string>
+    <string name="lounge_timer_sleep30">Спать 30 м</string>
+    <string name="lounge_timer_sleep60">Сон 60 м</string>
+</resources>

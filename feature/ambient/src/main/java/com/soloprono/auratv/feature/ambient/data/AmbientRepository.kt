@@ -234,12 +234,17 @@ class AmbientRepository(context: Context? = null) {
     suspend fun fetchTodayInHistory(): List<AmbientHistoryItem> = withContext(Dispatchers.IO) {
         try {
             val response = historyApi.getTodayInHistory()
+            val sensitiveKeywords = listOf("massacre", "crucif", "behead", "genocide", "slaughter", "assassinat", "executed", "hanging", "lynch")
+            fun isFamilyFriendly(text: String): Boolean {
+                val lower = text.lowercase()
+                return sensitiveKeywords.none { it in lower }
+            }
             val list = mutableListOf<AmbientHistoryItem>()
-            response.data?.events?.take(10)?.forEach { item ->
+            response.data?.events?.filter { isFamilyFriendly(it.text.orEmpty()) }?.take(10)?.forEach { item ->
                 val text = item.text.orEmpty()
                 if (text.isNotBlank()) list.add(AmbientHistoryItem(item.year.orEmpty(), text, false))
             }
-            response.data?.births?.take(5)?.forEach { item ->
+            response.data?.births?.filter { isFamilyFriendly(it.text.orEmpty()) }?.take(6)?.forEach { item ->
                 val text = item.text.orEmpty()
                 if (text.isNotBlank()) list.add(AmbientHistoryItem(item.year.orEmpty(), text, true))
             }

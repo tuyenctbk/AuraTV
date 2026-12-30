@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; ఫోకస్ లాంజ్</string>
+    <string name="lounge_subtitle">రిలాక్సింగ్ బ్యాక్‌గ్రౌండ్ సౌండ్‌లు • ఆఫ్‌లైన్‌లో పని చేస్తాయి, 100% ఉచితం</string>
+    <string name="lounge_play">మిక్స్ ప్లే చేయండి</string>
+    <string name="lounge_pause">పాజ్ మిక్స్</string>
+    <string name="lounge_oled_blackout">స్క్రీన్ ఆఫ్</string>
+    <string name="lounge_oled_blackout_desc">స్వచ్చమైన బ్లాక్ స్క్రీన్ రిలాక్సింగ్ సౌండ్స్ ప్లే చేస్తూనే ఉంటుంది</string>
+    <string name="lounge_blackout_wake_hint">ప్లే అవుతున్న శబ్దాలు • స్క్రీన్‌ని మేల్కొలపడానికి ఏదైనా రిమోట్ కీని నొక్కండి</string>
+    <string name="lounge_blackout_idle_hint">స్క్రీన్ ఆఫ్ • మేల్కొలపడానికి ఏదైనా రిమోట్ కీని నొక్కండి</string>
+    <string name="lounge_presets_heading">త్వరిత మానసిక స్థితి</string>
+    <string name="lounge_mixer_heading">సౌండ్ మిక్సర్ • సర్దుబాటు చేయడానికి ◀ / ▶</string>
+    <string name="lounge_backdrops_heading">బ్యాక్‌గ్రౌండ్ సీన్</string>
+    <string name="lounge_timers_heading">ఫోకస్ &amp; స్లీప్ టైమర్</string>
+    <string name="lounge_off">ఆఫ్</string>
+    <string name="lounge_tag_sleep">నిద్రించు</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">ఫోకస్</string>
+    <string name="lounge_stem_rain">అర్ధరాత్రి వర్షం</string>
+    <string name="lounge_stem_rain_sub">నిశ్శబ్దమైన పైకప్పు మీద తేలికపాటి వర్షం</string>
+    <string name="lounge_stem_thunder">సుదూర థండర్</string>
+    <string name="lounge_stem_thunder_sub">దూరంలో మృదువైన తుఫాను</string>
+    <string name="lounge_stem_fire">హాయిగా ఉండే పొయ్యి</string>
+    <string name="lounge_stem_fire_sub">వెచ్చని పగిలిన చెక్క &amp; కుంపటి</string>
+    <string name="lounge_stem_ocean">సముద్ర అలలు</string>
+    <string name="lounge_stem_ocean_sub">నిదానంగా ఉధృతమైన తీర ఆటుపోట్లు</string>
+    <string name="lounge_stem_cafe">కేఫ్ వాతావరణం</string>
+    <string name="lounge_stem_cafe_sub">హాయిగా ఉండే తక్కువ కాఫీ షాప్ రూమ్ టోన్</string>
+    <string name="lounge_stem_focus">డీప్ ఫోకస్ హమ్</string>
+    <string name="lounge_stem_focus_sub">అధ్యయనం &amp; పని కోసం మృదువైన ప్రశాంతత టోన్</string>
+    <string name="lounge_preset_tokyo">వర్షపు టోక్యో</string>
+    <string name="lounge_preset_cabin">క్యాబిన్ హార్త్</string>
+    <string name="lounge_preset_focus">డీప్ ఫోకస్</string>
+    <string name="lounge_preset_ocean">అర్ధరాత్రి మహాసముద్రం</string>
+    <string name="lounge_preset_study">Lo-Fi అధ్యయనం</string>
+    <string name="lounge_bg_velvet">మిడ్నైట్ వెల్వెట్ (ఆఫ్‌లైన్)</string>
+    <string name="lounge_bg_rain">వర్షపు రాత్రి</string>
+    <string name="lounge_bg_cabin">నార్డిక్ క్యాబిన్ సంధ్య</string>
+    <string name="lounge_bg_ocean">వెన్నెల పసిఫిక్</string>
+    <string name="lounge_timer_off">ఆఫ్</string>
+    <string name="lounge_timer_focus25">దృష్టి 25/5</string>
+    <string name="lounge_timer_deep50">లోతైన 50/10</string>
+    <string name="lounge_timer_sleep15">నిద్ర 15 మీ</string>
+    <string name="lounge_timer_sleep30">నిద్ర 30 మీ</string>
+    <string name="lounge_timer_sleep60">నిద్ర 60 మీ</string>
+</resources>

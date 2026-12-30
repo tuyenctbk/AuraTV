@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Τοπικό κέντρο πολυμέσων</string>
+    <string name="media_hub_subtitle">Παίξτε βίντεο και μουσική από μονάδες USB ή από το οικιακό σας δίκτυο</string>
+    <string name="media_continue_watching">ΣΥΝΕΧΙΣΤΕ ΤΗΝ ΠΑΡΑΚΟΛΟΥΘΗΣΗ</string>
+    <string name="media_sources_heading">ΠΗΓΕΣ ΜΜΕ</string>
+    <string name="media_pick_local_file">Επιλέξτε ένα βίντεο ή ένα τραγούδι…</string>
+    <string name="media_pick_local_file_sub">Βίντεο, ταινίες και μουσική (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Σύνδεση οικιακού υπολογιστή / NAS</string>
+    <string name="media_usb_volumes">USB &amp; ΑΠΟΘΗΚΕΥΣΗ TV</string>
+    <string name="media_smb_shares">ΦΑΚΕΛΟΙ ΟΙΚΙΑΚΟΥ ΔΙΚΤΥΟΥ</string>
+    <string name="media_items_count">Είδη %1$d</string>
+    <string name="media_empty_folder">Δεν υπάρχουν ακόμα βίντεο ή τραγούδια με δυνατότητα αναπαραγωγής σε αυτόν τον φάκελο.</string>
+    <string name="media_select_source_hint">Συνδέστε μια μονάδα USB, συνδέστε έναν φάκελο οικιακού υπολογιστή ή επιλέξτε ένα τοπικό αρχείο για αναπαραγωγή.</string>
+    <string name="media_player_now_playing">ΤΩΡΑ ΠΑΙΖΕΙ</string>
+    <string name="media_player_error_title">Σφάλμα αναπαραγωγής</string>
+    <string name="media_player_buffering">Φόρτωση…</string>
+    <string name="media_player_tracks">Ήχος &amp; Υπότιτλοι</string>
+    <string name="media_player_subtitles_heading">ΥΠΟΤΙΤΛΟΙ</string>
+    <string name="media_player_subtitles_off">Υπότιτλοι απενεργοποιημένοι</string>
+    <string name="media_player_audio_heading">ΚΟΜΜΑΤΙΑ ΗΧΟΥ</string>
+    <string name="media_player_track_number">Κομμάτι %1$d</string>
+    <string name="media_player_close">Κλείσιμο</string>
+    <string name="media_player_retry">Επανάληψη</string>
+    <string name="media_smb_dialog_title">Σύνδεση φακέλου οικιακού δικτύου</string>
+    <string name="media_smb_dialog_desc">Μεταδώστε ταινίες και μουσική από έναν οικιακό υπολογιστή ή το NAS μέσω του Wi-Fi. Ο κωδικός πρόσβασης παραμένει κρυπτογραφημένος σε αυτήν την τηλεόραση.</string>
+    <string name="media_smb_field_name">Φιλικό όνομα (προαιρετικό, π.χ. υπολογιστής σαλονιού)</string>
+    <string name="media_smb_field_host">Διεύθυνση IP υπολογιστή (π.χ. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Όνομα κοινόχρηστου φακέλου (π.χ. Ταινίες)</string>
+    <string name="media_smb_field_port">Λιμάνι (συνήθως 445)</string>
+    <string name="media_smb_field_user">Όνομα χρήστη (αφήστε κενό για επισκέπτη)</string>
+    <string name="media_smb_field_pass">Κωδικός πρόσβασης (αφήστε κενό για επισκέπτη)</string>
+    <string name="media_smb_validation_host">Εισαγάγετε την πλήρη διεύθυνση IP ή το όνομα του υπολογιστή.</string>
+    <string name="media_smb_validation_share">Εισαγάγετε το όνομα του κοινόχρηστου φακέλου.</string>
+    <string name="media_cancel">Ακύρωση</string>
+    <string name="media_connect_save">Σύνδεση &amp; Αποθήκευση</string>
+    <string name="media_err_folder_open">Δεν ήταν δυνατό το άνοιγμα αυτού του φακέλου. Δοκιμάστε να επιλέξετε ένα βίντεο ή ένα τραγούδι στα αριστερά.</string>
+    <string name="media_err_smb_auth">Η σύνδεση απέτυχε. Ελέγξτε το όνομα χρήστη και τον κωδικό πρόσβασής σας για αυτόν τον κοινόχρηστο φάκελο.</string>
+    <string name="media_err_smb_reach">Δεν ήταν δυνατή η πρόσβαση στον υπολογιστή ή στο NAS. Βεβαιωθείτε ότι είναι ενεργοποιημένο και στο ίδιο Wi-Fi.</string>
+    <string name="media_err_smb_share">Ο κοινόχρηστος φάκελος δεν βρέθηκε. Ελέγξτε ξανά το όνομα του φακέλου.</string>
+    <string name="media_err_smb_generic">Δεν ήταν δυνατή η σύνδεση στο φάκελο δικτύου. Ελέγξτε τη διεύθυνση IP, το όνομα φακέλου και το Wi-Fi.</string>
+    <string name="media_usb_drive_format">Drive USB (%1$s)</string>
+    <string name="media_internal_storage">Εσωτερική αποθήκευση</string>
+    <string name="media_folder_movies">Ταινίες</string>
+    <string name="media_folder_downloads">Λήψεις</string>
+</resources>

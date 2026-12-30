@@ -83,14 +83,14 @@
     <string name="transparency_title">การเข้าถึงแอปพลิเคชัน</string>
     <string name="transparency_desc">Aura TV อ่านรายชื่อแอปทีวีและมือถือที่ติดตั้งไว้ในเครื่องเท่านั้น เพื่อให้คุณเปิดและจัดหมวดหมู่ได้\n\nAura TV ไม่มีโฆษณาและเป็นส่วนตัว ข้อมูลของคุณจะอยู่บนอุปกรณ์นี้เสมอ</string>
     <string name="transparency_accept">ดำเนินการต่อ</string>
-    <string name="onboarding_welcome_title">ยินดีต้อนรับสู่ออร่าทีวี</string>
-    <string name="onboarding_welcome_desc">ตัวเรียกใช้งาน Android TV ที่รวดเร็วและเรียบง่าย ออกแบบมาเพื่อการนำทางที่ง่ายดาย การปรับแต่งที่ล้ำลึก และความสวยงามที่สะอาดตา</string>
-    <string name="onboarding_cats_title">หมวดหมู่แอปอัจฉริยะ</string>
-    <string name="onboarding_oled_title">การป้องกันการเผาไหม้แบบ OLED</string>
+    <string name="onboarding_welcome_title">ยินดีต้อนรับสู่ Aura TV</string>
+    <string name="onboarding_welcome_desc">หน้าจอหลักของสมาร์ททีวีที่รวดเร็ว ฟรี 100% และไม่มีโฆษณา พร้อม Ambient Art, Relaxing Sounds และ Local Media Player ในตัว</string>
+    <string name="onboarding_cats_title">ทุกอย่างในตัว • ฟรีตลอดเวลา</string>
+    <string name="onboarding_oled_title">การดูแลหน้าจอและความเป็นส่วนตัว</string>
     <string name="onboarding_step_badge">ขั้นตอนที่ %1$d จาก 3</string>
     <string name="onboarding_skip">ข้าม</string>
-    <string name="onboarding_cats_v2_desc">จัดกลุ่มแอปลงโฟลเดอร์ ปักหมุดรายการโปรด เพิ่มทางลัดเว็บ และเรียงลำดับด้วยรีโมต</string>
-    <string name="onboarding_oled_v2_desc">ปกป้องจอ OLED ด้วยสกรีนเซฟเวอร์ ตั้งเวลาลดแสงกลางคืน และซ่อนแอปส่วนตัวในห้องนิรภัย</string>
+    <string name="onboarding_cats_v2_desc">สลับแท็บได้ตลอดเวลาระหว่างแอปทีวีของคุณ, 4K Ambient Wall (สภาพอากาศ, เที่ยวบิน &amp; ข่าว), Lo-Fi Sound Lounge และ USB / Home Network Media Player</string>
+    <string name="onboarding_oled_v2_desc">ปกป้องหน้าจอทีวีของคุณด้วยสกรีนเซฟเวอร์ Ambient Wall, โหมดปิดหน้าจอสีดำสนิท, Night Dim และ Private Vault ที่ล็อค PIN</string>
     <string name="hotkey_dialog_title">ปุ่มลัดแผนที่: %1$s</string>
     <string name="hotkey_dialog_desc">กดปุ่มตัวเลขระยะไกล (0-9) บนตัวเรียกใช้งานเพื่อเปิดแอปพลิเคชันนี้ทันที</string>
     <string name="category_dialog_title">หมวดหมู่ไดนามิก: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">ลดความสว่างหน้าจอด้วยฟิลเตอร์สีอุ่นในช่วงเย็น</string>
     <string name="night_dim_schedule_label">ช่วงเวลากลางคืน</string>
     <string name="night_dim_badge">กลางคืน</string>
-
     <string name="onboarding_local_privacy_note">ไร้โฆษณาและเป็นส่วนตัว — แอปทั้งหมดจัดเก็บภายในทีวีของคุณเท่านั้น</string>
     <string name="quick_panel_title">แผงควบคุมด่วน</string>
     <string name="quick_panel_layout">เค้าโครง</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">จัดเรียงบนหน้าหลักโดยตรง</string>
     <string name="reorder_mode_start_desc">ใช้ปุ่มซ้าย/ขวาบน D-Pad เลื่อนตำแหน่งแอปโดยตรง</string>
     <string name="reorder_mode_banner_hint">โหมดจัดเรียง: กดซ้าย/ขวาเพื่อย้าย • กด OK หรือย้อนกลับเพื่อเสร็จสิ้น</string>
+    <string name="loading_tv_apps">กำลังโหลดแอปทีวีของคุณ...</string>
+    <string name="screensaver_style_ambient_deck">ผนังโดยรอบ</string>
+    <string name="hub_tab_home">บ้าน</string>
+    <string name="hub_tab_ambient">สิ่งแวดล้อม</string>
+    <string name="hub_tab_lounge">เลานจ์</string>
+    <string name="hub_tab_media">สื่อ</string>
+    <string name="hub_free_badge">ฟรี 100% และไม่มีโฆษณา</string>
+    <string name="soloprono_shelf_title">เพิ่มเติมจาก SoloProno</string>
+    <string name="soloprono_shelf_subtitle">แอพทีวีคู่หูฟรี</string>
+    <string name="soloprono_shelf_toggle_title">แสดงเพิ่มเติมจาก SoloProno</string>
+    <string name="soloprono_shelf_toggle_desc">แสดงแถวแอปทีวีที่แสดงร่วมกันอย่างละเอียดที่ด้านล่างของหน้าแรก</string>
+    <string name="media_cache_cap_title">แคชสินทรัพย์ตามความต้องการ</string>
+    <string name="media_cache_cap_usage_format">การใช้ %1$.1f MB ของ %2$d MB cap (ภาพศิลป์และฉากหลังของ 4K)</string>
+    <string name="splash_tagline">SMART TV HUB • ฟรี 100% และไม่มีโฆษณา</string>
+    <string name="onboarding_pillar_ambient">ผนังโดยรอบ</string>
+    <string name="onboarding_pillar_lounge">Lo-Fi เลานจ์</string>
+    <string name="onboarding_pillar_media">มีเดียฮับ</string>
+    <string name="soloprono_open_badge">เปิด</string>
+    <string name="soloprono_free_badge">ฟรี</string>
+    <string name="soloprono_dpad_arcade_desc">มินิเกมทีวีย้อนยุคที่สร้างขึ้นสำหรับรีโมท D-pad</string>
+    <string name="soloprono_horizon_tv_desc">สภาพอากาศที่ออกอากาศทุกวันตลอด 24 ชั่วโมงและเรดาร์ Doppler แบบสด</string>
+    <string name="soloprono_retrotoon_tv_desc">การ์ตูนสาธารณะสุดคลาสสิกบน Leanback TV</string>
 </resources>

@@ -1038,7 +1038,7 @@ fun MainLauncherScreen(
                             } else {
                                 TvLazyVerticalGrid(
                                     columns = TvGridCells.Fixed(settings.columnsCount.coerceIn(4, 7)),
-                                    contentPadding = PaddingValues(horizontal = 24.dp, vertical = 8.dp),
+                                    contentPadding = PaddingValues(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 28.dp),
                                     modifier = Modifier
                                         .fillMaxSize()
                                         .testTag("app_grid")

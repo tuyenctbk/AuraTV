@@ -10,6 +10,7 @@ import com.soloprono.auratv.core.storage.MediaResumeItem
 import com.soloprono.auratv.core.storage.MediaResumeStore
 import com.soloprono.auratv.core.storage.MediaSourceKind
 import com.soloprono.auratv.core.storage.SmbShareConfig
+import com.soloprono.auratv.feature.media.R
 import com.soloprono.auratv.feature.media.data.LocalMediaScanner
 import com.soloprono.auratv.feature.media.data.MediaBrowserEntry
 import com.soloprono.auratv.feature.media.data.SmbClientManager
@@ -110,7 +111,7 @@ class MediaHubViewModel(application: Application) : AndroidViewModel(application
                     it.copy(
                         entries = emptyList(),
                         isLoading = false,
-                        errorMessage = "Could not open this folder. Try 'Pick a Video or Song' on the left."
+                        errorMessage = getApplication<Application>().getString(R.string.media_err_folder_open)
                     )
                 }
             }
@@ -337,15 +338,16 @@ class MediaHubViewModel(application: Application) : AndroidViewModel(application
     }
 
     private fun friendlySmbError(err: Throwable): String {
+        val app = getApplication<Application>()
         val msg = err.message.orEmpty().lowercase()
         return when {
             "logon" in msg || "auth" in msg || "access_denied" in msg ->
-                "Sign-in failed. Check your username and password for this shared folder."
+                app.getString(R.string.media_err_smb_auth)
             "timed out" in msg || "timeout" in msg || "unreachable" in msg || "refused" in msg ->
-                "Could not reach the computer or NAS. Make sure it is powered on and on the same Wi-Fi."
+                app.getString(R.string.media_err_smb_reach)
             "bad_network_name" in msg || "not a disk share" in msg ->
-                "Shared folder not found. Double-check the folder name."
-            else -> "Could not connect to network folder. Check IP address, folder name, and Wi-Fi."
+                app.getString(R.string.media_err_smb_share)
+            else -> app.getString(R.string.media_err_smb_generic)
         }
     }
 

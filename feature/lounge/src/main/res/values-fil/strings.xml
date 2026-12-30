@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi at Focus Lounge</string>
+    <string name="lounge_subtitle">Mga nakakarelaks na tunog sa background • Gumagana offline, 100% libre</string>
+    <string name="lounge_play">Maglaro ng Mix</string>
+    <string name="lounge_pause">I-pause ang Mix</string>
+    <string name="lounge_oled_blackout">Naka-off ang Screen</string>
+    <string name="lounge_oled_blackout_desc">Purong itim na screen habang patuloy na naglalaro ang mga nakakarelaks na tunog</string>
+    <string name="lounge_blackout_wake_hint">Mga tunog na nagpe-play • Pindutin ang anumang remote key upang i-wake ang screen</string>
+    <string name="lounge_blackout_idle_hint">Naka-off ang Screen • Pindutin ang anumang remote key upang magising</string>
+    <string name="lounge_presets_heading">MABILIS NA MOODS</string>
+    <string name="lounge_mixer_heading">SOUND MIXER • ◀ / ▶ UPANG I-ADJUST</string>
+    <string name="lounge_backdrops_heading">BACKGROUND SCENE</string>
+    <string name="lounge_timers_heading">FOCUS &amp; SLEEP TIMER</string>
+    <string name="lounge_off">NAKA-OFF</string>
+    <string name="lounge_tag_sleep">TULOG</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">POKUS</string>
+    <string name="lounge_stem_rain">Hatinggabi Ulan</string>
+    <string name="lounge_stem_rain_sub">Magiliw na ulan sa isang tahimik na rooftop</string>
+    <string name="lounge_stem_thunder">Malayong Thunder</string>
+    <string name="lounge_stem_thunder_sub">Malambot na gumugulong na bagyo sa di kalayuan</string>
+    <string name="lounge_stem_fire">Maaliwalas na Fireplace</string>
+    <string name="lounge_stem_fire_sub">Mainit na kumakaluskos na kahoy at baga</string>
+    <string name="lounge_stem_ocean">Mga Alon sa Karagatan</string>
+    <string name="lounge_stem_ocean_sub">Mabagal na nagpapatahimik sa baybayin</string>
+    <string name="lounge_stem_cafe">Kapaligiran ng Cafe</string>
+    <string name="lounge_stem_cafe_sub">Maaliwalas na mababang coffee-shop na kulay ng kwarto</string>
+    <string name="lounge_stem_focus">Malalim na Pokus Hum</string>
+    <string name="lounge_stem_focus_sub">Soft calming tone para sa pag-aaral at trabaho</string>
+    <string name="lounge_preset_tokyo">Maulan sa Tokyo</string>
+    <string name="lounge_preset_cabin">Cabin Hearth</string>
+    <string name="lounge_preset_focus">Malalim na Pokus</string>
+    <string name="lounge_preset_ocean">Karagatan ng hatinggabi</string>
+    <string name="lounge_preset_study">Lo-Fi Pag-aaral</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (Offline)</string>
+    <string name="lounge_bg_rain">Tag-ulan Gabi</string>
+    <string name="lounge_bg_cabin">Takipsilim ng Nordic Cabin</string>
+    <string name="lounge_bg_ocean">Naliliwanagan ng buwan ang Pasipiko</string>
+    <string name="lounge_timer_off">Naka-off</string>
+    <string name="lounge_timer_focus25">Focus 25/5</string>
+    <string name="lounge_timer_deep50">Malalim 50/10</string>
+    <string name="lounge_timer_sleep15">Matulog ng 15m</string>
+    <string name="lounge_timer_sleep30">Matulog ng 30m</string>
+    <string name="lounge_timer_sleep60">Matulog ng 60m</string>
+</resources>

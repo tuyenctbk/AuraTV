@@ -50,6 +50,7 @@ import com.soloprono.auratv.core.designsystem.AuraPalette
 import com.soloprono.auratv.feature.ambient.R
 import com.soloprono.auratv.feature.ambient.data.ambientWeatherConditionRes
 import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
 
 /**
  * Full-screen AmbientDeck inactivity screensaver wired into Aura TV's internal
@@ -173,7 +174,8 @@ fun AmbientScreensaverOverlay(
 
                     uiState.weather?.let { w ->
                         Spacer(modifier = Modifier.height(8.dp))
-                        val temp = if (uiState.settings.isCelsius) w.currentTemp.toInt() else (w.currentTemp * 9 / 5 + 32).toInt()
+                        val rawTemp = if (uiState.settings.isCelsius) w.currentTemp.roundToInt() else (w.currentTemp * 9 / 5 + 32).roundToInt()
+                        val temp = if (rawTemp == 0) 0 else rawTemp
                         val unit = if (uiState.settings.isCelsius) "°C" else "°F"
                         val cond = stringResource(ambientWeatherConditionRes(w.weatherCode))
                         Row(verticalAlignment = Alignment.CenterVertically) {

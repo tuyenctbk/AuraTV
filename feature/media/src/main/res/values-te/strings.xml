@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">స్థానిక మీడియా హబ్</string>
+    <string name="media_hub_subtitle">USB డ్రైవ్‌లు లేదా మీ హోమ్ నెట్‌వర్క్ నుండి వీడియోలు &amp; సంగీతాన్ని ప్లే చేయండి</string>
+    <string name="media_continue_watching">చూడటం కొనసాగించండి</string>
+    <string name="media_sources_heading">మీడియా సోర్సెస్</string>
+    <string name="media_pick_local_file">వీడియో లేదా పాటను ఎంచుకోండి...</string>
+    <string name="media_pick_local_file_sub">వీడియోలు, చలనచిత్రాలు &amp; సంగీతం (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">హోమ్ PC / NASని కనెక్ట్ చేయండి</string>
+    <string name="media_usb_volumes">USB &amp; టీవీ నిల్వ</string>
+    <string name="media_smb_shares">హోమ్ నెట్‌వర్క్ ఫోల్డర్‌లు</string>
+    <string name="media_items_count">%1$d అంశాలు</string>
+    <string name="media_empty_folder">ఈ ఫోల్డర్‌లో ప్లే చేయగల వీడియోలు లేదా పాటలు లేవు.</string>
+    <string name="media_select_source_hint">USB డ్రైవ్‌ను ప్లగ్ ఇన్ చేయండి, హోమ్ PC ఫోల్డర్‌ని కనెక్ట్ చేయండి లేదా ప్లే చేయడానికి స్థానిక ఫైల్‌ని ఎంచుకోండి.</string>
+    <string name="media_player_now_playing">ఇప్పుడు ప్లే అవుతోంది</string>
+    <string name="media_player_error_title">ప్లేబ్యాక్ లోపం</string>
+    <string name="media_player_buffering">లోడ్ అవుతోంది...</string>
+    <string name="media_player_tracks">ఆడియో &amp; ఉపశీర్షికలు</string>
+    <string name="media_player_subtitles_heading">ఉపశీర్షికలు</string>
+    <string name="media_player_subtitles_off">ఉపశీర్షికలు ఆఫ్</string>
+    <string name="media_player_audio_heading">ఆడియో ట్రాక్‌లు</string>
+    <string name="media_player_track_number">%1$dని ట్రాక్ చేయండి</string>
+    <string name="media_player_close">మూసివేయి</string>
+    <string name="media_player_retry">మళ్లీ ప్రయత్నించండి</string>
+    <string name="media_smb_dialog_title">హోమ్ నెట్‌వర్క్ ఫోల్డర్‌ను కనెక్ట్ చేయండి</string>
+    <string name="media_smb_dialog_desc">Wi-Fi ద్వారా హోమ్ PC లేదా NAS నుండి చలనచిత్రాలు &amp; సంగీతాన్ని ప్రసారం చేయండి. ఈ టీవీలో పాస్‌వర్డ్ గుప్తీకరించబడి ఉంటుంది.</string>
+    <string name="media_smb_field_name">స్నేహపూర్వక పేరు (ఐచ్ఛికం, ఉదా. లివింగ్ రూమ్ PC)</string>
+    <string name="media_smb_field_host">కంప్యూటర్ IP చిరునామా (ఉదా. 192.168.1.50)</string>
+    <string name="media_smb_field_share">భాగస్వామ్య ఫోల్డర్ పేరు (ఉదా. సినిమాలు)</string>
+    <string name="media_smb_field_port">పోర్ట్ (సాధారణంగా 445)</string>
+    <string name="media_smb_field_user">వినియోగదారు పేరు (అతిథి కోసం ఖాళీగా ఉంచండి)</string>
+    <string name="media_smb_field_pass">పాస్‌వర్డ్ (అతిథి కోసం ఖాళీగా ఉంచండి)</string>
+    <string name="media_smb_validation_host">దయచేసి పూర్తి IP చిరునామా లేదా కంప్యూటర్ పేరును నమోదు చేయండి.</string>
+    <string name="media_smb_validation_share">దయచేసి భాగస్వామ్య ఫోల్డర్ పేరును నమోదు చేయండి.</string>
+    <string name="media_cancel">రద్దు చేయి</string>
+    <string name="media_connect_save">కనెక్ట్ చేయండి &amp; సేవ్ చేయండి</string>
+    <string name="media_err_folder_open">ఈ ఫోల్డర్‌ని తెరవడం సాధ్యపడలేదు. ఎడమవైపున వీడియో లేదా పాటను ఎంచుకోండి.</string>
+    <string name="media_err_smb_auth">సైన్-ఇన్ విఫలమైంది. ఈ భాగస్వామ్య ఫోల్డర్ కోసం మీ వినియోగదారు పేరు మరియు పాస్‌వర్డ్‌ని తనిఖీ చేయండి.</string>
+    <string name="media_err_smb_reach">కంప్యూటర్ లేదా NASని చేరుకోవడం సాధ్యపడలేదు. ఇది ఆన్‌లో ఉందని మరియు అదే Wi-Fiలో ఉందని నిర్ధారించుకోండి.</string>
+    <string name="media_err_smb_share">భాగస్వామ్య ఫోల్డర్ కనుగొనబడలేదు. ఫోల్డర్ పేరును రెండుసార్లు తనిఖీ చేయండి.</string>
+    <string name="media_err_smb_generic">నెట్‌వర్క్ ఫోల్డర్‌కి కనెక్ట్ చేయడం సాధ్యపడలేదు. IP చిరునామా, ఫోల్డర్ పేరు మరియు Wi-Fiని తనిఖీ చేయండి.</string>
+    <string name="media_usb_drive_format">USB డ్రైవ్ (%1$s)</string>
+    <string name="media_internal_storage">అంతర్గత నిల్వ</string>
+    <string name="media_folder_movies">సినిమాలు</string>
+    <string name="media_folder_downloads">డౌన్‌లోడ్‌లు</string>
+</resources>

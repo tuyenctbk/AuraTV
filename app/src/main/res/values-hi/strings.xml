@@ -83,14 +83,14 @@
     <string name="transparency_title">ऐप एक्सेस सूचना</string>
     <string name="transparency_desc">Aura TV आपके डिवाइस पर इंस्टॉल TV और मोबाइल ऐप्स को स्थानीय रूप से सूचीबद्ध करता है ताकि आप उन्हें खोल और व्यवस्थित कर सकें।\n\nAura TV विज्ञापन-मुक्त और निजी है। आपकी ऐप सूची और सेटिंग्स आपके डिवाइस पर ही रहती हैं।</string>
     <string name="transparency_accept">जारी रखें</string>
-    <string name="onboarding_welcome_title">ऑरा टीवी में आपका स्वागत है</string>
-    <string name="onboarding_welcome_desc">एक बिजली की तरह तेज, न्यूनतम एंड्रॉइड टीवी लॉन्चर जिसे सहज नेविगेशन, गहन अनुकूलन और स्वच्छ सौंदर्यशास्त्र के लिए डिज़ाइन किया गया है।</string>
-    <string name="onboarding_cats_title">स्मार्ट ऐप श्रेणियाँ</string>
-    <string name="onboarding_oled_title">OLED बर्न-इन सुरक्षा</string>
+    <string name="onboarding_welcome_title">Aura TV में आपका स्वागत है</string>
+    <string name="onboarding_welcome_desc">आपका तेज़, 100% मुफ़्त और विज्ञापन-मुक्त स्मार्ट टीवी होम स्क्रीन - एम्बिएंट आर्ट, रिलैक्सिंग साउंड्स और एक स्थानीय मीडिया प्लेयर के साथ।</string>
+    <string name="onboarding_cats_title">इसमें निर्मित सभी चीज़ें • हमेशा निःशुल्क</string>
+    <string name="onboarding_oled_title">स्क्रीन की देखभाल और गोपनीयता</string>
     <string name="onboarding_step_badge">चरण %1$d / 3</string>
     <string name="onboarding_skip">छोड़ें</string>
-    <string name="onboarding_cats_v2_desc">ऐप्स को फ़ोल्डर में व्यवस्थित करें, पसंदीदा पिन करें, वेब शॉर्टकट जोड़ें और रिमोट से क्रम बदलें।</string>
-    <string name="onboarding_oled_v2_desc">एम्बिएंट स्क्रीनसेवर से OLED पैनल सुरक्षित रखें, नाइट डिम शेड्यूल करें और निजी ऐप्स वॉल्ट में छिपाएं।</string>
+    <string name="onboarding_cats_v2_desc">अपने टीवी ऐप्स, 4K एम्बिएंट वॉल (मौसम, उड़ानें और समाचार), Lo-Fi साउंड लाउंज और USB / होम नेटवर्क मीडिया प्लेयर के बीच किसी भी समय टैब स्विच करें।</string>
+    <string name="onboarding_oled_v2_desc">एम्बिएंट वॉल स्क्रीनसेवर, ट्रू-ब्लैक स्क्रीन ऑफ मोड, नाइट डिम और PIN-लॉक प्राइवेट वॉल्ट से अपनी टीवी स्क्रीन को सुरक्षित रखें।</string>
     <string name="hotkey_dialog_title">मैप हॉटकी: %1$s</string>
     <string name="hotkey_dialog_desc">इस एप्लिकेशन को तुरंत लॉन्च करने के लिए लॉन्चर पर रिमोट नंबर कुंजी (0-9) दबाएं।</string>
     <string name="category_dialog_title">गतिशील श्रेणी: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">शाम के समय वार्म फ़िल्टर से स्क्रीन मंद करें</string>
     <string name="night_dim_schedule_label">शाम का समय</string>
     <string name="night_dim_badge">रात्रि</string>
-
     <string name="onboarding_local_privacy_note">विज्ञापन-मुक्त और निजी — आपके ऐप टीवी पर स्थानीय रूप से रहते हैं।</string>
     <string name="quick_panel_title">क्विक पैनल</string>
     <string name="quick_panel_layout">लेआउट</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">सीधे होम पर क्रम बदलें</string>
     <string name="reorder_mode_start_desc">टाइल्स पर बाएँ/दाएँ D-Pad तीरों का उपयोग करें</string>
     <string name="reorder_mode_banner_hint">रीऑर्डर मोड: बदलने के लिए बाएँ/दाएँ D-Pad • समाप्त करने के लिए OK या Back दबाएँ</string>
+    <string name="loading_tv_apps">आपके टीवी ऐप्स लोड हो रहे हैं...</string>
+    <string name="screensaver_style_ambient_deck">परिवेशीय दीवार</string>
+    <string name="hub_tab_home">घर</string>
+    <string name="hub_tab_ambient">परिवेश</string>
+    <string name="hub_tab_lounge">लाउंज</string>
+    <string name="hub_tab_media">मीडिया</string>
+    <string name="hub_free_badge">100% निःशुल्क एवं विज्ञापन-मुक्त</string>
+    <string name="soloprono_shelf_title">SoloProno से अधिक</string>
+    <string name="soloprono_shelf_subtitle">मुफ़्त साथी टीवी ऐप्स</string>
+    <string name="soloprono_shelf_toggle_title">SoloProno से और अधिक दिखाएँ</string>
+    <string name="soloprono_shelf_toggle_desc">होम के नीचे सूक्ष्म साथी टीवी ऐप पंक्ति प्रदर्शित करें</string>
+    <string name="media_cache_cap_title">ऑन-डिमांड एसेट कैश कैप</string>
+    <string name="media_cache_cap_usage_format">%1$.1f MB का %2$d MB कैप (4K कला और पृष्ठभूमि) का उपयोग करना</string>
+    <string name="splash_tagline">स्मार्ट टीवी हब • 100% मुफ़्त और विज्ञापन-मुक्त</string>
+    <string name="onboarding_pillar_ambient">परिवेशीय दीवार</string>
+    <string name="onboarding_pillar_lounge">Lo-Fi लाउंज</string>
+    <string name="onboarding_pillar_media">मीडिया हब</string>
+    <string name="soloprono_open_badge">खुला</string>
+    <string name="soloprono_free_badge">मुफ़्त</string>
+    <string name="soloprono_dpad_arcade_desc">D-pad रिमोट के लिए निर्मित रेट्रो टीवी मिनी-गेम</string>
+    <string name="soloprono_horizon_tv_desc">24/7 प्रसारण मौसम और लाइव डॉपलर रडार</string>
+    <string name="soloprono_retrotoon_tv_desc">लीनबैक टीवी पर क्लासिक सार्वजनिक-डोमेन कार्टून</string>
 </resources>

@@ -94,10 +94,10 @@ fun AmbientWidgetDetailDialog(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         val title = when (widget) {
-                            AmbientInspectWidget.WEATHER -> "7-Day Weather & Air Quality"
-                            AmbientInspectWidget.RADAR -> "Overhead Flights (${uiState.flights.size})"
-                            AmbientInspectWidget.CRYPTO -> "Live Crypto Markets"
-                            AmbientInspectWidget.HISTORY -> "Today in History Archive"
+                            AmbientInspectWidget.WEATHER -> stringResource(R.string.ambient_detail_weather_title)
+                            AmbientInspectWidget.RADAR -> stringResource(R.string.ambient_detail_radar_title, uiState.flights.size)
+                            AmbientInspectWidget.CRYPTO -> stringResource(R.string.ambient_detail_crypto_title)
+                            AmbientInspectWidget.HISTORY -> stringResource(R.string.ambient_detail_history_title)
                         }
                         Text(text = title, color = accentColor, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                         IconButton(
@@ -139,7 +139,7 @@ fun AmbientWidgetDetailDialog(
                                                 .padding(horizontal = 14.dp, vertical = 10.dp),
                                             horizontalArrangement = Arrangement.SpaceBetween
                                         ) {
-                                            Text(text = if (day.isToday) "Today" else day.dayName, color = AuraPalette.TextPrimary, fontWeight = FontWeight.Bold, modifier = Modifier.width(64.dp))
+                                            Text(text = if (day.isToday) stringResource(R.string.ambient_today) else day.dayName, color = AuraPalette.TextPrimary, fontWeight = FontWeight.Bold, modifier = Modifier.width(64.dp))
                                             Text(text = stringResource(ambientWeatherConditionRes(day.weatherCode)), color = AuraPalette.TextSecondary, modifier = Modifier.weight(1f))
                                             Text(text = "%.0f%s / %.0f%s".format(minT, unit, maxT, unit), color = accentColor, fontWeight = FontWeight.Bold)
                                         }
@@ -297,7 +297,7 @@ fun AmbientSettingsDialog(
                     }
 
                     Spacer(modifier = Modifier.height(12.dp))
-                    Text("LAYOUT MODE", color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text(stringResource(R.string.ambient_section_layout), color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Spacer(modifier = Modifier.height(6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         AmbientLayoutMode.entries.forEach { mode ->
@@ -313,7 +313,7 @@ fun AmbientSettingsDialog(
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))
-                    Text("ARTWORK GALLERY", color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text(stringResource(R.string.ambient_section_gallery), color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Spacer(modifier = Modifier.height(6.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         AmbientLandscapeCollection.entries.forEach { col ->
@@ -327,7 +327,7 @@ fun AmbientSettingsDialog(
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))
-                    Text("YOUR CITY", color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text(stringResource(R.string.ambient_section_city), color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Spacer(modifier = Modifier.height(6.dp))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         AmbientDefaultLocations.ALL.forEach { city ->
@@ -341,7 +341,7 @@ fun AmbientSettingsDialog(
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))
-                    Text("ART ROTATION INTERVAL", color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text(stringResource(R.string.ambient_section_interval), color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Spacer(modifier = Modifier.height(6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         listOf(30 to "30s", 60 to "1m", 180 to "3m", 300 to "5m").forEach { (sec, label) ->
@@ -356,15 +356,15 @@ fun AmbientSettingsDialog(
                     }
 
                     Spacer(modifier = Modifier.height(14.dp))
-                    Text("WIDGETS & SCREEN CARE", color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text(stringResource(R.string.ambient_section_widgets), color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                     Spacer(modifier = Modifier.height(6.dp))
-                    AmbientToggleRow("Weather & Air Quality", settings.showWeather, accentColor) { onToggleWidget(AmbientWidgetToggle.WEATHER) }
-                    AmbientToggleRow("Live Market Prices", settings.showCrypto, accentColor) { onToggleWidget(AmbientWidgetToggle.CRYPTO) }
-                    AmbientToggleRow("Flights Overhead", settings.showRadar, accentColor) { onToggleWidget(AmbientWidgetToggle.RADAR) }
-                    AmbientToggleRow("Today in History", settings.showHistory, accentColor) { onToggleWidget(AmbientWidgetToggle.HISTORY) }
-                    AmbientToggleRow("Temperature in Celsius (°C)", settings.isCelsius, accentColor) { onToggleTempUnit() }
-                    AmbientToggleRow("Wind & Flight Speed in mph", settings.isMph, accentColor) { onToggleSpeedUnit() }
-                    AmbientToggleRow("OLED Burn-In Protection", settings.burnInShiftEnabled, accentColor) { onToggleBurnIn() }
+                    AmbientToggleRow(stringResource(R.string.ambient_toggle_weather), settings.showWeather, accentColor) { onToggleWidget(AmbientWidgetToggle.WEATHER) }
+                    AmbientToggleRow(stringResource(R.string.ambient_toggle_crypto), settings.showCrypto, accentColor) { onToggleWidget(AmbientWidgetToggle.CRYPTO) }
+                    AmbientToggleRow(stringResource(R.string.ambient_toggle_radar), settings.showRadar, accentColor) { onToggleWidget(AmbientWidgetToggle.RADAR) }
+                    AmbientToggleRow(stringResource(R.string.ambient_toggle_history), settings.showHistory, accentColor) { onToggleWidget(AmbientWidgetToggle.HISTORY) }
+                    AmbientToggleRow(stringResource(R.string.ambient_toggle_celsius), settings.isCelsius, accentColor) { onToggleTempUnit() }
+                    AmbientToggleRow(stringResource(R.string.ambient_toggle_mph), settings.isMph, accentColor) { onToggleSpeedUnit() }
+                    AmbientToggleRow(stringResource(R.string.ambient_toggle_burnin), settings.burnInShiftEnabled, accentColor) { onToggleBurnIn() }
                 }
             }
         }

@@ -48,4 +48,26 @@
     <string name="ambient_weather_snow">Snowfall</string>
     <string name="ambient_weather_showers">Rain Showers</string>
     <string name="ambient_weather_storm">Thunderstorm</string>
+
+    <string name="ambient_synced_format">Synced %1$s</string>
+    <string name="ambient_humidity_format">%1$d%% humidity</string>
+    <string name="ambient_today">Today</string>
+    <string name="ambient_history_birth">BIRTH</string>
+    <string name="ambient_history_event">EVENT</string>
+    <string name="ambient_detail_weather_title">7-Day Weather &amp; Air Quality</string>
+    <string name="ambient_detail_radar_title">Overhead Flights (%1$d)</string>
+    <string name="ambient_detail_crypto_title">Live Market Prices</string>
+    <string name="ambient_detail_history_title">Today in History Archive</string>
+    <string name="ambient_section_layout">LAYOUT MODE</string>
+    <string name="ambient_section_gallery">ARTWORK GALLERY</string>
+    <string name="ambient_section_city">YOUR CITY</string>
+    <string name="ambient_section_interval">ART ROTATION INTERVAL</string>
+    <string name="ambient_section_widgets">WIDGETS &amp; SCREEN CARE</string>
+    <string name="ambient_toggle_weather">Weather &amp; Air Quality</string>
+    <string name="ambient_toggle_crypto">Live Market Prices</string>
+    <string name="ambient_toggle_radar">Flights Overhead</string>
+    <string name="ambient_toggle_history">Today in History</string>
+    <string name="ambient_toggle_celsius">Temperature in Celsius (°C)</string>
+    <string name="ambient_toggle_mph">Wind &amp; Flight Speed in mph</string>
+    <string name="ambient_toggle_burnin">OLED Burn-In Protection</string>
 </resources>

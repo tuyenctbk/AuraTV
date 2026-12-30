@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi ve Odak Salonu</string>
+    <string name="lounge_subtitle">Rahatlatıcı arka plan sesleri • Çevrimdışı çalışır, %100 ücretsiz</string>
+    <string name="lounge_play">Mix\'i oynat</string>
+    <string name="lounge_pause">Mix\'i Duraklat</string>
+    <string name="lounge_oled_blackout">Ekran Kapalı</string>
+    <string name="lounge_oled_blackout_desc">Rahatlatıcı sesler çalmaya devam ederken saf siyah ekran</string>
+    <string name="lounge_blackout_wake_hint">Sesler çalınıyor • Ekranı uyandırmak için herhangi bir uzak tuşa basın</string>
+    <string name="lounge_blackout_idle_hint">Ekran Kapalı • Uyandırmak için herhangi bir uzaktan kumanda tuşuna basın</string>
+    <string name="lounge_presets_heading">HIZLI RUHLAR</string>
+    <string name="lounge_mixer_heading">SES MİKSERİ • AYARLAMAK İÇİN ◀ / ▶</string>
+    <string name="lounge_backdrops_heading">ARKA PLAN SAHNE</string>
+    <string name="lounge_timers_heading">ODAKLANMA VE UYKU ZAMANLAYICISI</string>
+    <string name="lounge_off">KAPALI</string>
+    <string name="lounge_tag_sleep">UYKU</string>
+    <string name="lounge_tag_break">KIRIL</string>
+    <string name="lounge_tag_focus">ODAK</string>
+    <string name="lounge_stem_rain">Gece Yarısı Yağmuru</string>
+    <string name="lounge_stem_rain_sub">Sessiz bir çatıda hafif yağmur</string>
+    <string name="lounge_stem_thunder">Uzak Gök Gürültüsü</string>
+    <string name="lounge_stem_thunder_sub">Uzakta yumuşak fırtına</string>
+    <string name="lounge_stem_fire">Rahat Şömine</string>
+    <string name="lounge_stem_fire_sub">Sıcak çatırdayan ahşap ve köz</string>
+    <string name="lounge_stem_ocean">Okyanus Dalgaları</string>
+    <string name="lounge_stem_ocean_sub">Yavaş yavaş sakinleşen kıyı gelgiti</string>
+    <string name="lounge_stem_cafe">Kafe Ambiyansı</string>
+    <string name="lounge_stem_cafe_sub">Rahat, alçak kahvehane odası tonu</string>
+    <string name="lounge_stem_focus">Derin Odak Uğultu</string>
+    <string name="lounge_stem_focus_sub">Ders çalışmak ve çalışmak için yumuşak sakinleştirici ton</string>
+    <string name="lounge_preset_tokyo">Yağmurlu Tokyo</string>
+    <string name="lounge_preset_cabin">Kabin Ocağı</string>
+    <string name="lounge_preset_focus">Derin Odaklanma</string>
+    <string name="lounge_preset_ocean">Gece Yarısı Okyanusu</string>
+    <string name="lounge_preset_study">Lo-Fi Çalışması</string>
+    <string name="lounge_bg_velvet">Gece Yarısı Kadife (Çevrimdışı)</string>
+    <string name="lounge_bg_rain">Yağmurlu Gece</string>
+    <string name="lounge_bg_cabin">İskandinav Kabin Alacakaranlık</string>
+    <string name="lounge_bg_ocean">Mehtaplı Pasifik</string>
+    <string name="lounge_timer_off">Kapalı</string>
+    <string name="lounge_timer_focus25">Odaklanma 25/5</string>
+    <string name="lounge_timer_deep50">Derin 50/10</string>
+    <string name="lounge_timer_sleep15">15 dakika uyku</string>
+    <string name="lounge_timer_sleep30">30 dakika uyku</string>
+    <string name="lounge_timer_sleep60">60 dakika uyku</string>
+</resources>

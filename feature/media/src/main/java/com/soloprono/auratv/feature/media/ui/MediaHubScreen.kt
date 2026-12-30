@@ -170,7 +170,7 @@ fun MediaHubScreen(
                         SourceActionButton(
                             icon = Icons.Default.FolderOpen,
                             title = stringResource(R.string.media_pick_local_file),
-                            subtitle = "Videos, movies & music (MP4, MKV, MP3)",
+                            subtitle = stringResource(R.string.media_pick_local_file_sub),
                             selected = false,
                             accentColor = accentColor,
                             reduceMotion = reduceMotion,
@@ -321,7 +321,7 @@ fun MediaHubScreen(
                             }
                         }
                         Text(
-                            text = "${uiState.entries.size} items",
+                            text = stringResource(R.string.media_items_count, uiState.entries.size),
                             color = AuraPalette.TextMuted,
                             fontSize = 11.sp
                         )
@@ -544,7 +544,7 @@ private fun SourceActionButton(
                 reduceMotion = reduceMotion
             )
             .clickable { onClick() }
-            .padding(horizontal = 10.dp, vertical = 9.dp)
+            .padding(horizontal = 10.dp, vertical = 7.dp)
     ) {
         Icon(icon, contentDescription = null, tint = if (selected) accentColor else AuraPalette.TextSecondary, modifier = Modifier.size(18.dp))
         Spacer(modifier = Modifier.width(10.dp))
@@ -568,6 +568,8 @@ private fun AddSmbShareDialog(
     var user by remember { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }
     var validationError by remember { mutableStateOf<String?>(null) }
+    val errHostMsg = stringResource(R.string.media_smb_validation_host)
+    val errShareMsg = stringResource(R.string.media_smb_validation_share)
 
     Dialog(onDismissRequest = onDismiss) {
         Card(
@@ -578,15 +580,15 @@ private fun AddSmbShareDialog(
                 .border(1.dp, AuraPalette.DarkBorder, RoundedCornerShape(20.dp))
         ) {
             Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Connect Home Network Folder", color = accentColor, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                Text("Stream movies & music from a home PC or NAS over Wi-Fi. Password stays encrypted on this TV.", color = AuraPalette.TextMuted, fontSize = 11.sp)
+                Text(stringResource(R.string.media_smb_dialog_title), color = accentColor, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.media_smb_dialog_desc), color = AuraPalette.TextMuted, fontSize = 11.sp)
 
-                SmbTextField("Friendly Name (optional, e.g. Living Room PC)", name, { name = it }, accentColor)
-                SmbTextField("Computer IP Address (e.g. 192.168.1.50)", host, { host = it; validationError = null }, accentColor)
-                SmbTextField("Shared Folder Name (e.g. Movies)", share, { share = it; validationError = null }, accentColor)
-                SmbTextField("Port (usually 445)", port, { port = it }, accentColor)
-                SmbTextField("Username (leave blank for Guest)", user, { user = it }, accentColor)
-                SmbTextField("Password (leave blank for Guest)", pass, { pass = it }, accentColor)
+                SmbTextField(stringResource(R.string.media_smb_field_name), name, { name = it }, accentColor)
+                SmbTextField(stringResource(R.string.media_smb_field_host), host, { host = it; validationError = null }, accentColor)
+                SmbTextField(stringResource(R.string.media_smb_field_share), share, { share = it; validationError = null }, accentColor)
+                SmbTextField(stringResource(R.string.media_smb_field_port), port, { port = it }, accentColor)
+                SmbTextField(stringResource(R.string.media_smb_field_user), user, { user = it }, accentColor)
+                SmbTextField(stringResource(R.string.media_smb_field_pass), pass, { pass = it }, accentColor)
 
                 validationError?.let { err ->
                     Text(err, color = AuraPalette.CoralRed, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
@@ -603,7 +605,7 @@ private fun AddSmbShareDialog(
                             .clickable { onDismiss() }
                             .padding(vertical = 10.dp)
                     ) {
-                        Text("Cancel", color = AuraPalette.TextPrimary, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.media_cancel), color = AuraPalette.TextPrimary, fontWeight = FontWeight.SemiBold)
                     }
                     Box(
                         contentAlignment = Alignment.Center,
@@ -616,16 +618,16 @@ private fun AddSmbShareDialog(
                                 val cleanHost = host.trim()
                                 val cleanShare = share.trim().trimStart('/', '\\')
                                 if (cleanHost.isEmpty() || cleanHost.endsWith(".")) {
-                                    validationError = "Please enter the full IP address or computer name."
+                                    validationError = errHostMsg
                                 } else if (cleanShare.isEmpty()) {
-                                    validationError = "Please enter the shared folder name."
+                                    validationError = errShareMsg
                                 } else {
                                     onSave(name, cleanHost, cleanShare, port.toIntOrNull() ?: 445, user, pass)
                                 }
                             }
                             .padding(vertical = 10.dp)
                     ) {
-                        Text("Connect & Save", color = Color.Black, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.media_connect_save), color = Color.Black, fontWeight = FontWeight.Bold)
                     }
                 }
             }

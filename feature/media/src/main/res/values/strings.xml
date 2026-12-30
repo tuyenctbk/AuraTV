@@ -1,17 +1,45 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="media_hub_title">Local Media Hub</string>
     <string name="media_hub_subtitle">Play videos &amp; music from USB drives or your home network</string>
     <string name="media_continue_watching">CONTINUE WATCHING</string>
     <string name="media_sources_heading">MEDIA SOURCES</string>
     <string name="media_pick_local_file">Pick a Video or Song…</string>
-    <string name="media_add_smb_share">+ Connect Home PC / NAS</string>
+    <string name="media_pick_local_file_sub">Videos, movies &amp; music (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Connect Home PC / NAS</string>
     <string name="media_usb_volumes">USB &amp; TV STORAGE</string>
     <string name="media_smb_shares">HOME NETWORK FOLDERS</string>
+    <string name="media_items_count">%1$d items</string>
     <string name="media_empty_folder">No playable videos or songs in this folder yet.</string>
     <string name="media_select_source_hint">Plug in a USB drive, connect a home PC folder, or pick a local file to play.</string>
+    <string name="media_player_now_playing">NOW PLAYING</string>
+    <string name="media_player_error_title">Playback Error</string>
     <string name="media_player_buffering">Loading…</string>
     <string name="media_player_tracks">Audio &amp; Subtitles</string>
+    <string name="media_player_subtitles_heading">SUBTITLES</string>
+    <string name="media_player_subtitles_off">Subtitles Off</string>
+    <string name="media_player_audio_heading">AUDIO TRACKS</string>
+    <string name="media_player_track_number">Track %1$d</string>
     <string name="media_player_close">Close</string>
     <string name="media_player_retry">Retry</string>
+    <string name="media_smb_dialog_title">Connect Home Network Folder</string>
+    <string name="media_smb_dialog_desc">Stream movies &amp; music from a home PC or NAS over Wi-Fi. Password stays encrypted on this TV.</string>
+    <string name="media_smb_field_name">Friendly Name (optional, e.g. Living Room PC)</string>
+    <string name="media_smb_field_host">Computer IP Address (e.g. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Shared Folder Name (e.g. Movies)</string>
+    <string name="media_smb_field_port">Port (usually 445)</string>
+    <string name="media_smb_field_user">Username (leave blank for Guest)</string>
+    <string name="media_smb_field_pass">Password (leave blank for Guest)</string>
+    <string name="media_smb_validation_host">Please enter the full IP address or computer name.</string>
+    <string name="media_smb_validation_share">Please enter the shared folder name.</string>
+    <string name="media_cancel">Cancel</string>
+    <string name="media_connect_save">Connect &amp; Save</string>
+    <string name="media_err_folder_open">Could not open this folder. Try Pick a Video or Song on the left.</string>
+    <string name="media_err_smb_auth">Sign-in failed. Check your username and password for this shared folder.</string>
+    <string name="media_err_smb_reach">Could not reach the computer or NAS. Make sure it is powered on and on the same Wi-Fi.</string>
+    <string name="media_err_smb_share">Shared folder not found. Double-check the folder name.</string>
+    <string name="media_err_smb_generic">Could not connect to network folder. Check IP address, folder name, and Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB Drive (%1$s)</string>
+    <string name="media_internal_storage">Internal Storage</string>
+    <string name="media_folder_movies">Movies</string>
+    <string name="media_folder_downloads">Downloads</string>
 </resources>

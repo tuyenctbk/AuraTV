@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Pusat Media Lokal</string>
+    <string name="media_hub_subtitle">Putar video &amp; musik dari drive USB atau jaringan rumah Anda</string>
+    <string name="media_continue_watching">LANJUTKAN MENONTON</string>
+    <string name="media_sources_heading">SUMBER MEDIA</string>
+    <string name="media_pick_local_file">Pilih Video atau Lagu…</string>
+    <string name="media_pick_local_file_sub">Video, film &amp; musik (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Hubungkan PC Rumah / NAS</string>
+    <string name="media_usb_volumes">USB &amp; PENYIMPANAN TV</string>
+    <string name="media_smb_shares">FOLDER JARINGAN RUMAH</string>
+    <string name="media_items_count">item %1$d</string>
+    <string name="media_empty_folder">Belum ada video atau lagu yang dapat diputar di folder ini.</string>
+    <string name="media_select_source_hint">Hubungkan drive USB, sambungkan folder PC rumah, atau pilih file lokal untuk diputar.</string>
+    <string name="media_player_now_playing">SEKARANG BERMAIN</string>
+    <string name="media_player_error_title">Kesalahan Pemutaran</string>
+    <string name="media_player_buffering">Memuat…</string>
+    <string name="media_player_tracks">Audio &amp; Subtitle</string>
+    <string name="media_player_subtitles_heading">SUBTITLE</string>
+    <string name="media_player_subtitles_off">Subtitle Mati</string>
+    <string name="media_player_audio_heading">TRACK AUDIO</string>
+    <string name="media_player_track_number">Lacak %1$d</string>
+    <string name="media_player_close">Tutup</string>
+    <string name="media_player_retry">Coba lagi</string>
+    <string name="media_smb_dialog_title">Hubungkan Folder Jaringan Rumah</string>
+    <string name="media_smb_dialog_desc">Streaming film &amp; musik dari PC rumah atau NAS melalui Wi-Fi. Kata sandi tetap terenkripsi di TV ini.</string>
+    <string name="media_smb_field_name">Nama Ramah (opsional, misalnya PC Ruang Tamu)</string>
+    <string name="media_smb_field_host">Alamat IP Komputer (mis. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Nama Folder Bersama (misalnya Film)</string>
+    <string name="media_smb_field_port">Pelabuhan (biasanya 445)</string>
+    <string name="media_smb_field_user">Nama pengguna (kosongkan untuk Tamu)</string>
+    <string name="media_smb_field_pass">Kata Sandi (biarkan kosong untuk Tamu)</string>
+    <string name="media_smb_validation_host">Silakan masukkan alamat IP lengkap atau nama komputer.</string>
+    <string name="media_smb_validation_share">Silakan masukkan nama folder bersama.</string>
+    <string name="media_cancel">Batalkan</string>
+    <string name="media_connect_save">Hubungkan &amp; Simpan</string>
+    <string name="media_err_folder_open">Tidak dapat membuka folder ini. Coba Pilih Video atau Lagu di sebelah kiri.</string>
+    <string name="media_err_smb_auth">Gagal masuk. Periksa nama pengguna dan kata sandi Anda untuk folder bersama ini.</string>
+    <string name="media_err_smb_reach">Tidak dapat menjangkau komputer atau NAS. Pastikan dihidupkan dan pada Wi-Fi yang sama.</string>
+    <string name="media_err_smb_share">Folder bersama tidak ditemukan. Periksa kembali nama foldernya.</string>
+    <string name="media_err_smb_generic">Tidak dapat terhubung ke folder jaringan. Periksa alamat IP, nama folder, dan Wi-Fi.</string>
+    <string name="media_usb_drive_format">Penggerak USB (%1$s)</string>
+    <string name="media_internal_storage">Penyimpanan Internal</string>
+    <string name="media_folder_movies">Film</string>
+    <string name="media_folder_downloads">Unduhan</string>
+</resources>

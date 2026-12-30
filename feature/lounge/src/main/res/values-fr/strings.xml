@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi et salon Focus</string>
+    <string name="lounge_subtitle">Sons de fond relaxants • Fonctionne hors ligne, 100 % gratuit</string>
+    <string name="lounge_play">Jouer le mixage</string>
+    <string name="lounge_pause">Mettre en pause le mixage</string>
+    <string name="lounge_oled_blackout">Écran éteint</string>
+    <string name="lounge_oled_blackout_desc">Écran noir pur tandis que des sons relaxants continuent de jouer</string>
+    <string name="lounge_blackout_wake_hint">Sons en cours de lecture • Appuyez sur n\'importe quelle touche de la télécommande pour réveiller l\'écran.</string>
+    <string name="lounge_blackout_idle_hint">Écran éteint • Appuyez sur n\'importe quelle touche de la télécommande pour réveiller</string>
+    <string name="lounge_presets_heading">HUMEURS RAPIDES</string>
+    <string name="lounge_mixer_heading">MIXEUR DE SON • ◀ / ▶ À RÉGLER</string>
+    <string name="lounge_backdrops_heading">SCÈNE DE FOND</string>
+    <string name="lounge_timers_heading">MINUTERIE DE CONCENTRATION ET DE SOMMEIL</string>
+    <string name="lounge_off">DÉSACTIVÉ</string>
+    <string name="lounge_tag_sleep">DORMIR</string>
+    <string name="lounge_tag_break">PAUSE</string>
+    <string name="lounge_tag_focus">SE CONCENTRER</string>
+    <string name="lounge_stem_rain">Pluie de minuit</string>
+    <string name="lounge_stem_rain_sub">Douce pluie sur un toit tranquille</string>
+    <string name="lounge_stem_thunder">Tonnerre lointain</string>
+    <string name="lounge_stem_thunder_sub">Douce tempête roulant au loin</string>
+    <string name="lounge_stem_fire">Cheminée confortable</string>
+    <string name="lounge_stem_fire_sub">Bois et braises crépitants et chauds</string>
+    <string name="lounge_stem_ocean">Vagues de l\'océan</string>
+    <string name="lounge_stem_ocean_sub">Marée côtière lente et apaisante</string>
+    <string name="lounge_stem_cafe">Ambiance du café</string>
+    <string name="lounge_stem_cafe_sub">Ton confortable et bas d\'un café</string>
+    <string name="lounge_stem_focus">Bourdonnement de concentration profonde</string>
+    <string name="lounge_stem_focus_sub">Ton doux et apaisant pour les études et le travail</string>
+    <string name="lounge_preset_tokyo">Tokyo pluvieux</string>
+    <string name="lounge_preset_cabin">Foyer de cabine</string>
+    <string name="lounge_preset_focus">Concentration profonde</string>
+    <string name="lounge_preset_ocean">Océan de Minuit</string>
+    <string name="lounge_preset_study">Étude Lo-Fi</string>
+    <string name="lounge_bg_velvet">Velours de minuit (hors ligne)</string>
+    <string name="lounge_bg_rain">Nuit pluvieuse</string>
+    <string name="lounge_bg_cabin">Crépuscule de la cabane nordique</string>
+    <string name="lounge_bg_ocean">Pacifique au clair de lune</string>
+    <string name="lounge_timer_off">Désactivé</string>
+    <string name="lounge_timer_focus25">Concentration 25/5</string>
+    <string name="lounge_timer_deep50">Profond 50/10</string>
+    <string name="lounge_timer_sleep15">Dormir 15 min</string>
+    <string name="lounge_timer_sleep30">Dormir 30 min</string>
+    <string name="lounge_timer_sleep60">Dormir 60 min</string>
+</resources>

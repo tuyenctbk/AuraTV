@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Lokal na Media Hub</string>
+    <string name="media_hub_subtitle">Magpatugtog ng mga video at musika mula sa mga USB drive o sa iyong home network</string>
+    <string name="media_continue_watching">PATULOY ANG PAGPANOORIN</string>
+    <string name="media_sources_heading">MGA PINAGMULAN NG MEDIA</string>
+    <string name="media_pick_local_file">Pumili ng Video o Kanta…</string>
+    <string name="media_pick_local_file_sub">Mga video, pelikula at musika (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Ikonekta ang Home PC / NAS</string>
+    <string name="media_usb_volumes">USB at STORAGE ng TV</string>
+    <string name="media_smb_shares">HOME NETWORK FOLDERS</string>
+    <string name="media_items_count">%1$d item</string>
+    <string name="media_empty_folder">Wala pang nape-play na video o kanta sa folder na ito.</string>
+    <string name="media_select_source_hint">Isaksak ang isang USB drive, ikonekta ang isang home PC folder, o pumili ng lokal na file na ipe-play.</string>
+    <string name="media_player_now_playing">NAGLALARO NGAYON</string>
+    <string name="media_player_error_title">Error sa Pag-playback</string>
+    <string name="media_player_buffering">Naglo-load…</string>
+    <string name="media_player_tracks">Audio at Mga Subtitle</string>
+    <string name="media_player_subtitles_heading">MGA SUBTITLE</string>
+    <string name="media_player_subtitles_off">Naka-off ang mga Subtitle</string>
+    <string name="media_player_audio_heading">MGA AUDIO TRACK</string>
+    <string name="media_player_track_number">Subaybayan ang %1$d</string>
+    <string name="media_player_close">Isara</string>
+    <string name="media_player_retry">Subukan muli</string>
+    <string name="media_smb_dialog_title">Ikonekta ang Home Network Folder</string>
+    <string name="media_smb_dialog_desc">Mag-stream ng mga pelikula at musika mula sa isang home PC o NAS sa Wi-Fi. Nananatiling naka-encrypt ang password sa TV na ito.</string>
+    <string name="media_smb_field_name">Friendly Name (opsyonal, e.g. Living Room PC)</string>
+    <string name="media_smb_field_host">IP Address ng Computer (hal. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Nakabahaging Pangalan ng Folder (hal. Mga Pelikula)</string>
+    <string name="media_smb_field_port">Port (karaniwan ay 445)</string>
+    <string name="media_smb_field_user">Username (iwang blangko para sa Bisita)</string>
+    <string name="media_smb_field_pass">Password (iwang blangko para sa Bisita)</string>
+    <string name="media_smb_validation_host">Pakipasok ang buong IP address o pangalan ng computer.</string>
+    <string name="media_smb_validation_share">Pakipasok ang nakabahaging pangalan ng folder.</string>
+    <string name="media_cancel">Kanselahin</string>
+    <string name="media_connect_save">Kumonekta at I-save</string>
+    <string name="media_err_folder_open">Hindi mabuksan ang folder na ito. Subukan ang Pumili ng Video o Kanta sa kaliwa.</string>
+    <string name="media_err_smb_auth">Nabigo ang pag-sign in. Suriin ang iyong username at password para sa nakabahaging folder na ito.</string>
+    <string name="media_err_smb_reach">Hindi maabot ang computer o NAS. Tiyaking naka-on ito at sa parehong Wi-Fi.</string>
+    <string name="media_err_smb_share">Hindi nakita ang nakabahaging folder. I-double check ang pangalan ng folder.</string>
+    <string name="media_err_smb_generic">Hindi makakonekta sa folder ng network. Suriin ang IP address, pangalan ng folder, at Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB Drive (%1$s)</string>
+    <string name="media_internal_storage">Panloob na Imbakan</string>
+    <string name="media_folder_movies">Mga pelikula</string>
+    <string name="media_folder_downloads">Mga download</string>
+</resources>

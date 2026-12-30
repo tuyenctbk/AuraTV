@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Paikallinen mediakeskus</string>
+    <string name="media_hub_subtitle">Toista videoita ja musiikkia USB-asemilta tai kotiverkostasi</string>
+    <string name="media_continue_watching">JATKA KATSELUA</string>
+    <string name="media_sources_heading">MEDIALÄHTEET</string>
+    <string name="media_pick_local_file">Valitse video tai kappale…</string>
+    <string name="media_pick_local_file_sub">Videot, elokuvat ja musiikki (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Yhdistä kotitietokone / NAS</string>
+    <string name="media_usb_volumes">USB &amp; TV-TALLENNUS</string>
+    <string name="media_smb_shares">KOTIVERKKOKANSIOT</string>
+    <string name="media_items_count">%1$d tuotteet</string>
+    <string name="media_empty_folder">Tässä kansiossa ei ole vielä toistettavia videoita tai kappaleita.</string>
+    <string name="media_select_source_hint">Liitä USB-asema, yhdistä kotitietokoneen kansio tai valitse toistettava paikallinen tiedosto.</string>
+    <string name="media_player_now_playing">NYT PELAAN</string>
+    <string name="media_player_error_title">Toistovirhe</string>
+    <string name="media_player_buffering">Ladataan…</string>
+    <string name="media_player_tracks">Ääni ja tekstitykset</string>
+    <string name="media_player_subtitles_heading">TEKSTITYKSET</string>
+    <string name="media_player_subtitles_off">Tekstitykset pois päältä</string>
+    <string name="media_player_audio_heading">ÄÄNIRAIDAT</string>
+    <string name="media_player_track_number">Raita %1$d</string>
+    <string name="media_player_close">Sulje</string>
+    <string name="media_player_retry">Yritä uudelleen</string>
+    <string name="media_smb_dialog_title">Yhdistä kotiverkkokansio</string>
+    <string name="media_smb_dialog_desc">Suoratoista elokuvia ja musiikkia kotitietokoneelta tai NAS Wi-Fi:n kautta. Salasana pysyy salattuna tässä televisiossa.</string>
+    <string name="media_smb_field_name">Ystävällinen nimi (valinnainen, esim. olohuoneen PC)</string>
+    <string name="media_smb_field_host">Tietokoneen IP-osoite (esim. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Jaetun kansion nimi (esim. elokuvat)</string>
+    <string name="media_smb_field_port">Portti (yleensä 445)</string>
+    <string name="media_smb_field_user">Käyttäjätunnus (jätä tyhjäksi vieras)</string>
+    <string name="media_smb_field_pass">Salasana (jätä tyhjäksi vieras)</string>
+    <string name="media_smb_validation_host">Anna koko IP-osoite tai tietokoneen nimi.</string>
+    <string name="media_smb_validation_share">Anna jaetun kansion nimi.</string>
+    <string name="media_cancel">Peruuta</string>
+    <string name="media_connect_save">Yhdistä &amp; Tallenna</string>
+    <string name="media_err_folder_open">Tätä kansiota ei voitu avata. Kokeile Valitse video tai kappale vasemmalta.</string>
+    <string name="media_err_smb_auth">Kirjautuminen epäonnistui. Tarkista tämän jaetun kansion käyttäjänimesi ja salasanasi.</string>
+    <string name="media_err_smb_reach">Ei saatu yhteyttä tietokoneeseen tai NAS. Varmista, että siihen on kytketty virta ja sama Wi-Fi.</string>
+    <string name="media_err_smb_share">Jaettua kansiota ei löydy. Tarkista kansion nimi.</string>
+    <string name="media_err_smb_generic">Yhteyttä verkkokansioon ei voitu muodostaa. Tarkista IP-osoite, kansion nimi ja Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB-asema (%1$s)</string>
+    <string name="media_internal_storage">Sisäinen tallennustila</string>
+    <string name="media_folder_movies">Elokuvat</string>
+    <string name="media_folder_downloads">Lataukset</string>
+</resources>

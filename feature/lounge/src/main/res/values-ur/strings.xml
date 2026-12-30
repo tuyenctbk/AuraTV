@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi اور فوکس لاؤنج</string>
+    <string name="lounge_subtitle">آرام دہ پس منظر کی آوازیں • آف لائن کام کرتی ہے، 100% مفت</string>
+    <string name="lounge_play">مکس کھیلیں</string>
+    <string name="lounge_pause">مکس کو روکیں۔</string>
+    <string name="lounge_oled_blackout">اسکرین آف</string>
+    <string name="lounge_oled_blackout_desc">خالص سیاہ اسکرین کے دوران آرام دہ آوازیں چلتی رہیں</string>
+    <string name="lounge_blackout_wake_hint">آوازیں چل رہی ہیں • اسکرین کو جگانے کے لیے کوئی بھی ریموٹ کلید دبائیں۔</string>
+    <string name="lounge_blackout_idle_hint">اسکرین آف • جاگنے کے لیے کوئی بھی ریموٹ کلید دبائیں۔</string>
+    <string name="lounge_presets_heading">فوری موڈز</string>
+    <string name="lounge_mixer_heading">ساؤنڈ مکسر • ◀ / ▶ ایڈجسٹ کرنے کے لیے</string>
+    <string name="lounge_backdrops_heading">پس منظر کا منظر</string>
+    <string name="lounge_timers_heading">فوکس اور سلیپ ٹائمر</string>
+    <string name="lounge_off">آف</string>
+    <string name="lounge_tag_sleep">سونا</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">فوکس</string>
+    <string name="lounge_stem_rain">آدھی رات کی بارش</string>
+    <string name="lounge_stem_rain_sub">خاموش چھت پر ہلکی بارش</string>
+    <string name="lounge_stem_thunder">ڈسٹنٹ تھنڈر</string>
+    <string name="lounge_stem_thunder_sub">فاصلے پر ہلکا ہلکا طوفان</string>
+    <string name="lounge_stem_fire">آرام دہ چمنی</string>
+    <string name="lounge_stem_fire_sub">گرم کڑکتی لکڑی اور انگارے</string>
+    <string name="lounge_stem_ocean">سمندر کی لہریں۔</string>
+    <string name="lounge_stem_ocean_sub">آہستہ پرسکون ساحلی لہر</string>
+    <string name="lounge_stem_cafe">کیفے کا ماحول</string>
+    <string name="lounge_stem_cafe_sub">آرام دہ کم کافی شاپ روم ٹون</string>
+    <string name="lounge_stem_focus">ڈیپ فوکس ہم</string>
+    <string name="lounge_stem_focus_sub">مطالعہ اور کام کے لیے نرم پرسکون لہجہ</string>
+    <string name="lounge_preset_tokyo">بارش والا ٹوکیو</string>
+    <string name="lounge_preset_cabin">کیبن چولہا۔</string>
+    <string name="lounge_preset_focus">گہری فوکس</string>
+    <string name="lounge_preset_ocean">آدھی رات کا سمندر</string>
+    <string name="lounge_preset_study">Lo-Fi مطالعہ</string>
+    <string name="lounge_bg_velvet">آدھی رات کا مخمل (آف لائن)</string>
+    <string name="lounge_bg_rain">بارش کی رات</string>
+    <string name="lounge_bg_cabin">نورڈک کیبن ڈسک</string>
+    <string name="lounge_bg_ocean">چاندنی بحر الکاہل</string>
+    <string name="lounge_timer_off">آف</string>
+    <string name="lounge_timer_focus25">فوکس 25/5</string>
+    <string name="lounge_timer_deep50">گہرا 50/10</string>
+    <string name="lounge_timer_sleep15">15 منٹ کی نیند</string>
+    <string name="lounge_timer_sleep30">30 منٹ کی نیند</string>
+    <string name="lounge_timer_sleep60">60 میٹر کی نیند</string>
+</resources>

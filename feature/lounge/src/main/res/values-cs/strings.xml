@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Focus Lounge</string>
+    <string name="lounge_subtitle">Relaxační zvuky na pozadí • Funguje offline, 100% zdarma</string>
+    <string name="lounge_play">Hrát Mix</string>
+    <string name="lounge_pause">Pozastavit mix</string>
+    <string name="lounge_oled_blackout">Obrazovka vypnuta</string>
+    <string name="lounge_oled_blackout_desc">Čistě černá obrazovka a relaxační zvuky nepřestávají hrát</string>
+    <string name="lounge_blackout_wake_hint">Přehrávání zvuků • Stisknutím libovolného tlačítka na dálkovém ovladači probudíte obrazovku</string>
+    <string name="lounge_blackout_idle_hint">Vypnutí obrazovky • Probuzení stiskněte libovolné tlačítko na dálkovém ovladači</string>
+    <string name="lounge_presets_heading">RYCHLÉ NÁLADY</string>
+    <string name="lounge_mixer_heading">SMĚŠOVAČ ZVUKU • ◀ / ▶ K NASTAVENÍ</string>
+    <string name="lounge_backdrops_heading">POZADÍ SCÉNA</string>
+    <string name="lounge_timers_heading">ZAOSTŘENÍ A ČASOVAČ SPÁNKU</string>
+    <string name="lounge_off">VYPNUTO</string>
+    <string name="lounge_tag_sleep">SPÁT</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">SOUSTŘEDIT</string>
+    <string name="lounge_stem_rain">Půlnoční déšť</string>
+    <string name="lounge_stem_rain_sub">Jemný déšť na tiché střeše</string>
+    <string name="lounge_stem_thunder">Vzdálený hrom</string>
+    <string name="lounge_stem_thunder_sub">Měkká valící se bouře v dálce</string>
+    <string name="lounge_stem_fire">Útulný krb</string>
+    <string name="lounge_stem_fire_sub">Teplé praskající dřevo a uhlíky</string>
+    <string name="lounge_stem_ocean">Oceánské vlny</string>
+    <string name="lounge_stem_ocean_sub">Pomalý uklidňující pobřežní příliv</string>
+    <string name="lounge_stem_cafe">Prostředí kavárny</string>
+    <string name="lounge_stem_cafe_sub">Útulný nízký tón kavárny</string>
+    <string name="lounge_stem_focus">Deep Focus Hum</string>
+    <string name="lounge_stem_focus_sub">Jemný uklidňující tón pro studium a práci</string>
+    <string name="lounge_preset_tokyo">Deštivé Tokio</string>
+    <string name="lounge_preset_cabin">Kabina krb</string>
+    <string name="lounge_preset_focus">Hluboké zaměření</string>
+    <string name="lounge_preset_ocean">Půlnoční oceán</string>
+    <string name="lounge_preset_study">Studie Lo-Fi</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (offline)</string>
+    <string name="lounge_bg_rain">Deštivá noc</string>
+    <string name="lounge_bg_cabin">Severský soumrak kabiny</string>
+    <string name="lounge_bg_ocean">Měsíčný Pacifik</string>
+    <string name="lounge_timer_off">Vypnuto</string>
+    <string name="lounge_timer_focus25">Zaměření 25/5</string>
+    <string name="lounge_timer_deep50">Hluboké 50/10</string>
+    <string name="lounge_timer_sleep15">Spánek 15m</string>
+    <string name="lounge_timer_sleep30">Spánek 30m</string>
+    <string name="lounge_timer_sleep60">Spánek 60m</string>
+</resources>

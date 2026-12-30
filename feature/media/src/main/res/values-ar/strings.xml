@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">مركز الإعلام المحلي</string>
+    <string name="media_hub_subtitle">قم بتشغيل مقاطع الفيديو والموسيقى من محركات أقراص USB أو شبكتك المنزلية</string>
+    <string name="media_continue_watching">واصل المشاهدة</string>
+    <string name="media_sources_heading">مصادر إعلامية</string>
+    <string name="media_pick_local_file">اختر فيديو أو أغنية...</string>
+    <string name="media_pick_local_file_sub">مقاطع الفيديو والأفلام والموسيقى (MP4، MKV، MP3)</string>
+    <string name="media_add_smb_share">توصيل جهاز الكمبيوتر المنزلي / NAS</string>
+    <string name="media_usb_volumes">USB وتخزين التلفزيون</string>
+    <string name="media_smb_shares">مجلدات الشبكة المنزلية</string>
+    <string name="media_items_count">عناصر %1$d</string>
+    <string name="media_empty_folder">لا توجد مقاطع فيديو أو أغاني قابلة للتشغيل في هذا المجلد حتى الآن.</string>
+    <string name="media_select_source_hint">قم بتوصيل محرك أقراص USB، أو قم بتوصيل مجلد كمبيوتر شخصي منزلي، أو اختر ملفًا محليًا لتشغيله.</string>
+    <string name="media_player_now_playing">العب الآن</string>
+    <string name="media_player_error_title">خطأ في التشغيل</string>
+    <string name="media_player_buffering">جارٍ التحميل…</string>
+    <string name="media_player_tracks">الصوت والترجمة</string>
+    <string name="media_player_subtitles_heading">الترجمة</string>
+    <string name="media_player_subtitles_off">ترجمات معطلة</string>
+    <string name="media_player_audio_heading">المسارات الصوتية</string>
+    <string name="media_player_track_number">المسار %1$d</string>
+    <string name="media_player_close">إغلاق</string>
+    <string name="media_player_retry">أعد المحاولة</string>
+    <string name="media_smb_dialog_title">قم بتوصيل مجلد الشبكة المنزلية</string>
+    <string name="media_smb_dialog_desc">يمكنك بث الأفلام والموسيقى من كمبيوتر شخصي منزلي أو من NAS عبر Wi-Fi. تظل كلمة المرور مشفرة على هذا التلفزيون.</string>
+    <string name="media_smb_field_name">الاسم المألوف (اختياري، على سبيل المثال، كمبيوتر غرفة المعيشة)</string>
+    <string name="media_smb_field_host">عنوان IP للكمبيوتر (على سبيل المثال 192.168.1.50)</string>
+    <string name="media_smb_field_share">اسم المجلد المشترك (مثل الأفلام)</string>
+    <string name="media_smb_field_port">المنفذ (عادة 445)</string>
+    <string name="media_smb_field_user">اسم المستخدم (اتركه فارغاً للضيف)</string>
+    <string name="media_smb_field_pass">كلمة المرور (اتركها فارغة للضيف)</string>
+    <string name="media_smb_validation_host">الرجاء إدخال عنوان IP الكامل أو اسم الكمبيوتر.</string>
+    <string name="media_smb_validation_share">الرجاء إدخال اسم المجلد المشترك.</string>
+    <string name="media_cancel">إلغاء</string>
+    <string name="media_connect_save">الاتصال والحفظ</string>
+    <string name="media_err_folder_open">لا يمكن فتح هذا المجلد. حاول اختيار فيديو أو أغنية على اليسار.</string>
+    <string name="media_err_smb_auth">فشل تسجيل الدخول. تحقق من اسم المستخدم وكلمة المرور لهذا المجلد المشترك.</string>
+    <string name="media_err_smb_reach">لا يمكن الوصول إلى الكمبيوتر أو NAS. تأكد من تشغيله وعلى نفس Wi-Fi.</string>
+    <string name="media_err_smb_share">لم يتم العثور على المجلد المشترك. تحقق جيدًا من اسم المجلد.</string>
+    <string name="media_err_smb_generic">تعذر الاتصال بمجلد الشبكة. تحقق من عنوان IP واسم المجلد وWi-Fi.</string>
+    <string name="media_usb_drive_format">محرك USB (%1$s)</string>
+    <string name="media_internal_storage">التخزين الداخلي</string>
+    <string name="media_folder_movies">أفلام</string>
+    <string name="media_folder_downloads">التنزيلات</string>
+</resources>

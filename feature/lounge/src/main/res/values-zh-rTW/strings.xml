@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi 與焦點休息室</string>
+    <string name="lounge_subtitle">輕鬆的背景聲音• 離線工作，100% 免費</string>
+    <string name="lounge_play">播放混音</string>
+    <string name="lounge_pause">暫停混音</string>
+    <string name="lounge_oled_blackout">螢幕關閉</string>
+    <string name="lounge_oled_blackout_desc">純黑的畫面，同時繼續播放輕鬆的聲音</string>
+    <string name="lounge_blackout_wake_hint">正在播放聲音 • 按下任一遙控鍵喚醒螢幕</string>
+    <string name="lounge_blackout_idle_hint">螢幕關閉 • 按任一遙控鍵喚醒</string>
+    <string name="lounge_presets_heading">快速的心情</string>
+    <string name="lounge_mixer_heading">混音器 • ◀ / ▶ 調節</string>
+    <string name="lounge_backdrops_heading">背景場景</string>
+    <string name="lounge_timers_heading">專注和睡眠計時器</string>
+    <string name="lounge_off">關閉</string>
+    <string name="lounge_tag_sleep">睡眠</string>
+    <string name="lounge_tag_break">中斷</string>
+    <string name="lounge_tag_focus">重點</string>
+    <string name="lounge_stem_rain">午夜雨</string>
+    <string name="lounge_stem_rain_sub">安靜的屋頂上下著細雨</string>
+    <string name="lounge_stem_thunder">遙遠的雷霆</string>
+    <string name="lounge_stem_thunder_sub">遠處有柔和的滾滾風暴</string>
+    <string name="lounge_stem_fire">舒適的壁爐</string>
+    <string name="lounge_stem_fire_sub">溫暖的劈啪聲木頭和餘燼</string>
+    <string name="lounge_stem_ocean">海浪</string>
+    <string name="lounge_stem_ocean_sub">沿海潮汐緩慢平靜</string>
+    <string name="lounge_stem_cafe">咖啡廳氛圍</string>
+    <string name="lounge_stem_cafe_sub">舒適的低咖啡廳房間色調</string>
+    <string name="lounge_stem_focus">深焦嗡嗡聲</string>
+    <string name="lounge_stem_focus_sub">柔和的平靜色調，適合學習和工作</string>
+    <string name="lounge_preset_tokyo">多雨的東京</string>
+    <string name="lounge_preset_cabin">小木屋壁爐</string>
+    <string name="lounge_preset_focus">深度聚焦</string>
+    <string name="lounge_preset_ocean">午夜海洋</string>
+    <string name="lounge_preset_study">Lo-Fi 研究</string>
+    <string name="lounge_bg_velvet">午夜絲絨（離線）</string>
+    <string name="lounge_bg_rain">雨夜</string>
+    <string name="lounge_bg_cabin">北歐小屋黃昏</string>
+    <string name="lounge_bg_ocean">月光太平洋</string>
+    <string name="lounge_timer_off">關閉</string>
+    <string name="lounge_timer_focus25">焦點25/5</string>
+    <string name="lounge_timer_deep50">深 50/10</string>
+    <string name="lounge_timer_sleep15">睡眠15m</string>
+    <string name="lounge_timer_sleep30">睡眠30m</string>
+    <string name="lounge_timer_sleep60">睡眠60m</string>
+</resources>

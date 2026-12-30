@@ -83,14 +83,14 @@
     <string name="transparency_title">Pemberitahuan Akses Aplikasi</string>
     <string name="transparency_desc">Aura TV membaca daftar aplikasi TV dan ponsel secara lokal agar Anda dapat meluncurkan dan mengaturnya.\n\nAura TV bebas iklan dan privat. Daftar aplikasi dan pengaturan tetap di perangkat Anda.</string>
     <string name="transparency_accept">Lanjutkan</string>
-    <string name="onboarding_welcome_title">Selamat datang di AuraTV</string>
-    <string name="onboarding_welcome_desc">Peluncur TV Android minimalis secepat kilat yang dirancang untuk navigasi mudah, penyesuaian mendalam, dan estetika bersih.</string>
-    <string name="onboarding_cats_title">Kategori Aplikasi Cerdas</string>
-    <string name="onboarding_oled_title">Perlindungan Terbakar OLED</string>
+    <string name="onboarding_welcome_title">Selamat datang di Aura TV</string>
+    <string name="onboarding_welcome_desc">Layar beranda smart TV Anda yang cepat, 100% gratis, dan bebas iklan — dengan Seni Ambient, Suara Menenangkan, dan Pemutar Media Lokal bawaan.</string>
+    <string name="onboarding_cats_title">Semuanya Terintegrasi • Selalu Gratis</string>
+    <string name="onboarding_oled_title">Perawatan Layar &amp; Privasi</string>
     <string name="onboarding_step_badge">LANGKAH %1$d DARI 3</string>
     <string name="onboarding_skip">Lewati</string>
-    <string name="onboarding_cats_v2_desc">Kelompokkan aplikasi, sematkan favorit, tambah pintasan web, dan atur urutan dengan remote.</string>
-    <string name="onboarding_oled_v2_desc">Lindungi panel OLED dengan screensaver, jadwalkan Redup Malam, dan kunci aplikasi di Brankas.</string>
+    <string name="onboarding_cats_v2_desc">Beralih tab kapan saja antara Aplikasi TV Anda, 4K Ambient Wall (cuaca, penerbangan &amp; berita), Lo-Fi Sound Lounge, dan USB / Pemutar Media Jaringan Rumah.</string>
+    <string name="onboarding_oled_v2_desc">Lindungi layar TV Anda dengan screensaver Dinding Sekitar, mode Layar Mati yang benar-benar hitam, Redup Malam, dan Gudang Pribadi yang dikunci PIN.</string>
     <string name="hotkey_dialog_title">Tombol Pintas Peta: %1$s</string>
     <string name="hotkey_dialog_desc">Tekan tombol angka jarak jauh (0-9) pada peluncur untuk segera meluncurkan aplikasi ini.</string>
     <string name="category_dialog_title">Kategori Dinamis: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">Redupkan layar dengan filter hangat di malam hari</string>
     <string name="night_dim_schedule_label">Jadwal Malam</string>
     <string name="night_dim_badge">MALAM</string>
-
     <string name="onboarding_local_privacy_note">Bebas iklan &amp; privat — aplikasi tetap tersimpan lokal di TV Anda.</string>
     <string name="quick_panel_title">Panel Cepat</string>
     <string name="quick_panel_layout">Tata Letak</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">Urutkan Langsung di Beranda</string>
     <string name="reorder_mode_start_desc">Gunakan panah Kiri/Kanan D-Pad langsung pada ubin</string>
     <string name="reorder_mode_banner_hint">Mode Urutkan: Kiri/Kanan D-Pad untuk geser • OK atau Kembali untuk selesai</string>
+    <string name="loading_tv_apps">Memuat aplikasi TV Anda…</string>
+    <string name="screensaver_style_ambient_deck">Dinding Sekitar</string>
+    <string name="hub_tab_home">Rumah</string>
+    <string name="hub_tab_ambient">Ambien</string>
+    <string name="hub_tab_lounge">Ruang santai</string>
+    <string name="hub_tab_media">Media</string>
+    <string name="hub_free_badge">100% Gratis &amp; Bebas Iklan</string>
+    <string name="soloprono_shelf_title">Lainnya dari SoloProno</string>
+    <string name="soloprono_shelf_subtitle">Aplikasi TV pendamping gratis</string>
+    <string name="soloprono_shelf_toggle_title">Tampilkan Lebih Banyak dari SoloProno</string>
+    <string name="soloprono_shelf_toggle_desc">Tampilkan baris aplikasi TV pendamping yang halus di bagian bawah Beranda</string>
+    <string name="media_cache_cap_title">Batas Cache Aset Sesuai Permintaan</string>
+    <string name="media_cache_cap_usage_format">Menggunakan %1$.1f MB dari %2$d MB cap (seni &amp; latar belakang 4K)</string>
+    <string name="splash_tagline">SMART TV HUB • 100% GRATIS &amp; BEBAS IKLAN</string>
+    <string name="onboarding_pillar_ambient">Dinding Sekitar</string>
+    <string name="onboarding_pillar_lounge">Ruang Lo-Fi</string>
+    <string name="onboarding_pillar_media">Pusat Media</string>
+    <string name="soloprono_open_badge">BUKA</string>
+    <string name="soloprono_free_badge">GRATIS</string>
+    <string name="soloprono_dpad_arcade_desc">Mini-game TV retro dibuat untuk remote D-pad</string>
+    <string name="soloprono_horizon_tv_desc">Cuaca siaran 24/7 &amp; radar Doppler langsung</string>
+    <string name="soloprono_retrotoon_tv_desc">Kartun klasik domain publik di Leanback TV</string>
 </resources>

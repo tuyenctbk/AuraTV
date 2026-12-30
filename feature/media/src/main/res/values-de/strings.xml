@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Lokaler Medien-Hub</string>
+    <string name="media_hub_subtitle">Spielen Sie Videos und Musik von USB-Laufwerken oder Ihrem Heimnetzwerk ab</string>
+    <string name="media_continue_watching">WEITER ANSCHAUEN</string>
+    <string name="media_sources_heading">MEDIENQUELLEN</string>
+    <string name="media_pick_local_file">Wählen Sie ein Video oder einen Song ...</string>
+    <string name="media_pick_local_file_sub">Videos, Filme und Musik (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Heim-PC / NAS anschließen</string>
+    <string name="media_usb_volumes">USB &amp; TV-SPEICHER</string>
+    <string name="media_smb_shares">HEIMNETZWERKORDNER</string>
+    <string name="media_items_count">%1$d-Artikel</string>
+    <string name="media_empty_folder">In diesem Ordner befinden sich noch keine abspielbaren Videos oder Songs.</string>
+    <string name="media_select_source_hint">Schließen Sie ein USB-Laufwerk an, verbinden Sie einen Heim-PC-Ordner oder wählen Sie eine lokale Datei zum Abspielen aus.</string>
+    <string name="media_player_now_playing">JETZT SPIELEN</string>
+    <string name="media_player_error_title">Wiedergabefehler</string>
+    <string name="media_player_buffering">Laden…</string>
+    <string name="media_player_tracks">Audio und Untertitel</string>
+    <string name="media_player_subtitles_heading">UNTERTITEL</string>
+    <string name="media_player_subtitles_off">Untertitel aus</string>
+    <string name="media_player_audio_heading">AUDIO-SPUREN</string>
+    <string name="media_player_track_number">Verfolgen Sie %1$d</string>
+    <string name="media_player_close">Schließen</string>
+    <string name="media_player_retry">Versuchen Sie es noch einmal</string>
+    <string name="media_smb_dialog_title">Heimnetzwerkordner verbinden</string>
+    <string name="media_smb_dialog_desc">Streamen Sie Filme und Musik von einem Heim-PC oder NAS über Wi-Fi. Das Passwort bleibt auf diesem Fernseher verschlüsselt.</string>
+    <string name="media_smb_field_name">Anzeigename (optional, z. B. Wohnzimmer-PC)</string>
+    <string name="media_smb_field_host">Computer-IP-Adresse (z. B. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Name des freigegebenen Ordners (z. B. Filme)</string>
+    <string name="media_smb_field_port">Port (normalerweise 445)</string>
+    <string name="media_smb_field_user">Benutzername (für Gast leer lassen)</string>
+    <string name="media_smb_field_pass">Passwort (für Gast leer lassen)</string>
+    <string name="media_smb_validation_host">Bitte geben Sie die vollständige IP-Adresse oder den Computernamen ein.</string>
+    <string name="media_smb_validation_share">Bitte geben Sie den Namen des freigegebenen Ordners ein.</string>
+    <string name="media_cancel">Abbrechen</string>
+    <string name="media_connect_save">Verbinden und speichern</string>
+    <string name="media_err_folder_open">Dieser Ordner konnte nicht geöffnet werden. Wählen Sie links ein Video oder einen Song aus.</string>
+    <string name="media_err_smb_auth">Die Anmeldung ist fehlgeschlagen. Überprüfen Sie Ihren Benutzernamen und Ihr Passwort für diesen freigegebenen Ordner.</string>
+    <string name="media_err_smb_reach">Der Computer oder NAS konnte nicht erreicht werden. Stellen Sie sicher, dass es eingeschaltet ist und sich am selben Wi-Fi befindet.</string>
+    <string name="media_err_smb_share">Freigegebener Ordner nicht gefunden. Überprüfen Sie den Ordnernamen noch einmal.</string>
+    <string name="media_err_smb_generic">Es konnte keine Verbindung zum Netzwerkordner hergestellt werden. Überprüfen Sie die IP-Adresse, den Ordnernamen und Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB-Laufwerk (%1$s)</string>
+    <string name="media_internal_storage">Interner Speicher</string>
+    <string name="media_folder_movies">Filme</string>
+    <string name="media_folder_downloads">Downloads</string>
+</resources>

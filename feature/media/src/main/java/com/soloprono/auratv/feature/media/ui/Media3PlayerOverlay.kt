@@ -237,7 +237,7 @@ fun Media3PlayerOverlay(
                         val label = listOfNotNull(
                             fmt.label?.takeIf { it.isNotBlank() },
                             fmt.language?.takeIf { it.isNotBlank() }?.uppercase()
-                        ).joinToString(" • ").ifEmpty { "Track ${i + 1}" }
+                        ).joinToString(" • ").ifEmpty { context.getString(R.string.media_player_track_number, i + 1) }
                         val opt = TrackOption(group.mediaTrackGroup, i, label, group.isTrackSelected(i))
                         if (group.type == C.TRACK_TYPE_AUDIO) audio.add(opt)
                         else if (group.type == C.TRACK_TYPE_TEXT) subs.add(opt)
@@ -409,7 +409,7 @@ fun Media3PlayerOverlay(
                         .border(1.dp, AuraPalette.DarkBorder, RoundedCornerShape(16.dp))
                 ) {
                     Column(modifier = Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("Playback Error", color = AuraPalette.CoralRed, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        Text(stringResource(R.string.media_player_error_title), color = AuraPalette.CoralRed, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(msg, color = AuraPalette.TextSecondary, fontSize = 13.sp)
                         Spacer(modifier = Modifier.height(14.dp))
@@ -436,7 +436,7 @@ fun Media3PlayerOverlay(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("NOW PLAYING", color = accentColor, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                        Text(stringResource(R.string.media_player_now_playing), color = accentColor, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
                         Text(request.title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     IconButton(
@@ -587,13 +587,13 @@ fun Media3PlayerOverlay(
                         Column(modifier = Modifier.padding(18.dp)) {
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                                 Text(stringResource(R.string.media_player_tracks), color = accentColor, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                                PlayerChip("Close", AuraPalette.TextSecondary) { showTracksSheet = false }
+                                PlayerChip(stringResource(R.string.media_player_close), AuraPalette.TextSecondary) { showTracksSheet = false }
                             }
                             Spacer(modifier = Modifier.height(10.dp))
                             LazyColumn(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                item { Text("SUBTITLES", color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
+                                item { Text(stringResource(R.string.media_player_subtitles_heading), color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
                                 item {
-                                    TrackRow("Subtitles Off", !subtitlesEnabled, accentColor) {
+                                    TrackRow(stringResource(R.string.media_player_subtitles_off), !subtitlesEnabled, accentColor) {
                                         subtitlesEnabled = false
                                         showTracksSheet = false
                                     }
@@ -610,7 +610,7 @@ fun Media3PlayerOverlay(
                                 }
                                 item {
                                     Spacer(modifier = Modifier.height(6.dp))
-                                    Text("AUDIO TRACKS", color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                                    Text(stringResource(R.string.media_player_audio_heading), color = AuraPalette.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                                 }
                                 items(audioTracks) { aud ->
                                     TrackRow(aud.label, aud.isSelected, accentColor) {

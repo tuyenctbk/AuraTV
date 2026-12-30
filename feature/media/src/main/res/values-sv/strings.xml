@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Lokal Media Hub</string>
+    <string name="media_hub_subtitle">Spela upp videor och musik från USB-enheter eller ditt hemnätverk</string>
+    <string name="media_continue_watching">FORTSÄTT TITTA</string>
+    <string name="media_sources_heading">MEDIEKÄLLOR</string>
+    <string name="media_pick_local_file">Välj en video eller låt...</string>
+    <string name="media_pick_local_file_sub">Videor, filmer och musik (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Anslut hemdator / NAS</string>
+    <string name="media_usb_volumes">USB &amp; TV-FÖRVARING</string>
+    <string name="media_smb_shares">HEM NÄTVERK MAPPAR</string>
+    <string name="media_items_count">%1$d föremål</string>
+    <string name="media_empty_folder">Inga spelbara videor eller låtar i den här mappen ännu.</string>
+    <string name="media_select_source_hint">Anslut en USB-enhet, anslut en hemdator-mapp eller välj en lokal fil att spela upp.</string>
+    <string name="media_player_now_playing">SPELAR NU</string>
+    <string name="media_player_error_title">Uppspelningsfel</string>
+    <string name="media_player_buffering">Laddar...</string>
+    <string name="media_player_tracks">Ljud &amp; undertexter</string>
+    <string name="media_player_subtitles_heading">UNDERTEXT</string>
+    <string name="media_player_subtitles_off">Undertexter av</string>
+    <string name="media_player_audio_heading">LJUDSPÅR</string>
+    <string name="media_player_track_number">Spåra %1$d</string>
+    <string name="media_player_close">Stäng</string>
+    <string name="media_player_retry">Försök igen</string>
+    <string name="media_smb_dialog_title">Anslut hemnätverksmappen</string>
+    <string name="media_smb_dialog_desc">Strömma filmer och musik från en hemdator eller NAS över Wi-Fi. Lösenordet förblir krypterat på den här TV:n.</string>
+    <string name="media_smb_field_name">Friendly Name (valfritt, t.ex. Living Room PC)</string>
+    <string name="media_smb_field_host">Datorns IP-adress (t.ex. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Namn på delad mapp (t.ex. filmer)</string>
+    <string name="media_smb_field_port">Port (vanligtvis 445)</string>
+    <string name="media_smb_field_user">Användarnamn (lämna tomt för gäst)</string>
+    <string name="media_smb_field_pass">Lösenord (lämna tomt för gäst)</string>
+    <string name="media_smb_validation_host">Ange hela IP-adressen eller datornamnet.</string>
+    <string name="media_smb_validation_share">Ange namnet på den delade mappen.</string>
+    <string name="media_cancel">Avbryt</string>
+    <string name="media_connect_save">Anslut och spara</string>
+    <string name="media_err_folder_open">Det gick inte att öppna den här mappen. Prova Välj en video eller låt till vänster.</string>
+    <string name="media_err_smb_auth">Inloggningen misslyckades. Kontrollera ditt användarnamn och lösenord för den här delade mappen.</string>
+    <string name="media_err_smb_reach">Kunde inte nå datorn eller NAS. Se till att den är påslagen och på samma Wi-Fi.</string>
+    <string name="media_err_smb_share">Den delade mappen hittades inte. Dubbelkolla mappnamnet.</string>
+    <string name="media_err_smb_generic">Kunde inte ansluta till nätverksmappen. Kontrollera IP-adress, mappnamn och Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB Drive (%1$s)</string>
+    <string name="media_internal_storage">Intern lagring</string>
+    <string name="media_folder_movies">Filmer</string>
+    <string name="media_folder_downloads">Nedladdningar</string>
+</resources>

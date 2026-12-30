@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Local Media Hub</string>
+    <string name="media_hub_subtitle">Redați videoclipuri și muzică de pe unitățile USB sau din rețeaua dvs. de acasă</string>
+    <string name="media_continue_watching">CONTINUAȚI VIZIONAREA</string>
+    <string name="media_sources_heading">SURSE MEDIA</string>
+    <string name="media_pick_local_file">Alegeți un videoclip sau o melodie...</string>
+    <string name="media_pick_local_file_sub">Videoclipuri, filme și muzică (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Connect Home PC / NAS</string>
+    <string name="media_usb_volumes">USB &amp; DEPOZITARE TV</string>
+    <string name="media_smb_shares">DOSARE REȚEA DE ACASĂ</string>
+    <string name="media_items_count">articole %1$d</string>
+    <string name="media_empty_folder">Nu există încă videoclipuri sau melodii care pot fi redate în acest dosar.</string>
+    <string name="media_select_source_hint">Conectați o unitate USB, conectați un folder de acasă sau alegeți un fișier local pentru redare.</string>
+    <string name="media_player_now_playing">ACUM SE JOACĂ</string>
+    <string name="media_player_error_title">Eroare de redare</string>
+    <string name="media_player_buffering">Se încarcă…</string>
+    <string name="media_player_tracks">Audio și subtitrări</string>
+    <string name="media_player_subtitles_heading">SUBTITRĂRI</string>
+    <string name="media_player_subtitles_off">Subtitrări dezactivate</string>
+    <string name="media_player_audio_heading">PISTE AUDIO</string>
+    <string name="media_player_track_number">Track %1$d</string>
+    <string name="media_player_close">Închide</string>
+    <string name="media_player_retry">Reîncercați</string>
+    <string name="media_smb_dialog_title">Conectați folderul de rețea de domiciliu</string>
+    <string name="media_smb_dialog_desc">Redați în flux filme și muzică de pe un computer de acasă sau NAS peste Wi-Fi. Parola rămâne criptată pe acest televizor.</string>
+    <string name="media_smb_field_name">Nume prietenos (opțional, de exemplu, PC din camera de zi)</string>
+    <string name="media_smb_field_host">Adresa IP a computerului (de exemplu, 192.168.1.50)</string>
+    <string name="media_smb_field_share">Numele folderului partajat (de exemplu, Filme)</string>
+    <string name="media_smb_field_port">Port (de obicei 445)</string>
+    <string name="media_smb_field_user">Nume de utilizator (lasa necompletat pentru invitat)</string>
+    <string name="media_smb_field_pass">Parola (lasati necompletat pentru invitat)</string>
+    <string name="media_smb_validation_host">Vă rugăm să introduceți adresa IP completă sau numele computerului.</string>
+    <string name="media_smb_validation_share">Introduceți numele folderului partajat.</string>
+    <string name="media_cancel">Anulează</string>
+    <string name="media_connect_save">Conectați-vă și salvați</string>
+    <string name="media_err_folder_open">Nu s-a putut deschide acest folder. Încercați Alegeți un videoclip sau un cântec din stânga.</string>
+    <string name="media_err_smb_auth">Conectarea nu a reușit. Verificați numele de utilizator și parola pentru acest folder partajat.</string>
+    <string name="media_err_smb_reach">Nu s-a putut ajunge la computer sau la NAS. Asigurați-vă că este pornit și pe același Wi-Fi.</string>
+    <string name="media_err_smb_share">Dosarul partajat nu a fost găsit. Verificați de două ori numele folderului.</string>
+    <string name="media_err_smb_generic">Nu s-a putut conecta la folderul de rețea. Verificați adresa IP, numele folderului și Wi-Fi.</string>
+    <string name="media_usb_drive_format">Unitate USB (%1$s)</string>
+    <string name="media_internal_storage">Stocare internă</string>
+    <string name="media_folder_movies">Filme</string>
+    <string name="media_folder_downloads">Descărcări</string>
+</resources>

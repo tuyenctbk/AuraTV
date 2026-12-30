@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Hub multimediale locale</string>
+    <string name="media_hub_subtitle">Riproduci video e musica dalle unità USB o dalla tua rete domestica</string>
+    <string name="media_continue_watching">CONTINUA A GUARDARE</string>
+    <string name="media_sources_heading">FONTI MEDIALI</string>
+    <string name="media_pick_local_file">Scegli un video o una canzone...</string>
+    <string name="media_pick_local_file_sub">Video, film e musica (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Collega il PC di casa / NAS</string>
+    <string name="media_usb_volumes">USB E ARCHIVIAZIONE TV</string>
+    <string name="media_smb_shares">CARTELLE DELLA RETE DOMESTICA</string>
+    <string name="media_items_count">Articoli %1$d</string>
+    <string name="media_empty_folder">Nessun video o brano riproducibile ancora in questa cartella.</string>
+    <string name="media_select_source_hint">Collega un\'unità USB, collega una cartella del PC di casa o scegli un file locale da riprodurre.</string>
+    <string name="media_player_now_playing">ORA GIOCANDO</string>
+    <string name="media_player_error_title">Errore di riproduzione</string>
+    <string name="media_player_buffering">Caricamento…</string>
+    <string name="media_player_tracks">Audio e sottotitoli</string>
+    <string name="media_player_subtitles_heading">SOTTOTITOLI</string>
+    <string name="media_player_subtitles_off">Sottotitoli disattivati</string>
+    <string name="media_player_audio_heading">TRACCE AUDIO</string>
+    <string name="media_player_track_number">Traccia %1$d</string>
+    <string name="media_player_close">Chiudi</string>
+    <string name="media_player_retry">Riprova</string>
+    <string name="media_smb_dialog_title">Connetti la cartella della rete domestica</string>
+    <string name="media_smb_dialog_desc">Riproduci in streaming film e musica da un PC di casa o da NAS su Wi-Fi. La password rimane crittografata su questo televisore.</string>
+    <string name="media_smb_field_name">Nome descrittivo (facoltativo, ad esempio PC del soggiorno)</string>
+    <string name="media_smb_field_host">Indirizzo IP del computer (es. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Nome della cartella condivisa (ad es. Film)</string>
+    <string name="media_smb_field_port">Porto (solitamente 445)</string>
+    <string name="media_smb_field_user">Nome utente (lascia vuoto per Ospite)</string>
+    <string name="media_smb_field_pass">Password (lascia vuoto per Guest)</string>
+    <string name="media_smb_validation_host">Inserisci l\'indirizzo IP completo o il nome del computer.</string>
+    <string name="media_smb_validation_share">Inserisci il nome della cartella condivisa.</string>
+    <string name="media_cancel">Annulla</string>
+    <string name="media_connect_save">Connetti e salva</string>
+    <string name="media_err_folder_open">Impossibile aprire questa cartella. Prova a scegliere un video o una canzone a sinistra.</string>
+    <string name="media_err_smb_auth">Accesso non riuscito. Controlla il tuo nome utente e la tua password per questa cartella condivisa.</string>
+    <string name="media_err_smb_reach">Impossibile raggiungere il computer o NAS. Assicurati che sia acceso e sullo stesso Wi-Fi.</string>
+    <string name="media_err_smb_share">Cartella condivisa non trovata. Ricontrolla il nome della cartella.</string>
+    <string name="media_err_smb_generic">Impossibile connettersi alla cartella di rete. Controllare l\'indirizzo IP, il nome della cartella e Wi-Fi.</string>
+    <string name="media_usb_drive_format">USB Trasmissione (%1$s)</string>
+    <string name="media_internal_storage">Archiviazione interna</string>
+    <string name="media_folder_movies">Film</string>
+    <string name="media_folder_downloads">Download</string>
+</resources>

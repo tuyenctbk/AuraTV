@@ -83,14 +83,14 @@
     <string name="transparency_title">إشعار الوصول للتطبيقات</string>
     <string name="transparency_desc">يعرض Aura TV تطبيقات التلفزيون والهاتف المثبتة محلياً لتتمكن من تشغيلها وتنظيمها.\n\nAura TV خالٍ من الإعلانات ويحترم خصوصيتك. تبقى قائمتك وإعداداتك على جهازك فقط.</string>
     <string name="transparency_accept">متابعة</string>
-    <string name="onboarding_welcome_title">مرحبا بكم في تلفزيون أورا</string>
-    <string name="onboarding_welcome_desc">مشغل Android TV سريع للغاية وبسيط مصمم للتنقل بسهولة والتخصيص العميق والجماليات النظيفة.</string>
-    <string name="onboarding_cats_title">فئات التطبيقات الذكية</string>
-    <string name="onboarding_oled_title">حماية OLED من الاحتراق</string>
+    <string name="onboarding_welcome_title">مرحبا بكم في Aura TV</string>
+    <string name="onboarding_welcome_desc">شاشة تلفزيون ذكية رئيسية سريعة ومجانية وخالية من الإعلانات بنسبة 100% - مع ميزة Ambient Art وأصوات مريحة ومشغل وسائط محلي مدمج.</string>
+    <string name="onboarding_cats_title">كل شيء مدمج • مجاني دائمًا</string>
+    <string name="onboarding_oled_title">العناية بالشاشة والخصوصية</string>
     <string name="onboarding_step_badge">الخطوة %1$d من 3</string>
     <string name="onboarding_skip">تخطي</string>
-    <string name="onboarding_cats_v2_desc">رتّب التطبيقات في مجلدات وثبّت المفضلة وأضف اختصارات الويب وأعد الترتيب بجهاز التحكم.</string>
-    <string name="onboarding_oled_v2_desc">احمِ شاشات OLED بشاشة التوقف وجدول التعتيم الليلي واقفل التطبيقات الخاصة في الخزنة.</string>
+    <string name="onboarding_cats_v2_desc">قم بالتبديل بين علامات التبويب في أي وقت بين تطبيقات التلفزيون، و4K Ambient Wall (الطقس ورحلات الطيران والأخبار)، وLo-Fi Sound Lounge، وUSB / Home Network Media Player.</string>
+    <string name="onboarding_oled_v2_desc">قم بحماية شاشة التلفزيون الخاصة بك باستخدام شاشة التوقف Ambient Wall، ووضع إيقاف تشغيل الشاشة باللون الأسود الحقيقي، وNight Dim، والمخزن الخاص المقفل بـ PIN.</string>
     <string name="hotkey_dialog_title">مفتاح الخريطة السريع: %1$s</string>
     <string name="hotkey_dialog_desc">اضغط على مفتاح الرقم البعيد (0-9) الموجود على المشغل لتشغيل هذا التطبيق على الفور.</string>
     <string name="category_dialog_title">الفئة الديناميكية: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">يخفت الشاشة بمرشح دافئ خلال المساء</string>
     <string name="night_dim_schedule_label">الجدول المسائي</string>
     <string name="night_dim_badge">ليلي</string>
-
     <string name="onboarding_local_privacy_note">خالٍ من الإعلانات وخاص — تبقى تطبيقاتك محليًا على تلفازك.</string>
     <string name="quick_panel_title">اللوحة السريعة</string>
     <string name="quick_panel_layout">التخطيط</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">إعادة الترتيب في الرئيسية</string>
     <string name="reorder_mode_start_desc">استخدم أسهم D-Pad يمين/يسار مباشرة على البطاقات</string>
     <string name="reorder_mode_banner_hint">وضع الترتيب: استخدم أسهم D-Pad يمين/يسار • اضغط OK أو رجوع للإنهاء</string>
+    <string name="loading_tv_apps">جارٍ تحميل تطبيقات التلفزيون…</string>
+    <string name="screensaver_style_ambient_deck">الجدار المحيط</string>
+    <string name="hub_tab_home">الصفحة الرئيسية</string>
+    <string name="hub_tab_ambient">المحيطة</string>
+    <string name="hub_tab_lounge">صالة</string>
+    <string name="hub_tab_media">وسائل الإعلام</string>
+    <string name="hub_free_badge">100% مجاني وخالي من الإعلانات</string>
+    <string name="soloprono_shelf_title">المزيد من SoloProno</string>
+    <string name="soloprono_shelf_subtitle">تطبيقات تلفزيونية مصاحبة مجانية</string>
+    <string name="soloprono_shelf_toggle_title">عرض المزيد من SoloProno</string>
+    <string name="soloprono_shelf_toggle_desc">قم بعرض صف تطبيق التلفزيون المصاحب الدقيق أسفل الصفحة الرئيسية</string>
+    <string name="media_cache_cap_title">الحد الأقصى لذاكرة التخزين المؤقت للأصول عند الطلب</string>
+    <string name="media_cache_cap_usage_format">استخدام %1$.1f MB من غطاء %2$d MB (صور وخلفيات 4K)</string>
+    <string name="splash_tagline">SMART TV HUB • مجاني 100% وخالي من الإعلانات</string>
+    <string name="onboarding_pillar_ambient">الجدار المحيط</string>
+    <string name="onboarding_pillar_lounge">صالة Lo-Fi</string>
+    <string name="onboarding_pillar_media">مركز الوسائط</string>
+    <string name="soloprono_open_badge">مفتوح</string>
+    <string name="soloprono_free_badge">مجاني</string>
+    <string name="soloprono_dpad_arcade_desc">ألعاب تلفزيونية صغيرة قديمة مصممة لأجهزة التحكم عن بعد D-pad</string>
+    <string name="soloprono_horizon_tv_desc">بث الطقس على مدار الساعة طوال أيام الأسبوع ورادار دوبلر المباشر</string>
+    <string name="soloprono_retrotoon_tv_desc">الرسوم الكاريكاتورية الكلاسيكية ذات الملكية العامة على تلفزيون Leanback</string>
 </resources>

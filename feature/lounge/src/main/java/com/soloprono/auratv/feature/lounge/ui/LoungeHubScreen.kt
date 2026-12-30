@@ -109,7 +109,7 @@ fun LoungeHubScreen(
                             .data(backdrop.imageUrl)
                             .crossfade(!reduceMotion)
                             .build(),
-                        contentDescription = backdrop.title,
+                        contentDescription = stringResource(backdrop.titleRes),
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .fillMaxSize()
@@ -179,7 +179,13 @@ fun LoungeHubScreen(
                         if (uiState.timerRemainingSeconds > 0) {
                             val mins = uiState.timerRemainingSeconds / 60
                             val secs = uiState.timerRemainingSeconds % 60
-                            val tag = if (uiState.timerMode.isSleepTimer) "SLEEP" else if (uiState.isBreakPhase) "BREAK" else "FOCUS"
+                            val tag = stringResource(
+                                when {
+                                    uiState.timerMode.isSleepTimer -> R.string.lounge_tag_sleep
+                                    uiState.isBreakPhase -> R.string.lounge_tag_break
+                                    else -> R.string.lounge_tag_focus
+                                }
+                            )
                             Text(
                                 text = String.format(Locale.getDefault(), "%s %02d:%02d", tag, mins, secs),
                                 color = Color.Black,
@@ -290,7 +296,7 @@ fun LoungeHubScreen(
                                     .testTag("lounge_preset_${preset.id}")
                             ) {
                                 Text(
-                                    text = preset.name,
+                                    text = stringResource(preset.nameRes),
                                     color = if (selected) accentColor else AuraPalette.TextPrimary,
                                     fontSize = 12.sp,
                                     fontWeight = FontWeight.Bold
@@ -338,7 +344,7 @@ fun LoungeHubScreen(
                                     .padding(horizontal = 11.dp, vertical = 7.dp)
                             ) {
                                 Text(
-                                    text = mode.label,
+                                    text = stringResource(mode.labelRes),
                                     color = if (selected) accentColor else AuraPalette.TextPrimary,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold
@@ -382,7 +388,7 @@ fun LoungeHubScreen(
                                     .padding(horizontal = 11.dp, vertical = 7.dp)
                             ) {
                                 Text(
-                                    text = bd.title,
+                                    text = stringResource(bd.titleRes),
                                     color = if (selected) Color(bd.accentHex) else AuraPalette.TextPrimary,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.SemiBold
@@ -393,16 +399,16 @@ fun LoungeHubScreen(
                 }
             }
 
-            // RIGHT COLUMN: 6-Stem D-Pad Sound Mixer
+            // RIGHT COLUMN: 6-Stem D-Pad Sound Mixer (compactly sized so all 6 stems fit above the fold on 1080p)
             Column(
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier
                     .weight(1.1f)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(18.dp))
                     .background(AuraPalette.GlassOverlay)
                     .border(1.dp, AuraPalette.GlassBorder, RoundedCornerShape(18.dp))
-                    .padding(18.dp)
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
                     .verticalScroll(rememberScrollState())
             ) {
                 Row(
@@ -526,9 +532,10 @@ private fun StemMixerRow(
                 } else false
             }
             .clickable { onToggleMute() }
-            .padding(horizontal = 14.dp, vertical = 10.dp)
+            .padding(horizontal = 12.dp, vertical = 7.dp)
             .testTag("lounge_stem_${stem.id}")
     ) {
+        val stemLabel = stringResource(stem.labelRes)
         Column(modifier = Modifier.weight(1f)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -536,26 +543,26 @@ private fun StemMixerRow(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stem.label,
+                    text = stemLabel,
                     color = if (pct > 0) AuraPalette.TextPrimary else AuraPalette.TextSecondary,
-                    fontSize = 13.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = if (pct > 0) "$pct%" else "OFF",
+                    text = if (pct > 0) "$pct%" else stringResource(R.string.lounge_off),
                     color = if (pct > 0) accentColor else AuraPalette.TextMuted,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = FontFamily.Monospace
                 )
             }
-            Text(text = stem.subtitle, color = AuraPalette.TextMuted, fontSize = 10.sp)
-            Spacer(modifier = Modifier.height(6.dp))
+            Text(text = stringResource(stem.subtitleRes), color = AuraPalette.TextMuted, fontSize = 10.sp)
+            Spacer(modifier = Modifier.height(4.dp))
             // Visual progress bar
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(6.dp)
+                    .height(5.dp)
                     .clip(RoundedCornerShape(3.dp))
                     .background(Color.White.copy(alpha = 0.1f))
             ) {
@@ -569,29 +576,29 @@ private fun StemMixerRow(
             }
         }
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(10.dp))
 
         // Touch/click step buttons for non-D-pad or quick adjustments
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(28.dp)
+                .size(26.dp)
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.1f))
                 .clickable { onStep(-0.15f) }
         ) {
-            Icon(Icons.Default.Remove, contentDescription = "Decrease ${stem.label}", tint = AuraPalette.TextPrimary, modifier = Modifier.size(15.dp))
+            Icon(Icons.Default.Remove, contentDescription = stemLabel, tint = AuraPalette.TextPrimary, modifier = Modifier.size(14.dp))
         }
         Spacer(modifier = Modifier.width(6.dp))
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier
-                .size(28.dp)
+                .size(26.dp)
                 .clip(CircleShape)
                 .background(accentColor.copy(alpha = 0.25f))
                 .clickable { onStep(0.15f) }
         ) {
-            Icon(Icons.Default.Add, contentDescription = "Increase ${stem.label}", tint = accentColor, modifier = Modifier.size(15.dp))
+            Icon(Icons.Default.Add, contentDescription = stemLabel, tint = accentColor, modifier = Modifier.size(14.dp))
         }
     }
 }

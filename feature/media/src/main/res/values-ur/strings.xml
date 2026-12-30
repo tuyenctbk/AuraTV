@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">مقامی میڈیا ہب</string>
+    <string name="media_hub_subtitle">USB ڈرائیوز یا اپنے ہوم نیٹ ورک سے ویڈیوز اور موسیقی چلائیں۔</string>
+    <string name="media_continue_watching">دیکھنا جاری رکھیں</string>
+    <string name="media_sources_heading">میڈیا ذرائع</string>
+    <string name="media_pick_local_file">کوئی ویڈیو یا گانا چنیں…</string>
+    <string name="media_pick_local_file_sub">ویڈیوز، فلمیں اور موسیقی (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">ہوم پی سی / NAS سے جڑیں۔</string>
+    <string name="media_usb_volumes">USB اور ٹی وی اسٹوریج</string>
+    <string name="media_smb_shares">ہوم نیٹ ورک کے فولڈرز</string>
+    <string name="media_items_count">%1$d آئٹمز</string>
+    <string name="media_empty_folder">اس فولڈر میں ابھی تک کوئی چلانے کے قابل ویڈیوز یا گانے نہیں ہیں۔</string>
+    <string name="media_select_source_hint">USB ڈرائیو میں پلگ ان کریں، ہوم پی سی فولڈر کو جوڑیں، یا چلانے کے لیے مقامی فائل چنیں۔</string>
+    <string name="media_player_now_playing">اب چل رہا ہے۔</string>
+    <string name="media_player_error_title">پلے بیک کی خرابی۔</string>
+    <string name="media_player_buffering">لوڈ ہو رہا ہے…</string>
+    <string name="media_player_tracks">آڈیو اور سب ٹائٹلز</string>
+    <string name="media_player_subtitles_heading">سب ٹائٹلز</string>
+    <string name="media_player_subtitles_off">سب ٹائٹلز آف</string>
+    <string name="media_player_audio_heading">آڈیو ٹریکس</string>
+    <string name="media_player_track_number">%1$d کو ٹریک کریں۔</string>
+    <string name="media_player_close">بند</string>
+    <string name="media_player_retry">دوبارہ کوشش کریں۔</string>
+    <string name="media_smb_dialog_title">ہوم نیٹ ورک فولڈر کو مربوط کریں۔</string>
+    <string name="media_smb_dialog_desc">ہوم پی سی یا NAS سے Wi-Fi پر فلمیں اور موسیقی سٹریم کریں۔ اس TV پر پاس ورڈ انکرپٹڈ رہتا ہے۔</string>
+    <string name="media_smb_field_name">دوستانہ نام (اختیاری، جیسے لونگ روم پی سی)</string>
+    <string name="media_smb_field_host">کمپیوٹر کا IP پتہ (مثلاً 192.168.1.50)</string>
+    <string name="media_smb_field_share">مشترکہ فولڈر کا نام (جیسے فلمیں)</string>
+    <string name="media_smb_field_port">پورٹ (عام طور پر 445)</string>
+    <string name="media_smb_field_user">صارف نام (مہمان کے لیے خالی چھوڑ دیں)</string>
+    <string name="media_smb_field_pass">پاس ورڈ (مہمان کے لیے خالی چھوڑ دیں)</string>
+    <string name="media_smb_validation_host">براہ کرم پورا IP پتہ یا کمپیوٹر کا نام درج کریں۔</string>
+    <string name="media_smb_validation_share">براہ کرم مشترکہ فولڈر کا نام درج کریں۔</string>
+    <string name="media_cancel">منسوخ کریں۔</string>
+    <string name="media_connect_save">جڑیں اور محفوظ کریں۔</string>
+    <string name="media_err_folder_open">یہ فولڈر نہیں کھول سکا۔ بائیں طرف ایک ویڈیو یا گانا چننے کی کوشش کریں۔</string>
+    <string name="media_err_smb_auth">سائن ان ناکام ہو گیا۔ اس مشترکہ فولڈر کے لیے اپنا صارف نام اور پاس ورڈ چیک کریں۔</string>
+    <string name="media_err_smb_reach">کمپیوٹر یا NAS تک نہیں پہنچ سکا۔ یقینی بنائیں کہ یہ ایک ہی Wi-Fi پر اور آن ہے۔</string>
+    <string name="media_err_smb_share">مشترکہ فولڈر نہیں ملا۔ فولڈر کا نام دو بار چیک کریں۔</string>
+    <string name="media_err_smb_generic">نیٹ ورک فولڈر سے منسلک نہیں ہو سکا۔ آئی پی ایڈریس، فولڈر کا نام، اور Wi-Fi چیک کریں۔</string>
+    <string name="media_usb_drive_format">USB Drive (%1$s)</string>
+    <string name="media_internal_storage">اندرونی اسٹوریج</string>
+    <string name="media_folder_movies">فلمیں</string>
+    <string name="media_folder_downloads">ڈاؤن لوڈز</string>
+</resources>

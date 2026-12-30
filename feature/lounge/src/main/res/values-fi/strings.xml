@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Focus Lounge</string>
+    <string name="lounge_subtitle">Rentouttavat taustaäänet • Toimii offline-tilassa, 100 % ilmaiseksi</string>
+    <string name="lounge_play">Pelaa Mix</string>
+    <string name="lounge_pause">Keskeytä sekoitus</string>
+    <string name="lounge_oled_blackout">Näyttö pois päältä</string>
+    <string name="lounge_oled_blackout_desc">Puhdas musta näyttö ja rentouttavat äänet jatkavat toistoa</string>
+    <string name="lounge_blackout_wake_hint">Ääniä toistetaan • Herätä näyttö painamalla mitä tahansa kaukosäätimen näppäintä</string>
+    <string name="lounge_blackout_idle_hint">Näyttö pois päältä • Paina mitä tahansa kaukosäätimen näppäintä herättääksesi</string>
+    <string name="lounge_presets_heading">NOPEAT TIEDOT</string>
+    <string name="lounge_mixer_heading">ÄÄNIMIKSERI • ◀ / ▶ SÄÄDETTÄVÄ</string>
+    <string name="lounge_backdrops_heading">TAUSTAKOHTAUS</string>
+    <string name="lounge_timers_heading">TARKENNUS- JA UNIAJASTIN</string>
+    <string name="lounge_off">POIS PÄÄLTÄ</string>
+    <string name="lounge_tag_sleep">NUKKU</string>
+    <string name="lounge_tag_break">BREAK</string>
+    <string name="lounge_tag_focus">FOCUS</string>
+    <string name="lounge_stem_rain">Keskiyön sade</string>
+    <string name="lounge_stem_rain_sub">Lempeä sade hiljaisella katolla</string>
+    <string name="lounge_stem_thunder">Kaukainen Ukkonen</string>
+    <string name="lounge_stem_thunder_sub">Pehmeä myrsky kaukaisuudessa</string>
+    <string name="lounge_stem_fire">Kodikas takka</string>
+    <string name="lounge_stem_fire_sub">Lämmin rätisevä puu ja hiillos</string>
+    <string name="lounge_stem_ocean">Valtameren aallot</string>
+    <string name="lounge_stem_ocean_sub">Hidas rauhoittuva rannikkovesi</string>
+    <string name="lounge_stem_cafe">Kahvilan tunnelma</string>
+    <string name="lounge_stem_cafe_sub">Kodikas matala kahvilahuoneen sävy</string>
+    <string name="lounge_stem_focus">Deep Focus Hum</string>
+    <string name="lounge_stem_focus_sub">Pehmeä rauhoittava sävy opiskeluun ja työhön</string>
+    <string name="lounge_preset_tokyo">Sateinen Tokio</string>
+    <string name="lounge_preset_cabin">Mökki Hearth</string>
+    <string name="lounge_preset_focus">Deep Focus</string>
+    <string name="lounge_preset_ocean">Keskiyön valtameri</string>
+    <string name="lounge_preset_study">Lo-Fi Tutkimus</string>
+    <string name="lounge_bg_velvet">Midnight Velvet (offline)</string>
+    <string name="lounge_bg_rain">Sateinen yö</string>
+    <string name="lounge_bg_cabin">Nordic Cabin Dusk</string>
+    <string name="lounge_bg_ocean">Kuutamoinen Tyynenmeren</string>
+    <string name="lounge_timer_off">Pois päältä</string>
+    <string name="lounge_timer_focus25">Tarkennus 25/5</string>
+    <string name="lounge_timer_deep50">Syvä 50/10</string>
+    <string name="lounge_timer_sleep15">Nukkua 15m</string>
+    <string name="lounge_timer_sleep30">Nukkua 30m</string>
+    <string name="lounge_timer_sleep60">Nukkua 60m</string>
+</resources>

@@ -83,14 +83,14 @@
     <string name="transparency_title">应用访问说明</string>
     <string name="transparency_desc">Aura TV 仅在设备本地读取已安装的 TV 和手机应用，以便启动与整理。\n\nAura TV 无广告且注重隐私，您的应用列表和设置始终保留在本地。</string>
     <string name="transparency_accept">继续</string>
-    <string name="onboarding_welcome_title">欢迎来到奥拉电视台</string>
-    <string name="onboarding_welcome_desc">一款闪电般的极简 Android TV 启动器，专为轻松导航、深度定制和简洁美观而设计。</string>
-    <string name="onboarding_cats_title">智能应用程序类别</string>
-    <string name="onboarding_oled_title">OLED 老化保护</string>
+    <string name="onboarding_welcome_title">欢迎来到Aura TV</string>
+    <string name="onboarding_welcome_desc">您的快速、100% 免费且无广告的智能电视主屏幕 — 内置氛围艺术、轻松的声音和本地媒体播放器。</string>
+    <string name="onboarding_cats_title">一切内置 • 始终免费</string>
+    <string name="onboarding_oled_title">屏幕保养和隐私</string>
     <string name="onboarding_step_badge">第 %1$d / 3 步</string>
     <string name="onboarding_skip">跳过</string>
-    <string name="onboarding_cats_v2_desc">按文件夹整理应用、置顶常用项目、添加网页快捷方式并用遥控器自由排序。</string>
-    <string name="onboarding_oled_v2_desc">使用屏保防止 OLED 烧屏，设置夜间调暗，并在保险箱中隐藏私密应用。</string>
+    <string name="onboarding_cats_v2_desc">随时在电视应用程序、4K Ambient Wall（天气、航班和新闻）、Lo-Fi Sound Lounge 和 USB / 家庭网络媒体播放器之间切换选项卡。</string>
+    <string name="onboarding_oled_v2_desc">使用 Ambient Wall 屏幕保护程序、纯黑屏幕关闭模式、Night Dim 和 PIN 锁定的私人保管库保护您的电视屏幕。</string>
     <string name="hotkey_dialog_title">地图热键：%1$s</string>
     <string name="hotkey_dialog_desc">按启动器上的远程数字键 (0-9) 可立即启动此应用程序。</string>
     <string name="category_dialog_title">动态类别：%1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">夜间以柔和暖色滤镜降低屏幕亮度</string>
     <string name="night_dim_schedule_label">夜间时段</string>
     <string name="night_dim_badge">夜间</string>
-
     <string name="onboarding_local_privacy_note">无广告且注重隐私 — 已安装应用信息仅保留在您的电视本地。</string>
     <string name="quick_panel_title">快捷控制面板</string>
     <string name="quick_panel_layout">布局</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">在主屏直接排序</string>
     <string name="reorder_mode_start_desc">直接在磁贴上使用方向键左/右移动位置</string>
     <string name="reorder_mode_banner_hint">排序模式: 使用方向键左/右移动应用 • 按确认或返回结束</string>
+    <string name="loading_tv_apps">正在加载您的电视应用程序...</string>
+    <string name="screensaver_style_ambient_deck">环境墙</string>
+    <string name="hub_tab_home">首页</string>
+    <string name="hub_tab_ambient">环境</string>
+    <string name="hub_tab_lounge">休息室</string>
+    <string name="hub_tab_media">媒体</string>
+    <string name="hub_free_badge">100% 免费且无广告</string>
+    <string name="soloprono_shelf_title">SoloProno 的更多内容</string>
+    <string name="soloprono_shelf_subtitle">免费配套电视应用程序</string>
+    <string name="soloprono_shelf_toggle_title">显示 SoloProno 的更多内容</string>
+    <string name="soloprono_shelf_toggle_desc">在主页底部显示微妙的配套电视应用程序行</string>
+    <string name="media_cache_cap_title">按需资产缓存上限</string>
+    <string name="media_cache_cap_usage_format">使用 %2$d MB 帽的 %1$.1f MB（4K 艺术和背景）</string>
+    <string name="splash_tagline">智能电视中心 • 100% 免费且无广告</string>
+    <string name="onboarding_pillar_ambient">环境墙</string>
+    <string name="onboarding_pillar_lounge">Lo-Fi 休息室</string>
+    <string name="onboarding_pillar_media">媒体中心</string>
+    <string name="soloprono_open_badge">开放</string>
+    <string name="soloprono_free_badge">免费</string>
+    <string name="soloprono_dpad_arcade_desc">专为 D-pad 遥控器打造的复古电视迷你游戏</string>
+    <string name="soloprono_horizon_tv_desc">24/7 广播天气和实时多普勒雷达</string>
+    <string name="soloprono_retrotoon_tv_desc">Leanback TV 上的经典公共领域动画片</string>
 </resources>

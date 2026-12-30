@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lounge_title">Lo-Fi &amp; Ruang Fokus</string>
+    <string name="lounge_subtitle">Suara latar yang menenangkan • Bekerja offline, 100% gratis</string>
+    <string name="lounge_play">Mainkan Campuran</string>
+    <string name="lounge_pause">Jeda Campuran</string>
+    <string name="lounge_oled_blackout">Layar Mati</string>
+    <string name="lounge_oled_blackout_desc">Layar hitam murni sambil bersantai, suara terus diputar</string>
+    <string name="lounge_blackout_wake_hint">Suara diputar • Tekan sembarang tombol jarak jauh untuk membangunkan layar</string>
+    <string name="lounge_blackout_idle_hint">Layar Mati • Tekan sembarang tombol jarak jauh untuk membangunkan</string>
+    <string name="lounge_presets_heading">SUASANA CEPAT</string>
+    <string name="lounge_mixer_heading">MIXER SUARA • ◀ / ▶ UNTUK MENYESUAIKAN</string>
+    <string name="lounge_backdrops_heading">Adegan LATAR BELAKANG</string>
+    <string name="lounge_timers_heading">FOKUS &amp; PENGATUR WAKTU TIDUR</string>
+    <string name="lounge_off">MATI</string>
+    <string name="lounge_tag_sleep">TIDUR</string>
+    <string name="lounge_tag_break">HANCURKAN</string>
+    <string name="lounge_tag_focus">FOKUS</string>
+    <string name="lounge_stem_rain">Hujan Tengah Malam</string>
+    <string name="lounge_stem_rain_sub">Hujan lembut di atap yang tenang</string>
+    <string name="lounge_stem_thunder">Guntur Jauh</string>
+    <string name="lounge_stem_thunder_sub">Badai bergulung lembut di kejauhan</string>
+    <string name="lounge_stem_fire">Perapian yang Nyaman</string>
+    <string name="lounge_stem_fire_sub">Kayu &amp; bara api yang hangat dan berderak</string>
+    <string name="lounge_stem_ocean">Gelombang Laut</string>
+    <string name="lounge_stem_ocean_sub">Gelombang pantai yang menenangkan dan lambat</string>
+    <string name="lounge_stem_cafe">Suasana Kafe</string>
+    <string name="lounge_stem_cafe_sub">Nada ruangan kedai kopi rendah yang nyaman</string>
+    <string name="lounge_stem_focus">Fokus Mendalam Hum</string>
+    <string name="lounge_stem_focus_sub">Nada lembut menenangkan untuk belajar &amp; bekerja</string>
+    <string name="lounge_preset_tokyo">Tokyo yang hujan</string>
+    <string name="lounge_preset_cabin">Perapian Kabin</string>
+    <string name="lounge_preset_focus">Fokus Mendalam</string>
+    <string name="lounge_preset_ocean">Samudera Tengah Malam</string>
+    <string name="lounge_preset_study">Studi Lo-Fi</string>
+    <string name="lounge_bg_velvet">Beludru Tengah Malam (Offline)</string>
+    <string name="lounge_bg_rain">Malam Hujan</string>
+    <string name="lounge_bg_cabin">Senja Kabin Nordik</string>
+    <string name="lounge_bg_ocean">Pasifik yang diterangi cahaya bulan</string>
+    <string name="lounge_timer_off">Mati</string>
+    <string name="lounge_timer_focus25">Fokus 25/5</string>
+    <string name="lounge_timer_deep50">Dalam 50/10</string>
+    <string name="lounge_timer_sleep15">Tidur 15m</string>
+    <string name="lounge_timer_sleep30">Tidur 30m</string>
+    <string name="lounge_timer_sleep60">Tidur 60m</string>
+</resources>

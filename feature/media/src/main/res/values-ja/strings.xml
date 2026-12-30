@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">ローカルメディアハブ</string>
+    <string name="media_hub_subtitle">USB ドライブまたはホーム ネットワークからビデオと音楽を再生</string>
+    <string name="media_continue_watching">視聴を続ける</string>
+    <string name="media_sources_heading">メディアソース</string>
+    <string name="media_pick_local_file">ビデオまたは曲を選択してください…</string>
+    <string name="media_pick_local_file_sub">ビデオ、映画、音楽 (MP4、MKV、MP3)</string>
+    <string name="media_add_smb_share">ホーム PC / NAS を接続</string>
+    <string name="media_usb_volumes">USB &amp; TV ストレージ</string>
+    <string name="media_smb_shares">ホームネットワークフォルダー</string>
+    <string name="media_items_count">%1$d アイテム</string>
+    <string name="media_empty_folder">このフォルダには再生可能なビデオや曲がまだありません。</string>
+    <string name="media_select_source_hint">USB ドライブを接続するか、自宅の PC フォルダーに接続するか、再生するローカル ファイルを選択します。</string>
+    <string name="media_player_now_playing">プレイ中</string>
+    <string name="media_player_error_title">再生エラー</string>
+    <string name="media_player_buffering">読み込み中…</string>
+    <string name="media_player_tracks">音声と字幕</string>
+    <string name="media_player_subtitles_heading">字幕</string>
+    <string name="media_player_subtitles_off">字幕オフ</string>
+    <string name="media_player_audio_heading">オーディオトラック</string>
+    <string name="media_player_track_number">トラック%1$d</string>
+    <string name="media_player_close">閉じる</string>
+    <string name="media_player_retry">再試行</string>
+    <string name="media_smb_dialog_title">ホームネットワークフォルダーに接続する</string>
+    <string name="media_smb_dialog_desc">自宅の PC または Wi-Fi 経由の NAS から映画や音楽をストリーミングします。このテレビではパスワードは暗号化されたままになります。</string>
+    <string name="media_smb_field_name">フレンドリ名 (オプション、例: リビングルーム PC)</string>
+    <string name="media_smb_field_host">コンピュータの IP アドレス (例: 192.168.1.50)</string>
+    <string name="media_smb_field_share">共有フォルダー名 (例: 映画)</string>
+    <string name="media_smb_field_port">ポート (通常は 445)</string>
+    <string name="media_smb_field_user">ユーザー名 (ゲストの場合は空白のままにします)</string>
+    <string name="media_smb_field_pass">パスワード（ゲスト用は空白のままにしてください）</string>
+    <string name="media_smb_validation_host">完全な IP アドレスまたはコンピュータ名を入力してください。</string>
+    <string name="media_smb_validation_share">共有フォルダー名を入力してください。</string>
+    <string name="media_cancel">キャンセル</string>
+    <string name="media_connect_save">接続して保存</string>
+    <string name="media_err_folder_open">このフォルダーを開けませんでした。左側でビデオまたは曲を選択してみてください。</string>
+    <string name="media_err_smb_auth">サインインに失敗しました。この共有フォルダーのユーザー名とパスワードを確認してください。</string>
+    <string name="media_err_smb_reach">コンピューターまたは NAS に到達できませんでした。電源がオンになっていて、同じ Wi-Fi 上にあることを確認してください。</string>
+    <string name="media_err_smb_share">共有フォルダーが見つかりません。フォルダー名を再確認してください。</string>
+    <string name="media_err_smb_generic">ネットワークフォルダーに接続できませんでした。 IPアドレス、フォルダ名、Wi-Fiを確認してください。</string>
+    <string name="media_usb_drive_format">USB ドライブ (%1$s)</string>
+    <string name="media_internal_storage">内部ストレージ</string>
+    <string name="media_folder_movies">映画</string>
+    <string name="media_folder_downloads">ダウンロード</string>
+</resources>

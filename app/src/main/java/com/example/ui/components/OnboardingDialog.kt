@@ -261,9 +261,9 @@ fun OnboardingDialog(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             listOf(
-                                Triple(Icons.Default.Landscape, "Ambient Wall", Color(0xFF38BDF8)),
-                                Triple(Icons.Default.GraphicEq, "Lo-Fi Lounge", Color(0xFFA78BFA)),
-                                Triple(Icons.Default.PermMedia, "Media Hub", Color(0xFF10B981))
+                                Triple(Icons.Default.Landscape, stringResource(R.string.onboarding_pillar_ambient), Color(0xFF38BDF8)),
+                                Triple(Icons.Default.GraphicEq, stringResource(R.string.onboarding_pillar_lounge), Color(0xFFA78BFA)),
+                                Triple(Icons.Default.PermMedia, stringResource(R.string.onboarding_pillar_media), Color(0xFF10B981))
                             ).forEach { (pillarIcon, pillarTitle, pillarColor) ->
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,

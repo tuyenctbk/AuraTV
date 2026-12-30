@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_hub_title">Miestne mediálne centrum</string>
+    <string name="media_hub_subtitle">Prehrávajte videá a hudbu z diskov USB alebo vašej domácej siete</string>
+    <string name="media_continue_watching">POKRAČOVAŤ V SLEDOVANÍ</string>
+    <string name="media_sources_heading">MEDIÁLNE ZDROJE</string>
+    <string name="media_pick_local_file">Vyberte video alebo skladbu…</string>
+    <string name="media_pick_local_file_sub">Videá, filmy a hudba (MP4, MKV, MP3)</string>
+    <string name="media_add_smb_share">Pripojte domáci počítač / NAS</string>
+    <string name="media_usb_volumes">USB a TV ÚLOŽISKO</string>
+    <string name="media_smb_shares">DOMÁCE SIEŤOVÉ ZLOŽKY</string>
+    <string name="media_items_count">položky %1$d</string>
+    <string name="media_empty_folder">V tomto priečinku zatiaľ nie sú žiadne prehrateľné videá ani skladby.</string>
+    <string name="media_select_source_hint">Zapojte jednotku USB, pripojte priečinok domáceho počítača alebo vyberte lokálny súbor na prehrávanie.</string>
+    <string name="media_player_now_playing">TERAZ SA HRÁ</string>
+    <string name="media_player_error_title">Chyba prehrávania</string>
+    <string name="media_player_buffering">Načítava sa...</string>
+    <string name="media_player_tracks">Zvuk a titulky</string>
+    <string name="media_player_subtitles_heading">TITULKY</string>
+    <string name="media_player_subtitles_off">Titulky sú vypnuté</string>
+    <string name="media_player_audio_heading">AUDIO SKLADBY</string>
+    <string name="media_player_track_number">Trať %1$d</string>
+    <string name="media_player_close">Zavrieť</string>
+    <string name="media_player_retry">Skúste to znova</string>
+    <string name="media_smb_dialog_title">Pripojte priečinok domácej siete</string>
+    <string name="media_smb_dialog_desc">Streamujte filmy a hudbu z domáceho počítača alebo NAS cez Wi-Fi. Heslo zostane na tomto televízore zašifrované.</string>
+    <string name="media_smb_field_name">Priateľský názov (voliteľné, napr. PC v obývačke)</string>
+    <string name="media_smb_field_host">Adresa IP počítača (napr. 192.168.1.50)</string>
+    <string name="media_smb_field_share">Názov zdieľaného priečinka (napr. filmy)</string>
+    <string name="media_smb_field_port">Port (zvyčajne 445)</string>
+    <string name="media_smb_field_user">Používateľské meno (pre hosťa nechajte prázdne)</string>
+    <string name="media_smb_field_pass">Heslo (pre hosťa nechajte prázdne)</string>
+    <string name="media_smb_validation_host">Zadajte úplnú IP adresu alebo názov počítača.</string>
+    <string name="media_smb_validation_share">Zadajte názov zdieľaného priečinka.</string>
+    <string name="media_cancel">Zrušiť</string>
+    <string name="media_connect_save">Pripojiť a uložiť</string>
+    <string name="media_err_folder_open">Tento priečinok sa nepodarilo otvoriť. Skúste Vybrať video alebo skladbu vľavo.</string>
+    <string name="media_err_smb_auth">Prihlásenie zlyhalo. Skontrolujte svoje používateľské meno a heslo pre tento zdieľaný priečinok.</string>
+    <string name="media_err_smb_reach">Nepodarilo sa spojiť s počítačom alebo NAS. Uistite sa, že je zapnutý a na rovnakom Wi-Fi.</string>
+    <string name="media_err_smb_share">Zdieľaný priečinok sa nenašiel. Dvakrát skontrolujte názov priečinka.</string>
+    <string name="media_err_smb_generic">Nepodarilo sa pripojiť k sieťovému priečinku. Skontrolujte IP adresu, názov priečinka a Wi-Fi.</string>
+    <string name="media_usb_drive_format">Pohon USB (%1$s)</string>
+    <string name="media_internal_storage">Interné úložisko</string>
+    <string name="media_folder_movies">Filmy</string>
+    <string name="media_folder_downloads">sťahovanie</string>
+</resources>

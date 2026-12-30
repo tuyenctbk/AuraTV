@@ -84,13 +84,13 @@
     <string name="transparency_desc">Aura TV quét cục bộ các ứng dụng TV và di động đã cài đặt để giúp bạn mở và sắp xếp dễ dàng.\n\nAura TV hoàn toàn không quảng cáo và riêng tư. Danh sách ứng dụng và cài đặt luôn nằm trên thiết bị của bạn.</string>
     <string name="transparency_accept">Tiếp tục</string>
     <string name="onboarding_welcome_title">Chào mừng đến với Aura TV</string>
-    <string name="onboarding_welcome_desc">Trình khởi chạy Android TV tối giản, nhanh như chớp được thiết kế để điều hướng dễ dàng, tùy chỉnh sâu và có tính thẩm mỹ rõ ràng.</string>
-    <string name="onboarding_cats_title">Danh mục ứng dụng thông minh</string>
-    <string name="onboarding_oled_title">Bảo vệ chống cháy OLED</string>
+    <string name="onboarding_welcome_desc">Màn hình chính TV thông minh nhanh, miễn phí 100% và không có quảng cáo của bạn — với Nghệ thuật xung quanh, Âm thanh thư giãn và Trình phát phương tiện cục bộ được tích hợp sẵn.</string>
+    <string name="onboarding_cats_title">Mọi thứ được tích hợp sẵn • Luôn miễn phí</string>
+    <string name="onboarding_oled_title">Chăm sóc màn hình &amp; quyền riêng tư</string>
     <string name="onboarding_step_badge">BƯỚC %1$d / 3</string>
     <string name="onboarding_skip">Bỏ qua</string>
-    <string name="onboarding_cats_v2_desc">Phân nhóm thư mục, ghim mục yêu thích, thêm lối tắt web và sắp xếp bằng remote.</string>
-    <string name="onboarding_oled_v2_desc">Bảo vệ màn hình OLED với trình bảo vệ, hẹn giờ làm tối ban đêm và khóa app riêng tư trong Két.</string>
+    <string name="onboarding_cats_v2_desc">Chuyển đổi tab bất cứ lúc nào giữa Ứng dụng TV, Tường xung quanh 4K (thời tiết, chuyến bay và tin tức), Phòng chờ âm thanh Lo-Fi và USB / Trình phát phương tiện mạng gia đình.</string>
+    <string name="onboarding_oled_v2_desc">Bảo vệ màn hình TV của bạn bằng trình bảo vệ màn hình Ambient Wall, chế độ Tắt màn hình màu đen thực, Night Dim và Vault riêng có khóa PIN.</string>
     <string name="hotkey_dialog_title">Phím nóng bản đồ: %1$s</string>
     <string name="hotkey_dialog_desc">Nhấn phím số từ xa (0-9) trên trình khởi chạy để khởi chạy ngay ứng dụng này.</string>
     <string name="category_dialog_title">Danh mục động: %1$s</string>
@@ -475,7 +475,6 @@
     <string name="night_dim_desc">Làm dịu màn hình với bộ lọc ấm vào buổi tối</string>
     <string name="night_dim_schedule_label">Lịch ban đêm</string>
     <string name="night_dim_badge">ĐÊM</string>
-
     <string name="onboarding_local_privacy_note">Không quảng cáo &amp; riêng tư — ứng dụng của bạn được lưu cục bộ trên TV.</string>
     <string name="quick_panel_title">Bảng điều khiển nhanh</string>
     <string name="quick_panel_layout">Bố cục</string>
@@ -506,4 +505,26 @@
     <string name="reorder_mode_start_option">Sắp xếp trực tiếp ở trang chủ</string>
     <string name="reorder_mode_start_desc">Dùng phím Trái/Phải D-Pad trực tiếp trên từng ô</string>
     <string name="reorder_mode_banner_hint">Chế độ sắp xếp: Dùng Trái/Phải D-Pad để di chuyển • OK hoặc Quay lại để xong</string>
+    <string name="loading_tv_apps">Đang tải ứng dụng TV của bạn…</string>
+    <string name="screensaver_style_ambient_deck">Tường xung quanh</string>
+    <string name="hub_tab_home">Trang chủ</string>
+    <string name="hub_tab_ambient">Môi trường xung quanh</string>
+    <string name="hub_tab_lounge">Phòng chờ</string>
+    <string name="hub_tab_media">Phương tiện truyền thông</string>
+    <string name="hub_free_badge">Miễn phí 100% &amp; Không có quảng cáo</string>
+    <string name="soloprono_shelf_title">Thêm từ SoloProno</string>
+    <string name="soloprono_shelf_subtitle">Ứng dụng truyền hình đồng hành miễn phí</string>
+    <string name="soloprono_shelf_toggle_title">Xem thêm từ SoloProno</string>
+    <string name="soloprono_shelf_toggle_desc">Hiển thị hàng ứng dụng TV đồng hành tinh tế ở cuối Trang chủ</string>
+    <string name="media_cache_cap_title">Giới hạn bộ nhớ đệm nội dung theo yêu cầu</string>
+    <string name="media_cache_cap_usage_format">Sử dụng nắp %1$.1f MB của %2$d MB (ảnh nền &amp; nghệ thuật 4K)</string>
+    <string name="splash_tagline">HUB TV THÔNG MINH • MIỄN PHÍ 100% &amp; KHÔNG CÓ QUẢNG CÁO</string>
+    <string name="onboarding_pillar_ambient">Tường xung quanh</string>
+    <string name="onboarding_pillar_lounge">Phòng chờ Lo-Fi</string>
+    <string name="onboarding_pillar_media">Trung tâm truyền thông</string>
+    <string name="soloprono_open_badge">MỞ</string>
+    <string name="soloprono_free_badge">MIỄN PHÍ</string>
+    <string name="soloprono_dpad_arcade_desc">Các trò chơi nhỏ trên TV cổ điển được xây dựng cho điều khiển từ xa D-pad</string>
+    <string name="soloprono_horizon_tv_desc">Thời tiết phát sóng 24/7 và radar Doppler trực tiếp</string>
+    <string name="soloprono_retrotoon_tv_desc">Phim hoạt hình thuộc phạm vi công cộng cổ điển trên Leanback TV</string>
 </resources>

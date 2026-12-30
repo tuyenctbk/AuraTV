@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">Screen Care</string>
     <string name="settings_tab_privacy">Privacy</string>
     <string name="settings_tab_storage">Storage</string>
+    <string name="screensaver_style_flip">Flip Clock</string>
+    <string name="screensaver_style_analog">Analog</string>
+    <string name="screensaver_style_pure_black">Purong Itim</string>
+    <string name="screensaver_custom_text_label">Teksto ng Screensaver</string>
+    <string name="screensaver_custom_text_placeholder">Custom na mensahe (hal. Sala)</string>
+    <string name="screensaver_preset_default">Default</string>
+    <string name="screensaver_preset_hidden">Nakatago</string>
+    <string name="screensaver_preset_living_room">Sala</string>
+    <string name="screensaver_preset_bedroom">Kwarto</string>
+    <string name="screensaver_preset_cinema">Home Cinema</string>
+    <string name="screensaver_brightness_label">Liwanag ng OLED</string>
+    <string name="screensaver_brightness_night">Gabi</string>
+    <string name="screensaver_brightness_dim">Madilim</string>
+    <string name="screensaver_brightness_balanced">Balanse</string>
+    <string name="screensaver_brightness_bright">Maliwanag</string>
+    <string name="screensaver_show_date_title">Ipakita ang Petsa</string>
+    <string name="screensaver_show_date_desc">Ipakita ang petsa sa ilalim ng orasan</string>
+    <string name="screensaver_auto_hide_hints_title">Itago ang Gabay</string>
+    <string name="screensaver_auto_hide_hints_desc">Kusang itago ang gabay pagkatapos ng 6 segundo</string>
 </resources>

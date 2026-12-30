@@ -226,4 +226,23 @@
     <string name="uninstall_failed_format">Desinstallimist ei saa alustada: %1$s</string>
     <string name="storage_free_format">%.1f GB vaba</string>
     <string name="storage_total_format">%.1f GB kokku</string>
+    <string name="screensaver_style_flip">Klappkell</string>
+    <string name="screensaver_style_analog">Analoog</string>
+    <string name="screensaver_style_pure_black">Puhas must</string>
+    <string name="screensaver_custom_text_label">Ekraanisäästja tekst</string>
+    <string name="screensaver_custom_text_placeholder">Kohandatud tekst (nt Elutuba)</string>
+    <string name="screensaver_preset_default">Vaikimisi</string>
+    <string name="screensaver_preset_hidden">Peidetud</string>
+    <string name="screensaver_preset_living_room">Elutuba</string>
+    <string name="screensaver_preset_bedroom">Magamistuba</string>
+    <string name="screensaver_preset_cinema">Kodukino</string>
+    <string name="screensaver_brightness_label">OLED heledus</string>
+    <string name="screensaver_brightness_night">Öö</string>
+    <string name="screensaver_brightness_dim">Hämar</string>
+    <string name="screensaver_brightness_balanced">Tasakaal.</string>
+    <string name="screensaver_brightness_bright">Ere</string>
+    <string name="screensaver_show_date_title">Kuva kuupäev</string>
+    <string name="screensaver_show_date_desc">Kuva praegune kuupäev kella all</string>
+    <string name="screensaver_auto_hide_hints_title">Peida vihje autom.</string>
+    <string name="screensaver_auto_hide_hints_desc">Hajuta alumine vihje 6 sekundi pärast</string>
 </resources>

@@ -183,4 +183,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">Флип часовник</string>
+    <string name="screensaver_style_analog">Аналоген</string>
+    <string name="screensaver_style_pure_black">Чисто црно</string>
+    <string name="screensaver_custom_text_label">Текст на скринсејвер</string>
+    <string name="screensaver_custom_text_placeholder">Прилагодена порака (пр. Дневна соба)</string>
+    <string name="screensaver_preset_default">Стандардно</string>
+    <string name="screensaver_preset_hidden">Скриено</string>
+    <string name="screensaver_preset_living_room">Дневна соба</string>
+    <string name="screensaver_preset_bedroom">Спална соба</string>
+    <string name="screensaver_preset_cinema">Домашно кино</string>
+    <string name="screensaver_brightness_label">OLED осветленост</string>
+    <string name="screensaver_brightness_night">Ноќ</string>
+    <string name="screensaver_brightness_dim">Пригушено</string>
+    <string name="screensaver_brightness_balanced">Балансирано</string>
+    <string name="screensaver_brightness_bright">Светло</string>
+    <string name="screensaver_show_date_title">Прикажи датум</string>
+    <string name="screensaver_show_date_desc">Прикажи тековен датум под часовникот</string>
+    <string name="screensaver_auto_hide_hints_title">Автоматски скриј совет</string>
+    <string name="screensaver_auto_hide_hints_desc">Скриј го долниот совет по 6 секунди</string>
 </resources>

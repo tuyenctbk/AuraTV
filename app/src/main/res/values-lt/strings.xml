@@ -183,4 +183,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">Atverčiamas</string>
+    <string name="screensaver_style_analog">Analoginis</string>
+    <string name="screensaver_style_pure_black">Gryna juoda</string>
+    <string name="screensaver_custom_text_label">Ekrano užsklandos tekstas</string>
+    <string name="screensaver_custom_text_placeholder">Pasirinktinis tekstas (pvz. Svetainė)</string>
+    <string name="screensaver_preset_default">Numatytasis</string>
+    <string name="screensaver_preset_hidden">Paslėptas</string>
+    <string name="screensaver_preset_living_room">Svetainė</string>
+    <string name="screensaver_preset_bedroom">Miegamasis</string>
+    <string name="screensaver_preset_cinema">Namų kinas</string>
+    <string name="screensaver_brightness_label">OLED ryškumas</string>
+    <string name="screensaver_brightness_night">Naktis</string>
+    <string name="screensaver_brightness_dim">Pritemdytas</string>
+    <string name="screensaver_brightness_balanced">Subalans.</string>
+    <string name="screensaver_brightness_bright">Ryškus</string>
+    <string name="screensaver_show_date_title">Rodyti datą</string>
+    <string name="screensaver_show_date_desc">Rodyti dabartinę datą po laikrodžiu</string>
+    <string name="screensaver_auto_hide_hints_title">Slėpti užuominą</string>
+    <string name="screensaver_auto_hide_hints_desc">Po 6 sekundžių paslėpti apatinę užuominą</string>
 </resources>

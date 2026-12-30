@@ -206,4 +206,23 @@
     <string name="settings_tab_ambient">Skjermpleie</string>
     <string name="settings_tab_privacy">Personvern</string>
     <string name="settings_tab_storage">Lagring</string>
+    <string name="screensaver_style_flip">Flippklokke</string>
+    <string name="screensaver_style_analog">Analog</string>
+    <string name="screensaver_style_pure_black">Helt svart</string>
+    <string name="screensaver_custom_text_label">Skjermsparertekst</string>
+    <string name="screensaver_custom_text_placeholder">Egen tekst (f.eks. Stue)</string>
+    <string name="screensaver_preset_default">Standard</string>
+    <string name="screensaver_preset_hidden">Skjult</string>
+    <string name="screensaver_preset_living_room">Stue</string>
+    <string name="screensaver_preset_bedroom">Soverom</string>
+    <string name="screensaver_preset_cinema">Hjemmekino</string>
+    <string name="screensaver_brightness_label">OLED-lysstyrke</string>
+    <string name="screensaver_brightness_night">Natt</string>
+    <string name="screensaver_brightness_dim">Dempet</string>
+    <string name="screensaver_brightness_balanced">Balansert</string>
+    <string name="screensaver_brightness_bright">Lys</string>
+    <string name="screensaver_show_date_title">Vis dato</string>
+    <string name="screensaver_show_date_desc">Vis dagens dato under klokken</string>
+    <string name="screensaver_auto_hide_hints_title">Skjul tips automatisk</string>
+    <string name="screensaver_auto_hide_hints_desc">Ton ut tipset etter 6 sekunder</string>
 </resources>

@@ -254,4 +254,23 @@
     <string name="settings_tab_ambient">Φροντίδα</string>
     <string name="settings_tab_privacy">Απόρρητο</string>
     <string name="settings_tab_storage">Αποθήκευση</string>
+    <string name="screensaver_style_flip">Ρολόι Flip</string>
+    <string name="screensaver_style_analog">Αναλογικό</string>
+    <string name="screensaver_style_pure_black">Καθαρό μαύρο</string>
+    <string name="screensaver_custom_text_label">Κείμενο προφύλαξης</string>
+    <string name="screensaver_custom_text_placeholder">Προσαρμοσμένο μήνυμα (π.χ. Σαλόνι)</string>
+    <string name="screensaver_preset_default">Προεπιλογή</string>
+    <string name="screensaver_preset_hidden">Κρυφό</string>
+    <string name="screensaver_preset_living_room">Σαλόνι</string>
+    <string name="screensaver_preset_bedroom">Υπνοδωμάτιο</string>
+    <string name="screensaver_preset_cinema">Home Cinema</string>
+    <string name="screensaver_brightness_label">Φωτεινότητα OLED</string>
+    <string name="screensaver_brightness_night">Νύχτα</string>
+    <string name="screensaver_brightness_dim">Χαμηλή</string>
+    <string name="screensaver_brightness_balanced">Ισορροπία</string>
+    <string name="screensaver_brightness_bright">Φωτεινό</string>
+    <string name="screensaver_show_date_title">Εμφάνιση ημερομηνίας</string>
+    <string name="screensaver_show_date_desc">Εμφάνιση τρέχουσας ημερομηνίας κάτω από το ρολόι</string>
+    <string name="screensaver_auto_hide_hints_title">Αυτόματη απόκρυψη</string>
+    <string name="screensaver_auto_hide_hints_desc">Εξαφάνιση υπόδειξης μετά από 6 δευτερόλεπτα</string>
 </resources>

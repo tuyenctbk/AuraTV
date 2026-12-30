@@ -575,8 +575,8 @@ private fun AddSmbShareDialog(
     onSave: (displayName: String, host: String, shareName: String, port: Int, username: String, password: String) -> Unit
 ) {
     var name by remember { mutableStateOf("") }
-    var host by remember { mutableStateOf("192.168.1.") }
-    var share by remember { mutableStateOf("Movies") }
+    var host by remember { mutableStateOf("") }
+    var share by remember { mutableStateOf("") }
     var port by remember { mutableStateOf("445") }
     var user by remember { mutableStateOf("") }
     var pass by remember { mutableStateOf("") }

@@ -9,7 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [AppEntity::class, UserSettingsEntity::class],
-    version = 12,
+    version = 13,
     exportSchema = false
 )
 abstract class GhostDatabase : RoomDatabase() {
@@ -74,6 +74,15 @@ abstract class GhostDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_12_13 = object : Migration(12, 13) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE user_settings ADD COLUMN screensaverCustomText TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE user_settings ADD COLUMN screensaverBrightness REAL NOT NULL DEFAULT 0.85")
+                db.execSQL("ALTER TABLE user_settings ADD COLUMN screensaverShowDate INTEGER NOT NULL DEFAULT 1")
+                db.execSQL("ALTER TABLE user_settings ADD COLUMN screensaverAutoHideHints INTEGER NOT NULL DEFAULT 1")
+            }
+        }
+
         internal val ALL_MIGRATIONS: Array<Migration> = arrayOf(
             MIGRATION_5_6,
             MIGRATION_6_7,
@@ -81,7 +90,8 @@ abstract class GhostDatabase : RoomDatabase() {
             MIGRATION_8_9,
             MIGRATION_9_10,
             MIGRATION_10_11,
-            MIGRATION_11_12
+            MIGRATION_11_12,
+            MIGRATION_12_13
         )
 
         fun getInstance(context: Context): GhostDatabase {

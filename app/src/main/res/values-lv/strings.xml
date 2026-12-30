@@ -185,4 +185,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">Pāršķiramais</string>
+    <string name="screensaver_style_analog">Analogais</string>
+    <string name="screensaver_style_pure_black">Tīri melns</string>
+    <string name="screensaver_custom_text_label">Ekrānsaudzētāja teksts</string>
+    <string name="screensaver_custom_text_placeholder">Pielāgots teksts (piem. Dzīvojamā istaba)</string>
+    <string name="screensaver_preset_default">Noklusējums</string>
+    <string name="screensaver_preset_hidden">Paslēpts</string>
+    <string name="screensaver_preset_living_room">Dzīvojamā istaba</string>
+    <string name="screensaver_preset_bedroom">Guļamistaba</string>
+    <string name="screensaver_preset_cinema">Mājas kino</string>
+    <string name="screensaver_brightness_label">OLED spilgtums</string>
+    <string name="screensaver_brightness_night">Nakts</string>
+    <string name="screensaver_brightness_dim">Blāvs</string>
+    <string name="screensaver_brightness_balanced">Līdzsvar.</string>
+    <string name="screensaver_brightness_bright">Spilgts</string>
+    <string name="screensaver_show_date_title">Rādīt datumu</string>
+    <string name="screensaver_show_date_desc">Rādīt pašreizējo datumu zem pulksteņa</string>
+    <string name="screensaver_auto_hide_hints_title">Slēpt norādi autom.</string>
+    <string name="screensaver_auto_hide_hints_desc">Paslēpt apakšējo norādi pēc 6 sekundēm</string>
 </resources>

@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">Bảo vệ</string>
     <string name="settings_tab_privacy">Riêng tư</string>
     <string name="settings_tab_storage">Lưu trữ</string>
+    <string name="screensaver_style_flip">Đồng hồ lật</string>
+    <string name="screensaver_style_analog">Đồng hồ kim</string>
+    <string name="screensaver_style_pure_black">Đen tuyền</string>
+    <string name="screensaver_custom_text_label">Chữ màn hình chờ</string>
+    <string name="screensaver_custom_text_placeholder">Lời nhắn tùy chỉnh (vd: Phòng khách)</string>
+    <string name="screensaver_preset_default">Mặc định</string>
+    <string name="screensaver_preset_hidden">Ẩn</string>
+    <string name="screensaver_preset_living_room">Phòng khách</string>
+    <string name="screensaver_preset_bedroom">Phòng ngủ</string>
+    <string name="screensaver_preset_cinema">Rạp tại gia</string>
+    <string name="screensaver_brightness_label">Độ sáng OLED</string>
+    <string name="screensaver_brightness_night">Ban đêm</string>
+    <string name="screensaver_brightness_dim">Dịu nhẹ</string>
+    <string name="screensaver_brightness_balanced">Cân bằng</string>
+    <string name="screensaver_brightness_bright">Sáng rõ</string>
+    <string name="screensaver_show_date_title">Hiện ngày tháng</string>
+    <string name="screensaver_show_date_desc">Hiển thị ngày bên dưới đồng hồ chờ</string>
+    <string name="screensaver_auto_hide_hints_title">Tự ẩn gợi ý đánh thức</string>
+    <string name="screensaver_auto_hide_hints_desc">Mờ dần gợi ý sau 6 giây cho gọn gàng</string>
 </resources>

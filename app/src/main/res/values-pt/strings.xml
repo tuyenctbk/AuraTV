@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">Cuidado</string>
     <string name="settings_tab_privacy">Privacidade</string>
     <string name="settings_tab_storage">Armazenamento</string>
+    <string name="screensaver_style_flip">Relógio Flip</string>
+    <string name="screensaver_style_analog">Analógico</string>
+    <string name="screensaver_style_pure_black">Preto puro</string>
+    <string name="screensaver_custom_text_label">Texto da proteção de ecrã</string>
+    <string name="screensaver_custom_text_placeholder">Mensagem personalizada (ex. Sala)</string>
+    <string name="screensaver_preset_default">Predefinido</string>
+    <string name="screensaver_preset_hidden">Oculto</string>
+    <string name="screensaver_preset_living_room">Sala</string>
+    <string name="screensaver_preset_bedroom">Quarto</string>
+    <string name="screensaver_preset_cinema">Cinema em casa</string>
+    <string name="screensaver_brightness_label">Brilho OLED</string>
+    <string name="screensaver_brightness_night">Noite</string>
+    <string name="screensaver_brightness_dim">Suave</string>
+    <string name="screensaver_brightness_balanced">Equilibrado</string>
+    <string name="screensaver_brightness_bright">Brilhante</string>
+    <string name="screensaver_show_date_title">Mostrar data</string>
+    <string name="screensaver_show_date_desc">Mostrar a data atual abaixo do relógio</string>
+    <string name="screensaver_auto_hide_hints_title">Ocultar dica ao acordar</string>
+    <string name="screensaver_auto_hide_hints_desc">Desvanecer a dica após 6 segundos</string>
 </resources>

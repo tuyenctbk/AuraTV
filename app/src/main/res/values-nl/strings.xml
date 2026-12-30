@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">Scherm</string>
     <string name="settings_tab_privacy">Privacy</string>
     <string name="settings_tab_storage">Opslag</string>
+    <string name="screensaver_style_flip">Flipklok</string>
+    <string name="screensaver_style_analog">Analoog</string>
+    <string name="screensaver_style_pure_black">Puur zwart</string>
+    <string name="screensaver_custom_text_label">Screensavertekst</string>
+    <string name="screensaver_custom_text_placeholder">Eigen bericht (bijv. Woonkamer)</string>
+    <string name="screensaver_preset_default">Standaard</string>
+    <string name="screensaver_preset_hidden">Verborgen</string>
+    <string name="screensaver_preset_living_room">Woonkamer</string>
+    <string name="screensaver_preset_bedroom">Slaapkamer</string>
+    <string name="screensaver_preset_cinema">Thuisbioscoop</string>
+    <string name="screensaver_brightness_label">OLED-helderheid</string>
+    <string name="screensaver_brightness_night">Nacht</string>
+    <string name="screensaver_brightness_dim">Gedimd</string>
+    <string name="screensaver_brightness_balanced">Gebalanceerd</string>
+    <string name="screensaver_brightness_bright">Helder</string>
+    <string name="screensaver_show_date_title">Datum tonen</string>
+    <string name="screensaver_show_date_desc">Huidige datum onder de klok weergeven</string>
+    <string name="screensaver_auto_hide_hints_title">Hint auto verbergen</string>
+    <string name="screensaver_auto_hide_hints_desc">Vervaag de onderste hint na 6 seconden</string>
 </resources>

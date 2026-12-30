@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">ถนอมจอ</string>
     <string name="settings_tab_privacy">ความเป็นส่วนตัว</string>
     <string name="settings_tab_storage">ที่เก็บข้อมูล</string>
+    <string name="screensaver_style_flip">นาฬิกาพลิก</string>
+    <string name="screensaver_style_analog">เข็มนาฬิกา</string>
+    <string name="screensaver_style_pure_black">ดำสนิท</string>
+    <string name="screensaver_custom_text_label">ข้อความพักหน้าจอ</string>
+    <string name="screensaver_custom_text_placeholder">ข้อความกำหนดเอง (เช่น ห้องนั่งเล่น)</string>
+    <string name="screensaver_preset_default">ค่าเริ่มต้น</string>
+    <string name="screensaver_preset_hidden">ซ่อน</string>
+    <string name="screensaver_preset_living_room">ห้องนั่งเล่น</string>
+    <string name="screensaver_preset_bedroom">ห้องนอน</string>
+    <string name="screensaver_preset_cinema">โฮมซีนีมา</string>
+    <string name="screensaver_brightness_label">ความสว่าง OLED</string>
+    <string name="screensaver_brightness_night">กลางคืน</string>
+    <string name="screensaver_brightness_dim">สลัว</string>
+    <string name="screensaver_brightness_balanced">สมดุล</string>
+    <string name="screensaver_brightness_bright">สว่าง</string>
+    <string name="screensaver_show_date_title">แสดงวันที่</string>
+    <string name="screensaver_show_date_desc">แสดงวันที่ปัจจุบันใต้เวลาพักหน้าจอ</string>
+    <string name="screensaver_auto_hide_hints_title">ซ่อนคำแนะนำอัตโนมัติ</string>
+    <string name="screensaver_auto_hide_hints_desc">จางคำแนะนำด้านล่างหลัง 6 วินาทีให้ดูสะอาดตา</string>
 </resources>

@@ -181,4 +181,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">ෆ්ලිප් ඔරලෝසුව</string>
+    <string name="screensaver_style_analog">ඇනලොග්</string>
+    <string name="screensaver_style_pure_black">තනි කළු</string>
+    <string name="screensaver_custom_text_label">තිර රක්ෂක පෙළ</string>
+    <string name="screensaver_custom_text_placeholder">අභිරුචි පණිවිඩය (උදා. සාලය)</string>
+    <string name="screensaver_preset_default">පෙරනිමි</string>
+    <string name="screensaver_preset_hidden">සැඟවූ</string>
+    <string name="screensaver_preset_living_room">සාලය</string>
+    <string name="screensaver_preset_bedroom">නිදන කාමරය</string>
+    <string name="screensaver_preset_cinema">හෝම් සිනමා</string>
+    <string name="screensaver_brightness_label">OLED දීප්තිය</string>
+    <string name="screensaver_brightness_night">රාත්‍රී</string>
+    <string name="screensaver_brightness_dim">අඳුරු</string>
+    <string name="screensaver_brightness_balanced">සමතුලිත</string>
+    <string name="screensaver_brightness_bright">දීප්තිමත්</string>
+    <string name="screensaver_show_date_title">දිනය පෙන්වන්න</string>
+    <string name="screensaver_show_date_desc">ඔරලෝසුව යටින් වත්මන් දිනය පෙන්වන්න</string>
+    <string name="screensaver_auto_hide_hints_title">ඉඟිය ස්වයංක්‍රීයව සඟවන්න</string>
+    <string name="screensaver_auto_hide_hints_desc">තත්පර 6 කට පසු පහළ ඉඟිය මැකී යන්න</string>
 </resources>

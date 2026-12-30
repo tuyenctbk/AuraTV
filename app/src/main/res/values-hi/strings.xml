@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">स्क्रीन केयर</string>
     <string name="settings_tab_privacy">गोपनीयता</string>
     <string name="settings_tab_storage">स्टोरेज</string>
+    <string name="screensaver_style_flip">फ्लिप घड़ी</string>
+    <string name="screensaver_style_analog">एनालॉग</string>
+    <string name="screensaver_style_pure_black">शुद्ध काला</string>
+    <string name="screensaver_custom_text_label">स्क्रीनसेवर टेक्स्ट</string>
+    <string name="screensaver_custom_text_placeholder">कस्टम संदेश (जैसे: लिविंग रूम)</string>
+    <string name="screensaver_preset_default">डिफ़ॉल्ट</string>
+    <string name="screensaver_preset_hidden">छिपा हुआ</string>
+    <string name="screensaver_preset_living_room">लिविंग रूम</string>
+    <string name="screensaver_preset_bedroom">बेडरूम</string>
+    <string name="screensaver_preset_cinema">होम सिनेमा</string>
+    <string name="screensaver_brightness_label">OLED चमक</string>
+    <string name="screensaver_brightness_night">रात</string>
+    <string name="screensaver_brightness_dim">हल्का</string>
+    <string name="screensaver_brightness_balanced">संतुलित</string>
+    <string name="screensaver_brightness_bright">उज्ज्वल</string>
+    <string name="screensaver_show_date_title">दिनांक दिखाएं</string>
+    <string name="screensaver_show_date_desc">स्क्रीनसेवर घड़ी के नीचे वर्तमान दिनांक दिखाएं</string>
+    <string name="screensaver_auto_hide_hints_title">संकेत स्वतः छिपाएं</string>
+    <string name="screensaver_auto_hide_hints_desc">साफ दृश्य के लिए 6 सेकंड बाद नीचे का संकेत हटाएं</string>
 </resources>

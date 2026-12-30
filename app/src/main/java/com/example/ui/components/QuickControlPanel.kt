@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
 import com.example.ui.theme.TvSurfaceVariant
+import com.soloprono.auratv.core.designsystem.tvButtonFocus
 
 private data class QuickTileSpec(
     val id: String,
@@ -463,13 +464,7 @@ private fun QuickControlTileItem(
     modifier: Modifier = Modifier
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    FocusClickSoundObserver(isFocused)
 
-    val scale by animateFloatAsState(
-        targetValue = if (isFocused && !reduceMotion) 1.06f else 1f,
-        animationSpec = spring(dampingRatio = 0.68f, stiffness = 420f),
-        label = "quickTileScale"
-    )
     val bgColor by animateColorAsState(
         targetValue = when {
             isFocused -> Color.White
@@ -479,25 +474,38 @@ private fun QuickControlTileItem(
         animationSpec = tween(durationMillis = if (reduceMotion) 0 else 140),
         label = "quickTileBg"
     )
-    val borderColor by animateColorAsState(
+    val titleColor by animateColorAsState(
+        targetValue = if (isFocused) Color.Black else Color.White,
+        animationSpec = tween(durationMillis = if (reduceMotion) 0 else 140),
+        label = "quickTileTitle"
+    )
+    val statusColor by animateColorAsState(
         targetValue = when {
-            isFocused -> accentColor
-            tile.isActive -> accentColor.copy(alpha = 0.7f)
-            else -> Color.White.copy(alpha = 0.12f)
+            isFocused -> Color.Black.copy(alpha = 0.72f)
+            tile.isActive -> accentColor
+            else -> Color.White.copy(alpha = 0.58f)
         },
         animationSpec = tween(durationMillis = if (reduceMotion) 0 else 140),
-        label = "quickTileBorder"
+        label = "quickTileStatus"
     )
 
     Row(
         modifier = modifier
-            .scale(scale)
             .minimumInteractiveComponentSize()
             .width(136.dp)
             .height(56.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .tvButtonFocus(
+                isFocused = isFocused,
+                shape = RoundedCornerShape(14.dp),
+                glowColor = accentColor,
+                focusedBorderColor = accentColor,
+                unfocusedBorderColor = if (tile.isActive) accentColor.copy(alpha = 0.7f) else Color.White.copy(alpha = 0.12f),
+                focusedScale = 1.06f,
+                borderWidth = 2.dp,
+                elevation = 10.dp,
+                reduceMotion = reduceMotion
+            )
             .background(bgColor)
-            .border(if (isFocused) 2.dp else 1.dp, borderColor, RoundedCornerShape(14.dp))
             .onFocusChanged { isFocused = it.isFocused }
             .focusable()
             .clickable { tile.onClick() }
@@ -535,7 +543,7 @@ private fun QuickControlTileItem(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = tile.title,
-                color = if (isFocused) Color.Black else Color.White,
+                color = titleColor,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -543,11 +551,7 @@ private fun QuickControlTileItem(
             )
             Text(
                 text = tile.statusText,
-                color = when {
-                    isFocused -> Color.Black.copy(alpha = 0.72f)
-                    tile.isActive -> accentColor
-                    else -> Color.White.copy(alpha = 0.58f)
-                },
+                color = statusColor,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,

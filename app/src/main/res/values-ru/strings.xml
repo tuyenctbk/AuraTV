@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">Защита</string>
     <string name="settings_tab_privacy">Приватность</string>
     <string name="settings_tab_storage">Память</string>
+    <string name="screensaver_style_flip">Перекидные</string>
+    <string name="screensaver_style_analog">Аналоговые</string>
+    <string name="screensaver_style_pure_black">Чистый чёрный</string>
+    <string name="screensaver_custom_text_label">Текст заставки</string>
+    <string name="screensaver_custom_text_placeholder">Свой текст (напр. Гостиная)</string>
+    <string name="screensaver_preset_default">По умолчанию</string>
+    <string name="screensaver_preset_hidden">Скрыто</string>
+    <string name="screensaver_preset_living_room">Гостиная</string>
+    <string name="screensaver_preset_bedroom">Спальня</string>
+    <string name="screensaver_preset_cinema">Домашний кинотеатр</string>
+    <string name="screensaver_brightness_label">Яркость OLED</string>
+    <string name="screensaver_brightness_night">Ночь</string>
+    <string name="screensaver_brightness_dim">Приглуш.</string>
+    <string name="screensaver_brightness_balanced">Баланс</string>
+    <string name="screensaver_brightness_bright">Ярко</string>
+    <string name="screensaver_show_date_title">Показывать дату</string>
+    <string name="screensaver_show_date_desc">Отображать текущую дату под часами</string>
+    <string name="screensaver_auto_hide_hints_title">Скрывать подсказку</string>
+    <string name="screensaver_auto_hide_hints_desc">Скрывать нижнюю подсказку через 6 секунд</string>
 </resources>

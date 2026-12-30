@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
+import com.soloprono.auratv.core.designsystem.tvButtonFocus
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -88,7 +89,11 @@ fun HubNavigationBar(
     onClickSleepTimer: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    var currentTimeText by remember { mutableStateOf("") }
+    var currentTimeText by remember(use24HourClock) {
+        mutableStateOf(
+            SimpleDateFormat(if (use24HourClock) "HH:mm" else "h:mm a", Locale.getDefault()).format(Date())
+        )
+    }
     val showClockHere = showClockWidget && selectedTab != AuraHubTab.AMBIENT
     if (showClockHere) {
         LaunchedEffect(use24HourClock) {
@@ -347,34 +352,31 @@ private fun TopBarIconButton(
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
-    FocusClickSoundObserver(isFocused)
-    val scale by animateFloatAsState(
-        targetValue = if (isFocused && !reduceMotion) 1.12f else 1f,
-        animationSpec = spring(dampingRatio = 0.65f, stiffness = 420f),
-        label = "topBarBtnScale"
+    val bg by animateColorAsState(
+        targetValue = when {
+            isFocused -> accentColor
+            isActive -> accentColor.copy(alpha = 0.24f)
+            else -> Color(0xB80A0E19)
+        },
+        animationSpec = tween(if (reduceMotion) 0 else 140),
+        label = "topBarBtnBg"
     )
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .size(36.dp)
-            .scale(scale)
-            .clip(CircleShape)
-            .background(
-                when {
-                    isFocused -> accentColor
-                    isActive -> accentColor.copy(alpha = 0.24f)
-                    else -> Color(0xB80A0E19)
-                }
+            .tvButtonFocus(
+                isFocused = isFocused,
+                shape = CircleShape,
+                glowColor = accentColor,
+                focusedBorderColor = Color.White,
+                unfocusedBorderColor = if (isActive) accentColor.copy(alpha = 0.65f) else Color.White.copy(alpha = 0.14f),
+                focusedScale = 1.12f,
+                borderWidth = 1.8.dp,
+                elevation = 10.dp,
+                reduceMotion = reduceMotion
             )
-            .border(
-                width = 1.dp,
-                color = when {
-                    isFocused -> Color.White
-                    isActive -> accentColor.copy(alpha = 0.65f)
-                    else -> Color.White.copy(alpha = 0.14f)
-                },
-                shape = CircleShape
-            )
+            .background(bg)
             .onFocusChanged { isFocused = it.isFocused }
             .focusable()
             .clickable { onClick() }

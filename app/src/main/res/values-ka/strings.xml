@@ -182,4 +182,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">ფლიპ საათი</string>
+    <string name="screensaver_style_analog">ანალოგური</string>
+    <string name="screensaver_style_pure_black">სუფთა შავი</string>
+    <string name="screensaver_custom_text_label">ეკრანმზოგის ტექსტი</string>
+    <string name="screensaver_custom_text_placeholder">მორგებული ტექსტი (მაგ. მისაღები)</string>
+    <string name="screensaver_preset_default">ნაგულისხმევი</string>
+    <string name="screensaver_preset_hidden">დამალული</string>
+    <string name="screensaver_preset_living_room">მისაღები</string>
+    <string name="screensaver_preset_bedroom">საძინებელი</string>
+    <string name="screensaver_preset_cinema">სახლის კინო</string>
+    <string name="screensaver_brightness_label">OLED სიკაშკაშე</string>
+    <string name="screensaver_brightness_night">ღამე</string>
+    <string name="screensaver_brightness_dim">მკრთალი</string>
+    <string name="screensaver_brightness_balanced">დაბალანს.</string>
+    <string name="screensaver_brightness_bright">კაშკაშა</string>
+    <string name="screensaver_show_date_title">თარიღის ჩვენება</string>
+    <string name="screensaver_show_date_desc">მიმდინარე თარიღის ჩვენება საათის ქვეშ</string>
+    <string name="screensaver_auto_hide_hints_title">მინიშნების დამალვა</string>
+    <string name="screensaver_auto_hide_hints_desc">ქვედა მინიშნების გაქრობა 6 წამის შემდეგ</string>
 </resources>

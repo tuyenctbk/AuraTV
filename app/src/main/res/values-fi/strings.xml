@@ -212,4 +212,23 @@
     <string name="settings_tab_ambient">Suojaus</string>
     <string name="settings_tab_privacy">Yksityisyys</string>
     <string name="settings_tab_storage">Tallennus</string>
+    <string name="screensaver_style_flip">Kääntökello</string>
+    <string name="screensaver_style_analog">Analoginen</string>
+    <string name="screensaver_style_pure_black">Täysin musta</string>
+    <string name="screensaver_custom_text_label">Näytönsäästäjän teksti</string>
+    <string name="screensaver_custom_text_placeholder">Oma viesti (esim. Olohuone)</string>
+    <string name="screensaver_preset_default">Oletus</string>
+    <string name="screensaver_preset_hidden">Piilotettu</string>
+    <string name="screensaver_preset_living_room">Olohuone</string>
+    <string name="screensaver_preset_bedroom">Makuuhuone</string>
+    <string name="screensaver_preset_cinema">Kotiteatteri</string>
+    <string name="screensaver_brightness_label">OLED-kirkkaus</string>
+    <string name="screensaver_brightness_night">Yö</string>
+    <string name="screensaver_brightness_dim">Himmeä</string>
+    <string name="screensaver_brightness_balanced">Tasapain.</string>
+    <string name="screensaver_brightness_bright">Kirkas</string>
+    <string name="screensaver_show_date_title">Näytä päivämäärä</string>
+    <string name="screensaver_show_date_desc">Näytä päivämäärä kellon alla</string>
+    <string name="screensaver_auto_hide_hints_title">Piilota vihje autom.</string>
+    <string name="screensaver_auto_hide_hints_desc">Häivytä alavihje 6 sekunnin kuluttua</string>
 </resources>

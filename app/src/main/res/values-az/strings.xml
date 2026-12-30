@@ -221,4 +221,23 @@
     <string name="uninstall_failed_format">Silinməyə başlamaq mümkün deyil: %1$s</string>
     <string name="storage_free_format">%.1f GB pulsuz</string>
     <string name="storage_total_format">Ümumi %.1f GB</string>
+    <string name="screensaver_style_flip">Flip saat</string>
+    <string name="screensaver_style_analog">Analoq</string>
+    <string name="screensaver_style_pure_black">Saf qara</string>
+    <string name="screensaver_custom_text_label">Ekran qoruyucu mətni</string>
+    <string name="screensaver_custom_text_placeholder">Fərdi mesaj (məs. Qonaq otağı)</string>
+    <string name="screensaver_preset_default">Defolt</string>
+    <string name="screensaver_preset_hidden">Gizli</string>
+    <string name="screensaver_preset_living_room">Qonaq otağı</string>
+    <string name="screensaver_preset_bedroom">Yataq otağı</string>
+    <string name="screensaver_preset_cinema">Ev kinoteatrı</string>
+    <string name="screensaver_brightness_label">OLED parlaqlığı</string>
+    <string name="screensaver_brightness_night">Gecə</string>
+    <string name="screensaver_brightness_dim">Tutqun</string>
+    <string name="screensaver_brightness_balanced">Balanslı</string>
+    <string name="screensaver_brightness_bright">Parlaq</string>
+    <string name="screensaver_show_date_title">Tarixi göstər</string>
+    <string name="screensaver_show_date_desc">Cari tarixi saatın altında göstər</string>
+    <string name="screensaver_auto_hide_hints_title">İpucunu gizlət</string>
+    <string name="screensaver_auto_hide_hints_desc">6 saniyə sonra alt ipucunu gizlət</string>
 </resources>

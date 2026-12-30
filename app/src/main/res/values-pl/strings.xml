@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">Ekran</string>
     <string name="settings_tab_privacy">Prywatność</string>
     <string name="settings_tab_storage">Pamięć</string>
+    <string name="screensaver_style_flip">Zegar klapkowy</string>
+    <string name="screensaver_style_analog">Analogowy</string>
+    <string name="screensaver_style_pure_black">Czysta czerń</string>
+    <string name="screensaver_custom_text_label">Tekst wygaszacza</string>
+    <string name="screensaver_custom_text_placeholder">Własny napis (np. Salon)</string>
+    <string name="screensaver_preset_default">Domyślny</string>
+    <string name="screensaver_preset_hidden">Ukryty</string>
+    <string name="screensaver_preset_living_room">Salon</string>
+    <string name="screensaver_preset_bedroom">Sypialnia</string>
+    <string name="screensaver_preset_cinema">Kino domowe</string>
+    <string name="screensaver_brightness_label">Jasność OLED</string>
+    <string name="screensaver_brightness_night">Noc</string>
+    <string name="screensaver_brightness_dim">Przyciemn.</string>
+    <string name="screensaver_brightness_balanced">Zrównoważ.</string>
+    <string name="screensaver_brightness_bright">Jasny</string>
+    <string name="screensaver_show_date_title">Pokaż datę</string>
+    <string name="screensaver_show_date_desc">Wyświetlaj bieżącą datę pod zegarem</string>
+    <string name="screensaver_auto_hide_hints_title">Ukryj podpowiedź</string>
+    <string name="screensaver_auto_hide_hints_desc">Ukryj dolną podpowiedź po 6 sekundach</string>
 </resources>

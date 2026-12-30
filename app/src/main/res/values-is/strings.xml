@@ -179,4 +179,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">Flettiklukka</string>
+    <string name="screensaver_style_analog">Vísaklukka</string>
+    <string name="screensaver_style_pure_black">Hreint svart</string>
+    <string name="screensaver_custom_text_label">Skjáhvílutexti</string>
+    <string name="screensaver_custom_text_placeholder">Sérsniðinn texti (t.d. Stofa)</string>
+    <string name="screensaver_preset_default">Sjálfgefið</string>
+    <string name="screensaver_preset_hidden">Falið</string>
+    <string name="screensaver_preset_living_room">Stofa</string>
+    <string name="screensaver_preset_bedroom">Svefnherbergi</string>
+    <string name="screensaver_preset_cinema">Heimabíó</string>
+    <string name="screensaver_brightness_label">OLED birta</string>
+    <string name="screensaver_brightness_night">Nótt</string>
+    <string name="screensaver_brightness_dim">Deyft</string>
+    <string name="screensaver_brightness_balanced">Jafnvægi</string>
+    <string name="screensaver_brightness_bright">Bjart</string>
+    <string name="screensaver_show_date_title">Sýna dagsetningu</string>
+    <string name="screensaver_show_date_desc">Sýna núverandi dagsetningu undir klukku</string>
+    <string name="screensaver_auto_hide_hints_title">Fela ábendingu sjálfkrafa</string>
+    <string name="screensaver_auto_hide_hints_desc">Deyfa neðstu ábendingu eftir 6 sekúndur</string>
 </resources>

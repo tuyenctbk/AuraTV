@@ -183,4 +183,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">फ्लिप घड्याळ</string>
+    <string name="screensaver_style_analog">अॅनालॉग</string>
+    <string name="screensaver_style_pure_black">शुद्ध काळा</string>
+    <string name="screensaver_custom_text_label">स्क्रीनसेव्हर मजकूर</string>
+    <string name="screensaver_custom_text_placeholder">सानुकूल संदेश (उदा. लिव्हिंग रूम)</string>
+    <string name="screensaver_preset_default">डीफॉल्ट</string>
+    <string name="screensaver_preset_hidden">लपवलेले</string>
+    <string name="screensaver_preset_living_room">लिव्हिंग रूम</string>
+    <string name="screensaver_preset_bedroom">बेडरूम</string>
+    <string name="screensaver_preset_cinema">होम सिनेमा</string>
+    <string name="screensaver_brightness_label">OLED चमक</string>
+    <string name="screensaver_brightness_night">रात्र</string>
+    <string name="screensaver_brightness_dim">मंद</string>
+    <string name="screensaver_brightness_balanced">संतुलित</string>
+    <string name="screensaver_brightness_bright">तेजस्वी</string>
+    <string name="screensaver_show_date_title">तारीख दाखवा</string>
+    <string name="screensaver_show_date_desc">घड्याळाखाली आजची तारीख दाखवा</string>
+    <string name="screensaver_auto_hide_hints_title">इशारा आपोआप लपवा</string>
+    <string name="screensaver_auto_hide_hints_desc">६ सेकंदांनंतर खालचा इशारा मंद करा</string>
 </resources>

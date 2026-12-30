@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">Layar</string>
     <string name="settings_tab_privacy">Privasi</string>
     <string name="settings_tab_storage">Penyimpanan</string>
+    <string name="screensaver_style_flip">Jam Flip</string>
+    <string name="screensaver_style_analog">Analog</string>
+    <string name="screensaver_style_pure_black">Hitam Pekat</string>
+    <string name="screensaver_custom_text_label">Teks Screensaver</string>
+    <string name="screensaver_custom_text_placeholder">Pesan khusus (mis. Ruang Tamu)</string>
+    <string name="screensaver_preset_default">Default</string>
+    <string name="screensaver_preset_hidden">Sembunyikan</string>
+    <string name="screensaver_preset_living_room">Ruang Tamu</string>
+    <string name="screensaver_preset_bedroom">Kamar Tidur</string>
+    <string name="screensaver_preset_cinema">Bioskop Rumah</string>
+    <string name="screensaver_brightness_label">Kecerahan OLED</string>
+    <string name="screensaver_brightness_night">Malam</string>
+    <string name="screensaver_brightness_dim">Redup</string>
+    <string name="screensaver_brightness_balanced">Seimbang</string>
+    <string name="screensaver_brightness_bright">Terang</string>
+    <string name="screensaver_show_date_title">Tampilkan Tanggal</string>
+    <string name="screensaver_show_date_desc">Tampilkan tanggal saat ini di bawah jam</string>
+    <string name="screensaver_auto_hide_hints_title">Sembunyikan Petunjuk</string>
+    <string name="screensaver_auto_hide_hints_desc">Pudarkan petunjuk bawah setelah 6 detik</string>
 </resources>

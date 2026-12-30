@@ -227,4 +227,23 @@
     <string name="uninstall_failed_format">ማራገፍን መጀመር አልተቻለም፡ %1$s</string>
     <string name="storage_free_format">%.1f ጂቢ ነፃ</string>
     <string name="storage_total_format">%.1f ጂቢ ጠቅላላ</string>
+    <string name="screensaver_style_flip">ፍሊፕ ሰዓት</string>
+    <string name="screensaver_style_analog">አናሎግ</string>
+    <string name="screensaver_style_pure_black">ንጹህ ጥቁር</string>
+    <string name="screensaver_custom_text_label">የስክሪንሴቨር ጽሑፍ</string>
+    <string name="screensaver_custom_text_placeholder">ብጁ መልእክት (ምሳሌ፡ ሳሎን)</string>
+    <string name="screensaver_preset_default">ነባሪ</string>
+    <string name="screensaver_preset_hidden">ተደብቋል</string>
+    <string name="screensaver_preset_living_room">ሳሎን</string>
+    <string name="screensaver_preset_bedroom">መኝታ ቤት</string>
+    <string name="screensaver_preset_cinema">የቤት ሲኒማ</string>
+    <string name="screensaver_brightness_label">OLED ብሩህነት</string>
+    <string name="screensaver_brightness_night">ሌሊት</string>
+    <string name="screensaver_brightness_dim">ደብዛዛ</string>
+    <string name="screensaver_brightness_balanced">ሚዛናዊ</string>
+    <string name="screensaver_brightness_bright">ደማቅ</string>
+    <string name="screensaver_show_date_title">ቀን አሳይ</string>
+    <string name="screensaver_show_date_desc">ከሰዓቱ በታች የዛሬውን ቀን አሳይ</string>
+    <string name="screensaver_auto_hide_hints_title">ፍንጭን በራስ-ሰር ደብቅ</string>
+    <string name="screensaver_auto_hide_hints_desc">ከ6 ሰከንድ በኋላ የታችኛውን ፍንጭ ደብቅ</string>
 </resources>

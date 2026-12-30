@@ -684,6 +684,10 @@ class LauncherRepository(
                 put("showSpotlightBanner", settings.showSpotlightBanner)
                 put("screensaverStyle", settings.screensaverStyle)
                 put("screensaverWallpaperTint", settings.screensaverWallpaperTint)
+                put("screensaverCustomText", settings.screensaverCustomText)
+                put("screensaverBrightness", settings.screensaverBrightness.toDouble())
+                put("screensaverShowDate", settings.screensaverShowDate)
+                put("screensaverAutoHideHints", settings.screensaverAutoHideHints)
                 put("showNetworkWidget", settings.showNetworkWidget)
                 put("showAppBadges", settings.showAppBadges)
                 put("showQuickLaunchRow", settings.showQuickLaunchRow)
@@ -765,7 +769,17 @@ class LauncherRepository(
                     }
                     ?: current.sortOrder
                 val validScreensaverStyle = s.optString("screensaverStyle", current.screensaverStyle)
-                    .takeIf { it in setOf("DIGITAL", "MINIMAL", "AMBIENT_RING", "AMBIENT_DECK") }
+                    .takeIf {
+                        it in setOf(
+                            "DIGITAL",
+                            "MINIMAL",
+                            "AMBIENT_RING",
+                            "AMBIENT_DECK",
+                            "FLIP_CLOCK",
+                            "ANALOG",
+                            "PURE_BLACK"
+                        )
+                    }
                     ?: current.screensaverStyle
                 val updated = current.copy(
                     columnsCount = s.optInt("columnsCount", current.columnsCount).coerceIn(4, 7),
@@ -789,6 +803,10 @@ class LauncherRepository(
                     showSpotlightBanner = s.optBoolean("showSpotlightBanner", current.showSpotlightBanner),
                     screensaverStyle = validScreensaverStyle,
                     screensaverWallpaperTint = s.optBoolean("screensaverWallpaperTint", current.screensaverWallpaperTint),
+                    screensaverCustomText = s.optString("screensaverCustomText", current.screensaverCustomText).take(36),
+                    screensaverBrightness = s.optDouble("screensaverBrightness", current.screensaverBrightness.toDouble()).toFloat().coerceIn(0.2f, 1.0f),
+                    screensaverShowDate = s.optBoolean("screensaverShowDate", current.screensaverShowDate),
+                    screensaverAutoHideHints = s.optBoolean("screensaverAutoHideHints", current.screensaverAutoHideHints),
                     showNetworkWidget = s.optBoolean("showNetworkWidget", current.showNetworkWidget),
                     showAppBadges = s.optBoolean("showAppBadges", current.showAppBadges),
                     showQuickLaunchRow = s.optBoolean("showQuickLaunchRow", current.showQuickLaunchRow),

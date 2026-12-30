@@ -223,4 +223,23 @@
     <string name="uninstall_failed_format">oopmaak nie Kan nie deïnstallering begin nie: %1$s</string>
     <string name="storage_free_format">%.1f GB gratis</string>
     <string name="storage_total_format">%.1f GB totaal</string>
+    <string name="screensaver_style_flip">Klapklok</string>
+    <string name="screensaver_style_analog">Analoog</string>
+    <string name="screensaver_style_pure_black">Suiwer swart</string>
+    <string name="screensaver_custom_text_label">Skermbewaarder-teks</string>
+    <string name="screensaver_custom_text_placeholder">Eie boodskap (bv. Sitkamer)</string>
+    <string name="screensaver_preset_default">Verstek</string>
+    <string name="screensaver_preset_hidden">Versteek</string>
+    <string name="screensaver_preset_living_room">Sitkamer</string>
+    <string name="screensaver_preset_bedroom">Slaapkamer</string>
+    <string name="screensaver_preset_cinema">Tuisteater</string>
+    <string name="screensaver_brightness_label">OLED-helderheid</string>
+    <string name="screensaver_brightness_night">Nag</string>
+    <string name="screensaver_brightness_dim">Dowwe</string>
+    <string name="screensaver_brightness_balanced">Gebalanseer</string>
+    <string name="screensaver_brightness_bright">Helder</string>
+    <string name="screensaver_show_date_title">Wys datum</string>
+    <string name="screensaver_show_date_desc">Wys huidige datum onder die klok</string>
+    <string name="screensaver_auto_hide_hints_title">Versteek wenk outom.</string>
+    <string name="screensaver_auto_hide_hints_desc">Verdof onderste wenk ná 6 sekondes</string>
 </resources>

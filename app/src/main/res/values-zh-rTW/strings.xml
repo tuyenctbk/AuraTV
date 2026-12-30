@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">護屏</string>
     <string name="settings_tab_privacy">隱私</string>
     <string name="settings_tab_storage">儲存空間</string>
+    <string name="screensaver_style_flip">翻頁時鐘</string>
+    <string name="screensaver_style_analog">類比時鐘</string>
+    <string name="screensaver_style_pure_black">純黑護屏</string>
+    <string name="screensaver_custom_text_label">螢幕保護文字</string>
+    <string name="screensaver_custom_text_placeholder">自訂訊息（例如：客廳）</string>
+    <string name="screensaver_preset_default">預設</string>
+    <string name="screensaver_preset_hidden">隱藏</string>
+    <string name="screensaver_preset_living_room">客廳</string>
+    <string name="screensaver_preset_bedroom">臥室</string>
+    <string name="screensaver_preset_cinema">家庭劇院</string>
+    <string name="screensaver_brightness_label">OLED 亮度</string>
+    <string name="screensaver_brightness_night">夜間</string>
+    <string name="screensaver_brightness_dim">微暗</string>
+    <string name="screensaver_brightness_balanced">均衡</string>
+    <string name="screensaver_brightness_bright">明亮</string>
+    <string name="screensaver_show_date_title">顯示日期</string>
+    <string name="screensaver_show_date_desc">在螢幕保護時鐘下方顯示目前日期</string>
+    <string name="screensaver_auto_hide_hints_title">自動隱藏喚醒提示</string>
+    <string name="screensaver_auto_hide_hints_desc">6 秒後淡出底部提示，畫面更簡潔</string>
 </resources>

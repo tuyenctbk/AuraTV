@@ -254,4 +254,23 @@
     <string name="settings_tab_ambient">Защита</string>
     <string name="settings_tab_privacy">Поверителност</string>
     <string name="settings_tab_storage">Памет</string>
+    <string name="screensaver_style_flip">Флип часовник</string>
+    <string name="screensaver_style_analog">Аналогов</string>
+    <string name="screensaver_style_pure_black">Чисто черно</string>
+    <string name="screensaver_custom_text_label">Текст на скрийнсейвъра</string>
+    <string name="screensaver_custom_text_placeholder">Персонален текст (напр. Хол)</string>
+    <string name="screensaver_preset_default">По подразб.</string>
+    <string name="screensaver_preset_hidden">Скрит</string>
+    <string name="screensaver_preset_living_room">Хол</string>
+    <string name="screensaver_preset_bedroom">Спалня</string>
+    <string name="screensaver_preset_cinema">Домашно кино</string>
+    <string name="screensaver_brightness_label">OLED яркост</string>
+    <string name="screensaver_brightness_night">Нощ</string>
+    <string name="screensaver_brightness_dim">Приглуш.</string>
+    <string name="screensaver_brightness_balanced">Баланс</string>
+    <string name="screensaver_brightness_bright">Ярко</string>
+    <string name="screensaver_show_date_title">Показване на дата</string>
+    <string name="screensaver_show_date_desc">Показване на текущата дата под часовника</string>
+    <string name="screensaver_auto_hide_hints_title">Автоскриване на подсказка</string>
+    <string name="screensaver_auto_hide_hints_desc">Избледняване на долната подсказка след 6 сек.</string>
 </resources>

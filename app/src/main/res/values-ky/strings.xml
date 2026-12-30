@@ -180,4 +180,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">Оодарылма</string>
+    <string name="screensaver_style_analog">Аналогдук</string>
+    <string name="screensaver_style_pure_black">Таза кара</string>
+    <string name="screensaver_custom_text_label">Экран сактагыч тексти</string>
+    <string name="screensaver_custom_text_placeholder">Ыңгайлаштырылган текст (мис. Конок бөлмө)</string>
+    <string name="screensaver_preset_default">Демейки</string>
+    <string name="screensaver_preset_hidden">Жашырылган</string>
+    <string name="screensaver_preset_living_room">Конок бөлмө</string>
+    <string name="screensaver_preset_bedroom">Уктоочу бөлмө</string>
+    <string name="screensaver_preset_cinema">Үй кинотеатры</string>
+    <string name="screensaver_brightness_label">OLED жарыктыгы</string>
+    <string name="screensaver_brightness_night">Түн</string>
+    <string name="screensaver_brightness_dim">Күңүрт</string>
+    <string name="screensaver_brightness_balanced">Тең салмак</string>
+    <string name="screensaver_brightness_bright">Жарык</string>
+    <string name="screensaver_show_date_title">Күндү көрсөтүү</string>
+    <string name="screensaver_show_date_desc">Сааттын астында күндү көрсөтүү</string>
+    <string name="screensaver_auto_hide_hints_title">Кеңешти жашыруу</string>
+    <string name="screensaver_auto_hide_hints_desc">6 секунддан кийин төмөнкү кеңешти жашыруу</string>
 </resources>

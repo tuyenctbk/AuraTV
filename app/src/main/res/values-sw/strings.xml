@@ -180,4 +180,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">Saa ya Kugeuza</string>
+    <string name="screensaver_style_analog">Analogi</string>
+    <string name="screensaver_style_pure_black">Nyeusi Tupu</string>
+    <string name="screensaver_custom_text_label">Maandishi ya Skrini</string>
+    <string name="screensaver_custom_text_placeholder">Ujumbe maalum (mf. Sebule)</string>
+    <string name="screensaver_preset_default">Chaguo-msingi</string>
+    <string name="screensaver_preset_hidden">Imefichwa</string>
+    <string name="screensaver_preset_living_room">Sebule</string>
+    <string name="screensaver_preset_bedroom">Chumba cha Kulala</string>
+    <string name="screensaver_preset_cinema">Sinema ya Nyumbani</string>
+    <string name="screensaver_brightness_label">Mwangaza wa OLED</string>
+    <string name="screensaver_brightness_night">Usiku</string>
+    <string name="screensaver_brightness_dim">Hafifu</string>
+    <string name="screensaver_brightness_balanced">Wastani</string>
+    <string name="screensaver_brightness_bright">Angavu</string>
+    <string name="screensaver_show_date_title">Onyesha Tarehe</string>
+    <string name="screensaver_show_date_desc">Onyesha tarehe ya leo chini ya saa</string>
+    <string name="screensaver_auto_hide_hints_title">Ficha Dokezo Otomatiki</string>
+    <string name="screensaver_auto_hide_hints_desc">Fifisha dokezo la chini baada ya sekunde 6</string>
 </resources>

@@ -227,4 +227,23 @@
     <string name="uninstall_failed_format">Немагчыма пачаць выдаленне: %1$s</string>
     <string name="storage_free_format">%.1f ГБ свабодна</string>
     <string name="storage_total_format">Усяго %.1f ГБ</string>
+    <string name="screensaver_style_flip">Перакідны</string>
+    <string name="screensaver_style_analog">Аналагавы</string>
+    <string name="screensaver_style_pure_black">Чысты чорны</string>
+    <string name="screensaver_custom_text_label">Тэкст застаўкі</string>
+    <string name="screensaver_custom_text_placeholder">Уласны тэкст (напр. Гасцёўня)</string>
+    <string name="screensaver_preset_default">Па змаўч.</string>
+    <string name="screensaver_preset_hidden">Схавана</string>
+    <string name="screensaver_preset_living_room">Гасцёўня</string>
+    <string name="screensaver_preset_bedroom">Спальня</string>
+    <string name="screensaver_preset_cinema">Хатні кінатэатр</string>
+    <string name="screensaver_brightness_label">Яркасць OLED</string>
+    <string name="screensaver_brightness_night">Ноч</string>
+    <string name="screensaver_brightness_dim">Прыглуш.</string>
+    <string name="screensaver_brightness_balanced">Баланс</string>
+    <string name="screensaver_brightness_bright">Ярка</string>
+    <string name="screensaver_show_date_title">Паказваць дату</string>
+    <string name="screensaver_show_date_desc">Адлюстроўваць бягучую дату пад гадзіннікам</string>
+    <string name="screensaver_auto_hide_hints_title">Хаваць падказку</string>
+    <string name="screensaver_auto_hide_hints_desc">Хаваць ніжнюю падказку праз 6 секунд</string>
 </resources>

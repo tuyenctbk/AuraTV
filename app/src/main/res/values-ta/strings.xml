@@ -211,4 +211,23 @@
     <string name="settings_tab_ambient">திரை பாதுகாப்பு</string>
     <string name="settings_tab_privacy">தனியுரிமை</string>
     <string name="settings_tab_storage">சேமிப்பு</string>
+    <string name="screensaver_style_flip">ஃபிளிப் கடிகாரம்</string>
+    <string name="screensaver_style_analog">அனலாக்</string>
+    <string name="screensaver_style_pure_black">தூய கருப்பு</string>
+    <string name="screensaver_custom_text_label">திரைக்காப்பு உரை</string>
+    <string name="screensaver_custom_text_placeholder">தனிப்பயன் செய்தி (எ.கா. வரவேற்பறை)</string>
+    <string name="screensaver_preset_default">இயல்புநிலை</string>
+    <string name="screensaver_preset_hidden">மறைக்கப்பட்டது</string>
+    <string name="screensaver_preset_living_room">வரவேற்பறை</string>
+    <string name="screensaver_preset_bedroom">படுக்கையறை</string>
+    <string name="screensaver_preset_cinema">ஹோம் சினிமா</string>
+    <string name="screensaver_brightness_label">OLED பிரகாசம்</string>
+    <string name="screensaver_brightness_night">இரவு</string>
+    <string name="screensaver_brightness_dim">மங்கல்</string>
+    <string name="screensaver_brightness_balanced">சமநிலை</string>
+    <string name="screensaver_brightness_bright">பிரகாசம்</string>
+    <string name="screensaver_show_date_title">தேதியை காட்டு</string>
+    <string name="screensaver_show_date_desc">கடிகாரத்தின் கீழ் இன்றைய தேதியை காட்டு</string>
+    <string name="screensaver_auto_hide_hints_title">குறிப்பை தானாக மறை</string>
+    <string name="screensaver_auto_hide_hints_desc">6 விநாடிகளுக்குப் பிறகு கீழ் குறிப்பை மறை</string>
 </resources>

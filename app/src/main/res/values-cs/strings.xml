@@ -253,4 +253,23 @@
     <string name="settings_tab_ambient">Obrazovka</string>
     <string name="settings_tab_privacy">Soukromí</string>
     <string name="settings_tab_storage">Úložiště</string>
+    <string name="screensaver_style_flip">Překlápěcí</string>
+    <string name="screensaver_style_analog">Analogové</string>
+    <string name="screensaver_style_pure_black">Čistá černá</string>
+    <string name="screensaver_custom_text_label">Text spořiče</string>
+    <string name="screensaver_custom_text_placeholder">Vlastní text (např. Obývák)</string>
+    <string name="screensaver_preset_default">Výchozí</string>
+    <string name="screensaver_preset_hidden">Skryto</string>
+    <string name="screensaver_preset_living_room">Obývák</string>
+    <string name="screensaver_preset_bedroom">Ložnice</string>
+    <string name="screensaver_preset_cinema">Domácí kino</string>
+    <string name="screensaver_brightness_label">Jas OLED</string>
+    <string name="screensaver_brightness_night">Noc</string>
+    <string name="screensaver_brightness_dim">Tlumený</string>
+    <string name="screensaver_brightness_balanced">Vyvážený</string>
+    <string name="screensaver_brightness_bright">Jasný</string>
+    <string name="screensaver_show_date_title">Zobrazit datum</string>
+    <string name="screensaver_show_date_desc">Zobrazit aktuální datum pod hodinami</string>
+    <string name="screensaver_auto_hide_hints_title">Skrýt nápovědu</string>
+    <string name="screensaver_auto_hide_hints_desc">Skrýt spodní nápovědu po 6 sekundách</string>
 </resources>

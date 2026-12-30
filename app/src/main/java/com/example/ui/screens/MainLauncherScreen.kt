@@ -147,6 +147,8 @@ import com.example.ui.theme.TvFocusGlow
 import com.example.ui.theme.TvPrimary
 import com.example.ui.theme.TvSurfaceVariant
 import com.example.ui.viewmodel.LauncherViewModel
+import com.soloprono.auratv.core.designsystem.LocalTvFocusClickSoundEnabled
+import com.soloprono.auratv.core.designsystem.LocalTvReduceMotion
 import com.soloprono.auratv.feature.ambient.ui.AmbientDeckViewModel
 import com.soloprono.auratv.feature.ambient.ui.AmbientHubScreen
 import com.soloprono.auratv.feature.ambient.ui.AmbientScreensaverOverlay
@@ -541,7 +543,11 @@ fun MainLauncherScreen(
         label = "introAlpha"
     )
 
-    CompositionLocalProvider(LocalFocusClickSoundEnabled provides settings.focusClickSoundEnabled) {
+    CompositionLocalProvider(
+        LocalFocusClickSoundEnabled provides settings.focusClickSoundEnabled,
+        LocalTvFocusClickSoundEnabled provides settings.focusClickSoundEnabled,
+        LocalTvReduceMotion provides settings.reduceMotion
+    ) {
     Scaffold(
         modifier = modifier
             .fillMaxSize()
@@ -1573,11 +1579,20 @@ fun MainLauncherScreen(
 
             if (isScreensaverActive) {
                 if (settings.screensaverStyle == "AMBIENT_DECK" || activeHubTab == AuraHubTab.AMBIENT) {
+                    val ambientCustomLabel = if (settings.screensaverCustomText == com.example.ui.components.SCREENSAVER_LABEL_HIDDEN) {
+                        ""
+                    } else {
+                        settings.screensaverCustomText.trim()
+                    }
                     AmbientScreensaverOverlay(
                         viewModel = ambientViewModel,
                         accentColor = dynamicAccentColor,
                         use24HourClock = settings.use24HourClock,
                         reduceMotion = settings.reduceMotion,
+                        customLabel = ambientCustomLabel,
+                        brightness = settings.screensaverBrightness,
+                        showDate = settings.screensaverShowDate,
+                        autoHideHints = settings.screensaverAutoHideHints,
                         onDismiss = {
                             isScreensaverActive = false
                             lastActivityTime = System.currentTimeMillis()
@@ -1590,6 +1605,10 @@ fun MainLauncherScreen(
                         clockStyle = settings.screensaverStyle,
                         wallpaperTintEnabled = settings.screensaverWallpaperTint,
                         wallpaperUri = settings.wallpaperUri,
+                        customText = settings.screensaverCustomText,
+                        brightness = settings.screensaverBrightness,
+                        showDate = settings.screensaverShowDate,
+                        autoHideHints = settings.screensaverAutoHideHints,
                         reduceMotion = settings.reduceMotion,
                         onDismiss = {
                             isScreensaverActive = false

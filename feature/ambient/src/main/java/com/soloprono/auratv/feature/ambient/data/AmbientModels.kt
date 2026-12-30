@@ -2,6 +2,8 @@ package com.soloprono.auratv.feature.ambient.data
 
 import androidx.annotation.StringRes
 import com.soloprono.auratv.feature.ambient.R
+import java.util.TimeZone
+import kotlin.math.abs
 
 enum class AmbientLayoutMode(@StringRes val titleRes: Int) {
     CINEMATIC(R.string.ambient_layout_cinematic),
@@ -41,6 +43,25 @@ object AmbientDefaultLocations {
     val HO_CHI_MINH = AmbientLocationPreset("sgn", "Ho Chi Minh", "Vietnam", 10.8231, 106.6297)
 
     val ALL = listOf(NEW_YORK, LONDON, TOKYO, PARIS, SAN_FRANCISCO, SINGAPORE, SYDNEY, BERLIN, HO_CHI_MINH)
+
+    fun defaultForTimeZone(timeZone: TimeZone = TimeZone.getDefault()): AmbientLocationPreset {
+        val tzId = timeZone.id
+        return when {
+            tzId.contains("Ho_Chi_Minh", ignoreCase = true) || tzId.contains("Saigon", ignoreCase = true) -> HO_CHI_MINH
+            tzId.contains("Tokyo", ignoreCase = true) -> TOKYO
+            tzId.contains("Singapore", ignoreCase = true) -> SINGAPORE
+            tzId.contains("Sydney", ignoreCase = true) || tzId.startsWith("Australia/", ignoreCase = true) -> SYDNEY
+            tzId.contains("London", ignoreCase = true) -> LONDON
+            tzId.contains("Paris", ignoreCase = true) -> PARIS
+            tzId.contains("Berlin", ignoreCase = true) -> BERLIN
+            tzId.contains("Los_Angeles", ignoreCase = true) || tzId.contains("Pacific", ignoreCase = true) -> SAN_FRANCISCO
+            tzId.contains("New_York", ignoreCase = true) -> NEW_YORK
+            else -> {
+                val approxLon = (timeZone.rawOffset / 3_600_000.0) * 15.0
+                ALL.minByOrNull { abs(it.longitude - approxLon) } ?: LONDON
+            }
+        }
+    }
 }
 
 data class AmbientDayForecast(
@@ -114,7 +135,7 @@ data class AmbientWallpaperItem(
 
 data class AmbientDeckSettings(
     val layoutMode: AmbientLayoutMode = AmbientLayoutMode.CINEMATIC,
-    val selectedCity: AmbientLocationPreset = AmbientDefaultLocations.NEW_YORK,
+    val selectedCity: AmbientLocationPreset = AmbientDefaultLocations.defaultForTimeZone(),
     val isCelsius: Boolean = true,
     val isMph: Boolean = false,
     val isAltitudeFeet: Boolean = true,

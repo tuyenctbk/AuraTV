@@ -183,4 +183,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">ಫ್ಲಿಪ್ ಗಡಿಯಾರ</string>
+    <string name="screensaver_style_analog">ಅನಲಾಗ್</string>
+    <string name="screensaver_style_pure_black">ಶುದ್ಧ ಕಪ್ಪು</string>
+    <string name="screensaver_custom_text_label">ಸ್ಕ್ರೀನ್‌ಸೇವರ್ ಪಠ್ಯ</string>
+    <string name="screensaver_custom_text_placeholder">ಕಸ್ಟಮ್ ಸಂದೇಶ (ಉದಾ. ಲಿವಿಂಗ್ ರೂಮ್)</string>
+    <string name="screensaver_preset_default">ಡೀಫಾಲ್ಟ್</string>
+    <string name="screensaver_preset_hidden">ಮರೆಮಾಡಲಾಗಿದೆ</string>
+    <string name="screensaver_preset_living_room">ಲಿವಿಂಗ್ ರೂಮ್</string>
+    <string name="screensaver_preset_bedroom">ಮಲಗುವ ಕೋಣೆ</string>
+    <string name="screensaver_preset_cinema">ಹೋಮ್ ಸಿನಿಮಾ</string>
+    <string name="screensaver_brightness_label">OLED ಹೊಳಪು</string>
+    <string name="screensaver_brightness_night">ರಾತ್ರಿ</string>
+    <string name="screensaver_brightness_dim">ಮಂದ</string>
+    <string name="screensaver_brightness_balanced">ಸಮತೋಲಿತ</string>
+    <string name="screensaver_brightness_bright">ಪ್ರಕಾಶಮಾನ</string>
+    <string name="screensaver_show_date_title">ದಿನಾಂಕ ತೋರಿಸು</string>
+    <string name="screensaver_show_date_desc">ಗಡಿಯಾರದ ಕೆಳಗೆ ಪ್ರಸ್ತುತ ದಿನಾಂಕ ತೋರಿಸು</string>
+    <string name="screensaver_auto_hide_hints_title">ಸುಳಿವು ಸ್ವಯಂ ಮರೆಮಾಡು</string>
+    <string name="screensaver_auto_hide_hints_desc">6 ಸೆಕೆಂಡುಗಳ ನಂತರ ಕೆಳಗಿನ ಸುಳಿವು ಮರೆಮಾಡು</string>
 </resources>

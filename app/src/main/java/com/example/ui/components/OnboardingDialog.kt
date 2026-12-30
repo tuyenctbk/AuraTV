@@ -2,8 +2,10 @@ package com.example.ui.components
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -66,6 +68,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.example.R
 import com.example.ui.theme.TvFocusGlow
 import com.example.ui.theme.TvSurfaceVariant
+import com.soloprono.auratv.core.designsystem.tvButtonFocus
 import kotlinx.coroutines.delay
 
 @Composable
@@ -151,11 +154,23 @@ fun OnboardingDialog(
                 }
 
                 var isSkipFocused by remember { mutableStateOf(false) }
+                val skipBg by animateColorAsState(
+                    targetValue = if (isSkipFocused) accentColor else Color.White.copy(alpha = 0.06f),
+                    animationSpec = tween(140),
+                    label = "onboardingSkipBg"
+                )
                 Box(
                     modifier = Modifier
                         .minimumInteractiveComponentSize()
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (isSkipFocused) accentColor else Color.White.copy(alpha = 0.06f))
+                        .tvButtonFocus(
+                            isFocused = isSkipFocused,
+                            shape = RoundedCornerShape(8.dp),
+                            glowColor = accentColor,
+                            focusedBorderColor = Color.White,
+                            focusedScale = 1.06f,
+                            elevation = 8.dp
+                        )
+                        .background(skipBg)
                         .onFocusChanged { isSkipFocused = it.isFocused }
                         .focusable()
                         .clickable { onComplete() }
@@ -342,15 +357,28 @@ fun OnboardingDialog(
             ) {
                 if (step > 0) {
                     var isBackFocused by remember { mutableStateOf(false) }
+                    val backBg by animateColorAsState(
+                        targetValue = if (isBackFocused) Color.White else TvSurfaceVariant,
+                        animationSpec = tween(140),
+                        label = "onboardingBackBg"
+                    )
                     Button(
                         onClick = { step-- },
                         colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isBackFocused) Color.White else TvSurfaceVariant
+                            containerColor = backBg
                         ),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
+                            .tvButtonFocus(
+                                isFocused = isBackFocused,
+                                shape = RoundedCornerShape(12.dp),
+                                glowColor = accentColor,
+                                focusedBorderColor = accentColor,
+                                focusedScale = 1.05f,
+                                elevation = 12.dp
+                            )
                             .onFocusChanged { isBackFocused = it.isFocused }
                             .testTag("btn_onboarding_back")
                     ) {
@@ -363,6 +391,11 @@ fun OnboardingDialog(
                 }
 
                 var isNextFocused by remember { mutableStateOf(false) }
+                val nextBg by animateColorAsState(
+                    targetValue = if (isNextFocused) Color.White else accentColor,
+                    animationSpec = tween(140),
+                    label = "onboardingNextBg"
+                )
                 Button(
                     onClick = {
                         if (step < 2) {
@@ -372,12 +405,20 @@ fun OnboardingDialog(
                         }
                     },
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = if (isNextFocused) Color.White else accentColor
+                        containerColor = nextBg
                     ),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
+                        .tvButtonFocus(
+                            isFocused = isNextFocused,
+                            shape = RoundedCornerShape(12.dp),
+                            glowColor = accentColor,
+                            focusedBorderColor = accentColor,
+                            focusedScale = 1.05f,
+                            elevation = 14.dp
+                        )
                         .focusRequester(focusRequester)
                         .onFocusChanged { isNextFocused = it.isFocused }
                         .testTag("btn_onboarding_next")

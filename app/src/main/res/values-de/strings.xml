@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">Bildschirm</string>
     <string name="settings_tab_privacy">Privatsphäre</string>
     <string name="settings_tab_storage">Speicher</string>
+    <string name="screensaver_style_flip">Klappuhr</string>
+    <string name="screensaver_style_analog">Analog</string>
+    <string name="screensaver_style_pure_black">Reines Schwarz</string>
+    <string name="screensaver_custom_text_label">Bildschirmschoner-Text</string>
+    <string name="screensaver_custom_text_placeholder">Eigener Text (z. B. Wohnzimmer)</string>
+    <string name="screensaver_preset_default">Standard</string>
+    <string name="screensaver_preset_hidden">Ausgeblendet</string>
+    <string name="screensaver_preset_living_room">Wohnzimmer</string>
+    <string name="screensaver_preset_bedroom">Schlafzimmer</string>
+    <string name="screensaver_preset_cinema">Heimkino</string>
+    <string name="screensaver_brightness_label">OLED-Helligkeit</string>
+    <string name="screensaver_brightness_night">Nacht</string>
+    <string name="screensaver_brightness_dim">Gedimmt</string>
+    <string name="screensaver_brightness_balanced">Ausgewogen</string>
+    <string name="screensaver_brightness_bright">Hell</string>
+    <string name="screensaver_show_date_title">Datum anzeigen</string>
+    <string name="screensaver_show_date_desc">Aktuelles Datum unter der Uhr anzeigen</string>
+    <string name="screensaver_auto_hide_hints_title">Hinweis ausblenden</string>
+    <string name="screensaver_auto_hide_hints_desc">Hinweis nach 6 Sekunden sanft ausblenden</string>
 </resources>

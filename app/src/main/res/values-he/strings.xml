@@ -211,4 +211,23 @@
     <string name="settings_tab_ambient">שמירת מסך</string>
     <string name="settings_tab_privacy">פרטיות</string>
     <string name="settings_tab_storage">אחסון</string>
+    <string name="screensaver_style_flip">שעון מתהפך</string>
+    <string name="screensaver_style_analog">אנלוגי</string>
+    <string name="screensaver_style_pure_black">שחור מוחלט</string>
+    <string name="screensaver_custom_text_label">טקסט שומר מסך</string>
+    <string name="screensaver_custom_text_placeholder">הודעה מותאמת (למשל סלון)</string>
+    <string name="screensaver_preset_default">ברירת מחדל</string>
+    <string name="screensaver_preset_hidden">מוסתר</string>
+    <string name="screensaver_preset_living_room">סלון</string>
+    <string name="screensaver_preset_bedroom">חדר שינה</string>
+    <string name="screensaver_preset_cinema">קולנוע ביתי</string>
+    <string name="screensaver_brightness_label">בהירות OLED</string>
+    <string name="screensaver_brightness_night">לילה</string>
+    <string name="screensaver_brightness_dim">עמום</string>
+    <string name="screensaver_brightness_balanced">מאוזן</string>
+    <string name="screensaver_brightness_bright">בהיר</string>
+    <string name="screensaver_show_date_title">הצג תאריך</string>
+    <string name="screensaver_show_date_desc">הצגת התאריך הנוכחי מתחת לשעון</string>
+    <string name="screensaver_auto_hide_hints_title">הסתרת רמז אוטומטית</string>
+    <string name="screensaver_auto_hide_hints_desc">העלמת הרמז התחתון לאחר 6 שניות</string>
 </resources>

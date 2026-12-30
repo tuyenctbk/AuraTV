@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">Захист</string>
     <string name="settings_tab_privacy">Приватність</string>
     <string name="settings_tab_storage">Пам\'ять</string>
+    <string name="screensaver_style_flip">Перекидний</string>
+    <string name="screensaver_style_analog">Аналоговий</string>
+    <string name="screensaver_style_pure_black">Чистий чорний</string>
+    <string name="screensaver_custom_text_label">Текст заставки</string>
+    <string name="screensaver_custom_text_placeholder">Власний текст (напр. Вітальня)</string>
+    <string name="screensaver_preset_default">За замовч.</string>
+    <string name="screensaver_preset_hidden">Приховано</string>
+    <string name="screensaver_preset_living_room">Вітальня</string>
+    <string name="screensaver_preset_bedroom">Спальня</string>
+    <string name="screensaver_preset_cinema">Домашній кінотеатр</string>
+    <string name="screensaver_brightness_label">Яскравість OLED</string>
+    <string name="screensaver_brightness_night">Ніч</string>
+    <string name="screensaver_brightness_dim">Тьмяно</string>
+    <string name="screensaver_brightness_balanced">Баланс</string>
+    <string name="screensaver_brightness_bright">Яскраво</string>
+    <string name="screensaver_show_date_title">Показувати дату</string>
+    <string name="screensaver_show_date_desc">Відображати поточну дату під годинником</string>
+    <string name="screensaver_auto_hide_hints_title">Ховати підказку</string>
+    <string name="screensaver_auto_hide_hints_desc">Приховувати нижню підказку через 6 секунд</string>
 </resources>

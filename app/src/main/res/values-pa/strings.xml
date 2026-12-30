@@ -183,4 +183,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">ਫਲਿੱਪ ਘੜੀ</string>
+    <string name="screensaver_style_analog">ਐਨਾਲਾਗ</string>
+    <string name="screensaver_style_pure_black">ਸ਼ੁੱਧ ਕਾਲਾ</string>
+    <string name="screensaver_custom_text_label">ਸਕ੍ਰੀਨਸੇਵਰ ਟੈਕਸਟ</string>
+    <string name="screensaver_custom_text_placeholder">ਕਸਟਮ ਸੁਨੇਹਾ (ਜਿਵੇਂ: ਲਿਵਿੰਗ ਰੂਮ)</string>
+    <string name="screensaver_preset_default">ਡਿਫਾਲਟ</string>
+    <string name="screensaver_preset_hidden">ਲੁਕਿਆ</string>
+    <string name="screensaver_preset_living_room">ਲਿਵਿੰਗ ਰੂਮ</string>
+    <string name="screensaver_preset_bedroom">ਬੈੱਡਰੂਮ</string>
+    <string name="screensaver_preset_cinema">ਹੋਮ ਸਿਨੇਮਾ</string>
+    <string name="screensaver_brightness_label">OLED ਚਮਕ</string>
+    <string name="screensaver_brightness_night">ਰਾਤ</string>
+    <string name="screensaver_brightness_dim">ਮੱਧਮ</string>
+    <string name="screensaver_brightness_balanced">ਸੰਤੁਲਿਤ</string>
+    <string name="screensaver_brightness_bright">ਚਮਕਦਾਰ</string>
+    <string name="screensaver_show_date_title">ਤਾਰੀਖ਼ ਦਿਖਾਓ</string>
+    <string name="screensaver_show_date_desc">ਘੜੀ ਦੇ ਹੇਠਾਂ ਮੌਜੂਦਾ ਤਾਰੀਖ਼ ਦਿਖਾਓ</string>
+    <string name="screensaver_auto_hide_hints_title">ਸੰਕੇਤ ਆਪਣੇ-ਆਪ ਲੁਕਾਓ</string>
+    <string name="screensaver_auto_hide_hints_desc">6 ਸਕਿੰਟਾਂ ਬਾਅਦ ਹੇਠਲਾ ਸੰਕੇਤ ਫਿੱਕਾ ਕਰੋ</string>
 </resources>

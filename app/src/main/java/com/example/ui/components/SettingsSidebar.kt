@@ -5,7 +5,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -28,6 +30,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
@@ -78,9 +81,11 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -95,6 +100,7 @@ import com.example.ui.theme.TvFocusGlow
 import com.example.ui.theme.TvPrimary
 import com.example.ui.theme.TvSurfaceVariant
 import com.example.util.MediaPickerHelper
+import com.soloprono.auratv.core.designsystem.tvButtonFocus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -293,11 +299,23 @@ fun SettingsSidebar(
                     }
 
                     var isCloseFocused by remember { mutableStateOf(false) }
+                    val closeBg by animateColorAsState(
+                        targetValue = if (isCloseFocused) accentColor else TvSurfaceVariant,
+                        animationSpec = tween(140),
+                        label = "settingsCloseBg"
+                    )
                     Box(
                         modifier = Modifier
                             .size(32.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(if (isCloseFocused) accentColor else TvSurfaceVariant)
+                            .tvButtonFocus(
+                                isFocused = isCloseFocused,
+                                shape = RoundedCornerShape(8.dp),
+                                glowColor = accentColor,
+                                focusedBorderColor = Color.White,
+                                focusedScale = 1.08f,
+                                elevation = 8.dp
+                            )
+                            .background(closeBg)
                             .focusRequester(initialFocusRequester)
                             .onFocusChanged { isCloseFocused = it.isFocused }
                             .focusable()
@@ -334,18 +352,28 @@ fun SettingsSidebar(
                     settingsTabs.forEachIndexed { idx, tabLabel ->
                         val isSelected = selectedSettingsTab == idx
                         var isTabFocused by remember { mutableStateOf(false) }
+                        val tabBg by animateColorAsState(
+                            targetValue = when {
+                                isTabFocused -> Color.White
+                                isSelected -> accentColor
+                                else -> Color.Transparent
+                            },
+                            animationSpec = tween(140),
+                            label = "settingsTabBg_$idx"
+                        )
                         Box(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier
                                 .weight(1f)
-                                .clip(RoundedCornerShape(9.dp))
-                                .background(
-                                    when {
-                                        isTabFocused -> Color.White
-                                        isSelected -> accentColor
-                                        else -> Color.Transparent
-                                    }
+                                .tvButtonFocus(
+                                    isFocused = isTabFocused,
+                                    shape = RoundedCornerShape(9.dp),
+                                    glowColor = accentColor,
+                                    focusedBorderColor = accentColor,
+                                    focusedScale = 1.04f,
+                                    elevation = 8.dp
                                 )
+                                .background(tabBg)
                                 .onFocusChanged { isTabFocused = it.isFocused }
                                 .focusable()
                                 .clickable { selectedSettingsTab = idx }
@@ -1155,139 +1183,12 @@ fun SettingsSidebar(
 
                 Spacer(modifier = Modifier.height(10.dp))
 
-                Text(
-                    text = stringResource(R.string.screensaver_label),
-                    color = Color.White,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    text = stringResource(R.string.screensaver_desc),
-                    color = Color.White.copy(alpha = 0.5f),
-                    fontSize = 10.sp
-                )
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                val screensaverOptions = listOf(
-                    0 to stringResource(R.string.screensaver_off),
-                    1 to stringResource(R.string.screensaver_min, 1),
-                    3 to stringResource(R.string.screensaver_min, 3),
-                    5 to stringResource(R.string.screensaver_min, 5),
-                    10 to stringResource(R.string.screensaver_min, 10),
-                    15 to stringResource(R.string.screensaver_min, 15)
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    screensaverOptions.forEach { (mins, label) ->
-                        val isSelected = settings.screensaverTimeoutMinutes == mins
-                        var isOptFocused by remember { mutableStateOf(false) }
-
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(if (isOptFocused) Color.White else (if (isSelected) accentColor else TvSurfaceVariant))
-                            .onFocusChanged { isOptFocused = it.isFocused }
-                            .focusable()
-                            .clickable {
-                                onUpdateSettings(settings.copy(screensaverTimeoutMinutes = mins))
-                            }
-                            .padding(vertical = 8.dp),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = label,
-                                color = if (isSelected || isOptFocused) Color.Black else Color.White,
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Text(
-                    text = stringResource(R.string.screensaver_style_label),
-                    color = Color.White,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Spacer(modifier = Modifier.height(6.dp))
-                val styleOptions = listOf(
-                    "DIGITAL" to stringResource(R.string.screensaver_style_digital),
-                    "MINIMAL" to stringResource(R.string.screensaver_style_minimal),
-                    "AMBIENT_RING" to stringResource(R.string.screensaver_style_ambient),
-                    "AMBIENT_DECK" to stringResource(R.string.screensaver_style_ambient_deck)
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    styleOptions.forEach { (styleKey, styleLabel) ->
-                        val isSelected = settings.screensaverStyle == styleKey
-                        var isStyleFocused by remember { mutableStateOf(false) }
-                        Box(
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(36.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(if (isStyleFocused) Color.White else (if (isSelected) accentColor else TvSurfaceVariant))
-                                .onFocusChanged { isStyleFocused = it.isFocused }
-                                .focusable()
-                                .clickable {
-                                    onUpdateSettings(settings.copy(screensaverStyle = styleKey))
-                                }
-                                .testTag("screensaver_style_$styleKey"),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                text = styleLabel,
-                                color = if (isSelected || isStyleFocused) Color.Black else Color.White,
-                                fontSize = 10.sp,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
-                }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                SettingsToggleRow(
-                    title = stringResource(R.string.screensaver_wallpaper_tint_title),
-                    subtitle = stringResource(R.string.screensaver_wallpaper_tint_desc),
-                    checked = settings.screensaverWallpaperTint,
+                SettingsScreensaverSection(
+                    settings = settings,
                     accentColor = accentColor,
-                    onCheckedChange = { onUpdateSettings(settings.copy(screensaverWallpaperTint = it)) }
+                    onUpdateSettings = onUpdateSettings,
+                    onPreviewScreensaver = onPreviewScreensaver
                 )
-
-                if (onPreviewScreensaver != null) {
-                    Spacer(modifier = Modifier.height(6.dp))
-                    var isPreviewFocused by remember { mutableStateOf(false) }
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(42.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (isPreviewFocused) accentColor else accentColor.copy(alpha = 0.16f))
-                            .border(1.dp, accentColor.copy(alpha = if (isPreviewFocused) 1f else 0.45f), RoundedCornerShape(10.dp))
-                            .onFocusChanged { isPreviewFocused = it.isFocused }
-                            .focusable()
-                            .clickable { onPreviewScreensaver() }
-                            .testTag("btn_preview_screensaver"),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = stringResource(R.string.screensaver_preview_btn),
-                            color = if (isPreviewFocused) Color.Black else accentColor,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                }
 
                 Spacer(modifier = Modifier.height(14.dp))
 
@@ -2116,12 +2017,24 @@ private fun SettingsStorageTab(
             listOf(50, 150, 250, 500).forEach { cap ->
                 val isSelected = mediaCacheCapMb == cap
                 var isCapFocused by remember { mutableStateOf(false) }
+                val capBg by animateColorAsState(
+                    targetValue = if (isCapFocused) Color.White else if (isSelected) accentColor else TvSurfaceVariant,
+                    animationSpec = tween(140),
+                    label = "cacheCapBg_$cap"
+                )
                 Box(
                     modifier = Modifier
                         .weight(1f)
                         .height(34.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (isCapFocused) Color.White else if (isSelected) accentColor else TvSurfaceVariant)
+                        .tvButtonFocus(
+                            isFocused = isCapFocused,
+                            shape = RoundedCornerShape(8.dp),
+                            glowColor = accentColor,
+                            focusedBorderColor = accentColor,
+                            focusedScale = 1.05f,
+                            elevation = 8.dp
+                        )
+                        .background(capBg)
                         .onFocusChanged { isCapFocused = it.isFocused }
                         .focusable()
                         .clickable { onSelectMediaCacheCapMb(cap) }
@@ -2364,6 +2277,347 @@ private fun SettingsSectionHeader(
 }
 
 @Composable
+private fun SettingsScreensaverSection(
+    settings: UserSettingsEntity,
+    accentColor: Color,
+    onUpdateSettings: (UserSettingsEntity) -> Unit,
+    onPreviewScreensaver: (() -> Unit)?
+) {
+    Text(
+        text = stringResource(R.string.screensaver_label),
+        color = Color.White,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.SemiBold
+    )
+    Text(
+        text = stringResource(R.string.screensaver_desc),
+        color = Color.White.copy(alpha = 0.5f),
+        fontSize = 10.sp
+    )
+
+    Spacer(modifier = Modifier.height(6.dp))
+
+    val screensaverOptions = listOf(
+        0 to stringResource(R.string.screensaver_off),
+        1 to stringResource(R.string.screensaver_min, 1),
+        3 to stringResource(R.string.screensaver_min, 3),
+        5 to stringResource(R.string.screensaver_min, 5),
+        10 to stringResource(R.string.screensaver_min, 10),
+        15 to stringResource(R.string.screensaver_min, 15)
+    )
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        screensaverOptions.forEach { (mins, label) ->
+            SettingsCompactPill(
+                label = label,
+                isSelected = settings.screensaverTimeoutMinutes == mins,
+                accentColor = accentColor,
+                modifier = Modifier.weight(1f),
+                onClick = { onUpdateSettings(settings.copy(screensaverTimeoutMinutes = mins)) }
+            )
+        }
+    }
+
+    Spacer(modifier = Modifier.height(10.dp))
+
+    Text(
+        text = stringResource(R.string.screensaver_style_label),
+        color = Color.White,
+        fontSize = 12.sp,
+        fontWeight = FontWeight.SemiBold
+    )
+    Spacer(modifier = Modifier.height(6.dp))
+    val styleRow1 = listOf(
+        "DIGITAL" to stringResource(R.string.screensaver_style_digital),
+        "MINIMAL" to stringResource(R.string.screensaver_style_minimal),
+        "FLIP_CLOCK" to stringResource(R.string.screensaver_style_flip),
+        "ANALOG" to stringResource(R.string.screensaver_style_analog)
+    )
+    val styleRow2 = listOf(
+        "AMBIENT_RING" to stringResource(R.string.screensaver_style_ambient),
+        "AMBIENT_DECK" to stringResource(R.string.screensaver_style_ambient_deck),
+        "PURE_BLACK" to stringResource(R.string.screensaver_style_pure_black)
+    )
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        styleRow1.forEach { (styleKey, styleLabel) ->
+            SettingsCompactPill(
+                label = styleLabel,
+                isSelected = settings.screensaverStyle == styleKey,
+                accentColor = accentColor,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("screensaver_style_$styleKey"),
+                onClick = { onUpdateSettings(settings.copy(screensaverStyle = styleKey)) }
+            )
+        }
+    }
+    Spacer(modifier = Modifier.height(5.dp))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        styleRow2.forEach { (styleKey, styleLabel) ->
+            SettingsCompactPill(
+                label = styleLabel,
+                isSelected = settings.screensaverStyle == styleKey,
+                accentColor = accentColor,
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("screensaver_style_$styleKey"),
+                onClick = { onUpdateSettings(settings.copy(screensaverStyle = styleKey)) }
+            )
+        }
+    }
+
+    if (settings.screensaverStyle != "PURE_BLACK") {
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Text(
+            text = stringResource(R.string.screensaver_custom_text_label),
+            color = Color.White,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+
+        val presetLivingRoom = stringResource(R.string.screensaver_preset_living_room)
+        val presetBedroom = stringResource(R.string.screensaver_preset_bedroom)
+        val presetCinema = stringResource(R.string.screensaver_preset_cinema)
+
+        val labelPresetsRow1 = listOf(
+            "" to stringResource(R.string.screensaver_preset_default),
+            SCREENSAVER_LABEL_HIDDEN to stringResource(R.string.screensaver_preset_hidden),
+            presetLivingRoom to presetLivingRoom
+        )
+        val labelPresetsRow2 = listOf(
+            presetBedroom to presetBedroom,
+            presetCinema to presetCinema
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            labelPresetsRow1.forEach { (value, label) ->
+                SettingsCompactPill(
+                    label = label,
+                    isSelected = settings.screensaverCustomText == value,
+                    accentColor = accentColor,
+                    modifier = Modifier.weight(1f),
+                    onClick = { onUpdateSettings(settings.copy(screensaverCustomText = value)) }
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(5.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            labelPresetsRow2.forEach { (value, label) ->
+                SettingsCompactPill(
+                    label = label,
+                    isSelected = settings.screensaverCustomText == value,
+                    accentColor = accentColor,
+                    modifier = Modifier.weight(1f),
+                    onClick = { onUpdateSettings(settings.copy(screensaverCustomText = value)) }
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(6.dp))
+        val editableText = if (settings.screensaverCustomText == SCREENSAVER_LABEL_HIDDEN) "" else settings.screensaverCustomText
+        var isCustomInputFocused by remember { mutableStateOf(false) }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .tvButtonFocus(
+                    isFocused = isCustomInputFocused,
+                    shape = RoundedCornerShape(10.dp),
+                    glowColor = accentColor,
+                    focusedBorderColor = accentColor,
+                    unfocusedBorderColor = Color.White.copy(alpha = 0.14f),
+                    focusedScale = 1.02f,
+                    elevation = 6.dp
+                )
+                .background(Color.White.copy(alpha = 0.06f))
+                .onFocusChanged { isCustomInputFocused = it.isFocused || it.hasFocus }
+                .padding(horizontal = 12.dp, vertical = 9.dp)
+                .testTag("screensaver_custom_text_input")
+        ) {
+            BasicTextField(
+                value = editableText,
+                onValueChange = { updated ->
+                    onUpdateSettings(settings.copy(screensaverCustomText = updated.take(36)))
+                },
+                singleLine = true,
+                textStyle = TextStyle(color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.Medium),
+                cursorBrush = SolidColor(accentColor),
+                modifier = Modifier.fillMaxWidth(),
+                decorationBox = { inner ->
+                    if (editableText.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.screensaver_custom_text_placeholder),
+                            color = Color.White.copy(alpha = 0.42f),
+                            fontSize = 11.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    inner()
+                }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Text(
+            text = stringResource(R.string.screensaver_brightness_label),
+            color = Color.White,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        val brightnessOptions = listOf(
+            0.25f to stringResource(R.string.screensaver_brightness_night),
+            0.55f to stringResource(R.string.screensaver_brightness_dim),
+            0.85f to stringResource(R.string.screensaver_brightness_balanced),
+            1.0f to stringResource(R.string.screensaver_brightness_bright)
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(5.dp)
+        ) {
+            brightnessOptions.forEach { (level, label) ->
+                val isSelected = kotlin.math.abs(settings.screensaverBrightness - level) < 0.08f
+                SettingsCompactPill(
+                    label = label,
+                    isSelected = isSelected,
+                    accentColor = accentColor,
+                    modifier = Modifier.weight(1f),
+                    onClick = { onUpdateSettings(settings.copy(screensaverBrightness = level)) }
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(6.dp))
+
+        SettingsToggleRow(
+            title = stringResource(R.string.screensaver_show_date_title),
+            subtitle = stringResource(R.string.screensaver_show_date_desc),
+            checked = settings.screensaverShowDate,
+            accentColor = accentColor,
+            onCheckedChange = { onUpdateSettings(settings.copy(screensaverShowDate = it)) }
+        )
+
+        SettingsToggleRow(
+            title = stringResource(R.string.screensaver_auto_hide_hints_title),
+            subtitle = stringResource(R.string.screensaver_auto_hide_hints_desc),
+            checked = settings.screensaverAutoHideHints,
+            accentColor = accentColor,
+            onCheckedChange = { onUpdateSettings(settings.copy(screensaverAutoHideHints = it)) }
+        )
+
+        if (settings.screensaverStyle != "AMBIENT_DECK") {
+            SettingsToggleRow(
+                title = stringResource(R.string.screensaver_wallpaper_tint_title),
+                subtitle = stringResource(R.string.screensaver_wallpaper_tint_desc),
+                checked = settings.screensaverWallpaperTint,
+                accentColor = accentColor,
+                onCheckedChange = { onUpdateSettings(settings.copy(screensaverWallpaperTint = it)) }
+            )
+        }
+    }
+
+    if (onPreviewScreensaver != null) {
+        Spacer(modifier = Modifier.height(8.dp))
+        var isPreviewFocused by remember { mutableStateOf(false) }
+        val previewBg by animateColorAsState(
+            targetValue = if (isPreviewFocused) accentColor else accentColor.copy(alpha = 0.16f),
+            animationSpec = tween(140),
+            label = "previewScreensaverBg"
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(42.dp)
+                .tvButtonFocus(
+                    isFocused = isPreviewFocused,
+                    shape = RoundedCornerShape(10.dp),
+                    glowColor = accentColor,
+                    focusedBorderColor = Color.White,
+                    unfocusedBorderColor = accentColor.copy(alpha = 0.45f),
+                    focusedScale = 1.03f,
+                    elevation = 10.dp
+                )
+                .background(previewBg)
+                .onFocusChanged { isPreviewFocused = it.isFocused }
+                .focusable()
+                .clickable { onPreviewScreensaver() }
+                .testTag("btn_preview_screensaver"),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = stringResource(R.string.screensaver_preview_btn),
+                color = if (isPreviewFocused) Color.Black else accentColor,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingsCompactPill(
+    label: String,
+    isSelected: Boolean,
+    accentColor: Color,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    var isFocused by remember { mutableStateOf(false) }
+    val pillBg by animateColorAsState(
+        targetValue = when {
+            isFocused -> Color.White
+            isSelected -> accentColor
+            else -> TvSurfaceVariant
+        },
+        animationSpec = tween(140),
+        label = "settingsCompactPillBg"
+    )
+    Box(
+        modifier = modifier
+            .height(34.dp)
+            .tvButtonFocus(
+                isFocused = isFocused,
+                shape = RoundedCornerShape(8.dp),
+                glowColor = accentColor,
+                focusedBorderColor = accentColor,
+                focusedScale = 1.05f,
+                elevation = 8.dp
+            )
+            .background(pillBg)
+            .onFocusChanged { isFocused = it.isFocused }
+            .focusable()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            color = if (isSelected || isFocused) Color.Black else Color.White,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+@Composable
 private fun SettingsToggleRow(
     title: String,
     checked: Boolean,
@@ -2372,17 +2626,30 @@ private fun SettingsToggleRow(
     subtitle: String? = null
 ) {
     var isFocused by remember { mutableStateOf(false) }
+    val rowBg by animateColorAsState(
+        targetValue = if (isFocused) accentColor.copy(alpha = 0.18f) else Color.Transparent,
+        animationSpec = tween(140),
+        label = "settingsToggleRowBg"
+    )
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 3.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .background(if (isFocused) TvSurfaceVariant else Color.Transparent)
+            .tvButtonFocus(
+                isFocused = isFocused,
+                shape = RoundedCornerShape(10.dp),
+                glowColor = accentColor,
+                focusedBorderColor = accentColor,
+                focusedScale = 1.02f,
+                borderWidth = 1.5.dp,
+                elevation = 6.dp
+            )
+            .background(rowBg)
             .onFocusChanged { isFocused = it.isFocused }
             .focusable()
             .clickable { onCheckedChange(!checked) }
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+            .padding(horizontal = 10.dp, vertical = 7.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {

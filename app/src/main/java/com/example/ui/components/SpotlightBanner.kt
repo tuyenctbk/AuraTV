@@ -1,6 +1,7 @@
 package com.example.ui.components
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -75,6 +76,7 @@ import coil.compose.SubcomposeAsyncImage
 import coil.request.ImageRequest
 import com.example.R
 import com.example.data.model.AppItem
+import com.soloprono.auratv.core.designsystem.tvButtonFocus
 import com.example.data.model.AppType
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -381,17 +383,23 @@ fun SpotlightBanner(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         var isLaunchFocused by remember { mutableStateOf(false) }
-                        FocusClickSoundObserver(isLaunchFocused)
-                        val launchScale by animateFloatAsState(
-                            targetValue = if (isLaunchFocused && !reduceMotion) 1.07f else 1f,
-                            animationSpec = spring(dampingRatio = 0.65f, stiffness = 420f),
-                            label = "spotlightLaunchScale"
+                        val launchBg by animateColorAsState(
+                            targetValue = if (isLaunchFocused) Color.White else accentColor,
+                            animationSpec = tween(if (reduceMotion) 0 else 140),
+                            label = "spotlightLaunchBg"
                         )
                         Row(
                             modifier = Modifier
-                                .scale(launchScale)
-                                .clip(RoundedCornerShape(12.dp))
-                                .background(if (isLaunchFocused) Color.White else accentColor)
+                                .tvButtonFocus(
+                                    isFocused = isLaunchFocused,
+                                    shape = RoundedCornerShape(12.dp),
+                                    glowColor = accentColor,
+                                    focusedBorderColor = Color.White,
+                                    focusedScale = 1.07f,
+                                    elevation = 14.dp,
+                                    reduceMotion = reduceMotion
+                                )
+                                .background(launchBg)
                                 .onFocusChanged { isLaunchFocused = it.isFocused }
                                 .focusable()
                                 .clickable { onLaunch(currentApp) }
@@ -416,16 +424,24 @@ fun SpotlightBanner(
 
                         if (onOptions != null) {
                             var isOptFocused by remember { mutableStateOf(false) }
-                            FocusClickSoundObserver(isOptFocused)
+                            val optBg by animateColorAsState(
+                                targetValue = if (isOptFocused) accentColor else Color(0xCC0B101D),
+                                animationSpec = tween(if (reduceMotion) 0 else 140),
+                                label = "spotlightOptBg"
+                            )
                             Row(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(if (isOptFocused) accentColor else Color(0xCC0B101D))
-                                    .border(
-                                        1.dp,
-                                        if (isOptFocused) accentColor else Color.White.copy(alpha = 0.28f),
-                                        RoundedCornerShape(10.dp)
+                                    .tvButtonFocus(
+                                        isFocused = isOptFocused,
+                                        shape = RoundedCornerShape(10.dp),
+                                        glowColor = accentColor,
+                                        focusedBorderColor = Color.White,
+                                        unfocusedBorderColor = Color.White.copy(alpha = 0.28f),
+                                        focusedScale = 1.06f,
+                                        elevation = 12.dp,
+                                        reduceMotion = reduceMotion
                                     )
+                                    .background(optBg)
                                     .onFocusChanged { isOptFocused = it.isFocused }
                                     .focusable()
                                     .clickable { onOptions(currentApp) }
@@ -451,28 +467,30 @@ fun SpotlightBanner(
 
                         if (onTogglePin != null) {
                             var isPinFocused by remember { mutableStateOf(false) }
-                            FocusClickSoundObserver(isPinFocused)
+                            val pinBg by animateColorAsState(
+                                targetValue = when {
+                                    isPinFocused -> accentColor
+                                    isPinned -> Color(0xFFF59E0B).copy(alpha = 0.28f)
+                                    else -> Color(0xCC0B101D)
+                                },
+                                animationSpec = tween(if (reduceMotion) 0 else 140),
+                                label = "spotlightPinBg"
+                            )
                             Box(
                                 modifier = Modifier
                                     .minimumInteractiveComponentSize()
                                     .height(40.dp)
-                                    .clip(RoundedCornerShape(10.dp))
-                                    .background(
-                                        when {
-                                            isPinFocused -> accentColor
-                                            isPinned -> Color(0xFFF59E0B).copy(alpha = 0.28f)
-                                            else -> Color(0xCC0B101D)
-                                        }
+                                    .tvButtonFocus(
+                                        isFocused = isPinFocused,
+                                        shape = RoundedCornerShape(10.dp),
+                                        glowColor = accentColor,
+                                        focusedBorderColor = Color.White,
+                                        unfocusedBorderColor = if (isPinned) Color(0xFFF59E0B).copy(alpha = 0.65f) else Color.White.copy(alpha = 0.28f),
+                                        focusedScale = 1.07f,
+                                        elevation = 12.dp,
+                                        reduceMotion = reduceMotion
                                     )
-                                    .border(
-                                        1.dp,
-                                        when {
-                                            isPinFocused -> accentColor
-                                            isPinned -> Color(0xFFF59E0B).copy(alpha = 0.65f)
-                                            else -> Color.White.copy(alpha = 0.28f)
-                                        },
-                                        RoundedCornerShape(10.dp)
-                                    )
+                                    .background(pinBg)
                                     .onFocusChanged { isPinFocused = it.isFocused }
                                     .focusable()
                                     .clickable { onTogglePin(currentApp) }

@@ -225,4 +225,23 @@
     <string name="uninstall_failed_format">Ezin da desinstalatzen hasi: %1$s</string>
     <string name="storage_free_format">%.1f GB libre</string>
     <string name="storage_total_format">%.1f GB guztira</string>
+    <string name="screensaver_style_flip">Flip erlojua</string>
+    <string name="screensaver_style_analog">Analogikoa</string>
+    <string name="screensaver_style_pure_black">Beltz purua</string>
+    <string name="screensaver_custom_text_label">Pantaila-babesle testua</string>
+    <string name="screensaver_custom_text_placeholder">Mezu pertsonalizatua (adib. Egongela)</string>
+    <string name="screensaver_preset_default">Lehenetsia</string>
+    <string name="screensaver_preset_hidden">Ezkutatuta</string>
+    <string name="screensaver_preset_living_room">Egongela</string>
+    <string name="screensaver_preset_bedroom">Logela</string>
+    <string name="screensaver_preset_cinema">Etxeko zinema</string>
+    <string name="screensaver_brightness_label">OLED distira</string>
+    <string name="screensaver_brightness_night">Gaua</string>
+    <string name="screensaver_brightness_dim">Iluna</string>
+    <string name="screensaver_brightness_balanced">Orekatua</string>
+    <string name="screensaver_brightness_bright">Distiratsua</string>
+    <string name="screensaver_show_date_title">Erakutsi data</string>
+    <string name="screensaver_show_date_desc">Erakutsi uneko data erlojuaren azpian</string>
+    <string name="screensaver_auto_hide_hints_title">Ezkutatu oharra autom.</string>
+    <string name="screensaver_auto_hide_hints_desc">Desagerrarazi beheko oharra 6 segundoren buruan</string>
 </resources>

@@ -213,4 +213,23 @@
     <string name="settings_tab_ambient">Екран</string>
     <string name="settings_tab_privacy">Приватност</string>
     <string name="settings_tab_storage">Меморија</string>
+    <string name="screensaver_style_flip">Флип сат</string>
+    <string name="screensaver_style_analog">Аналогни</string>
+    <string name="screensaver_style_pure_black">Чиста црна</string>
+    <string name="screensaver_custom_text_label">Текст чувара екрана</string>
+    <string name="screensaver_custom_text_placeholder">Прилагођена порука (нпр. Дневна соба)</string>
+    <string name="screensaver_preset_default">Подразум.</string>
+    <string name="screensaver_preset_hidden">Скривено</string>
+    <string name="screensaver_preset_living_room">Дневна соба</string>
+    <string name="screensaver_preset_bedroom">Спаваћа соба</string>
+    <string name="screensaver_preset_cinema">Кућни биоскоп</string>
+    <string name="screensaver_brightness_label">OLED осветљеност</string>
+    <string name="screensaver_brightness_night">Ноћ</string>
+    <string name="screensaver_brightness_dim">Пригуш.</string>
+    <string name="screensaver_brightness_balanced">Уравнотеж.</string>
+    <string name="screensaver_brightness_bright">Светло</string>
+    <string name="screensaver_show_date_title">Прикажи датум</string>
+    <string name="screensaver_show_date_desc">Прикажи тренутни датум испод сата</string>
+    <string name="screensaver_auto_hide_hints_title">Аутоматски сакриј савет</string>
+    <string name="screensaver_auto_hide_hints_desc">Сакриј доњи савет након 6 секунди</string>
 </resources>

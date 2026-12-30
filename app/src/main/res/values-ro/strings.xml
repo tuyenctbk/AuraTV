@@ -208,4 +208,23 @@
     <string name="settings_tab_ambient">Ecran</string>
     <string name="settings_tab_privacy">Confidențialitate</string>
     <string name="settings_tab_storage">Stocare</string>
+    <string name="screensaver_style_flip">Ceas Flip</string>
+    <string name="screensaver_style_analog">Analogic</string>
+    <string name="screensaver_style_pure_black">Negru pur</string>
+    <string name="screensaver_custom_text_label">Text screensaver</string>
+    <string name="screensaver_custom_text_placeholder">Mesaj personalizat (ex. Sufragerie)</string>
+    <string name="screensaver_preset_default">Implicit</string>
+    <string name="screensaver_preset_hidden">Ascuns</string>
+    <string name="screensaver_preset_living_room">Sufragerie</string>
+    <string name="screensaver_preset_bedroom">Dormitor</string>
+    <string name="screensaver_preset_cinema">Home Cinema</string>
+    <string name="screensaver_brightness_label">Luminozitate OLED</string>
+    <string name="screensaver_brightness_night">Noapte</string>
+    <string name="screensaver_brightness_dim">Estompat</string>
+    <string name="screensaver_brightness_balanced">Echilibrat</string>
+    <string name="screensaver_brightness_bright">Luminos</string>
+    <string name="screensaver_show_date_title">Afișează data</string>
+    <string name="screensaver_show_date_desc">Afișează data curentă sub ceas</string>
+    <string name="screensaver_auto_hide_hints_title">Ascunde indiciul</string>
+    <string name="screensaver_auto_hide_hints_desc">Estompează indiciul de jos după 6 secunde</string>
 </resources>

@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.palette.graphics.Palette
 import com.example.ui.theme.TvFocusGlow
 import kotlinx.coroutines.Dispatchers
@@ -182,6 +183,7 @@ fun Modifier.dpadFocusEffect(
     }
 
     this
+        .zIndex(if (isFocused) 1f else 0f)
         .scale(scale)
         .shadow(
             elevation = animatedElevation,

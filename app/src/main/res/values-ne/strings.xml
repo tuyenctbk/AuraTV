@@ -183,4 +183,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">फ्लिप घडी</string>
+    <string name="screensaver_style_analog">एनालग</string>
+    <string name="screensaver_style_pure_black">शुद्ध कालो</string>
+    <string name="screensaver_custom_text_label">स्क्रिनसेभर पाठ</string>
+    <string name="screensaver_custom_text_placeholder">अनुकूलन सन्देश (जस्तै: बैठक कोठा)</string>
+    <string name="screensaver_preset_default">पूर्वनिर्धारित</string>
+    <string name="screensaver_preset_hidden">लुकाइएको</string>
+    <string name="screensaver_preset_living_room">बैठक कोठा</string>
+    <string name="screensaver_preset_bedroom">शयनकक्ष</string>
+    <string name="screensaver_preset_cinema">होम सिनेमा</string>
+    <string name="screensaver_brightness_label">OLED चमक</string>
+    <string name="screensaver_brightness_night">रात</string>
+    <string name="screensaver_brightness_dim">मन्द</string>
+    <string name="screensaver_brightness_balanced">सन्तुलित</string>
+    <string name="screensaver_brightness_bright">उज्यालो</string>
+    <string name="screensaver_show_date_title">मिति देखाउनुहोस्</string>
+    <string name="screensaver_show_date_desc">घडी मुनि आजको मिति देखाउनुहोस्</string>
+    <string name="screensaver_auto_hide_hints_title">सङ्केत स्वतः लुकाउनुहोस्</string>
+    <string name="screensaver_auto_hide_hints_desc">६ सेकेन्डपछि तल्लो सङ्केत फिका पार्नुहोस्</string>
 </resources>

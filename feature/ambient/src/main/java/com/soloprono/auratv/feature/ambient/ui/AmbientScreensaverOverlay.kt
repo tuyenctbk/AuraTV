@@ -50,6 +50,9 @@ import com.soloprono.auratv.core.designsystem.AuraPalette
 import com.soloprono.auratv.feature.ambient.R
 import com.soloprono.auratv.feature.ambient.data.ambientWeatherConditionRes
 import kotlinx.coroutines.delay
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
@@ -65,6 +68,10 @@ fun AmbientScreensaverOverlay(
     accentColor: Color,
     use24HourClock: Boolean,
     reduceMotion: Boolean,
+    customLabel: String = "",
+    brightness: Float = 0.85f,
+    showDate: Boolean = true,
+    autoHideHints: Boolean = true,
     onDismiss: () -> Unit
 ) {
     BackHandler { onDismiss() }
@@ -146,10 +153,24 @@ fun AmbientScreensaverOverlay(
                         .background(Color(0x88070A0F))
                         .padding(horizontal = 24.dp, vertical = 18.dp)
                 ) {
-                    Row(verticalAlignment = Alignment.Bottom) {
+                    val podAlpha = brightness.coerceIn(0.35f, 1.0f)
+                    if (customLabel.isNotBlank()) {
                         Text(
-                            text = uiState.currentTime.ifEmpty { "00:00" },
-                            color = AuraPalette.TextPrimary,
+                            text = customLabel.uppercase(Locale.getDefault()),
+                            color = accentColor.copy(alpha = 0.9f * podAlpha),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 2.sp
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                    }
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        val displayTime = uiState.currentTime.ifEmpty {
+                            SimpleDateFormat(if (use24HourClock) "HH:mm" else "h:mm", Locale.getDefault()).format(Date())
+                        }
+                        Text(
+                            text = displayTime,
+                            color = AuraPalette.TextPrimary.copy(alpha = podAlpha),
                             fontSize = 56.sp,
                             fontWeight = FontWeight.Light,
                             letterSpacing = (-1).sp
@@ -158,7 +179,7 @@ fun AmbientScreensaverOverlay(
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = uiState.currentPeriod,
-                                color = accentColor,
+                                color = accentColor.copy(alpha = podAlpha),
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold,
                                 modifier = Modifier.padding(bottom = 8.dp)
@@ -166,11 +187,13 @@ fun AmbientScreensaverOverlay(
                         }
                     }
 
-                    Text(
-                        text = uiState.currentDate,
-                        color = AuraPalette.TextSecondary,
-                        fontSize = 14.sp
-                    )
+                    if (showDate) {
+                        Text(
+                            text = uiState.currentDate,
+                            color = AuraPalette.TextSecondary.copy(alpha = podAlpha),
+                            fontSize = 14.sp
+                        )
+                    }
 
                     uiState.weather?.let { w ->
                         Spacer(modifier = Modifier.height(8.dp))

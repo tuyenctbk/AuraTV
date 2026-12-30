@@ -211,4 +211,23 @@
     <string name="settings_tab_ambient">Képernyő</string>
     <string name="settings_tab_privacy">Adatvédelem</string>
     <string name="settings_tab_storage">Tárhely</string>
+    <string name="screensaver_style_flip">Lapozós óra</string>
+    <string name="screensaver_style_analog">Analóg</string>
+    <string name="screensaver_style_pure_black">Tiszta fekete</string>
+    <string name="screensaver_custom_text_label">Képernyővédő szöveg</string>
+    <string name="screensaver_custom_text_placeholder">Egyéni üzenet (pl. Nappali)</string>
+    <string name="screensaver_preset_default">Alapért.</string>
+    <string name="screensaver_preset_hidden">Rejtett</string>
+    <string name="screensaver_preset_living_room">Nappali</string>
+    <string name="screensaver_preset_bedroom">Hálószoba</string>
+    <string name="screensaver_preset_cinema">Házimozi</string>
+    <string name="screensaver_brightness_label">OLED fényerő</string>
+    <string name="screensaver_brightness_night">Éjszakai</string>
+    <string name="screensaver_brightness_dim">Halvány</string>
+    <string name="screensaver_brightness_balanced">Kiegyens.</string>
+    <string name="screensaver_brightness_bright">Fényes</string>
+    <string name="screensaver_show_date_title">Dátum megjelenítése</string>
+    <string name="screensaver_show_date_desc">Aktuális dátum megjelenítése az óra alatt</string>
+    <string name="screensaver_auto_hide_hints_title">Tipp elrejtése</string>
+    <string name="screensaver_auto_hide_hints_desc">Alsó tipp elhalványítása 6 másodperc után</string>
 </resources>

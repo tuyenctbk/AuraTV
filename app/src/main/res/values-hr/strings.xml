@@ -207,4 +207,23 @@
     <string name="settings_tab_ambient">Zaslon</string>
     <string name="settings_tab_privacy">Privatnost</string>
     <string name="settings_tab_storage">Pohrana</string>
+    <string name="screensaver_style_flip">Flip sat</string>
+    <string name="screensaver_style_analog">Analogni</string>
+    <string name="screensaver_style_pure_black">Čista crna</string>
+    <string name="screensaver_custom_text_label">Tekst čuvara zaslona</string>
+    <string name="screensaver_custom_text_placeholder">Prilagođena poruka (npr. Dnevni boravak)</string>
+    <string name="screensaver_preset_default">Zadano</string>
+    <string name="screensaver_preset_hidden">Skriveno</string>
+    <string name="screensaver_preset_living_room">Dnevni boravak</string>
+    <string name="screensaver_preset_bedroom">Spavaća soba</string>
+    <string name="screensaver_preset_cinema">Kućno kino</string>
+    <string name="screensaver_brightness_label">OLED svjetlina</string>
+    <string name="screensaver_brightness_night">Noć</string>
+    <string name="screensaver_brightness_dim">Prigušeno</string>
+    <string name="screensaver_brightness_balanced">Uravnotež.</string>
+    <string name="screensaver_brightness_bright">Svijetlo</string>
+    <string name="screensaver_show_date_title">Prikaži datum</string>
+    <string name="screensaver_show_date_desc">Prikaži trenutačni datum ispod sata</string>
+    <string name="screensaver_auto_hide_hints_title">Automatski sakrij savjet</string>
+    <string name="screensaver_auto_hide_hints_desc">Sakrij donji savjet nakon 6 sekundi</string>
 </resources>

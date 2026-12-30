@@ -66,7 +66,11 @@ fun AetherBlackoutOverlay(
 ) {
     BackHandler { onWake() }
     val focusRequester = remember { FocusRequester() }
-    var timeText by remember { mutableStateOf("") }
+    var timeText by remember(use24HourClock) {
+        mutableStateOf(
+            SimpleDateFormat(if (use24HourClock) "HH:mm" else "h:mm a", Locale.getDefault()).format(Date())
+        )
+    }
     var showWakeHint by remember { mutableStateOf(true) }
 
     LaunchedEffect(Unit) {
@@ -133,7 +137,7 @@ fun AetherBlackoutOverlay(
             }
         ) {
             Text(
-                text = timeText.ifEmpty { "00:00" },
+                text = timeText,
                 color = Color.White.copy(alpha = 0.24f),
                 fontSize = 64.sp,
                 fontWeight = FontWeight.Thin,

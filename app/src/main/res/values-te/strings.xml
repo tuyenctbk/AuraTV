@@ -211,4 +211,23 @@
     <string name="settings_tab_ambient">స్క్రీన్ కేర్</string>
     <string name="settings_tab_privacy">గోప్యత</string>
     <string name="settings_tab_storage">స్టోరేజ్</string>
+    <string name="screensaver_style_flip">ఫ్లిప్ గడియారం</string>
+    <string name="screensaver_style_analog">అనలాగ్</string>
+    <string name="screensaver_style_pure_black">స్వచ్ఛమైన నలుపు</string>
+    <string name="screensaver_custom_text_label">స్క్రీన్‌సేవర్ టెక్స్ట్</string>
+    <string name="screensaver_custom_text_placeholder">కస్టమ్ సందేశం (ఉదా. లివింగ్ రూమ్)</string>
+    <string name="screensaver_preset_default">డిఫాల్ట్</string>
+    <string name="screensaver_preset_hidden">దాచబడింది</string>
+    <string name="screensaver_preset_living_room">లివింగ్ రూమ్</string>
+    <string name="screensaver_preset_bedroom">బెడ్‌రూమ్</string>
+    <string name="screensaver_preset_cinema">హోమ్ సినిమా</string>
+    <string name="screensaver_brightness_label">OLED ప్రకాశం</string>
+    <string name="screensaver_brightness_night">రాత్రి</string>
+    <string name="screensaver_brightness_dim">మసక</string>
+    <string name="screensaver_brightness_balanced">సమతుల్యం</string>
+    <string name="screensaver_brightness_bright">ప్రకాశం</string>
+    <string name="screensaver_show_date_title">తేదీని చూపించు</string>
+    <string name="screensaver_show_date_desc">గడియారం క్రింద ప్రస్తుత తేదీని చూపించు</string>
+    <string name="screensaver_auto_hide_hints_title">సూచనను ఆటో-హైడ్ చేయి</string>
+    <string name="screensaver_auto_hide_hints_desc">6 సెకన్ల తర్వాత దిగువ సూచనను మసకబారించు</string>
 </resources>

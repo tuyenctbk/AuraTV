@@ -531,4 +531,23 @@
     <string name="settings_tab_ambient">화면 보호</string>
     <string name="settings_tab_privacy">개인정보</string>
     <string name="settings_tab_storage">저장소</string>
+    <string name="screensaver_style_flip">플립 시계</string>
+    <string name="screensaver_style_analog">아날로그</string>
+    <string name="screensaver_style_pure_black">순수 블랙</string>
+    <string name="screensaver_custom_text_label">화면 보호기 텍스트</string>
+    <string name="screensaver_custom_text_placeholder">사용자 지정 문구 (예: 거실)</string>
+    <string name="screensaver_preset_default">기본값</string>
+    <string name="screensaver_preset_hidden">숨김</string>
+    <string name="screensaver_preset_living_room">거실</string>
+    <string name="screensaver_preset_bedroom">침실</string>
+    <string name="screensaver_preset_cinema">홈 시네마</string>
+    <string name="screensaver_brightness_label">OLED 밝기</string>
+    <string name="screensaver_brightness_night">야간</string>
+    <string name="screensaver_brightness_dim">어둡게</string>
+    <string name="screensaver_brightness_balanced">균형</string>
+    <string name="screensaver_brightness_bright">밝게</string>
+    <string name="screensaver_show_date_title">날짜 표시</string>
+    <string name="screensaver_show_date_desc">화면 보호기 시계 아래에 날짜 표시</string>
+    <string name="screensaver_auto_hide_hints_title">안내 자동 숨김</string>
+    <string name="screensaver_auto_hide_hints_desc">깔끔한 화면을 위해 6초 후 하단 안내 숨김</string>
 </resources>

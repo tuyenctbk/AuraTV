@@ -179,4 +179,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">Preklopna ura</string>
+    <string name="screensaver_style_analog">Analogna</string>
+    <string name="screensaver_style_pure_black">Čista črna</string>
+    <string name="screensaver_custom_text_label">Besedilo ohranjevalnika</string>
+    <string name="screensaver_custom_text_placeholder">Sporočilo po meri (npr. Dnevna soba)</string>
+    <string name="screensaver_preset_default">Privzeto</string>
+    <string name="screensaver_preset_hidden">Skrito</string>
+    <string name="screensaver_preset_living_room">Dnevna soba</string>
+    <string name="screensaver_preset_bedroom">Spalnica</string>
+    <string name="screensaver_preset_cinema">Domači kino</string>
+    <string name="screensaver_brightness_label">OLED svetlost</string>
+    <string name="screensaver_brightness_night">Noč</string>
+    <string name="screensaver_brightness_dim">Zatemnjeno</string>
+    <string name="screensaver_brightness_balanced">Uravnot.</string>
+    <string name="screensaver_brightness_bright">Svetlo</string>
+    <string name="screensaver_show_date_title">Prikaži datum</string>
+    <string name="screensaver_show_date_desc">Prikaži trenutni datum pod uro</string>
+    <string name="screensaver_auto_hide_hints_title">Samodejno skrij namig</string>
+    <string name="screensaver_auto_hide_hints_desc">Skrij spodnji namig po 6 sekundah</string>
 </resources>

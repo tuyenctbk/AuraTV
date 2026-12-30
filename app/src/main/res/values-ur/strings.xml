@@ -211,4 +211,23 @@
     <string name="settings_tab_ambient">اسکرین کیئر</string>
     <string name="settings_tab_privacy">پرائیویسی</string>
     <string name="settings_tab_storage">اسٹوریج</string>
+    <string name="screensaver_style_flip">فلپ گھڑی</string>
+    <string name="screensaver_style_analog">اینالاگ</string>
+    <string name="screensaver_style_pure_black">خالص سیاہ</string>
+    <string name="screensaver_custom_text_label">اسکرین سیور متن</string>
+    <string name="screensaver_custom_text_placeholder">اپنی مرضی کا پیغام (مثلاً لاؤنج)</string>
+    <string name="screensaver_preset_default">ڈیفالٹ</string>
+    <string name="screensaver_preset_hidden">پوشیدہ</string>
+    <string name="screensaver_preset_living_room">لاؤنج</string>
+    <string name="screensaver_preset_bedroom">بیڈروم</string>
+    <string name="screensaver_preset_cinema">ہوم سنیما</string>
+    <string name="screensaver_brightness_label">OLED چمک</string>
+    <string name="screensaver_brightness_night">رات</string>
+    <string name="screensaver_brightness_dim">مدھم</string>
+    <string name="screensaver_brightness_balanced">متوازن</string>
+    <string name="screensaver_brightness_bright">روشن</string>
+    <string name="screensaver_show_date_title">تاریخ دکھائیں</string>
+    <string name="screensaver_show_date_desc">اسکرین سیور گھڑی کے نیچے تاریخ دکھائیں</string>
+    <string name="screensaver_auto_hide_hints_title">اشارہ خودکار چھپائیں</string>
+    <string name="screensaver_auto_hide_hints_desc">6 سیکنڈ بعد نچلا اشارہ غائب کریں</string>
 </resources>

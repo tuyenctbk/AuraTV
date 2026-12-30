@@ -180,4 +180,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">Orë Flip</string>
+    <string name="screensaver_style_analog">Analoge</string>
+    <string name="screensaver_style_pure_black">E zezë e pastër</string>
+    <string name="screensaver_custom_text_label">Teksti i ekranit mbrojtës</string>
+    <string name="screensaver_custom_text_placeholder">Mesazh personal (p.sh. Dhoma e ndenjes)</string>
+    <string name="screensaver_preset_default">Parazgjedhur</string>
+    <string name="screensaver_preset_hidden">Fshehur</string>
+    <string name="screensaver_preset_living_room">Dhoma e ndenjes</string>
+    <string name="screensaver_preset_bedroom">Dhoma e gjumit</string>
+    <string name="screensaver_preset_cinema">Kinema shtëpie</string>
+    <string name="screensaver_brightness_label">Ndriçimi OLED</string>
+    <string name="screensaver_brightness_night">Natë</string>
+    <string name="screensaver_brightness_dim">I zbehtë</string>
+    <string name="screensaver_brightness_balanced">I balancuar</string>
+    <string name="screensaver_brightness_bright">I ndritshëm</string>
+    <string name="screensaver_show_date_title">Shfaq datën</string>
+    <string name="screensaver_show_date_desc">Shfaq datën aktuale poshtë orës</string>
+    <string name="screensaver_auto_hide_hints_title">Fshih udhëzimin autom.</string>
+    <string name="screensaver_auto_hide_hints_desc">Zbeh udhëzimin poshtë pas 6 sekondash</string>
 </resources>

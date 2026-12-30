@@ -256,4 +256,23 @@
     <string name="settings_tab_ambient">স্ক্রিন কেয়ার</string>
     <string name="settings_tab_privacy">গোপনীয়তা</string>
     <string name="settings_tab_storage">স্টোরেজ</string>
+    <string name="screensaver_style_flip">ফ্লিপ ঘড়ি</string>
+    <string name="screensaver_style_analog">অ্যানালগ</string>
+    <string name="screensaver_style_pure_black">খাঁটি কালো</string>
+    <string name="screensaver_custom_text_label">স্ক্রিনসেভার লেখা</string>
+    <string name="screensaver_custom_text_placeholder">কাস্টম বার্তা (যেমন: লিভিং রুম)</string>
+    <string name="screensaver_preset_default">ডিফল্ট</string>
+    <string name="screensaver_preset_hidden">লুকানো</string>
+    <string name="screensaver_preset_living_room">লিভিং রুম</string>
+    <string name="screensaver_preset_bedroom">বেডরুম</string>
+    <string name="screensaver_preset_cinema">হোম সিনেমা</string>
+    <string name="screensaver_brightness_label">OLED উজ্জ্বলতা</string>
+    <string name="screensaver_brightness_night">রাত</string>
+    <string name="screensaver_brightness_dim">মৃদু</string>
+    <string name="screensaver_brightness_balanced">সুষম</string>
+    <string name="screensaver_brightness_bright">উজ্জ্বল</string>
+    <string name="screensaver_show_date_title">তারিখ দেখান</string>
+    <string name="screensaver_show_date_desc">ঘড়ির নিচে বর্তমান তারিখ দেখান</string>
+    <string name="screensaver_auto_hide_hints_title">ইঙ্গিত স্বয়ংক্রিয় লুকান</string>
+    <string name="screensaver_auto_hide_hints_desc">৬ সেকেন্ড পর নিচের ইঙ্গিত ম্লান করুন</string>
 </resources>

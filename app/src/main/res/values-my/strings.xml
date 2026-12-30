@@ -180,4 +180,23 @@
     <string name="cache_clear_error_format">Cache Clear Error: %1$s</string>
     <string name="failed_open_app_info">Failed to open App Info</string>
     <string name="uninstall_failed_format">Unable to start uninstallation: %1$s</string>
+    <string name="screensaver_style_flip">လှန်နာရီ</string>
+    <string name="screensaver_style_analog">လက်တံနာရီ</string>
+    <string name="screensaver_style_pure_black">အနက်စစ်</string>
+    <string name="screensaver_custom_text_label">ဖန်သားပြင်နား စာသား</string>
+    <string name="screensaver_custom_text_placeholder">စိတ်ကြိုက်စာသား (ဥပမာ ဧည့်ခန်း)</string>
+    <string name="screensaver_preset_default">မူရင်း</string>
+    <string name="screensaver_preset_hidden">ဖျောက်ထား</string>
+    <string name="screensaver_preset_living_room">ဧည့်ခန်း</string>
+    <string name="screensaver_preset_bedroom">အိပ်ခန်း</string>
+    <string name="screensaver_preset_cinema">အိမ်သုံးရုပ်ရှင်ရုံ</string>
+    <string name="screensaver_brightness_label">OLED အလင်း</string>
+    <string name="screensaver_brightness_night">ည</string>
+    <string name="screensaver_brightness_dim">မှိန်</string>
+    <string name="screensaver_brightness_balanced">မျှတ</string>
+    <string name="screensaver_brightness_bright">တောက်ပ</string>
+    <string name="screensaver_show_date_title">ရက်စွဲပြမည်</string>
+    <string name="screensaver_show_date_desc">နာရီအောက်တွင် လက်ရှိရက်စွဲပြမည်</string>
+    <string name="screensaver_auto_hide_hints_title">အရိပ်အမြွက် အလိုအလျောက်ဖျောက်</string>
+    <string name="screensaver_auto_hide_hints_desc">၆ စက္ကန့်အကြာတွင် အောက်ခြေအရိပ်အမြွက် ဖျောက်မည်</string>
 </resources>

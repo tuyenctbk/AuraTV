@@ -26,8 +26,8 @@ android {
     applicationId = "com.soloprono.auratv"
     minSdk = 24
     targetSdk = 36
-    versionCode = 12
-    versionName = "2.0.0"
+    versionCode = 13
+    versionName = "2.1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }

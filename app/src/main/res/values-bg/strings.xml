@@ -273,4 +273,16 @@
     <string name="screensaver_show_date_desc">Показване на текущата дата под часовника</string>
     <string name="screensaver_auto_hide_hints_title">Автоскриване на подсказка</string>
     <string name="screensaver_auto_hide_hints_desc">Избледняване на долната подсказка след 6 сек.</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Налична е актуализация</string>
+    <string name="in_app_update_available_desc">По-нова версия е налична в Google Play.</string>
+    <string name="in_app_update_btn_update">Актуализирай сега</string>
+    <string name="in_app_update_downloading">Изтегляне на актуализацията…</string>
+    <string name="in_app_update_downloading_progress">Изтегляне на актуализацията (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Актуализацията е готова за инсталиране</string>
+    <string name="in_app_update_ready_desc">Рестартирайте приложението, за да завършите актуализацията.</string>
+    <string name="in_app_update_btn_restart">Рестартиране</string>
+    <string name="in_app_update_btn_dismiss">Затвори</string>
+    <string name="in_app_update_installing">Инсталиране на актуализацията…</string>
 </resources>

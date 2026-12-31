@@ -199,4 +199,16 @@
     <string name="screensaver_show_date_desc">Ցուցադրել ամսաթիվը ժամացույցի տակ</string>
     <string name="screensaver_auto_hide_hints_title">Թաքցնել հուշումը</string>
     <string name="screensaver_auto_hide_hints_desc">Թաքցնել ստորին հուշումը 6 վայրկյան անց</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Թարմացումը հասանելի է</string>
+    <string name="in_app_update_available_desc">Google Play-ում հասանելի է ավելի նոր տարբերակ:</string>
+    <string name="in_app_update_btn_update">Թարմացնել հիմա</string>
+    <string name="in_app_update_downloading">Թարմացման ներբեռնում…</string>
+    <string name="in_app_update_downloading_progress">Թարմացման ներբեռնում (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Թարմացումը պատրաստ է տեղադրման</string>
+    <string name="in_app_update_ready_desc">Վերագործարկեք հավելվածը՝ թարմացումն ավարտելու համար:</string>
+    <string name="in_app_update_btn_restart">Վերագործարկել</string>
+    <string name="in_app_update_btn_dismiss">Փակել</string>
+    <string name="in_app_update_installing">Թարմացման տեղադրում…</string>
 </resources>

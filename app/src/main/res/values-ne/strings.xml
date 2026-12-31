@@ -202,4 +202,16 @@
     <string name="screensaver_show_date_desc">घडी मुनि आजको मिति देखाउनुहोस्</string>
     <string name="screensaver_auto_hide_hints_title">सङ्केत स्वतः लुकाउनुहोस्</string>
     <string name="screensaver_auto_hide_hints_desc">६ सेकेन्डपछि तल्लो सङ्केत फिका पार्नुहोस्</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">अपडेट उपलब्ध छ</string>
+    <string name="in_app_update_available_desc">Google Play मा नयाँ संस्करण तयार छ।</string>
+    <string name="in_app_update_btn_update">अहिले अपडेट गर्नुहोस्</string>
+    <string name="in_app_update_downloading">अपडेट डाउनलोड हुँदैछ…</string>
+    <string name="in_app_update_downloading_progress">अपडेट डाउनलोड हुँदैछ (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">अपडेट स्थापना गर्न तयार छ</string>
+    <string name="in_app_update_ready_desc">अपडेट पूरा गर्न एप पुनः सुरु गर्नुहोस्।</string>
+    <string name="in_app_update_btn_restart">पुनः सुरु गर्नुहोस्</string>
+    <string name="in_app_update_btn_dismiss">बन्द गर्नुहोस्</string>
+    <string name="in_app_update_installing">अपडेट स्थापना हुँदैछ…</string>
 </resources>

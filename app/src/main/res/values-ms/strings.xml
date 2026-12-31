@@ -550,4 +550,16 @@
     <string name="screensaver_show_date_desc">Papar tarikh semasa di bawah jam</string>
     <string name="screensaver_auto_hide_hints_title">Sembunyi Petunjuk Auto</string>
     <string name="screensaver_auto_hide_hints_desc">Pudarkan petunjuk bawah selepas 6 saat</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Kemas Kini Tersedia</string>
+    <string name="in_app_update_available_desc">Versi lebih baharu telah sedia di Google Play.</string>
+    <string name="in_app_update_btn_update">Kemas Kini Sekarang</string>
+    <string name="in_app_update_downloading">Memuat turun kemas kini…</string>
+    <string name="in_app_update_downloading_progress">Memuat turun kemas kini (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Kemas Kini Sedia Dipasang</string>
+    <string name="in_app_update_ready_desc">Mulakan semula aplikasi untuk melengkapkan kemas kini.</string>
+    <string name="in_app_update_btn_restart">Mulakan Semula</string>
+    <string name="in_app_update_btn_dismiss">Tutup</string>
+    <string name="in_app_update_installing">Memasang kemas kini…</string>
 </resources>

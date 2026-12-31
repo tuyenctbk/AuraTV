@@ -1,4 +1,5 @@
 [versions]
+playAppUpdate = "2.1.0"
 agp = "9.1.1"
 coreKtx = "1.18.0"
 junit = "4.13.2"
@@ -53,6 +54,8 @@ slf4j = "1.7.36"
 
 
 [libraries]
+play-app-update = { group = "com.google.android.play", name = "app-update", version.ref = "playAppUpdate" }
+play-app-update-ktx = { group = "com.google.android.play", name = "app-update-ktx", version.ref = "playAppUpdate" }
 androidx-palette-ktx = { group = "androidx.palette", name = "palette-ktx", version.ref = "paletteKtx" }
 tv-foundation = { group = "androidx.tv", name = "tv-foundation", version.ref = "tvFoundation" }
 tv-material = { group = "androidx.tv", name = "tv-material", version.ref = "tvMaterial" }

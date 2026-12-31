@@ -201,4 +201,16 @@
     <string name="screensaver_show_date_desc">Цагийн доор өнөөдрийн огноог харуулах</string>
     <string name="screensaver_auto_hide_hints_title">Зөвлөмж автоматаар нуух</string>
     <string name="screensaver_auto_hide_hints_desc">6 секундийн дараа доод зөвлөмжийг бүдгэрүүлэх</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Шинэчлэлт байна</string>
+    <string name="in_app_update_available_desc">Google Play дээр шинэ хувилбар бэлэн боллоо.</string>
+    <string name="in_app_update_btn_update">Одоо шинэчлэх</string>
+    <string name="in_app_update_downloading">Шинэчлэлт татаж байна…</string>
+    <string name="in_app_update_downloading_progress">Шинэчлэлт татаж байна (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Шинэчлэлт суулгахад бэлэн</string>
+    <string name="in_app_update_ready_desc">Шинэчлэлтийг дуусгахын тулд аппыг дахин эхлүүлнэ үү.</string>
+    <string name="in_app_update_btn_restart">Дахин эхлүүлэх</string>
+    <string name="in_app_update_btn_dismiss">Хаах</string>
+    <string name="in_app_update_installing">Шинэчлэлт суулгаж байна…</string>
 </resources>

@@ -596,4 +596,16 @@
     <string name="screensaver_show_date_desc">Display current date below the screensaver clock</string>
     <string name="screensaver_auto_hide_hints_title">Auto-Hide Wake Hint</string>
     <string name="screensaver_auto_hide_hints_desc">Fade bottom hint after 6 seconds for a cleaner look</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Update Available</string>
+    <string name="in_app_update_available_desc">A newer version is ready on Google Play.</string>
+    <string name="in_app_update_btn_update">Update Now</string>
+    <string name="in_app_update_downloading">Downloading update…</string>
+    <string name="in_app_update_downloading_progress">Downloading update (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Update Ready to Install</string>
+    <string name="in_app_update_ready_desc">Restart the app to complete the update.</string>
+    <string name="in_app_update_btn_restart">Restart</string>
+    <string name="in_app_update_btn_dismiss">Dismiss</string>
+    <string name="in_app_update_installing">Installing update…</string>
 </resources>

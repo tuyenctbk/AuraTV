@@ -550,4 +550,16 @@
     <string name="screensaver_show_date_desc">Tampilkan tanggal saat ini di bawah jam</string>
     <string name="screensaver_auto_hide_hints_title">Sembunyikan Petunjuk</string>
     <string name="screensaver_auto_hide_hints_desc">Pudarkan petunjuk bawah setelah 6 detik</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Pembaruan Tersedia</string>
+    <string name="in_app_update_available_desc">Versi terbaru sudah tersedia di Google Play.</string>
+    <string name="in_app_update_btn_update">Perbarui Sekarang</string>
+    <string name="in_app_update_downloading">Mengunduh pembaruan…</string>
+    <string name="in_app_update_downloading_progress">Mengunduh pembaruan (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Pembaruan Siap Dipasang</string>
+    <string name="in_app_update_ready_desc">Mulai ulang aplikasi untuk menyelesaikan pembaruan.</string>
+    <string name="in_app_update_btn_restart">Mulai Ulang</string>
+    <string name="in_app_update_btn_dismiss">Tutup</string>
+    <string name="in_app_update_installing">Memasang pembaruan…</string>
 </resources>

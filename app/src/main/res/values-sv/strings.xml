@@ -550,4 +550,16 @@
     <string name="screensaver_show_date_desc">Visa aktuellt datum under klockan</string>
     <string name="screensaver_auto_hide_hints_title">Dölj tips automatiskt</string>
     <string name="screensaver_auto_hide_hints_desc">Tona bort tipset efter 6 sekunder</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Uppdatering tillgänglig</string>
+    <string name="in_app_update_available_desc">En nyare version finns tillgänglig på Google Play.</string>
+    <string name="in_app_update_btn_update">Uppdatera nu</string>
+    <string name="in_app_update_downloading">Laddar ner uppdatering…</string>
+    <string name="in_app_update_downloading_progress">Laddar ner uppdatering (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Uppdatering redo att installeras</string>
+    <string name="in_app_update_ready_desc">Starta om appen för att slutföra uppdateringen.</string>
+    <string name="in_app_update_btn_restart">Starta om</string>
+    <string name="in_app_update_btn_dismiss">Avfärda</string>
+    <string name="in_app_update_installing">Installerar uppdatering…</string>
 </resources>

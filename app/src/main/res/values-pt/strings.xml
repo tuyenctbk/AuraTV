@@ -550,4 +550,16 @@
     <string name="screensaver_show_date_desc">Mostrar a data atual abaixo do relógio</string>
     <string name="screensaver_auto_hide_hints_title">Ocultar dica ao acordar</string>
     <string name="screensaver_auto_hide_hints_desc">Desvanecer a dica após 6 segundos</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Atualização disponível</string>
+    <string name="in_app_update_available_desc">Uma nova versão está pronta no Google Play.</string>
+    <string name="in_app_update_btn_update">Atualizar agora</string>
+    <string name="in_app_update_downloading">Baixando atualização…</string>
+    <string name="in_app_update_downloading_progress">Baixando atualização (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Atualização pronta para instalar</string>
+    <string name="in_app_update_ready_desc">Reinicie o aplicativo para concluir a atualização.</string>
+    <string name="in_app_update_btn_restart">Reiniciar</string>
+    <string name="in_app_update_btn_dismiss">Fechar</string>
+    <string name="in_app_update_installing">Instalando atualização…</string>
 </resources>

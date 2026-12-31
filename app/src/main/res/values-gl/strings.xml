@@ -201,4 +201,16 @@
     <string name="screensaver_show_date_desc">Mostrar a data actual baixo o reloxo</string>
     <string name="screensaver_auto_hide_hints_title">Ocultar aviso autom.</string>
     <string name="screensaver_auto_hide_hints_desc">Esvaecer o aviso inferior tras 6 segundos</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Actualización dispoñible</string>
+    <string name="in_app_update_available_desc">Hai unha nova versión lista en Google Play.</string>
+    <string name="in_app_update_btn_update">Actualizar agora</string>
+    <string name="in_app_update_downloading">Descargando actualización…</string>
+    <string name="in_app_update_downloading_progress">Descargando actualización (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Actualización lista para instalar</string>
+    <string name="in_app_update_ready_desc">Reinicia a aplicación para completar a actualización.</string>
+    <string name="in_app_update_btn_restart">Reiniciar</string>
+    <string name="in_app_update_btn_dismiss">Descartar</string>
+    <string name="in_app_update_installing">Instalando actualización…</string>
 </resources>

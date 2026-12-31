@@ -231,4 +231,16 @@
     <string name="screensaver_show_date_desc">Näytä päivämäärä kellon alla</string>
     <string name="screensaver_auto_hide_hints_title">Piilota vihje autom.</string>
     <string name="screensaver_auto_hide_hints_desc">Häivytä alavihje 6 sekunnin kuluttua</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Päivitys saatavilla</string>
+    <string name="in_app_update_available_desc">Uudempi versio on saatavilla Google Play -kaupassa.</string>
+    <string name="in_app_update_btn_update">Päivitä nyt</string>
+    <string name="in_app_update_downloading">Ladataan päivitystä…</string>
+    <string name="in_app_update_downloading_progress">Ladataan päivitystä (%1$d %%)…</string>
+    <string name="in_app_update_ready_title">Päivitys valmis asennettavaksi</string>
+    <string name="in_app_update_ready_desc">Viimeistele päivitys käynnistämällä sovellus uudelleen.</string>
+    <string name="in_app_update_btn_restart">Käynnistä uudelleen</string>
+    <string name="in_app_update_btn_dismiss">Sulje</string>
+    <string name="in_app_update_installing">Asennetaan päivitystä…</string>
 </resources>

@@ -198,4 +198,16 @@
     <string name="screensaver_show_date_desc">Soat ostida joriy sanani ko\'rsatish</string>
     <string name="screensaver_auto_hide_hints_title">Maslahatni yashirish</string>
     <string name="screensaver_auto_hide_hints_desc">6 soniyadan so\'ng pastki maslahatni xiralashtirish</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Yangilanish mavjud</string>
+    <string name="in_app_update_available_desc">Google Play\'da yangiroq versiya tayyor.</string>
+    <string name="in_app_update_btn_update">Hozir yangilash</string>
+    <string name="in_app_update_downloading">Yangilanish yuklab olinmoqda…</string>
+    <string name="in_app_update_downloading_progress">Yangilanish yuklab olinmoqda (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Yangilanish o\'rnatishga tayyor</string>
+    <string name="in_app_update_ready_desc">Yangilanishni yakunlash uchun ilovani qayta ishga tushiring.</string>
+    <string name="in_app_update_btn_restart">Qayta ishga tushirish</string>
+    <string name="in_app_update_btn_dismiss">Yopish</string>
+    <string name="in_app_update_installing">Yangilanish o\'rnatilmoqda…</string>
 </resources>
